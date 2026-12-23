@@ -419,6 +419,13 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 #hn.vfh { padding: 1px 9px; display: block; overflow: visible; } .hn2 #hn.vfh { overflow: hidden; } .hn2 #hn.vf8, .hn2 #hn.vf9, .hn2 #hn.vf10 { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .vf::after, .vf10 { animation: none; } }
 
+/* 右下角的跳跃按钮 */
+#jpb { right: max(10px, calc(50vw - 270px)); bottom: 60px; width: 62px; height: 62px; padding: 0; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #b8f3f6, #38bfcb 58%, #1b8d9b); border: 3px solid #fff; box-shadow: 0 4px 12px #0a4a5466, inset 0 -4px 0 #0e6d7a55 !important; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: .94; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#jpb svg { width: 29px; height: 29px; fill: #fff; filter: drop-shadow(0 1px 1px #0a4a54aa); margin-top: -3px; pointer-events: none; } #jpb i { font: 900 13px/13px system-ui; color: #fff; text-shadow: 0 1px 2px #0a4a54; pointer-events: none; } #jpb.dn { transform: scale(.9); filter: brightness(1.14); }
+/* 坐骑九阶 */
+.mth { display: flex; justify-content: space-between; align-items: center; margin-top: 11px; } .mth span { font-size: 13px; opacity: .8; }
+.mtr { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-top: 7px; } .mtr button { margin: 0; padding: 6px 0 4px; min-width: 0; border-radius: 10px; font: 900 16px/17px system-ui; background: #e3eef0 !important; color: #6b8d94 !important; text-shadow: none !important; box-shadow: none !important; border: 2px solid #0000; } .mtr small { display: block; font: 700 11px/12px system-ui; } .mtr .has { background: var(--k) !important; color: #fff !important; } .mtr .on { border-color: #ff8f3f; }
+
 </style>
 </head>
 <body>
@@ -436,9 +443,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.10 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.11 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.10.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.11.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -1782,6 +1789,7 @@ function cwear(w) {
   Object.keys(COS).forEach((k) => { if (k == 'm' && typeof w.m == 'string' && w.m[0] == 'k' && cosOk(w.m)) o.m = w.m; if (k != 'p' && k != 'k' && typeof w[k] == 'string' && w[k][0] == k && cosOk(w[k])) o[k] = w[k]; });
   ['t', 't2', 't3'].forEach((k) => { if (typeof w[k] == 'string' && Object.prototype.hasOwnProperty.call(TITLE, w[k])) o[k] = w[k]; });
   if (o.m && o.m[0] == 'k' && +w.ks >= 1 && +w.ks <= 10) o.ks = Math.floor(+w.ks); // 伙伴星级，只影响大小
+  if (o.m && +w.mt > 1 && +w.mt <= 9 && (o.m[0] == 'k' || cosI(o.m).r > 1)) o.mt = Math.floor(+w.mt); // 坐骑几阶
   if (+w.ul >= 1 && +w.ul <= 10) o.ul = Math.floor(+w.ul); // 身上外观的最高等级，只影响光效
   if (+w.wd >= 1 && +w.wd < 360) o.wd = Math.floor(+w.wd);
   if (Array.isArray(w.p)) o.p = w.p.filter((x) => typeof x == 'string' && (x[0] == 'p' || x[0] == 'k') && cosOk(x)).slice(0, 3);
@@ -1924,10 +1932,10 @@ function bossPal(id, x, y, f, t, z, mv, ride) {
   if (!MFR) bossGlow(x, y - (ride ? 82 * z + up : (b.h * z) / 2), b.h * z * 0.78, b.c, t, ride ? y - 2 : null);
   X.save(); X.translate(x, y - up - (mv ? Math.abs(Math.sin(t * (ride ? 13 : 7))) * (ride ? 3 : 4) : 0)); X.scale(f * z, z); if (ride && MR[b.k]) MR[b.k](t); else MD[b.k](t, ride ? { ride: 1 } : null); X.restore();
 }
-function mount(id, x, y, f, t, mv, z = 1) {
+function mount0(id, x, y, f, t, mv, z = 1) {
   if (id[0] == 'k') return bossPal(id, x, y, f, t, 0.78 * z, mv, 1);
   const c = cosI(id), k = c.s, [L, D] = col2(id), r = mv ? Math.sin(t * 13) : 0, G = lg(-50, 0, L, D), b = Math.abs(r) * 3;
-  X.save(); X.translate(x, y); if (!MFR) { X.globalAlpha *= 0.25; el(X, 0, 0, 34, 5, '#000'); X.globalAlpha /= 0.25; } X.scale(f, 1);
+  X.save(); X.translate(x, y); if (!MFR) { X.globalAlpha *= 0.25; el(X, 0, 0, 34, 5, '#000'); X.globalAlpha /= 0.25; } X.scale(f * z, z);
   if (!MFR && c.r > 1) { const g = X.createRadialGradient(0, -30, 6, 0, -30, 66); g.addColorStop(0, L); g.addColorStop(1, 'rgba(0,0,0,0)'); const A = X.globalAlpha; X.globalAlpha = A * 0.5; X.fillStyle = g; X.beginPath(); X.arc(0, -30, 66, 0, TAU); X.fill(); for (let i = 0; i < 6; i++) { const q = (t * 0.6 + i / 6) % 1; X.globalAlpha = A * Math.sin(q * Math.PI); star(X, -44 + ((i * 37) % 90), 2 - q * 62, 5.4, 1.6, i % 2 ? '#fff' : L, 4); } X.globalAlpha = A; }
   if (!MFR && c.r == 3) { X.shadowColor = L; X.shadowBlur = 14; }
   const legs = (col, w = 8, n = [-20, -10, 12, 22]) => n.forEach((d, i) => { X.save(); X.translate(d, -14); X.rotate((i % 2 ? r : -r) * 0.5); X.fillStyle = col; rr(X, -w / 2, 0, w, 15, 3.5); X.fill(); X.restore(); });
@@ -2407,8 +2415,7 @@ const RDK = [
   { x: -19, h: 111, s: 44, f: [[3, -260, 200, 200]] }, { x: 1, h: 172, s: 0, f: 'nest' }, { x: 20, h: 86, s: 42, up: 14, f: [] }, { x: -2, h: 86, s: 40, up: 22, f: [[19, -260, 200, 300]] }, { x: -31, h: 95, s: 42, f: [[-14, -330, 260, 236]] }, { x: -18, h: 101, s: 44, f: [[10, -300, 240, 242]] },
 ];
 const starN = (i) => (me && me.stars && +me.stars[i]) || 0;
-const ksZ = (w) => 1 + (w && w.ks ? Math.min(10, w.ks) : 0) * 0.014;
-const rdOf = (c) => { const m = c.m, k = m[0] == 'k', R = k ? RDK[+m.slice(1)] : RDM[cosI(m).s], z = k ? ksZ(c) : 1; return { ...R, x: R.x * z, h: R.h * z + (R.up || 0), z }; };
+const rdOf = (c) => { const m = c.m, k = m[0] == 'k', R = k ? RDK[+m.slice(1)] : RDM[cosI(m).s], z = mtZ(m, c.mt); return { ...R, x: R.x * z, h: R.h * z + (R.up || 0), z }; };
 const rideH = (c) => rdOf(typeof c == 'string' ? { m: c } : c).h - 14;
 let MFR = 0; // 1 = 正在画前层，不重复画光和影子
 function saddle(x, y, w, f, c, o) {
@@ -2421,10 +2428,10 @@ function saddle(x, y, w, f, c, o) {
 function rider(x, y, o) {
   const c = o.cos, R = rdOf(c), f = o.face, bob = o.mv ? Math.abs(Math.sin(o.t * 13)) * 3 : 0, rx = x + f * R.x, hy = y - R.h - bob, A = X.globalAlpha;
   if (c.w) { X.save(); X.translate(rx, hy + 13); X.scale(0.8 * f, 0.8); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); X.globalAlpha = A; } // 翅膀在坐骑后面完整展开
-  mount(c.m, x, y, f, o.t, o.mv, R.z);
+  mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt);
   X.save(); X.beginPath(); X.rect(rx - 400, hy - 500, 800, 501); X.clip(); drawChar(rx, hy + 13, { ...o, noShadow: 1, cos: { ...c, w: null } }); X.restore();
-  if (R.s) saddle(rx, hy, R.s, f, c.m[0] == 'k' ? [lit(BX(kNo(c.m)).c, 0.25), sh(BX(kNo(c.m)).c, 0.5)] : ['#ef4444', '#7f1d1d'], o);
-  if (R.f.length) { X.save(); X.translate(x, y - (R.up || 0)); X.scale(f * R.z, R.z); X.beginPath(); if (R.f == 'nest') X.arc(0, -143.5, 33, 0, TAU); else R.f.forEach((q) => X.rect(...q)); X.clip(); X.scale(f / R.z, 1 / R.z); X.scale(1, 1); X.translate(-x, -(y - (R.up || 0))); MFR = 1; try { mount(c.m, x, y, f, o.t, o.mv, R.z); } finally { MFR = 0; X.restore(); } }
+  if (R.s) saddle(rx, hy, R.s * Math.min(1.25, R.z), f, c.m[0] == 'k' ? [lit(BX(kNo(c.m)).c, 0.25), sh(BX(kNo(c.m)).c, 0.5)] : ['#ef4444', '#7f1d1d'], o);
+  if (R.f.length) { X.save(); X.translate(x, y - (R.up || 0)); X.scale(f * R.z, R.z); X.beginPath(); if (R.f == 'nest') X.arc(0, -143.5, 33, 0, TAU); else R.f.forEach((q) => X.rect(...q)); X.clip(); X.scale(f / R.z, 1 / R.z); X.scale(1, 1); X.translate(-x, -(y - (R.up || 0))); MFR = 1; try { mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt); } finally { MFR = 0; X.restore(); } }
   X.globalAlpha = A;
 }
 /** 骑乘专用造型：人形首领变成适合骑的巨兽 */
@@ -2700,6 +2707,92 @@ function jobFx(k, x, y, t, back, up = 0) {
     if (k > 2) { const r = rng(Math.floor(t * 11)); X.strokeStyle = '#fff3b0'; X.lineWidth = 1.8; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; X.globalAlpha = A * 0.75; X.beginPath(); for (let j = 0; j <= 6; j++) X.lineTo(x + s * (30 + r() * 15), y - 8 - j * 14); X.stroke(); } }
   }
   X.restore(); X.globalCompositeOperation = m; X.globalAlpha = A;
+}
+
+
+/* ============================ 2m. 坐骑九阶：越升越大、越亮，每一阶换一个造型 ============================
+ * 阶 = 升级等级 + 1（首领坐骑 = 星级 + 1），最高 9 阶。紫色（史诗）以上才有进化。
+ * 1 原样 · 2 护胸 · 3 头冠和法阵 · 4 全身护甲、焰尾 · 5 光翼 · 6 背棘、光芒 · 7 双翼、长角 · 8 星轮、护体灵珠 · 9 三翼、神环、彩虹圣光 */
+const MTX = 9, mtCan = (id) => !!id && (id[0] == 'k' || (id[0] == 'm' && cosI(id).r > 1));
+const mtLv = (id) => (mtCan(id) ? Math.min(MTX, 1 + (id[0] == 'k' ? starN(kNo(id)) : cosL(id))) : 1);
+const mtZ = (id, n) => 1 + (Math.max(1, n || 1) - 1) * (id[0] == 'k' ? 0.045 : 0.1);
+const MTN = ['', '初生', '护胸', '戴冠', '披甲', '展翼', '焰棘', '双翼', '星轮', '圣皇'];
+/* 每一阶的主色 [亮, 主, 暗]，护甲金属色 [亮, 主, 暗] */
+const MTC = [null, null, ['#bbf7d0', '#22c55e', '#14532d'], ['#a5f3fc', '#06b6d4', '#164e63'], ['#bfdbfe', '#3b82f6', '#1e3a8a'], ['#ddd6fe', '#8b5cf6', '#4c1d95'], ['#fbcfe8', '#ec4899', '#831843'], ['#fed7aa', '#f97316', '#7c2d12'], ['#fecaca', '#ef4444', '#7f1d1d'], ['#fff7cc', '#fbbf24', '#92400e']];
+const MTM = [null, null, ['#f3d3b0', '#c0803f', '#5b3417'], ['#ffffff', '#b8c4d4', '#475569'], ['#ffffff', '#cfd9e6', '#475569'], ['#fff6c9', '#f2b632', '#8a5208'], ['#fff6c9', '#f2b632', '#8a5208'], ['#fff1b8', '#ffab2e', '#8a3208'], ['#fff0f0', '#ff9d9d', '#8a1c2c'], ['#fff6c2', '#ffbe2e', '#8a4a00']];
+const mtCol = (n, t, o = 0) => { if (n < 9) return MTC[n]; const h = Math.round((t * 70 + o) % 360); return [`hsl(${h},100%,84%)`, `hsl(${h},95%,60%)`, `hsl(${h},75%,32%)`]; };
+/** 位置表：hd 头顶 [x,y,半宽]，ch 胸口，bd 身体 [x,y,半宽,半高]，tl 尾巴根，w 翅膀造型。u = 部件大小 */
+const MTA = {
+  0: { hd: [30, -51, 12], ch: [17, -25], bd: [-4, -23, 29, 16], tl: [-31, -26], w: 0 }, 1: { hd: [29, -52, 9], ch: [18, -26], bd: [-3, -24, 28, 16], tl: [-34, -30], w: 3 }, 2: { hd: [37, -28, 8], ch: [28, -19], bd: [-2, -19, 33, 15], tl: [-36, -16], w: 9 }, 3: { hd: [28, -26, 10], ch: [35, -10], bd: [0, -15, 34, 13], tl: [-36, -16], w: 7 }, 4: { hd: [24, -40, 7], ch: [32, -29], bd: [-2, -20, 27, 10], tl: [-33, -28], w: 8 },
+  5: { hd: [31, -27, 9], ch: [38, -18], bd: [0, -16, 38, 10], tl: [-41, -20], w: 8 }, 6: { hd: [32, -63, 9], ch: [19, -31], bd: [-3, -26, 28, 14], tl: [-31, -31], w: 0 }, 7: { hd: [31, -50, 9], ch: [19, -30], bd: [-3, -26, 28, 14], tl: [-28, -24], w: 2 }, 8: { hd: [38, -27, 7], ch: [37, -19], bd: [-2, -17, 34, 10], tl: [-39, -30], w: 4 }, 9: { hd: [30, -36, 8], ch: [34, -21], bd: [0, -22, 32, 17], tl: [-34, -26], w: 6 },
+  10: { hd: [88, -73, 8], ch: [74, -38], bd: [57, -28, 24, 12], tl: [-70, -38], w: 4, wx: -26, wy: -34 }, 11: { hd: [44, -84, 9], ch: [35, -27], bd: [-3, -31, 38, 20], tl: [-42, -38], w: 4 }, 12: { hd: [47, -100, 8], ch: [35, -58], bd: [-4, -40, 36, 17], tl: [-40, -48], w: 12 },
+};
+const MTK = [
+  { hd: [80, -160, 17], ch: [47, -84], bd: [0, -74, 52, 28], tl: [-46, -76], w: 6 }, { hd: [80, -159, 17], ch: [47, -84], bd: [0, -74, 52, 28], tl: [-46, -76], w: 7 }, { hd: [54, -188, 20], ch: [22, -72], bd: [0, -92, 46, 38], tl: [-74, -52], w: 2 }, { hd: [48, -124, 20], ch: [24, -58], bd: [-34, -58, 54, 28], tl: [-98, -58], w: 5 }, { hd: [3, -198, 24], ch: [3, -46], bd: [3, -52, 56, 26], tl: [-70, -34], w: 3 },
+  { hd: [58, -170, 22], ch: [40, -66], bd: [-16, -90, 68, 46], tl: [-84, -100], w: 4 }, { hd: [6, -244, 28], ch: [2, -38], bd: [0, -62, 40, 40], tl: [-62, -16], w: 9 }, { hd: [58, -101, 16], ch: [44, -48], bd: [-4, -66, 88, 28], tl: [-104, -72], w: 8 }, { hd: [80, -162, 15], ch: [47, -84], bd: [0, -74, 52, 28], tl: [-40, -72], w: 1 }, { hd: [108, -220, 17], ch: [18, -72], bd: [0, -88, 56, 42], tl: [-88, -36], w: 2 }, { hd: [66, -196, 17], ch: [50, -56], bd: [-10, -84, 60, 34], tl: [-70, -104], w: 6 },
+];
+/** 一片刀叶形的甲片 */
+const mtB = (x, y, a, l, w, c) => { X.save(); X.translate(x, y); X.rotate(a); X.beginPath(); X.moveTo(-w * 0.55, 0); X.quadraticCurveTo(-w * 1.1, -l * 0.45, 0, -l); X.quadraticCurveTo(w * 1.1, -l * 0.45, w * 0.55, 0); X.closePath(); X.fillStyle = lg(-l, 0, c[0], c[1]); X.fill(); X.strokeStyle = c[2]; X.lineWidth = Math.max(0.8, w * 0.16); X.lineJoin = 'round'; X.stroke(); X.strokeStyle = '#ffffff90'; X.lineWidth = Math.max(0.5, w * 0.1); X.beginPath(); X.moveTo(0, -l * 0.12); X.lineTo(0, -l * 0.78); X.stroke(); X.restore(); };
+/** 宝石 */
+const mtG = (x, y, r, c, m) => { el(X, x, y, r * 1.45, r * 1.45, m[2]); el(X, x, y, r * 1.28, r * 1.28, m[1]); el(X, x, y, r, r, c[1]); el(X, x + r * 0.15, y + r * 0.3, r * 0.6, r * 0.45, c[0]); el(X, x - r * 0.34, y - r * 0.38, r * 0.3, r * 0.24, '#fff'); };
+/** 坐骑后面：光、法阵、翅膀、焰尾 */
+function mtBack(R, u, n, t, mv) {
+  const A = X.globalAlpha, m = X.globalCompositeOperation, C = mtCol(n, t), [bx, by, rx, ry] = R.bd, hi = n > 8 ? 3 : n > 6 ? 2 : n > 4 ? 1 : 0;
+  X.globalCompositeOperation = 'lighter';
+  { const r = rx * (1.5 + n * 0.1), g = X.createRadialGradient(bx, by, 3, bx, by, r); g.addColorStop(0, C[1]); g.addColorStop(1, 'rgba(0,0,0,0)'); X.globalAlpha = A * (0.24 + n * 0.045 + Math.sin(t * 3) * 0.05); X.fillStyle = g; X.beginPath(); X.arc(bx, by, r, 0, TAU); X.fill(); }
+  if (n > 5) { X.save(); X.translate(bx, by - ry * 0.4); X.rotate(t * 0.35); const k = n > 7 ? 14 : 10, l = rx * (1.35 + n * 0.09); for (let i = 0; i < k; i++) { X.rotate(TAU / k); X.globalAlpha = A * (i % 2 ? 0.1 : 0.2); poly(X, [[-u * 1.6, -rx * 0.3], [u * 1.6, -rx * 0.3], [u * 7, -l], [-u * 7, -l]], n > 8 ? mtCol(9, t, i * 26)[1] : C[i % 2]); } X.restore(); }
+  if (n > 2) { // 脚下法阵
+    X.save(); X.translate(bx, 0); X.scale(1, 0.24); X.rotate(t * 0.6); const q = rx * (1.15 + n * 0.035); X.globalAlpha = A * 0.9; X.strokeStyle = C[0]; X.lineWidth = u * 2.6; X.beginPath(); X.arc(0, 0, q, 0, TAU); X.stroke(); X.lineWidth = u * 1.4; X.strokeStyle = C[1]; X.beginPath(); X.arc(0, 0, q * 0.8, 0, TAU); X.stroke();
+    const p = n < 5 ? 3 : n < 7 ? 5 : n < 9 ? 6 : 8, st = p == 5 || p == 6 ? 2 : p == 8 ? 3 : 1; [0, 1].slice(0, p == 5 || p == 8 ? 1 : 2).forEach((j) => { X.beginPath(); for (let i = 0; i <= p; i++) { const a = ((i * st) / p) * TAU + j * (Math.PI / p); X.lineTo(Math.cos(a) * q * 0.8, Math.sin(a) * q * 0.8); } X.stroke(); }); X.restore();
+  }
+  if (n > 7) { // 身后的星轮
+    X.save(); X.translate(bx - rx * 0.1, by - ry * 1.5); X.rotate(-t * 0.5); const q = rx * 1.12; X.globalAlpha = A * 0.9; [[q, 3, C[0]], [q * 0.86, 1.4, C[1]]].forEach(([r, w, c]) => { X.strokeStyle = c; X.lineWidth = w * u; X.beginPath(); X.arc(0, 0, r, 0, TAU); X.stroke(); }); for (let i = 0; i < 8; i++) { X.rotate(TAU / 8); star(X, 0, -q, u * (i % 2 ? 4.4 : 7), u * 2, i % 2 ? C[0] : '#fff', 4); } X.restore();
+  }
+  X.globalCompositeOperation = m; X.globalAlpha = A;
+  if (hi) { // 光翼：5 阶 1 对、7 阶 2 对、9 阶 3 对
+    const wx = R.wx == null ? bx - rx * 0.12 : R.wx, wy = R.wy == null ? by - ry * 0.55 : R.wy, z = u * (0.44 + (n - 5) * 0.045), f = Math.sin(t * (mv ? 7 : 3)) * 0.13, L = n > 8 ? '#fffbe0' : C[0], D = n > 8 ? '#f59e0b' : C[1], s1 = wingSp(R.w, L, D, 8), s0 = wingSp(R.w, n < 9 ? C[1] : '#ffdc73', n < 9 ? C[2] : '#d07a08', 0);
+    const P = hi > 2 ? [[-0.95, 0.84], [0.34, 0.8], [-0.3, 1.06]] : hi > 1 ? [[0.3, 0.74], [-0.34, 1]] : [[-0.2, 1]];
+    P.forEach(([a, k], i) => { [[u * 11, s0, -0.16, 0.92], [0, s1, 0, 1]].forEach(([dx, sp, da, kk]) => { X.save(); X.translate(wx + dx, wy); X.scale(-z * k * kk, z * k * kk); X.rotate(a + da + f * (i % 2 ? -1 : 1)); drawW(sp, R.w == 4 || R.w == 7 ? 0.92 : 1); X.restore(); }); });
+  }
+  if (n > 3) { // 焰尾
+    const [tx, ty] = R.tl, k = Math.min(7, n - 1); for (let i = 0; i < k; i++) { const a = -Math.PI / 2 - 0.55 + (i - (k - 1) / 2) * 0.26 + Math.sin(t * 5 + i) * 0.09, l = u * (17 + n * 2.2 - Math.abs(i - (k - 1) / 2) * 3); X.save(); X.translate(tx, ty); X.rotate(a); const g = X.createLinearGradient(0, 0, 0, -l); const c = n > 8 ? mtCol(9, t, i * 45) : C; g.addColorStop(0, c[2]); g.addColorStop(0.5, c[1]); g.addColorStop(1, c[0]); X.fillStyle = g; X.beginPath(); X.moveTo(-u * 2.6, 0); X.quadraticCurveTo(-u * 5.4, -l * 0.5, Math.sin(t * 6 + i) * u * 4, -l); X.quadraticCurveTo(u * 4.6, -l * 0.45, u * 2.6, 0); X.fill(); X.restore(); }
+  }
+}
+/** 身上的护甲。画两遍（身体一遍、挡在人物前面的头一遍），所以要一模一样 */
+function mtArmor(R, u, n, t) {
+  const C = mtCol(n, t), M = MTM[n], [bx, by, rx, ry] = R.bd, [hx, hy, hw] = R.hd, [cx, cy] = R.ch;
+  if (n > 3) { // 身侧甲片
+    const k = n > 7 ? 6 : n > 5 ? 5 : 4; for (let i = 0; i < k; i++) { const q = i / (k - 1), x = bx - rx * 0.78 + q * rx * 1.4, y = by + ry * (0.05 + 0.3 * Math.sin(q * Math.PI)); mtB(x, y, Math.PI, ry * (n > 6 ? 0.92 : 0.76), Math.min(rx * 0.26, u * 9), M); if (n > 5) el(X, x, y + ry * 0.24, u * 1.7, u * 1.7, C[1]); }
+    X.strokeStyle = M[2]; X.lineWidth = u * 4; X.lineCap = 'round'; X.beginPath(); X.moveTo(bx - rx * 0.88, by); X.quadraticCurveTo(bx, by + ry * 0.5, bx + rx * 0.72, by + ry * 0.02); X.stroke(); X.strokeStyle = M[1]; X.lineWidth = u * 2.4; X.stroke(); X.strokeStyle = M[0]; X.lineWidth = u * 0.8; X.stroke();
+  }
+  if (n > 5) for (let i = 0; i < 4; i++) { const a = Math.PI * (1.06 + i * 0.085); mtB(bx + Math.cos(a) * rx * 0.95, by + Math.sin(a) * ry * 0.92, -0.9 + i * 0.2, u * (9 + n * 0.8 - i), u * 3.4, i % 2 ? C : M); } // 背棘
+  // 护胸：叶片越来越多
+  { const k = n > 6 ? 5 : n > 3 ? 3 : 2; for (let i = 0; i < k; i++) mtB(cx, cy, Math.PI + (i - (k - 1) / 2) * 0.62, u * (8 + n * 0.75), u * 3.8, i % 2 || k < 3 ? M : C); mtG(cx, cy, u * (2.5 + n * 0.16), C, M); }
+  if (n > 6) [-1, 1].forEach((s) => { // 长角
+    const l = u * (13 + (n - 7) * 4); X.lineCap = 'round'; [[u * 4.6, M[2]], [u * 3, M[1]], [u * 1, M[0]]].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(hx + s * hw * 0.72, hy + u * 2); X.quadraticCurveTo(hx + s * (hw + u * 7), hy - l * 0.2, hx + s * (hw + u * (n > 8 ? 9 : 4)) - u * 2, hy - l); X.stroke(); });
+    if (n > 7) { const px = hx + s * (hw + u * 4.4), py = hy - l * 0.42; mtB(px, py, s * 1.1, u * 7, u * 2, M); } });
+  if (n > 2) { // 头冠
+    const k = n > 7 ? 5 : 3; X.save(); X.translate(hx, hy + u * 1.4); for (let i = 0; i < k; i++) { const d = i - (k - 1) / 2; mtB(d * hw * (k > 3 ? 0.4 : 0.62), Math.abs(d) * u * 0.7, d * 0.24, u * (d ? 7.4 : 11) * (0.8 + n * 0.045), u * (k > 3 ? 2.6 : 3.1), d ? M : n > 4 ? C : M); }
+    X.fillStyle = lg(-u * 2, u * 3, M[0], M[1]); rr(X, -hw * 0.95, -u * 1.4, hw * 1.9, u * 4.2, u * 1.8); X.fill(); X.strokeStyle = M[2]; X.lineWidth = u * 0.7; X.stroke(); mtG(0, u * 0.5, u * (1.5 + n * 0.08), C, M); X.restore();
+  }
+}
+/** 最前面：灵珠、光点、神环 */
+function mtFront(R, u, n, t) {
+  const A = X.globalAlpha, m = X.globalCompositeOperation, C = mtCol(n, t), [bx, by, rx, ry] = R.bd, [hx, hy, hw] = R.hd; X.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n * 2; i++) { const q = (t * 0.55 + i / (n * 2)) % 1; X.globalAlpha = A * Math.sin(q * Math.PI); const px = bx + (((i * 0.618) % 1) - 0.5) * rx * 2.7, py = -q * (ry * 2 + Math.abs(by)) * 1.15; i % 3 ? el(X, px, py, u * 1.7 * (1 - q * 0.4), u * 1.7 * (1 - q * 0.4), i % 2 ? C[0] : C[1]) : star(X, px, py, u * 4.6, u * 1.3, '#fff', 4); }
+  if (n > 7) for (let i = 0; i < n - 4; i++) { const a = t * 1.7 + (i * TAU) / (n - 4), y = by + Math.sin(a) * ry * 0.5, c = n > 8 ? mtCol(9, t, i * 72) : C; X.globalAlpha = A * (Math.sin(a) > -0.1 ? 0.95 : 0.3); el(X, bx + Math.cos(a) * rx * 1.36, y, u * 4.6, u * 4.6, c[1]); el(X, bx + Math.cos(a) * rx * 1.36, y, u * 2.2, u * 2.2, '#fff'); }
+  if (n > 8) { const y = hy - u * 25 + Math.sin(t * 2.4) * u; [[3, C[1]], [1.2, '#fff']].forEach(([w, c]) => { X.globalAlpha = A; X.strokeStyle = c; X.lineWidth = u * w; X.beginPath(); X.ellipse(hx, y, hw * 1.5, hw * 0.42, 0, 0, TAU); X.stroke(); }); }
+  X.globalCompositeOperation = m; X.globalAlpha = A;
+}
+/** 坐骑总入口：n = 阶，z = 大小。MFR 时只画挡在人物前面的身体和护甲 */
+function mount(id, x, y, f, t, mv, z = 1, n = 1) {
+  if (!(n > 1) || !mtCan(id)) return mount0(id, x, y, f, t, mv, z);
+  const k = id[0] == 'k', i = k ? +id.slice(1) : cosI(id).s, R = k ? MTK[i] : MTA[i], u = k ? 2.05 : i > 9 ? 1.12 : 1, s = z * (k ? 0.78 : 1), up = (k && RDK[i].up) || 0, bob = mv ? Math.abs(Math.sin(t * 13)) * 3 : 0;
+  const fr = (g, dy) => { X.save(); X.translate(x, y - dy); X.scale(f * s, s); g(); X.restore(); }, h = up + bob * (k ? 1 : s) + (k && [0, 1, 8].includes(i) ? Math.sin(t * 4.4) * 3 * s : 0) + (!k && i == 7 ? (5 - Math.sin(t * 5) * 2) * s : 0);
+  if (!MFR && LITE < 2) fr(() => mtBack(R, u, n, t, mv), h * 0.4);
+  mount0(id, x, y, f, t, mv, z);
+  fr(() => mtArmor(R, u, n, t), h);
+  if (!MFR && LITE < 2) fr(() => mtFront(R, u, n, t), h * 0.4);
 }
 
 
@@ -3252,11 +3345,11 @@ function readKeys(dt) {
   KEYS.forEach((k) => (K[k] = I[k] ? 1 : 0)); P.slow = 0;
   if (I.jp) { K.jp = 1; I.jp = 0; }
   if (AQ && !P.dead) questStep(dt);
-  const man = KEYS.some((k) => K[k]) || K.jp; if (man) { P.go = null; P.tgt = null; P.hold = 1.5; }
+  const jp = K.jp && !KEYS.some((k) => K[k]), man = KEYS.some((k) => K[k]); if (man) { P.go = null; P.tgt = null; P.hold = 1.5; }
   if (P.dead) { P.go = null; return; }
   if (P.go && !AQ) return goStep(dt);
   P.hold = Math.max(0, (P.hold || 0) - dt);
-  if (AUTO && !man && (AQ || !P.hold)) ai(dt);
+  if (AUTO && !man && !jp && (AQ || !P.hold)) ai(dt);
 }
 /* ---- 自动任务：接任务 → 找路 → 打怪 / 首领 / 试炼塔 → 交任务 → 下一个 ---- */
 let AQ = 0, NAV = null, aqT = 0, aqB = 0;
@@ -3725,7 +3818,7 @@ $('ctl').addEventListener('pointerdown', (e) => {
   const b = e.target.closest('[data-k]'); if (!b) return;
   b.setPointerCapture(e.pointerId); PTR.set(e.pointerId, b.dataset.k); b.classList.add('dn'); press(b.dataset.k); e.preventDefault();
 });
-const ptrUp = (e) => { const k = PTR.get(e.pointerId); if (!k) return; PTR.delete(e.pointerId); { I[k] = 0; const b = document.querySelector(`#ctl [data-k="${k}"]`); if (b) b.classList.remove('dn'); } };
+const ptrUp = (e) => { const k = PTR.get(e.pointerId); if (!k) return; PTR.delete(e.pointerId); { if (k != 'jp') I[k] = 0; /* 跳跃按一下就算，点得再快也不会丢 */ const b = document.querySelector(`#ctl [data-k="${k}"]`); if (b) b.classList.remove('dn'); } };
 $('ctl').addEventListener('pointerup', ptrUp); $('ctl').addEventListener('pointercancel', ptrUp);
 const KEYM = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', KeyX: 'a', KeyZ: 'a', ControlLeft: 'a', Space: 'jp', AltLeft: 'jp', KeyA: 's0', KeyS: 's1', KeyD: 's2', KeyF: 's3', Digit1: 'p0', Digit2: 'p1', KeyR: 'ride', KeyT: 'auto' };
 const KEYP = { KeyI: 'bag', KeyQ: 'quest', KeyK: 'skill', KeyC: 'stat', KeyG: 'cos', KeyM: 'map', Enter: 'chat' };
@@ -3948,7 +4041,11 @@ PN.tower = () => ({ h: `<div class=c style="text-align:center"><div style="font-
 let cosRAF = 0;
 const titleOk = (t) => (t[0] == 'r' ? me.ar == +t.slice(1) : 0) || (t[0] == 'x' ? me.cos.filter((x) => x[1] == 'x').length >= 8 : 0) || ({ t0: 1, t1: me.level >= 10, t2: me.level >= 30, t3: me.level >= 50, t4: me.quests.includes(19), t5: me.quests.includes(40), t6: me.ck.total >= 28, t7: me.cos.length >= 30, t8: me.cos.length >= 150, t9: me.cos.filter((x) => x[0] == 'p').length >= 10 })[t] || (t[0] == 'b' && me.killed.includes(+t[1]));
 async function wearC(ch) { const w = Object.assign({}, me.wear, ch); const r = await api('rpg_wear', { p_wear: w }); if (!r) return; const m0 = me.wear.m; me.wear = cwear(r); ksFix(); P.pets = null; if (!me.wear.m) P.ride = 0; else if (me.wear.m != m0) { P.ride = 1; S.ride = 1; } rideBtn(); calc(); hud(); sfx('wear'); rp(); netMeta(); }
-function cosTap(id) { if (S.nc) S.nc = S.nc.filter((x) => x != id); selC = selC == id ? null : id; rp(); }
+/** 坐骑九阶：点哪一阶就预览哪一阶的造型 */
+let mtP = 0;
+const mtTap = (n) => { mtP = mtP == n ? 0 : n; sfx('tap'); rp(); };
+const mtH = (id) => { if (!mtCan(id)) return id[0] == 'm' ? '<p class=m style="margin:9px 0 0">紫色（史诗）以上的坐骑才有九阶进化造型。</p>' : ''; const n = me.cos.includes(id) ? mtLv(id) : 0, p = mtP || n || 1; return `<div class=mth><b>${p == n ? '现在' : '预览'} ${p} 阶 · ${MTN[p]}</b><span>体型 ×${mtZ(id, p).toFixed(2)}</span></div><div class=mtr>${Array.from({ length: MTX }, (_, i) => `<button class="${i + 1 <= n ? 'has' : ''} ${i + 1 == p ? 'on' : ''}" style="--k:${i ? MTC[i + 1][1] : '#94a3b8'}" onclick="mtTap(${i + 1})">${i + 1}<small>阶</small></button>`).join('')}</div><p class=m style="margin:6px 0 0">${n >= MTX ? '已经是最高阶。' : id[0] == 'k' ? '每升 1 星进 1 阶。' : '用同款升 1 级，就进 1 阶。'}点上面的数字可以预览。</p>`; };
+function cosTap(id) { if (S.nc) S.nc = S.nc.filter((x) => x != id); selC = selC == id ? null : id; mtP = 0; rp(); }
 function cosWear(id) { const k = id[0]; if (k == 'p' || k == 'k') { const p = me.wear.p.includes(id) ? me.wear.p.filter((x) => x != id) : [...me.wear.p, id].slice(-3); return wearC({ p }); } wearC({ [k]: me.wear[k] == id ? null : id }); }
 async function craft(id) { const c = DUSTC[cosI(id).r]; if (!confirm(`用 ${c} 星尘兑换「${cosI(id).n}」？`)) return; const r = await api('rpg_craft', { p_id: id }); if (!r) return; me.dust = r.dust; if (me.cos.includes(id)) cosDup(id); else { me.cos.push(id); newC(id); me.cos_m = cosM0() + 1; } calc(); sfx('claim'); msg('得到了 ' + cosI(id).n); rp(); hud(); }
 async function mile(n) { const r = await api('rpg_cos_claim', { p_n: n }); if (!r) return; me.diamonds = r.diamonds; me.cos_claimed = r.cos_claimed; sfx('claim'); msg('+' + r.dia + ' 钻石'); rp(); hud(); }
@@ -3956,7 +4053,7 @@ const fragN = (i) => (me.frags && +me.frags[i]) || 0;
 /** 合成要 60 个；之后每升 1 星要 20、30、40…110 个，最高 10 星，每星攻击 +2% */
 const starCost = (n) => 20 + 10 * n;
 const fragNeed = (i) => (me.cos.includes(kId(i)) && starN(i) < 10 ? starCost(starN(i)) : 60);
-const ksFix = () => { const m = me.wear.m; if (m && m[0] == 'k' && starN(kNo(m))) me.wear.ks = starN(kNo(m)); else delete me.wear.ks; const u = Math.max(0, ...wearIds(me.wear).map(cosL)); if (u) me.wear.ul = u; else delete me.wear.ul; };
+const ksFix = () => { const m = me.wear.m; if (m && m[0] == 'k' && starN(kNo(m))) me.wear.ks = starN(kNo(m)); else delete me.wear.ks; if (m && mtLv(m) > 1) me.wear.mt = mtLv(m); else delete me.wear.mt; const u = Math.max(0, ...wearIds(me.wear).map(cosL)); if (u) me.wear.ul = u; else delete me.wear.ul; };
 async function fragMake(i) {
   if (fragN(i) < fragNeed(i)) return msg('碎片不够，需要 ' + fragNeed(i) + ' 个');
   const r = await api('rpg_frag_make', { p_i: i }); if (!r) return; me.frags[i] = r.total; me.dust = r.dust; me.stars[i] = r.star; if (r.new) { me.cos.push(r.id); newC(r.id); me.cos_m = cosM0() + 1; } ksFix(); calc(); hud(); rp(); sfx(r.up ? 'star' : 'lvl');
@@ -3979,9 +4076,9 @@ PN.cos = () => {
   if (t == 'k') {
     if (!selC || selC[0] != 'k') selC = me.wear.m && me.wear.m[0] == 'k' ? me.wear.m : 'k00';
     const i = kNo(selC), b = BX(i), id = selC, o = own.has(id), n = fragN(i), nd = fragNeed(i), st = starN(i), cd = bossLeft(i), mx = o && st > 9;
-    return { t: T, f: run, h: pv + `<div class=pkg>${[...BOSS, WB].map((q, k) => { const kd = kId(k), ow = own.has(kd); return `<button class="it ${kd == selC ? 'on' : ''} ${ow ? '' : 'lock'}" style="--q:${q.c}" onclick="selC='${kd}';rp()" aria-label="${q.n}"><img src="${thumb(kd)}" alt="">${ow && starN(k) ? `<i style="color:#fde047">★${starN(k)}</i>` : ''}${fragN(k) >= fragNeed(k) && starN(k) < 10 ? '<em class=dot></em>' : ''}</button>`; }).join('')}</div>
+    return { t: T, f: run, h: pv + `<div class=pkg>${[...BOSS, WB].map((q, k) => { const kd = kId(k), ow = own.has(kd); return `<button class="it ${kd == selC ? 'on' : ''} ${ow ? '' : 'lock'}" style="--q:${q.c}" onclick="selC='${kd}';mtP=0;rp()" aria-label="${q.n}"><img src="${thumb(kd)}" alt="">${ow && starN(k) ? `<i style="color:#fde047">★${starN(k)}</i>` : ''}${fragN(k) >= fragNeed(k) && starN(k) < 10 ? '<em class=dot></em>' : ''}</button>`; }).join('')}</div>
 <div class="c kcd" style="--k:${b.c}"><div class=r><b class=big style="flex:1;color:${b.c}">${b.n}</b><b class=atk>⚔️ +${cosA(id)}%</b></div><div class=stars>${Array.from({ length: 10 }, (_, k) => `<u class="${o && k < st ? 'on' : ''}">★</u>`).join('')}</div>
-<div class=bar><i style="width:${Math.min(100, (n / nd) * 100)}%;background:linear-gradient(#fff6,#fff0),${b.c}"></i></div><div class=kv style="border:0"><span class=m>碎片 ${n} / ${nd}</span><span class=m>${mx ? '已满星' : o ? `升到 ${st + 1} 星，攻击再 +2%` : '集齐就能合成'}</span></div>
+<div class=bar><i style="width:${Math.min(100, (n / nd) * 100)}%;background:linear-gradient(#fff6,#fff0),${b.c}"></i></div><div class=kv style="border:0"><span class=m>碎片 ${n} / ${nd}</span><span class=m>${mx ? '已满星' : o ? `升到 ${st + 1} 星，攻击再 +2%` : '集齐就能合成'}</span></div>${mtH(id)}
 <button class="${n >= nd ? 'bu big3' : 'off'} wide" style="--k:${b.c}" ${n >= nd ? '' : 'disabled'} onclick="fragMake(${i})">${mx ? '60 碎片换 300 星尘' : o ? '升星' : '合成'}</button>
 ${o ? `<div class=r style="margin-top:8px"><button class="${me.wear.m == id ? 'off' : ''}" onclick="wearC({m:${me.wear.m == id ? 'null' : `'${id}'`}})">${me.wear.m == id ? '取消坐骑' : '🐎 当坐骑'}</button><button class="${me.wear.p.includes(id) ? 'off' : ''}" onclick="cosWear('${id}')">${me.wear.p.includes(id) ? '收回宠物' : '🐾 当宠物'}</button></div>` : ''}</div>
 <p class=m style="text-align:center">第 ${i + 1} 章首领 · Lv.${(i + 1) * 10} · ${cd ? '⏳ ' + mmss(cd) + ' 后复活' : '✅ 现在可以挑战'}<br>每次击败掉 ${1 + me.vip} 个碎片（${vn(me.vip)}），每天首杀再多 4 个</p>` };
@@ -3990,7 +4087,7 @@ ${o ? `<div class=r style="margin-top:8px"><button class="${me.wear.m == id ? 'o
   const on = (id) => (t == 'p' ? me.wear.p.includes(id) : me.wear[t] == id), s = selC && selC[0] == t ? cosI(selC) : null;
   const info = s ? `<div class=c style="border-color:${COSR[s.r][1]}"><div class=r><div class=x style="flex:1"><b style="color:${COSR[s.r][1]}">[${COSR[s.r][0]}] ${s.n}</b> <b class=badge>攻击 +${cosA(s.id)}%</b>${t == 'm' ? ` <b class=badge style="background:#e08a00">${mSpT(s.id)}</b>` : ''}${s.fx ? ` <b class=badge style="background:#7c3aed">${s.fx}</b>` : ''}<br><span class=m>${t == 'p' && own.has(s.id) ? 'Lv.' + petLv(s.id) + ' / 30 · 跟着你打怪会升级，10 / 20 / 30 级进化' : own.has(s.id) ? '已拥有' : s.ev && !s.my ? '活动限定，用圣诞碎片兑换' : `未拥有 · 可用 ${DUSTC[s.r]} 星尘兑换（有 ${me.dust}）`}</span></div>${own.has(s.id) ? `<button style="flex:none" class="${on(s.id) ? 'off' : 'bu'}" onclick="cosWear('${s.id}')">${on(s.id) ? '取下' : '穿戴'}</button>` : s.ev && !s.my ? `<button style="flex:none" ${evOn() ? '' : 'disabled'} onclick="openP('event');evSel='${s.id}';rp()">${evOn() ? '去兑换' : '已结束'}</button>` : `<button style="flex:none" ${me.dust >= DUSTC[s.r] ? '' : 'disabled'} onclick="craft('${s.id}')">兑换</button>`}</div></div>` : `<div class=r style="margin:8px 0"><span class=m style="flex:1">⚔️ 外观总攻击 +${cosAll()}%<br>拥有就加，全部叠加，不用穿</span>${go.replace('<button', '<button style="flex:none"')}</div>`;
   const dye = t == 'w' && me.wear.w ? `<div class=c><b>翅膀染色</b><input type=range min=0 max=359 value="${me.wear.wd || 0}" oninput="me.wear.wd=+this.value||undefined" onchange="wearC({wd:+this.value||null})" style="padding:0"><span class=m>拉到最左边恢复原色</span></div>` : t == 'h' ? '<p class=m>底色可以在「更多 → 设置 → 修改捏脸」里自由换，挑染颜色来自发型。</p>' : t == 'p' ? '<p class=m>最多带 3 只，会自动把远处的掉落物叼回来。</p>' : '';
-  return { t: T, f: run, h: pv + (s ? info.replace(/<\/div>$/, cosLvH(s.id) + '</div>') : info) + dye + (cosUpN() ? `<button class="bu wide" style="position:relative;margin-bottom:8px" onclick="upCos()">一键升级全部外观（${cosUpN()} 件可升）${dotH(1)}</button>` : '') + `<div class=m style="margin:4px 0 7px">${C.n} ${me.cos.filter((x) => x[0] == t).length} / ${cosTot(t)}</div>${'pm'.includes(t) ? `<div class=pcg>${ids.map((id) => { const c = cosI(id), h = own.has(id); return `<button class="pcd ${selC == id ? 'on' : ''} ${h ? '' : 'lock'}" style="--q:${COSR[c.r][1]}" onclick="cosTap('${id}')" aria-label="${c.n}"><span class=rr2>${COSR[c.r][0]}</span><span class=ob><img src="${thumb(id)}" alt=""></span><b>${c.n}</b><small>${h ? (t == 'p' ? 'Lv.' + petLv(id) : '攻击 +' + cosA(id) + '%') : '未拥有'}${t == 'm' ? '<br>速度 +' + Math.round((mSpd(id) - 1) * 100) + '%' : ''}</small>${on(id) ? '<i class=ck1></i>' : ''}${cosL(id) ? `<em class=clb>+${cosL(id)}</em>` : ''}${dotH((S.nc || []).includes(id) || cosUp(id))}</button>`; }).join('')}</div>` : ''}<div class=ig ${'pm'.includes(t) ? 'style="display:none"' : ''}>${'pm'.includes(t) ? '' : ids.map((id) => `<button class="it ${selC == id ? 'on' : ''} ${own.has(id) ? '' : 'lock'}" style="--q:${COSR[cosI(id).r][1]}" onclick="cosTap('${id}')" aria-label="${cosI(id).n}"><img src="${thumb(id)}" alt="">${on(id) ? '<i>✓</i>' : ''}${cosL(id) ? `<em class=clb>+${cosL(id)}</em>` : ''}${dotH((S.nc || []).includes(id) || cosUp(id))}</button>`).join('')}</div>` };
+  return { t: T, f: run, h: pv + (s ? info.replace(/<\/div>$/, cosLvH(s.id) + (t == 'm' ? mtH(s.id) : '') + '</div>') : info) + dye + (cosUpN() ? `<button class="bu wide" style="position:relative;margin-bottom:8px" onclick="upCos()">一键升级全部外观（${cosUpN()} 件可升）${dotH(1)}</button>` : '') + `<div class=m style="margin:4px 0 7px">${C.n} ${me.cos.filter((x) => x[0] == t).length} / ${cosTot(t)}</div>${'pm'.includes(t) ? `<div class=pcg>${ids.map((id) => { const c = cosI(id), h = own.has(id); return `<button class="pcd ${selC == id ? 'on' : ''} ${h ? '' : 'lock'}" style="--q:${COSR[c.r][1]}" onclick="cosTap('${id}')" aria-label="${c.n}"><span class=rr2>${COSR[c.r][0]}</span><span class=ob><img src="${thumb(id)}" alt=""></span><b>${c.n}</b><small>${h ? (t == 'p' ? 'Lv.' + petLv(id) : '攻击 +' + cosA(id) + '%') : '未拥有'}${t == 'm' ? '<br>速度 +' + Math.round((mSpd(id) - 1) * 100) + '%' : ''}</small>${on(id) ? '<i class=ck1></i>' : ''}${cosL(id) ? `<em class=clb>${t == 'm' && mtCan(id) ? mtLv(id) + ' 阶' : '+' + cosL(id)}</em>` : ''}${dotH((S.nc || []).includes(id) || cosUp(id))}</button>`; }).join('')}</div>` : ''}<div class=ig ${'pm'.includes(t) ? 'style="display:none"' : ''}>${'pm'.includes(t) ? '' : ids.map((id) => `<button class="it ${selC == id ? 'on' : ''} ${own.has(id) ? '' : 'lock'}" style="--q:${COSR[cosI(id).r][1]}" onclick="cosTap('${id}')" aria-label="${cosI(id).n}"><img src="${thumb(id)}" alt="">${on(id) ? '<i>✓</i>' : ''}${cosL(id) ? `<em class=clb>+${cosL(id)}</em>` : ''}${dotH((S.nc || []).includes(id) || cosUp(id))}</button>`).join('')}</div>` };
 };
 async function draw10(n) {
   const r = await api('rpg_draw', { p_pool: tabOf('draw', 's'), p_n: n }); if (!r) return;
@@ -4304,7 +4401,7 @@ function hudTick(ts) {
 
 /* ---- 底部任务条、自动、坐骑、聊天 ---- */
 function ctlUI() {
-  $('ctl').innerHTML = icz(`<button id=actb onclick="act()" style="display:none"></button><button id=chb onclick="openP('chat')" aria-label="聊天">💬<b>聊天</b><em id=chn></em></button><div class=qw><button id=qt onclick="jobReady()&&!AQ&&!questReady()?openP('job'):autoQuest()"></button><button class="cb ${AUTO ? 'autoOn' : ''}" id=aut data-k=auto aria-label="自动战斗">🤖<i>自动</i></button><button class="cb ${P.ride && me.wear.m ? 'rideOn' : ''}" id=rb1 data-k=ride aria-label="坐骑">🐎<i>坐骑</i></button></div>`);
+  $('ctl').innerHTML = icz(`<button id=actb onclick="act()" style="display:none"></button><button id=chb onclick="openP('chat')" aria-label="聊天">💬<b>聊天</b><em id=chn></em></button><button id=jpb data-k=jp aria-label="跳跃"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3.2 20.4 12h-4.7v8.3H8.3V12H3.6z"/></svg><i>跳</i></button><div class=qw><button id=qt onclick="jobReady()&&!AQ&&!questReady()?openP('job'):autoQuest()"></button><button class="cb ${AUTO ? 'autoOn' : ''}" id=aut data-k=auto aria-label="自动战斗">🤖<i>自动</i></button><button class="cb ${P.ride && me.wear.m ? 'rideOn' : ''}" id=rb1 data-k=ride aria-label="坐骑">🐎<i>坐骑</i></button></div>`);
   actBtn(); qBar(); chB();
 }
 function qBar() {
@@ -4327,7 +4424,8 @@ function goStep(dt) {
   const G = P.go; if ((G.t += dt) > 25) return (P.go = null);
   if (G.mob) { if (G.mob.dead || !W.mobs.includes(G.mob)) return (P.go = null); G.pl = G.mob.pl; G.x = G.mob.x; }
   if (P.lad) { K[(G.v || (P.y > G.pl.y ? -1 : 1)) > 0 ? 'd' : 'u'] = 1; return; }
-  if (!P.on) return;
+  if (!P.on) { if (G.on == G.pl && Math.abs(G.x - P.x) > 30) K[G.x > P.x ? 'r' : 'l'] = 1; return; } // 边走边跳，不停下
+  G.on = P.on;
   if (P.on == G.pl) {
     if (G.mob) { P.tgt = G.mob; ai(dt); return; }
     const dx = G.x - P.x; if (Math.abs(dx) < 110) P.slow = 1; if (Math.abs(dx) > 11) { K[dx > 0 ? 'r' : 'l'] = 1; return; }
@@ -4401,13 +4499,14 @@ function wcDraw() {
   cosRAF = requestAnimationFrame(wcDraw);
   const w = c.clientWidth, H = c.clientHeight, d = DPR; if (c.width != Math.round(w * d) || c.height != Math.round(H * d)) { c.width = Math.round(w * d); c.height = Math.round(H * d); }
   const b = X; X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, H);
-  const tab = pnl == 'cos' ? tabOf('cos', 'k') : '', tT = tab == 't', pv = { ...me.wear, p: [...me.wear.p] }; if (selC) { if (selC[0] == 'T') (pv.t = selC.slice(1), pv.t2 = pv.t3 = null); else if (selC[0] == 'x') ['c', 'o', 'b'].forEach((k) => (pv[k] = fId(k, +selC.slice(1)))); else if (selC[0] == 'k') { pv.m = selC; pv.p = []; pv.t = null; pv.ks = starN(kNo(selC)); } else if (selC[0] == 'p') { if (!pv.p.includes(selC)) pv.p = [selC, ...pv.p].slice(0, 3); } else pv[selC[0]] = selC; }
+  const tab = pnl == 'cos' ? tabOf('cos', 'k') : '', tT = tab == 't', pv = { ...me.wear, p: [...me.wear.p] }; if (selC) { if (selC[0] == 'T') (pv.t = selC.slice(1), pv.t2 = pv.t3 = null); else if (selC[0] == 'x') ['c', 'o', 'b'].forEach((k) => (pv[k] = fId(k, +selC.slice(1)))); else if (selC[0] == 'k') { pv.m = selC; pv.p = []; pv.t = null; } else if (selC[0] == 'p') { if (!pv.p.includes(selC)) pv.p = [selC, ...pv.p].slice(0, 3); } else pv[selC[0]] = selC; }
+  if (pv.m) { const n = (mtP && selC == pv.m ? mtP : 0) || (me.cos.includes(pv.m) ? mtLv(pv.m) : 1); if (n > 1 && mtCan(pv.m)) pv.mt = n; else delete pv.mt; }
   const ride = pv.m && (selC && selC[0] != 'T' ? 'mk'.includes(selC[0]) : 'mk'.includes(tab || '-')), gy = H - (tT ? 78 : 28), bag = pnl == 'bag'; if (bag) pv.p = pv.p.filter((x) => x[0] == 'p').slice(0, 1);
   try {
     // 舞台：天空、远山、草地和圆台
     X.save(); X.translate(0, gy + 10 - 0.55 * (H + 190)); X.scale(0.55, 0.55); X.translate(0, 0); drawBg(pnl == 'event' ? 'xm' : 'isle', 240, W.cyMax, w / 0.55, (H + 190), W.t); X.restore(); let g = X.createLinearGradient(0, gy - 26, 0, H); g.addColorStop(0, pnl == 'event' ? '#f1f8ff' : '#a6dc74'); g.addColorStop(1, pnl == 'event' ? '#b9d3ea' : '#58a84e'); X.fillStyle = g; X.beginPath(); X.moveTo(0, gy - 10); X.quadraticCurveTo(w / 2, gy - 34, w, gy - 10); X.lineTo(w, H); X.lineTo(0, H); X.fill();
     el(X, w / 2, gy + 3, Math.min(120, w * 0.36), 15, '#00000022'); el(X, w / 2, gy, Math.min(120, w * 0.36), 14, '#fff7dc'); X.strokeStyle = '#f0c35a'; X.lineWidth = 2.4; X.beginPath(); X.ellipse(w / 2, gy, Math.min(108, w * 0.32), 11, 0, 0, TAU); X.stroke();
-    X.save(); const kb = (ride && pv.m[0] == 'k') || pv.p.some((x) => x[0] == 'k'), kz = kb ? 0.8 : bag ? (pv.w ? 0.98 : 1.3) : tT ? (pv.t2 ? 0.86 : 1.1) : pv.w ? 1.12 : 1.4; X.translate(w / 2 + (tT ? 0 : pv.p.length && !bag ? 24 : 0), gy); X.scale(kz, kz); const D = myDraw(); D.cos = pv; pv.p.forEach((id, i) => drawPet(id, -58 - i * (id[0] == 'k' ? 96 : 34), 0, 1, W.t + i, petLv(id))); hero(0, 0, { look: me.look, face: 1, anim: ride ? 'ride' : 'idle', t: W.t, at: 0, mv: 0, ...D }); if (tT) { titleTag(0, 14, pv.t); let h = -92; [pv.t2, pv.t3].forEach((k) => { if (k) { h -= titleSp(k).ph * 0.72 + 5; titleTag(0, h, k, 0.72); } }); } X.restore();
+    X.save(); const kb = (ride && pv.m[0] == 'k') || pv.p.some((x) => x[0] == 'k'), kz = kb ? 0.8 : bag ? (pv.w ? 0.98 : 1.3) : tT ? (pv.t2 ? 0.86 : 1.1) : ride && pv.mt ? 1.2 / Math.sqrt(mtZ(pv.m, pv.mt)) : pv.w ? 1.12 : 1.4; X.translate(w / 2 + (tT ? 0 : pv.p.length && !bag ? 24 : 0), gy); X.scale(kz, kz); const D = myDraw(); D.cos = pv; pv.p.forEach((id, i) => drawPet(id, -58 - i * (id[0] == 'k' ? 96 : 34), 0, 1, W.t + i, petLv(id))); hero(0, 0, { look: me.look, face: 1, anim: ride ? 'ride' : 'idle', t: W.t, at: 0, mv: 0, ...D }); if (tT) { titleTag(0, 14, pv.t); let h = -92; [pv.t2, pv.t3].forEach((k) => { if (k) { h -= titleSp(k).ph * 0.72 + 5; titleTag(0, h, k, 0.72); } }); } X.restore();
   } finally { X = b; }
   if (tT) ttDraw();
 }
@@ -4718,8 +4817,8 @@ const nmV = (n, c, v) => (v ? `<span class="vf vf${v}"><i>V${v}</i><span class=v
 const COSMX = 10, cosL = (id) => (me.cl && me.cl[id] ? me.cl[id][0] : 0), cosN = (id) => (me.cl && me.cl[id] ? me.cl[id][1] : 0), cosUp = (id) => id[0] != 'k' && cosL(id) < COSMX && cosN(id) > cosL(id), cosUpN = (t) => Object.keys(me.cl || {}).filter((id) => (!t || id[0] == t) && cosUp(id)).length;
 const cosDup = (id, n = 1) => { me.cl = me.cl || {}; const q = me.cl[id] || [0, 0]; me.cl[id] = [q[0], q[1] + n]; };
 async function upCos(id) {
-  const r = await apiW('rpg_cos_up', { p_id: id || null }); if (!r) return; me.cl = r.cos_lv; ksFix(); calc(); sfx('star'); hud(); rp(); netMeta();
-  if (id) msg(`${cosI(id).n} 升到 ${cosL(id)} 级，攻击 +${cosA(id)}%`); else pop(`<div style="text-align:center"><h3>一键升级完成</h3><div style="font-size:58px" class=gr>⭐</div><b class=big>一共升了 ${r.up} 级</b><p class=m>全部外观攻击加成 +${f(cosAll(), 1)}%</p><button class="bu wide" onclick="popX()">好的</button></div>`);
+  const n0 = id ? mtLv(id) : 0, r = await apiW('rpg_cos_up', { p_id: id || null }); if (!r) return; mtP = 0; me.cl = r.cos_lv; ksFix(); calc(); sfx('star'); hud(); rp(); netMeta();
+  if (id && mtLv(id) > n0) { sfx('title'); msg(`${cosI(id).n} 进化到 ${mtLv(id)} 阶「${MTN[mtLv(id)]}」，攻击 +${cosA(id)}%`); } else if (id) msg(`${cosI(id).n} 升到 ${cosL(id)} 级，攻击 +${cosA(id)}%`); else pop(`<div style="text-align:center"><h3>一键升级完成</h3><div style="font-size:58px" class=gr>⭐</div><b class=big>一共升了 ${r.up} 级</b><p class=m>全部外观攻击加成 +${f(cosAll(), 1)}%</p><button class="bu wide" onclick="popX()">好的</button></div>`);
 }
 /** 详情卡里的升级条 */
 const cosLvH = (id) => { if (id[0] == 'k' || !me.cos.includes(id)) return ''; const l = cosL(id), n = cosN(id), nd = l + 1; return `<div class=clv><div class=x><b>${'★'.repeat(l)}<u>${'★'.repeat(COSMX - l)}</u></b><div class=pb1><i style="width:${l >= COSMX ? 100 : Math.min(100, (n / nd) * 100)}%"></i><span>${l >= COSMX ? '已满级' : `同款 ${n} / ${nd}`}</span></div></div>${l >= COSMX ? '' : `<button class="${cosUp(id) ? 'bu' : 'off'}" ${cosUp(id) ? '' : 'disabled'} onclick="upCos('${id}')">升到 ${nd} 级</button>`}</div>${l >= COSMX || isEv(id) ? '' : `<button class="off wide" onclick="craft('${id}')">用 ✨${DUSTC[cosI(id).r]} 星尘换 1 个同款（有 ${f(me.dust)}）</button>`}`; };
