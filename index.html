@@ -505,6 +505,10 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .krc{border-color:#f0b23a!important;background:linear-gradient(150deg,#fffaf0,#ffeccb)!important}.kri ic-n,.kri canvas{width:46px;height:46px}.wpb{color:#fff!important;background:#dc2626!important;box-shadow:inset 0 -3px 0 #991b1b!important}
 .stk:has(.kcd) #wc{height:112px}.p-pet.spl .stk #ptc{height:92px}.p-pet.spl .ptl{padding:2px 3px 6px}.p-pet.spl .ptl .it{width:46px;height:46px}.p-pet.spl>.stk{max-height:74%}.p-pet.spl .stk .ig .it{height:44px;aspect-ratio:auto}
 .p-smith.spl .stk .c>div:first-child{width:52px!important}.p-smith.spl .stk .c p.m{display:none}.p-smith.spl .stk .kv{padding:3px 0}.p-smith.spl>.stk{max-height:70%}.p-smith.spl .stk .wide{padding:8px;font-size:14px}
+.evm{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.evc{background:linear-gradient(170deg,#fffdf6,#ffeed2);border:2.5px solid #efb84a;border-radius:16px;padding:9px;text-align:center;color:#5a3412}.evc.no{filter:grayscale(.7);opacity:.75}.evc>span{position:relative;display:block;width:58px;height:58px;margin:0 auto 4px}.evc>span ic-n,.evc>span img{width:58px;height:58px;object-fit:contain}.evc>span i{position:absolute;right:-16px;bottom:-3px;font-style:normal;font-weight:900;font-size:13px;color:#fff;background:#c2410c;border-radius:9px;padding:1px 6px}.evc b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evc small{display:block;font-size:11px;opacity:.8;margin:2px 0 6px}.evc .r{gap:6px}.evc button{padding:8px 4px;margin:0;font-size:13px}
+.p-event.spl .evh{padding:7px 11px;border-radius:14px}.p-event.spl .evh h3{font-size:16px;display:inline}.p-event.spl .evh .m{font-size:10.5px;margin-left:6px}.p-event.spl .evt{margin:4px 0 0}.p-event.spl .evt div{min-width:38px;padding:2px;font-size:9.5px;border-radius:8px}.p-event.spl .evt b{font-size:15px}.p-event.spl .evn{bottom:6px;font-size:11px}.p-event.spl .evn b{font-size:20px}.p-event.spl #wc{height:138px;margin-top:6px}.p-event.spl .stk>.r{margin-top:6px}.p-event.spl .stk>.r button{padding:7px;font-size:12.5px}.p-event.spl .evg{margin-top:2px}
+@media(min-width:700px){.evm{grid-template-columns:repeat(4,1fr)}}
+.p-event.spl .evh{display:flex;align-items:center;gap:8px;padding:5px 11px}.p-event.spl .evh h3{font-size:14px;margin:0;white-space:nowrap}.p-event.spl .evh .m{display:none}.p-event.spl .evt{margin:0;gap:3px;flex:1}.p-event.spl .evt div{min-width:27px}.p-event.spl .evt b{font-size:13px}.p-event.spl .evn{position:static;text-align:right;font-size:9.5px;white-space:nowrap}.p-event.spl .evn b{font-size:17px;display:block}.p-event.spl .scr>.r{margin:0 0 9px}.p-event.spl .scr>.r button{padding:8px;font-size:13px;margin:0}
 
 </style>
 </head>
@@ -524,9 +528,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.21 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.22 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.21.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.22.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -1588,7 +1592,7 @@ const CHIMG = {};
 /** 捏脸预览图（界面里用） */
 function charImg(look, cos) {
   const k = JSON.stringify([look, cos]);
-  if (!CHIMG[k]) { const c = document.createElement('canvas'), b = X; c.width = 180; c.height = 210; X = c.getContext('2d'); X.scale(2.4, 2.4); try { drawChar(37, 83, { look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: cos || {} }); } finally { X = b; } CHIMG[k] = c.toDataURL(); }
+  if (!CHIMG[k]) { const c = document.createElement('canvas'), b = X; c.width = 180; c.height = 210; X = c.getContext('2d'); X.scale(2.4, 2.4); try { drawChar(37, 83, { look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: cos || {} }); } finally { X = b; } CHIMG[k] = d2b(c.toDataURL()); }
   return `<img src="${CHIMG[k]}" alt="" style="width:100%;display:block">`;
 }
 function hat(o) {
@@ -2294,10 +2298,13 @@ function fitTh(id, k, sz, c) {
   if (!hd) { X.save(); X.globalCompositeOperation = 'destination-in'; [[0, 0, 80, 0], [0, 0, 0, 80]].forEach((p) => { const g = X.createLinearGradient(...p); g.addColorStop(0, '#0000'); g.addColorStop(m, '#000'); g.addColorStop(1 - m, '#000'); g.addColorStop(1, '#0000'); X.fillStyle = g; X.fillRect(0, 0, 80, 80); }); X.restore(); }
 }
 const THUMB = {};
+/** 图片换成很短的本机地址，页面就不会塞满几兆的文字 */
+const d2b = (u) => { try { const [h, b] = u.split(','), s = atob(b), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return URL.createObjectURL(new Blob([a], { type: h.slice(5, h.indexOf(';')) })); } catch (e) { return u; } };
+let TLZ = 0; // 1 = 正在拼页面：没画过的缩略图先留空位，之后一批一批画
 function thumb(id, sz = 128) {
   const key = id + (['h', 'f', 'e', 'c'].includes(id[0]) ? me.look.hc + me.look.sk : '');
   if (sz != 128) { const k0 = THUMB[key]; delete THUMB[key]; const u = thumb1(id, key, sz); if (k0) THUMB[key] = k0; else delete THUMB[key]; return u; }
-  return THUMB[key] || thumb1(id, key, sz);
+  return THUMB[key] || (TLZ ? 'th:' + id : thumb1(id, key, sz));
 }
 function thumb1(id, key, sz) {
   const c = document.createElement('canvas'), k = id[0], bk = X;
@@ -2309,7 +2316,7 @@ function thumb1(id, key, sz) {
     else if (k == 'p') { const r = cosI(id).r, S1 = petSp(id, 1, null, 1), b = spBox(S1), z = 70 / Math.max(S1.w * (b[2] - b[0]), S1.h * (b[3] - b[1])); if (r > 1) { X.globalAlpha = 0.75; X.drawImage(petGl(PRC[r]), 0, 0, 80, 80); X.globalAlpha = 1; for (let i = 0; i < r; i++) star(X, 12 + ((i * 47) % 60), 12 + ((i * 31) % 56), 4.4, 1.3, '#fff', 4); } X.drawImage(S1.c, 40 - ((b[0] + b[2]) / 2) * S1.w * z, 40 - ((b[1] + b[3]) / 2) * S1.h * z, S1.w * z, S1.h * z); }
     else fitTh(id, k, sz, c);
   } finally { X = bk; }
-  return (THUMB[key] = c.toDataURL());
+  return (THUMB[key] = d2b(c.toDataURL()));
 }
 
 
@@ -3574,7 +3581,7 @@ const spOf = (id) => { if (SPM[id]) return SPM[id]; if (id[0] != 'm' || !/^m\d\d
 const SPI = {}, SPC = {}, SPG = {}; let spOk = 0;
 const mkC = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 /** 开机时把 23 张图解码好；好了以后缩略图重画一次 */
-const spLoad = Promise.all(Object.entries(SPD).map(([k, [w, h, d]]) => new Promise((ok) => { const m = new Image(); m.onload = () => { SPI[k] = m; ok(); }; m.onerror = () => ok(); m.src = 'data:image/webp;base64,' + d; }))).then(() => { spOk = 1; Object.keys(THUMB).forEach((k) => { if ('mk'.includes(k[0])) delete THUMB[k]; }); Object.keys(BNR).forEach((k) => delete BNR[k]); if (mode == 'play') { hud(true); if (pnl) rp(); } });
+const spLoad = Promise.all(Object.entries(SPD).map(([k, [w, h, d]]) => new Promise((ok) => { const m = new Image(); m.onload = () => { SPI[k] = m; ok(); }; let n = 0; m.onerror = () => { if (n++ < 3) setTimeout(() => (m.src = 'data:image/webp;base64,' + d), 400 * n); else ok(); }; m.src = 'data:image/webp;base64,' + d; }))).then(() => { spOk = 1; Object.keys(THUMB).forEach((k) => { if ('mk'.includes(k[0])) delete THUMB[k]; }); Object.keys(BNR).forEach((k) => delete BNR[k]); if (mode == 'play') { hud(true); if (pnl) rp(); } });
 function spTint(c, w, h, [col, a, md]) {
   const g = c.getContext('2d'), o = mkC(w, h); o.getContext('2d').drawImage(c, 0, 0); let f = col;
   if (col == 'rb' || col == 'bp') { f = g.createLinearGradient(0, h * 0.1, w, h * 0.9); (col == 'rb' ? ['#ff3b5c', '#ff9d1e', '#ffe021', '#30d158', '#1fa8ff', '#8a4dff', '#ff4fd0'] : ['#ff62c4', '#ff9be0', '#58a6ff', '#b56bff']).forEach((q, i, A) => f.addColorStop(i / (A.length - 1), q)); }
@@ -4511,7 +4518,7 @@ function draw() {
     if (!m.dead && !d.boss) { if (m.hp < m.hm) { X.fillStyle = '#000a'; rr(X, m.x - 23, m.y - hop - 72, 46, 7, 3); X.fill(); X.fillStyle = '#f43f5e'; rr(X, m.x - 21.5, m.y - hop - 70.5, 43 * (m.hp / m.hm), 4, 2); X.fill(); } const df = d.lv - (me ? me.level : 1); drawEmo(EL[d.el || 0].ic, m.x, m.y - hop - (m.hp < m.hm ? 82 : 72), 12); if (m.burn || m.slow > 0 || m.vul > 0) drawEmo(EL[m.burn ? 0 : m.slow > 0 ? 1 : 5].ic, m.x + 16, m.y - hop - 40, 15); txt('Lv.' + d.lv + ' ' + d.n, m.x, m.y + 16, 10.5, df > 5 ? '#fca5a5' : df < -10 ? '#cbd5e1' : '#fff', '#000a', 700); }
   });
   if (M.gw) gwDraw(t); if (M.wt) wtDraw(t);
-  W.others.forEach((o) => { if (!vis(o.x)) return; if (LITE < 2) (o.cos.p || []).slice(0, LITE ? 1 : 3).forEach((id, i) => drawPet(id, o.x - o.face * (46 + i * 38), o.y, o.face, t + i, o.cos.pl ? o.cos.pl[i] : 1, o.cos.pe && o.cos.pe[i])); o.lite = LITE; hero(o.x, o.y, o); tags(o.x, o.y, { v: o.v, n: o.n, c: o.c, l: o.l, atk: o.atk, t: o.cos.t, t2: LITE ? null : o.cos.t2, t3: LITE ? null : o.cos.t3, up: 96 + (o.anim == 'ride' && o.cos.m ? rideH(o.cos) : 0), g: o.g, gp: o.gp }); if (o.em && o.em.t > t) emoteD(o.x, o.y, o.em, t); if (o.say && o.say.t > Date.now()) bubble(o.x, o.y - 82, o.say.s); });
+  W.others.forEach((o) => { if (!vis(o.x)) return; (o.cos.p || []).slice(0, LITE ? 1 : 3).forEach((id, i) => drawPet(id, o.x - o.face * (46 + i * 38), o.y, o.face, t + i, o.cos.pl ? o.cos.pl[i] : 1, o.cos.pe && o.cos.pe[i])); o.lite = LITE; hero(o.x, o.y, o); tags(o.x, o.y, { v: o.v, n: o.n, c: o.c, l: o.l, atk: o.atk, t: o.cos.t, t2: LITE ? null : o.cos.t2, t3: LITE ? null : o.cos.t3, up: 96 + (o.anim == 'ride' && o.cos.m ? rideH(o.cos) : 0), g: o.g, gp: o.gp }); if (o.em && o.em.t > t) emoteD(o.x, o.y, o.em, t); if (o.say && o.say.t > Date.now()) bubble(o.x, o.y - 82, o.say.s); });
   if (mode == 'play') {
     const D = myDraw();
     if (P.buffs.dup) { X.globalAlpha = 0.35; drawChar(P.x - P.face * 26, P.y, { look: { ...me.look, tc: '#4c1d95', bc: '#312e81', sk: '#a78bfa', hc: '#1e1b4b' }, face: P.face, anim: animOf(), t: P.t - 0.1, at: Math.max(0, P.at - 0.15), ...D }); X.globalAlpha = 1; }
@@ -4576,11 +4583,19 @@ function resize() {
   W.cyMax = GY + 70 + PADB / SCALE - VH;
 }
 let lastT = 0, camT = 0, FPS = 60, LITE = 0, loT = 0, hiT = 0; // LITE：手机跟不上时，先减少别的玩家的特效
+let FRN = 0, LTR = null, LOFF = 0;
+/** 太卡时先减特效。减了 4 秒还是一样慢（省电模式、30 帧屏幕），说明不是特效的问题，就恢复原样 */
+function liteT(dt) {
+  if (dt <= 0) return; FPS += (1 / Math.max(dt, 0.001) - FPS) * 0.05; if (LOFF > 0) { LOFF -= dt; return; }
+  if (LTR) { if ((LTR.t += dt) > 4) { if (FPS < LTR.f * 1.12) { LITE = LTR.l; LOFF = 90; } LTR = null; loT = 0; } return; }
+  if (FPS < 40 && LITE < 2) { if ((loT += dt) > 2.5) { LTR = { t: 0, f: FPS, l: LITE }; LITE++; loT = 0; hiT = 0; } } else loT = 0;
+  if (LITE && FPS > 55) { if ((hiT += dt) > 10) { LITE--; hiT = 0; } } else hiT = 0;
+}
 function frame(ts) {
   requestAnimationFrame(frame);
   if (document.hidden) { lastT = ts; return; }
   let dt = Math.min(0.1, (ts - lastT) / 1000 || 0); lastT = ts;
-  FPS += (1 / Math.max(dt, 0.001) - FPS) * 0.05; if (FPS < 44 && (loT += dt) > 1.2) { LITE = Math.min(2, LITE + 1); loT = 0; FPS = 50; } else if (FPS >= 44) loT = 0; if (LITE && FPS > 57 && (hiT += dt) > 12) { LITE--; hiT = 0; } else if (FPS <= 57) hiT = 0;
+  liteT(dt);
   for (; dt > 0; dt -= 0.025) step(Math.min(dt, 0.025));
   if (mode != 'play') { camT += 1 / 60; W.cx = (W.w - VW) * (0.5 + 0.5 * Math.sin(camT * 0.09)); W.cy = W.cyMax; }
   else {
@@ -4588,7 +4603,7 @@ function frame(ts) {
     W.cx += (tx - W.cx) * 0.11; W.cy += (ty - W.cy) * 0.11;
     W.cx = W.w > VW ? clamp(W.cx, 0, W.w - VW) : (W.w - VW) / 2; W.cy = Math.min(W.cy, W.cyMax);
   }
-  draw();
+  if (!(pnl && $('pn').classList.contains('pg') && ++FRN % 4)) draw(); // 打开页面时，后面的游戏少画几次，点按钮更顺
   if (mode == 'play') { hudTick(ts); netTick(ts); }
 }
 
@@ -5203,7 +5218,18 @@ PN.map = () => { const tw = MAP[W.id].town, row = (k) => { const m = MAP[k], v =
 /* ---- 外观：衣柜 / 图鉴 / 抽取 ---- */
 let cosRAF = 0;
 const titleOk = (t) => (t[0] == 'v' ? (me.vip_got || []).includes(+t.slice(1)) : 0) || (t[0] == 'r' ? me.ar == +t.slice(1) : 0) || (t[0] == 'x' ? me.cos.filter((x) => x[1] == 'x').length >= 8 : 0) || ({ t0: 1, t1: me.level >= 10, t2: me.level >= 30, t3: me.level >= 50, t4: me.quests.includes(19), t5: me.quests.includes(40), t6: me.ck.total >= 28, t7: me.cos.length >= 30, t8: me.cos.length >= 150, t9: me.cos.filter((x) => x[0] == 'p').length >= 10 })[t] || (t[0] == 'b' && me.killed.includes(+t.slice(1)));
-async function wearC(ch) { const w = Object.assign({}, me.wear, ch); const r = await api('rpg_wear', { p_wear: w }); if (!r) return; const m0 = me.wear.m; me.wear = cwear(r); ksFix(); P.pets = null; if (!me.wear.m) P.ride = 0; else if (me.wear.m != m0) { S.ride = 1; P.ride = noRide() ? 0 : 1; } rideBtn(); calc(); hud(); sfx('wear'); rp(); netMeta(); }
+/** 点一下马上换上，数据库在后面确认；连点很多次只发最后一次。数据库不同意就换回来 */
+const WQ = { want: null, ok: null, p: null };
+function wearIn(w, m0) { me.wear = cwear(w); ksFix(); P.pets = null; if (!me.wear.m) P.ride = 0; else if (me.wear.m != m0) { S.ride = 1; P.ride = noRide() ? 0 : 1; } rideBtn(); calc(); hud(); }
+function wearC(ch) {
+  const w = Object.assign({}, me.wear, ch), id = me.id; if (!WQ.p) WQ.ok = { ...me.wear, p: [...me.wear.p] }; WQ.want = w; wearIn(w, me.wear.m); sfx('wear'); rp();
+  return (WQ.p = WQ.p || (async () => {
+    try {
+      await new Promise((r) => setTimeout(r, 120));
+      while (WQ.want && me && me.id == id) { for (let i = 0; i < 50 && apiB; i++) await new Promise((r) => setTimeout(r, 80)); const s = WQ.want; WQ.want = null; const r = await api('rpg_wear', { p_wear: s }); if (!me || me.id != id) return; if (r) WQ.ok = r; if (!WQ.want) { const a = JSON.stringify(me.wear), m0 = me.wear.m; if (r) { me.wear = cwear(r); ksFix(); } if (!r || JSON.stringify(me.wear) != a) { wearIn(r || WQ.ok, m0); rp(); } netMeta(); } }
+    } finally { WQ.p = null; }
+  })());
+}
 /** 坐骑九阶：点哪一阶就预览哪一阶的造型 */
 let mtP = 0;
 const mtTap = (n) => { mtP = mtP == n ? 0 : n; sfx('tap'); rp(); };
@@ -5472,17 +5498,18 @@ PN.offer = () => { const o = OF, t = tabOf('offer', 'give'), g = t == 'give', mi
 /* ---- 活动页 ---- */
 PN.event = () => {
   if (!evOn()) return { h: '<p style="text-align:center;margin:30px 0">现在没有进行中的活动。</p>' };
-  const e = me.ev, t = tabOf('event', 'shop'), T = [['shop', '🎁 兑换', e.items.some((x) => x.cost <= evN() && (!me.cos.includes(x.id)))], ['how', '📜 怎么得碎片', !e.claimed]], own = new Set(me.cos), k = e.items.filter((x) => own.has(x.id)).length;
+  const e = me.ev, t = tabOf('event', 'shop'), T = [['shop', '🎁 装扮', e.items.some((x) => x.cost <= evN() && (!me.cos.includes(x.id)))], ['mat', '💎 材料'], ['how', '📜 怎么得碎片', !e.claimed]], own = new Set(me.cos), k = e.items.filter((x) => own.has(x.id)).length;
   if (!e.items.some((x) => x.id == evSel) && !/^x1[01]$/.test(evSel || '')) evSel = e.items[0].id;
   const top = `<div class=evh><h3>🎄 ${E(e.name)}</h3><span class=m>活动到 ${evEnd()} 23:59（纽约时间）</span><div class=evt id=evt>${['天', '时', '分', '秒'].map((n) => `<div><b>00</b>${n}</div>`).join('')}</div><div class=evn>圣诞碎片<b>🧩${f(evN())}</b></div></div>`;
   const run = () => { clearTimeout(evT); evTick(); if (t == 'shop') { selC = evSel; cancelAnimationFrame(cosRAF); wcDraw(); } };
-  if (t == 'how') return { t: T, f: run, h: top + `<div class=c style="margin-top:10px"><div class=li style="border:0;padding:0"><div class=bi style="font-size:44px;width:54px">🎁</div><div class=x><b class=big>每日圣诞袜</b><br><span class=m>每天免费领 50 个圣诞碎片</span></div><button class="${e.claimed ? 'off' : 'bu'}" ${e.claimed ? 'disabled' : ''} onclick="evDaily()">${e.claimed ? '已领取' : '领取'}</button></div></div>
+  if (t == 'mat') return { t: T, f: run, h: top + SPL + evMatH() };
+  if (t == 'how') return { t: T, f: run, h: top + SPL + `<div class=c style="margin-top:10px"><div class=li style="border:0;padding:0"><div class=bi style="font-size:44px;width:54px">🎁</div><div class=x><b class=big>每日圣诞袜</b><br><span class=m>每天免费领 50 个圣诞碎片</span></div><button class="${e.claimed ? 'off' : 'bu'}" ${e.claimed ? 'disabled' : ''} onclick="evDaily()">${e.claimed ? '已领取' : '领取'}</button></div></div>
 <div class=c><div class=kv><span>⚔️ 打小怪</span><b>${Math.round(EVRATE * 100)}% 机会掉 1 个</b></div><div class=kv><span>今天小怪掉的</span><b>${Math.min(e.cap, e.today + evP)} / ${e.cap}</b></div><div class=bar style="margin:7px 0"><i style="width:${Math.min(100, ((e.today + evP) / e.cap) * 100)}%"></i></div><div class=kv><span>👑 打首领</span><b>每次必掉 8–17 个</b></div><p class=m>首领越强掉得越多，没有每天上限，1 小时复活一次。开自动任务或自动战斗也会掉。</p></div>
 <div class=c><div class=kv><span>已兑换</span><b>${k} / ${e.items.length}</b></div><div class=kv style="border:0"><span>集齐 8 件得称号</span><b>「圣诞之星」${k >= 8 ? ' ✅' : ''}</b></div><p class=m>兑换的外观永久保留，攻击加成全部叠加。活动结束后不能再兑换，记得在 ${evEnd()} 前换完。</p></div>` };
   const set = evSel[0] == 'x', s = set ? null : cosI(evSel), it = set ? null : e.items.find((x) => x.id == evSel), o = s && own.has(s.id), on = s && (s.t == 'p' ? me.wear.p.includes(s.id) : me.wear[s.t] == s.id), nd = it ? it.cost - evN() : 0;
   return { t: T, f: run, h: top + `<canvas id=wc></canvas>
 <div class=c style="margin-top:8px;border:2px solid ${set ? '#fde047' : COSR[s.r][1]}">${set ? `<b class=big>「${FEST[+evSel.slice(1)].n}」整套预览</b><br><span class=m>头饰、上衣、下装穿齐有整套光圈，攻击再 +0.5%</span>` : `<div class=r><div style="flex:1"><b class=big style="color:${COSR[s.r][1]}">${s.n}</b><br><span class=m>${COS[s.t].n} · ${COSR[s.r][0]} · 攻击 +${cosA(s.id)}%</span></div>${o ? `<button class="${on ? 'off' : 'bu'}" style="flex:none" onclick="cosWear('${s.id}')">${on ? '取下' : '穿戴'}</button>` : `<button class="${nd > 0 ? 'off' : 'bu'}" style="flex:none" onclick="evBuy('${s.id}')">${nd > 0 ? `还差 ${f(nd)} 🧩` : `🧩${it.cost} 兑换`}</button>`}</div>`}</div>
-<div class=r>${[10, 11].map((F) => `<button class="${evSel == 'x' + F ? 'on' : 'off'}" onclick="evSel='x${F}';rp()">👗 ${FEST[F].n}整套</button>`).join('')}</div>
+${SPL}<div class=r>${[10, 11].map((F) => `<button class="${evSel == 'x' + F ? 'on' : 'off'}" onclick="evSel='x${F}';rp()">👗 ${FEST[F].n}整套</button>`).join('')}</div>
 <div class=evg>${e.items.map((x) => { const c = cosI(x.id), h = own.has(x.id); return `<button class="${evSel == x.id ? 'on' : ''}" style="--q:${COSR[c.r][1]}" onclick="evSel='${x.id}';rp()" aria-label="${c.n}"><img src="${thumb(x.id)}" alt="">${c.n}<span class="cs ${h ? 'own' : ''}">${h ? '已拥有' : '🧩' + x.cost}</span>${dotH(!h && x.cost <= evN())}</button>`; }).join('')}</div>` };
 };
 
@@ -5512,17 +5539,20 @@ function openP(k, t) {
   if (chatT && k != 'chat') { clearInterval(chatT); chatT = null; }
   const e = $('pn'); e.className = 'layer pg';
   e.innerHTML = icz(`<div class=sheet><div class=rib><i></i><b id=ptt>${PNN[k].replace(/^\S+\s/, '')}</b><i></i></div><div class=pt id=pt></div><div class=pb id=pb></div><div class=gt><button class=bk onclick="closeP()" aria-label="返回"></button><div class=gts id=gt></div></div></div>`);
-  e.style.display = 'flex'; rp(); navUI(); sfx('click');
+  e.style.display = 'flex'; rp.k = null; rp(); navUI(); sfx('click');
 }
 const keepOn = (e) => { const on = e.querySelector('.on'); if (on && (on.offsetLeft < e.scrollLeft + 10 || on.offsetLeft + on.offsetWidth > e.scrollLeft + e.clientWidth - 10)) e.scrollLeft = on.offsetLeft - e.clientWidth / 2 + on.offsetWidth / 2; };
 function rp(keep = 1) {
   if (!pnl || !PN[pnl]) return;
-  const b = $('pb'), y0 = $('scb'), y = y0 ? y0.scrollTop : b.scrollTop, r = PN[pnl](), T = r.t || [], G = grpOf(), cur = tabs[pnl] || (T[0] && T[0][0]); b.className = 'pb p-' + pnl;
+  try { rp1(keep); } finally { TLZ = 0; }
+}
+function rp1(keep) {
+  const b = $('pb'), y0 = $('scb'), y = y0 ? y0.scrollTop : b.scrollTop, r = ((TLZ = 1), PN[pnl]()), T = r.t || [], G = grpOf(), cur = tabs[pnl] || (T[0] && T[0][0]); b.className = 'pb p-' + pnl;
   const tb = ([k, n, dt]) => `<button class="${cur == k ? 'on' : ''}" onclick="if(pnl=='cos')clrC(tabOf('cos','k'));tabs['${pnl}']='${k}';selU=null;selC=null;rp(0)">${n}${dotH(dt)}</button>`;
   const own = G == 'battle' || G == 'char', top = own ? T : [], bot = own ? GRP[G].map(([k, n]) => `<button class="${(['tower', 'event', 'dg', 'daily', 'wb', 'gw', 'wt'].includes(pnl) ? 'battle' : pnl) == k ? 'on' : ''}" onclick="openP('${k}')">${n}${dotH(DOTS[k]())}</button>`).join('') : (pnl == 'cos' ? GRP[G].map((k) => T.find((x) => x[0] == k)).filter(Boolean) : T).map(tb).join('');
   const pt = $('pt'), gt = $('gt'), a = pt.scrollLeft, c = gt.scrollLeft; pt.style.display = top.length ? 'flex' : 'none'; pt.innerHTML = icz(top.map(tb).join('')); gt.innerHTML = icz(bot); pt.scrollLeft = a; gt.scrollLeft = c; keepOn(pt); keepOn(gt);
   $('ptt').textContent = pnl == 'cos' ? (T.find(([k]) => k == cur) || ['', '外观'])[1].replace(/^\S+\s/, '') : PNN[pnl].replace(/^\S+\s/, '');
-  { const q = r.h.split(SPL), sp = q.length > 1 && b.clientHeight > 360; b.classList.toggle('spl', sp); b.innerHTML = icz(sp ? `<div class=stk>${q[0]}</div><div class=scr id=scb>${q[1]}</div>` : q.join('')); (sp ? $('scb') : b).scrollTop = keep ? y : 0; }
+  { const q = r.h.split(SPL), sp = q.length > 1 && b.clientHeight > 360; b.classList.toggle('spl', sp); TLZ = 0; const h1 = thHole(icz(sp ? `<div class=stk>${q[0]}</div><div class=scr id=scb>${q[1]}</div>` : q.join(''))), k1 = pnl + '|' + cur + '|' + sp; if (keep && rp.k == k1 && b.firstChild) mphSet(b, h1); else b.innerHTML = h1; rp.k = k1; thRun(); (sp ? $('scb') : b).scrollTop = keep ? y : 0; }
   if (r.f) r.f();
 }
 function closeP(force) {
@@ -6110,7 +6140,7 @@ function qP(own) {
 }
 /* ---- 试玩模式：同样的规则在本机跑 ---- */
 function GPAY(fn, a, no) {
-  const p = (me.pay = me.pay || PAY0()), dayK = tday(); if (p.gd != dayK) { p.gd = dayK; p.cd = false; p.di = 0; p.dc = []; ['day', 'stone', 'pf', 'bank', 'us0', 'scr1', 'scb1'].forEach((k) => delete p.pk[k]); } const wk = Math.floor((Date.now() / 864e5 + 3) / 7); if (p.gw != wk) { p.gw = wk; ['blue', 'space', 'grow', 'frag', 'scr', 'gold', 'mega', 'lgd', 'hunt', 'rev', 'us1', 'us2', 'us3', 'us4', 'us5', 'us6', 'us7', 'us8', 'us9', 'usx'].forEach((k) => delete p.pk[k]); }
+  const p = (me.pay = me.pay || PAY0()), dayK = tday(); if (p.gd != dayK) { p.gd = dayK; p.cd = false; Object.keys(p.pk).forEach((k) => k.startsWith('ev_') && delete p.pk[k]); p.di = 0; p.dc = []; ['day', 'stone', 'pf', 'bank', 'us0', 'scr1', 'scb1'].forEach((k) => delete p.pk[k]); } const wk = Math.floor((Date.now() / 864e5 + 3) / 7); if (p.gw != wk) { p.gw = wk; ['blue', 'space', 'grow', 'frag', 'scr', 'gold', 'mega', 'lgd', 'hunt', 'rev', 'us1', 'us2', 'us3', 'us4', 'us5', 'us6', 'us7', 'us8', 'us9', 'usx'].forEach((k) => delete p.pk[k]); }
   p.cm = payL('cm'); p.cs = payL('cs'); p.at = Date.now(); const q = JSON.parse(JSON.stringify(p)), out = (o, d = 0, v = 0) => ({ ...o, pay: { ...q, vip_exp: me.vip_exp + v, diamonds: me.diamonds + d } }), pay = (c) => { const t = utax(c); if (q.usd < t) return 0; q.usd -= t; q.usd_in += c; q.di = (q.di || 0) + c; return 1; }, poor = () => no('美元不够');
   if (fn == 'rpg_topup') { const [c, d, g] = TUP[a.p_i - 1]; return pay(c) ? out({ dia: d, gift: g, vip: c + 1 }, d + g, c + 1) : poor(); }
   if (fn == 'rpg_first_claim') { q.first = true; return out({ dia: 100, coins: 10000, frag: 60, boss: 0, total: fragN(0) + 60 }, 100); }
@@ -6338,7 +6368,7 @@ const mpScr = () => { const e = $('mps'); if (!e) return; const [, pd, , fd] = m
 const ckU = (d) => (d % 7 ? 1 : 3), ckXL = () => (me.ck.claimed && me.ck.d0 ? Math.max(0, me.vip - (me.ck.x || 0)) : 0);
 async function ckMore(n) { const r = await apiW('rpg_ck_more', { p_n: n }, 1); if (!r) return; me.ck.x = r.x; me.coins += r.coins; if (r.rev != null) me.rev = r.rev; saveSoon(1); rewGo(`VIP 多领 ${r.n} 次`, rwL({ usd: r.usd, dia: r.dia, coin: r.coins }), () => { paySet(r.pay); rp(); }); }
 /* 开着游戏跨过 0 点：当天的次数重新算 */
-let dayN = ''; setInterval(() => { if (mode != 'play' || !me) return (dayN = ''); const d = tday(), y = dayN; dayN = d; if (!y || y == d) return; if (me.pay && me.pay.mp) me.pay.mp[2] = me.pay.mp[4] = false; if (me.pay && me.pay.pk) { delete me.pay.pk.scr1; delete me.pay.pk.scb1; ['us0', 'day', 'stone', 'pf', 'bank'].forEach((k) => delete me.pay.pk[k]); me.pay.di = 0; me.pay.dc = []; } me.ck.x = 0; me.ck.d0 = 0; me.mpDay = d; me.dg = null; ldDg(); hud(); }, 5000);
+let dayN = ''; setInterval(() => { if (mode != 'play' || !me) return (dayN = ''); const d = tday(), y = dayN; dayN = d; if (!y || y == d) return; if (me.pay && me.pay.mp) me.pay.mp[2] = me.pay.mp[4] = false; if (me.pay && me.pay.pk) { delete me.pay.pk.scr1; delete me.pay.pk.scb1; ['us0', 'day', 'stone', 'pf', 'bank'].forEach((k) => delete me.pay.pk[k]); Object.keys(me.pay.pk).forEach((k) => k.startsWith('ev_') && delete me.pay.pk[k]); me.pay.di = 0; me.pay.dc = []; } me.ck.x = 0; me.ck.d0 = 0; me.mpDay = d; me.dg = null; ldDg(); hud(); }, 5000);
 /* ---- 试玩模式 ---- */
 const gPer = (p) => (p == 'd' ? tday() : p == 'w' ? 'w' + Math.floor((Date.parse(tday()) / 864e5 + 3) / 7) : tday().slice(0, 7));
 function gSt(k, n = 1) { const G = (me.gst = me.gst || {}); ['d', 'w', 'm'].forEach((p) => { if (!G[p] || G[p].at != gPer(p)) G[p] = { at: gPer(p), n: {}, got: [] }; G[p].n[k] = (G[p].n[k] || 0) + n; }); }
@@ -6751,6 +6781,68 @@ async function wpDo() {
   const id = me.id; try { Object.keys(localStorage).filter((k) => k.includes(id)).forEach((k) => localStorage.removeItem(k)); } catch (e) {} WPI = null; FW.L = {}; FW.last = -1; me = null; netLeave(); await sb.auth.signOut({ scope: 'local' }); authUI(); msg('游戏记录已经全部清除');
 }
 
+/* ============================ 4j. v1.22：页面不卡、图片不消失、圣诞碎片换材料 ============================ */
+/* ---- 只更新变化的部分：点一下不再重建整页 ---- */
+const BLK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', thHole = (h) => h.replace(/src="?th:([a-z0-9]+)"?/g, `src="${BLK}" data-th="$1"`);
+function mphSet(b, h) { const t = document.createElement('template'); t.innerHTML = h; mphK(b, t.content); }
+function mphK(a, b) {
+  const A = [...a.childNodes], B = [...b.childNodes]; for (let i = 0; i < B.length; i++) { if (i < A.length) mph(A[i], B[i]); else a.appendChild(B[i]); } for (let i = B.length; i < A.length; i++) A[i].remove();
+}
+function mph(a, b) {
+  if (a.nodeType != b.nodeType || a.nodeName != b.nodeName) return a.replaceWith(b); if (a.nodeType != 1) { if (a.nodeValue != b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  if (a.nodeName == 'CANVAS') { if (a.id != b.id || a.dataset.tt != b.dataset.tt || a.className != b.className) a.replaceWith(b); return; }
+  if (a.nodeName == 'IMG' && b.dataset.th && a.dataset.th == b.dataset.th) return; if (a.isEqualNode(b)) { if (a.nodeName == 'INPUT') a.value = b.value; return; }
+  if (a.nodeName == 'IMG' && a.getAttribute('src') != b.getAttribute('src')) return a.replaceWith(b); // 换图时整张换，不会闪出旧图
+  for (const x of [...a.attributes]) if (!b.hasAttribute(x.name)) a.removeAttribute(x.name); for (const x of b.attributes) if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value);
+  if (a.nodeName == 'INPUT' || a.nodeName == 'SELECT') { if (a.nodeName == 'INPUT') a.value = b.value; else a.innerHTML = b.innerHTML; return; } mphK(a, b);
+}
+/* ---- 缩略图分批画：先画看得见的，每帧最多用 7 毫秒 ---- */
+let thQ = 0;
+function thRun() { if (!thQ) thQ = requestAnimationFrame(thStep); }
+function thStep() {
+  thQ = 0; const b = $('pb'); if (!b || !pnl) return; const L = [...b.querySelectorAll('img[data-th]')]; if (!L.length) return; const p = b.getBoundingClientRect(), t0 = performance.now(), see = [], far = [];
+  for (const e of L) { const r = e.getBoundingClientRect(); (r.bottom > p.top - 60 && r.top < p.bottom + 160 ? see : far).push(e); }
+  for (const e of see.concat(far)) { const id = e.dataset.th; try { e.src = thumb(id); } catch (x) {} e.removeAttribute('data-th'); if (performance.now() - t0 > (see.length ? 9 : 5)) break; }
+  if (L.length > 1) thRun();
+}
+
+/* ---- 电脑浏览器有时会回收显卡里的图（切换标签、睡眠、显卡重启），坐骑、背景和装饰就变空白。发现了就全部重画 ---- */
+const CVS = () => [SPC, SPG, BGS, PSP, PGL, EMO, DEC, ICT, TSP, GPS];
+let cvN = 0, cvI = 0;
+function cvFlush() { cvN++; CVS().forEach((o) => Object.keys(o).forEach((k) => delete o[k])); WSP.clear(); hudTick.b = null; }
+{ const mk = document.createElement.bind(document); let tm = 0; const bad = () => { clearTimeout(tm); tm = setTimeout(cvFlush, 60); }; document.createElement = (n, o) => { const e = mk(n, o); if (String(n).toLowerCase() == 'canvas') { e.addEventListener('contextlost', bad); e.addEventListener('contextrestored', bad); } return e; }; }
+const cvT = mkC(6, 6), cvG = cvT.getContext('2d', { willReadFrequently: true });
+/** 把缓存的图缩成 6×6 看一眼，全透明就是丢了 */
+const cvOk = (c) => { if (!c || !c.width) return true; try { cvG.clearRect(0, 0, 6, 6); cvG.drawImage(c, 0, 0, 6, 6); const d = cvG.getImageData(0, 0, 6, 6).data; for (let i = 3; i < 144; i += 4) if (d[i]) return true; return false; } catch (e) { return true; } };
+const cvL = () => { const M = MAP[W.id], th = M && (BGC[M.sk] ? M.sk : 'd'), L = [], B = BGS[th]; if (B) L.push(B.mid, B.far); if (me && me.wear && me.wear.m) Object.keys(SPC).filter((k) => k.startsWith(me.wear.m)).forEach((k) => L.push(SPC[k].c)); Object.values(DEC).slice(-6).forEach((c) => L.push(c)); Object.values(PSP).slice(-2).forEach((q) => L.push(q.c)); Object.values(EMO).slice(-2).forEach((c) => L.push(c)); return L; };
+function cvChk(all) { const L = cvL(); if (!L.length) return; const T = all ? L : [L[cvI++ % L.length]]; if (T.some((c) => !cvOk(c))) cvFlush(); }
+setInterval(() => { if (mode == 'play' && !document.hidden) cvChk(); }, 1500); ['focus', 'pageshow'].forEach((k) => addEventListener(k, () => setTimeout(() => cvChk(1), 150))); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => cvChk(1), 150); });
+/** 缓存太多也会让浏览器自己清掉，所以定时丢掉不用的 */
+setInterval(() => {
+  if (mode != 'play' || !me) return; const use = new Set([me.wear.m, ...(me.wear.p || [])]); W.others.forEach((o) => { if (o.cos) { use.add(o.cos.m); (o.cos.p || []).forEach((x) => use.add(x)); } }); W.mobs.forEach((m) => { if (m.d.boss && BOSS.includes(BX(m.d.i))) use.add(kId(m.d.i)); });
+  [[SPC, 36], [SPG, 24], [PSP, 90]].forEach(([o, n]) => { const K = Object.keys(o); if (K.length > n) K.slice(0, K.length - n).forEach((k) => { if (![...use].some((u) => u && k.startsWith(u))) delete o[k]; }); });
+  const M = MAP[W.id], th = BGC[M.sk] ? M.sk : 'd', K = Object.keys(BGS); if (K.length > 3) K.filter((k) => k != th && k != 'isle').slice(0, K.length - 3).forEach((k) => delete BGS[k]);
+}, 20000);
+
+/* ---- 圣诞碎片换材料。和 SQL 的 rpg_ev_mat 一样：[编号, 名字, 图标, 几个碎片换 1 份, 每天几份, 1 份有多少] ---- */
+const EVM = () => { const L = me.level, b = chB1(L); return [
+  ['dia', '钻石', '💎', 20, 20, 50], ['coin', '金币', '💰', 10, 30, 50000], ['usd', '美元', 'usd', 30, 10, 1], ['stone', '强化石', '🪨', 15, 20, 50],
+  ['exp', '经验药水', '🌟', 25, 10, Math.round(mobx(L)) * 300], ['pot', '烤鸡和特调', '🍗', 10, 10, 20], ['pf', '宠物粮', 'pfood', 15, 20, 50], ['pg', '宠物装备', 'pg3', 30, 5, 1],
+  ['frag', BX(b).n + '碎片', kId(b), 20, 10, 5], ['scr', '副本卷轴', 'scr', 15, 10, 1], ['scu', '金色卷轴', 'scu', 40, 3, 1], ['scb', '复活卷轴', 'scb', 15, 10, 1],
+  ['s1', '蓝粉碎片', 'shq', 25, 10, 1], ['s2', '太空碎片', 'shz', 50, 5, 1], ['ep', '随机史诗外观', '🎁', 80, 3, 1], ['lg', '随机传说外观', '👑', 400, 1, 1],
+]; };
+const evMatH = () => `<div class=evm>${EVM().map(([k, n, ic, c, lim, q]) => { const l = Math.max(0, lim - pkN('ev_' + k)), mx = Math.min(l, Math.floor(evN() / c)); return `<div class="evc ${l ? '' : 'no'}"><span>${ic.length > 2 && ic[0] == 'k' ? `<img src="${thumb(ic)}" alt="">` : icH(ic)}<i>${k == 'usd' ? '$' + q : '×' + kf(q)}</i></span><b>${n}</b><small>今天还能换 ${l} / ${lim}</small><div class=r><button ${mx ? '' : 'disabled'} onclick="evMat('${k}',1)">🧩${c}</button>${lim > 1 ? `<button class=bu ${mx > 1 ? '' : 'disabled'} onclick="evMat('${k}',${mx})">${mx > 1 ? '×' + mx : '换满'}</button>` : ''}</div></div>`; }).join('')}</div><p class=m style="text-align:center">次数每天纽约时间 0 点刷新。随机外观优先给你没有的。<br>活动结束后，没用完的碎片会作废。</p>`;
+async function evMat(k, n) {
+  const x = EVM().find((q) => q[0] == k), c = x[3] * n; if (n < 1) return; if (evN() < c) return msg('圣诞碎片不够，还差 ' + (c - evN()) + ' 个'); if ((n > 1 || c > 99) && !await cfm(`用 ${f(c)} 个圣诞碎片，换 ${n} 份「${x[1]}」？`)) return;
+  await evFlush(); const r = await apiW('rpg_event_mat', { p_k: k, p_n: n }, 1); if (!r) return; me.ev.n = r.n; if (me.guest && me.gev) me.gev.n = r.n; pfIn(r); const L = rwL({ ...r, pf: k == 'pf' ? r.pf : 0 }); if (r.pot) { S.use.hp4 = (S.use.hp4 || 0) + r.pot; S.use.mp4 = (S.use.mp4 || 0) + r.pot; L.push(['🍗', r.pot, USE.hp4.n, '#fb923c'], ['🍹', r.pot, USE.mp4.n, '#60a5fa']); } if (r.gear) r.gear.forEach(([s, q]) => L.push([PGI[s], 1, PGR[q] + PGN[s], PGC[q][1]]));
+  if (r.ids) r.ids.forEach(([id, nw]) => { if (me.cos.includes(id)) cosDup(id); else { me.cos.push(id); newC(id); me.cos_m = cosM0() + 1; } L.push(['🎁', 1, cosI(id).n, COSR[cosI(id).r][1]]); void nw; }); calc(); rp(); rewGo('圣诞兑换', L, () => { takeR({ ...r, pet: null }); hud(true); rp(); });
+}
+function GEVM(a, no) {
+  const x = EVM().find((q) => q[0] == a.p_k), c = x[3] * a.p_n, q = x[5] * a.p_n, pk = (me.pay = me.pay || PAY0()).pk, k = 'ev_' + a.p_k; if (me.gev.n < c) return no('圣诞碎片不够'); if ((pk[k] || 0) + a.p_n > x[4]) return no('今天换到上限了'); pk[k] = (pk[k] || 0) + a.p_n; me.gev.n -= c; let j = {}, o = {};
+  if (a.p_k == 'frag') j = { frag: q, boss: kNo(x[2]) }; else if (a.p_k == 'pg') { const p = JSON.parse(JSON.stringify(petD())); o.gear = Array.from({ length: a.p_n }, () => [Math.floor(Math.random() * 4), gRoll(clamp(Math.floor(me.level / 10), 1, 30))]); o.gear.forEach(([s, r]) => p.pg.push({ i: gPid(p), s, r, p: null })); o.pet = p; } else if (a.p_k == 'ep' || a.p_k == 'lg') { const A = Object.keys(COS).filter((z) => z != 'k').flatMap(poolAll).filter((z) => cosI(z).r == (a.p_k == 'lg' ? 3 : 2)); o.ids = Array.from({ length: a.p_n }, () => [pick1(A), true]); } else j = { [a.p_k]: q };
+  return { ...GPLUS('boss_x', j), ...o, n: me.gev.n };
+}
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -6909,6 +7001,7 @@ function GUEST(fn, a) {
     case 'rpg_boss_kill': { const d = (me.bk = me.bk && me.bk.d == tday() ? me.bk : { d: tday() }), k = (d[a.p_i] = (d[a.p_i] || 0) + 1), dia = k == 1 ? 10 + 5 * (a.p_i < 10 ? a.p_i : a.p_i - 1) + 50 * (a.p_df || 0) : k <= 10 ? 1 + Math.floor(Math.random() * 3) : 0, fr = (k == 1 ? 5 : 1) + me.vip + (a.p_df || 0), nw = !me.killed.includes(a.p_i), x = GPLUS('boss_x', bRw(a.p_i < 10 ? a.p_i : a.p_i - 1, a.p_df || 0, k == 1, nw)); return { x, dia, frag: fr, total: ((me.frags && me.frags[a.p_i]) || 0) + fr, today: k, diamonds: me.diamonds + dia + (x.dia || 0), cd: BOSSCD, ev: evOn() ? { got: 8 + a.p_i, n: (me.gev.n += 8 + a.p_i) } : null }; }
     case 'rpg_frag_make': { const i = a.p_i, id = kId(i), nw = !me.cos.includes(id), st = starN(i), c = nw || st > 9 ? 60 : starCost(st); if (fragN(i) < c) return no('碎片不够，需要 ' + c + ' 个'); return { id, new: nw, star: nw ? st : Math.min(10, st + 1), up: !nw && st < 10, total: fragN(i) - c, dust: me.dust + (!nw && st > 9 ? 300 : 0) }; }
     case 'rpg_event_info': { const e = (me.gev = me.gev || { n: 0 }); if (e.day != tday()) { e.day = tday(); e.today = 0; e.claimed = false; } return Date.now() < EVG.end ? { key: 'xmas', name: EVG.name, left: Math.floor((EVG.end - Date.now()) / 1000), n: e.n, today: e.today, cap: 300, claimed: e.claimed, items: EVG.items } : null; }
+    case 'rpg_event_mat': return GEVM(a, no);
     case 'rpg_event_daily': me.gev.claimed = true; return { n: (me.gev.n += 50), got: 50 };
     case 'rpg_event_buy': { const c = EVG.items.find((x) => x.id == a.p_id).cost; if (me.gev.n < c) return no('圣诞碎片不够，需要 ' + c + ' 个'); return { n: (me.gev.n -= c), id: a.p_id }; }
     case 'rpg_gift_list': { me.gdone = me.gdone || []; if (!me.gdone.includes('welcome')) { me.gdone.push('welcome'); me.gifts.push(WELG); } return me.gifts; }
