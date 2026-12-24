@@ -539,6 +539,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 #ltw{right:max(76px,calc(50vw - 203px));bottom:60px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}#ltw.on{opacity:1;transform:none}#ltw span{display:flex;align-items:center;gap:2px;padding:1px 8px 1px 3px;border-radius:12px;background:#0b2f3dc4;font:900 14px/21px system-ui;color:#ffe36b;white-space:nowrap}#ltw .lx{color:#a8f58a}#ltw i{font:700 11px/21px system-ui;color:#fff;margin-left:3px}#ltw ic-n{width:18px;height:18px}
 .p-smith.spl>.stk{max-height:80%}
 
+#dsc{display:block;width:100%;height:clamp(150px,25vh,230px);border-radius:16px;border:3px solid #fff;outline:2.5px solid #4dbfca;box-sizing:border-box}.dsi{display:flex;align-items:center;gap:8px}.dsi .x{flex:1;min-width:0}.dsi button{flex:none;margin:0;min-width:84px}.dsk{display:flex;gap:6px;overflow-x:auto;margin-bottom:9px}.dsk button{flex:none;margin:0;padding:7px 13px;font-size:14px}
+.dsg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.dsg button{margin:0;padding:3px 3px 6px;border-radius:14px;color:#24464c;background:linear-gradient(#d9f1ff,#fff 70%)!important;border:2.5px solid #9ed6e0;text-shadow:none!important}.dsg button.on{border-color:#ff9a1e;box-shadow:0 0 0 2px #ffc21e!important}.dsg img{display:block;width:100%;aspect-ratio:26/15;object-fit:contain}.dsg b{display:block;font-size:13px}.dsg small{display:block;font-size:12px;color:#2b6f7a}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -626,9 +629,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.29 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.30 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.29.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.30.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -5438,7 +5441,7 @@ PN.smith = () => {
 function buyU(k, n) { const c = USE[k].p * n; if (me.coins < c) return msg('金币不足'); me.coins -= c; S.use[k] = (S.use[k] || 0) + n; sfx('buy'); hud(); rp(); saveSoon(); }
 function buyE(b) { const it = { u: 0, b, r: 0, s: 0, q: 100 }, c = eBuy(it); if (me.coins < c) return msg('金币不足'); if (S.inv.length >= bagMax()) return bagPop(); me.coins -= c; it.u = S.uid++; S.inv.push(it); sfx('buy'); msg('买到了 ' + eName(it)); hud(); rp(); saveSoon(); }
 PN.shop = () => {
-  const T = [['use', '消耗品'], ['ex', '钻石换金币'], ['scr', '卷轴'], ['du', '星尘兑换']], t = tabOf('shop', 'use'), w = `<div class=kv style="margin-bottom:6px"><span>你有</span><b>💰${f(me.coins)} · 💎${f(me.diamonds)}</b></div>`;
+  const T = [['use', '消耗品'], ['ex', '换金币'], ['scr', '卷轴'], ['du', '星尘']], t = tabOf('shop', 'use'), w = `<div class=kv style="margin-bottom:6px"><span>你有</span><b>💰${f(me.coins)} · 💎${f(me.diamonds)}</b></div>`;
   if (t == 'du') return { t: T, h: dustH() }; if (t == 'scr') return { t: T, h: w + scbH() + scrH() };
   if (t == 'ex') return { t: T, h: w + `<div class=c style="text-align:center"><b class=big>💎1 = 💰100</b></div><div class=exq>${[10, 100, 500, 1000].map((n) => `<button class=off onclick="$('exn').value=${n}">💎${n}</button>`).join('')}</div><input id=exn type=number inputmode=numeric min=1 placeholder="钻石数量"><button class=wide onclick="exch()">兑换</button>` };
   return { t: T, h: w + Object.entries(USE).map(([k, u]) => `<div class=li><div class=bi>${u.ic}</div><div class=x><b>${u.n}</b> <span class=m>有 ${S.use[k] || 0}</span><br><span class=m>${u.hp ? '生命 +' + u.hp : u.mp ? '魔力 +' + u.mp : k == 'home' ? '回到星屿村' : '强化材料'} · 💰${u.p}</span></div><button onclick="buyU('${k}',1)">买 1</button><button class=off onclick="buyU('${k}',10)">买 10</button></div>`).join('') };
@@ -5678,6 +5681,7 @@ function applyBag(r) { Object.assign(me, { diamonds: r.diamonds, dust: r.dust, c
 const vipCan = () => me.vip > 0 && !me.vip_claimed;
 async function vipDay() { const r = await api('rpg_vip_daily', {}); if (!r) return; me.vip_claimed = true; rewGo(vn(me.vip) + ' 每日礼包', [['usd', r.usd, '美元', '#4ade80'], ['💎', r.dia, '钻石', '#22d3ee'], ...rwL({ scr: r.scr, scu: r.scu })], () => { me.diamonds = r.diamonds; if (r.cents != null) me.pay.usd = r.cents; me.pay.scr = (me.pay.scr || 0) + (r.scr || 0); me.pay.scu = (me.pay.scu || 0) + (r.scu || 0); hud(); rp(); }); }
 const VROW = [['美元首领每天次数', (v) => 2 + v + ' 次'], ['首领每次掉碎片', (v) => 1 + v + ' 个'], ['每日钻石', (v) => (VDIA[v] ? '💎' + VDIA[v] : '—')], ['每日美元', (v) => (v ? '$' + v : '—')], ['每日卷轴', (v) => (v ? Math.floor((v + 1) / 2) + ' 张' + (v > 4 ? ' + 金色 ' + Math.floor(v / 5) : '') : '—')], ['签到多领', (v) => v + ' 次'], ['世界组队时间', (v) => hm(wtCapV(v))], ['攻击力', (v) => '+' + VB.atk(v) + '%'], ['打怪经验', (v) => '+' + VB.exp(v) + '%'], ['打怪金币', (v) => '+' + VB.coin(v) + '%'], ['背包格子', (v) => VB.bag(v)], ['每天点赞次数', (v) => VB.like(v)], ['同时挂单数', (v) => VB.list(v)], ['交易手续费', (v) => VB.fee(v) + '%']];
+VROW.push(['竞技场每天可多买', (v) => 5 + v + ' 次'], ['星域首领每天可多买', (v) => (v ? v + ' 次' : '—')], ['世界首领每天可多买', (v) => (wbBM(v) ? wbBM(v) + ' 次' : 'SVIP1 开始')]);
 const vipList = (v, n) => VROW.map(([t, fn]) => `<div class=kv><span>${t}</span><b>${fn(v)}${n != null && fn(n) != fn(v) ? ` <span style="color:#22c55e">→ ${fn(n)}</span>` : ''}</b></div>`).join('');
 PN.vip = () => {
   const v = me.vip, mx = v >= VMX, T = [['me', '我的 VIP', vipCan()], ['gift', 'VIP 礼包', vgN()], ['all', '全部福利']];
@@ -5903,8 +5907,8 @@ function nav(k) {
   k == 'battle' ? openP('battle') : k == 'char' ? openP('bag', 'eq') : k == 'pet' ? openP('cos', 'p') : openP('draw');
 }
 function npShow() {
-  npOn = 1; sfx('click'); const e = $('npm'), L = [['s', '武器'], ['w', '翅膀'], ['c', '头饰'], ['o', '上衣'], ['b', '下装'], ['h', '发型'], ['f', '眼睛'], ['e', '脸饰'], ['a', '光环'], ['th', '主题'], ['q', '蓝粉'], ['x', '节日'], ['t', '称号'], ['g', '图鉴']], I1 = { th: '🏮', q: '💎', x: '🎄', t: '🏷️', g: '📖' }, D1 = { t: RD.title(), g: RD.mile(), x: 0, th: 0, q: 0 };
-  e.innerHTML = icz(`<div class=npb>${L.map(([k, n]) => `<button onclick="openP('cos','${k}')"><span>${I1[k] || COS[k].ic}</span><b>${n}</b>${dotH(k in D1 ? D1[k] : newIn(k))}</button>`).join('')}</div>`); e.style.display = 'block'; navUI();
+  npOn = 1; sfx('click'); const e = $('npm'), L = [['s', '武器'], ['w', '翅膀'], ['c', '头饰'], ['o', '上衣'], ['b', '下装'], ['h', '发型'], ['f', '眼睛'], ['e', '脸饰'], ['a', '光环'], ['th', '主题'], ['q', '蓝粉'], ['x', '节日'], ['t', '称号'], ['g', '图鉴'], ['ds', '伤害']], I1 = { ds: '💥', th: '🏮', q: '💎', x: '🎄', t: '🏷️', g: '📖' }, D1 = { ds: 0, t: RD.title(), g: RD.mile(), x: 0, th: 0, q: 0 };
+  e.innerHTML = icz(`<div class=npb>${L.map(([k, n]) => `<button onclick="${k == 'ds' ? "openP('shop','ds')" : `openP('cos','${k}')`}"><span>${I1[k] || COS[k].ic}</span><b>${n}</b>${dotH(k in D1 ? D1[k] : newIn(k))}</button>`).join('')}</div>`); e.style.display = 'block'; navUI();
 }
 function npHide(s) { if (!npOn) return; npOn = 0; $('npm').style.display = 'none'; if (s) { sfx('close'); navUI(); } }
 $('npm').addEventListener('click', (e) => { if (e.target.id == 'np') npHide(1); });
@@ -6286,7 +6290,14 @@ const nySec = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Am
 const hms = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s) % 60].map((x) => String(x).padStart(2, '0')).join(':');
 const wbOpen = () => nySec() >= 43200, wbLeft = () => (wbOpen() ? 86400 - nySec() : 43200 - nySec()), WBMAX = 5;
 let WBI = null;
-const wbDot = () => !!(me && !me.guest && me.level >= 15 && WBI && ((wbOpen() && WBI.used < WBMAX) || WBI.kills || WBI.yr));
+/* 多买的挑战：SVIP1 起 1 次、SVIP6 起 2 次、SSVIP1 3 次，价钱依次是 WBB。和 SQL 的 rpg_wb_bmax、rpg_wb_buy 一样 */
+const WBB = [600, 1000, 1500], wbBM = (v = me.vip || 0) => (v >= 19 ? 3 : v >= 15 ? 2 : v >= 10 ? 1 : 0), wbMx = () => WBMAX + ((WBI && WBI.buy) || 0);
+async function wbBuy() {
+  const n = (WBI && WBI.buy) || 0; if (!wbBM()) return openP('vip'); if (n >= wbBM()) return msg('今天的购买次数用完了'); if (!wbOpen()) return msg('还没到开放时间'); const c = WBB[n]; if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c));
+  if (!await cfm(`花 ${f(c)} 钻石，买 1 次世界首领挑战？今天有效。`)) return; const r = await apiW('rpg_wb_buy', {}); if (!r) return; WBI.buy = r.buy; WBI.used = r.used; me.diamonds = r.diamonds; sfx('buy'); msg('世界首领挑战 +1'); hud(); rp();
+}
+const wbBH = () => { const n = (WBI && WBI.buy) || 0, m = wbBM(), l = Math.max(0, m - n); return `<div class="c arb"><div class=x><b>购买挑战次数</b><br><span class=m>${m ? `今天还能买 ${l} 次` : 'SVIP1 开始可以购买'}<br>SVIP1 一次，SVIP6 两次，SSVIP1 三次<br>依次 💎600、💎1,000、💎1,500</span></div><button class=bu ${m && (!l || !wbOpen()) ? 'disabled' : ''} onclick="wbBuy()">${!m ? '看 VIP' : l ? '+1 次 💎' + f(WBB[n]) : '已买完'}</button></div>`; };
+const wbDot = () => !!(me && !me.guest && me.level >= 15 && WBI && ((wbOpen() && WBI.used < wbMx()) || WBI.kills || WBI.yr));
 async function ldWb() { const r = await apiW('rpg_wb_info', {}); if (!r || !me) return; WBI = r; WBI.at = Date.now(); if (pnl == 'wb' || pnl == 'battle') rp(); hud(); }
 async function wbGo() {
   if (lockRoom()) return;
@@ -6314,9 +6325,9 @@ PN.wb = () => {
   return { t: T, f: wbTick, h: `<div class=dgh><img src="${banner1('wb', WB.n, '世界首领 · 全服一起打', 'cny', ['#fde047', '#7c2d12'], artWb)}" alt="${WB.n}"><span>第 ${w.n} 只</span></div>
 <div class=wbh><i style="width:${(w.hp / w.hpm) * 100}%"></i><span>${kf(+w.hp)} / ${kf(+w.hpm)}</span></div>
 <div class="tmr ${op ? 'on' : ''}">⏳<div><small>${op ? '开放中，离关闭还有' : '每天美东 12:00–24:00 开放，离开放还有'}</small><b data-wbt>${hms(wbLeft())}</b></div></div>
-<div class=arh><div><small>我的伤害</small><b>${kf(+w.dmg)}</b></div><div><small>今日名次</small><b>${w.rank ? '第 ' + w.rank : '—'}</b></div><div><small>剩余次数</small><b>${WBMAX - w.used} / ${WBMAX}</b></div></div>
+<div class=arh><div><small>我的伤害</small><b>${kf(+w.dmg)}</b></div><div><small>今日名次</small><b>${w.rank ? '第 ' + w.rank : '—'}</b></div><div><small>剩余次数</small><b>${Math.max(0, wbMx() - w.used)} / ${wbMx()}</b></div></div>
 ${w.kills ? `<button class="bu wide" style="position:relative;margin-bottom:8px" onclick="wbClaim('kill')">领取打倒奖励 ×${w.kills}${dotH(1)}</button>` : ''}${w.yr ? `<button class="bu wide" style="position:relative;margin-bottom:8px" onclick="wbClaim('rank')">领取昨天第 ${w.yr} 名奖励${dotH(1)}</button>` : ''}
-<button class="b1 wide" ${op && w.used < WBMAX && me.level >= 15 ? '' : 'disabled'} onclick="wbGo()">${me.level < 15 ? 'Lv.15 开放' : !op ? '还没到时间' : w.used >= WBMAX ? '今天打完了' : '挑战（60 秒）'}</button>
+<button class="b1 wide" ${op && w.used < wbMx() && me.level >= 15 ? '' : 'disabled'} onclick="wbGo()">${me.level < 15 ? 'Lv.15 开放' : !op ? '还没到时间' : w.used >= wbMx() ? '今天打完了' : '挑战（60 秒）'}</button>${wbBH()}
 <div class="c wbm"><img src="${thumb('k10')}" alt=""><div class=x><b>${WB.n} 坐骑</b><br><span class=m>攻击 +${cosA('k10')}% · 速度 +${Math.round((mSpd('k10') - 1) * 100)}%</span><div class=pb1><i style="width:${Math.min(100, (n / nd) * 100)}%"></i><span>碎片 ${n} / ${nd}</span></div></div><button class="${n >= nd ? 'bu' : 'off'}" onclick="selC='k10';openP('cos','k')">${own ? '升星' : n >= nd ? '合成' : '查看'}</button></div>` };
 };
 function wbTick() { clearTimeout(wbTick.t); const e = document.querySelector('[data-wbt]'); if (!e) return; const s = wbLeft(); e.textContent = hms(s); if (s < 1) return ldWb(); wbTick.t = setTimeout(wbTick, 1000); }
@@ -7583,8 +7594,8 @@ function nGl(ch, st) { const key = st + ch; if (NGL[key]) return NGL[key]; const
 const nFm = (v) => (typeof v != 'number' ? String(v) : v >= 1e8 ? (v / 1e8).toFixed(v < 1e10 ? 2 : 0) + '亿' : v >= 1e7 ? Math.round(v / 1e4) + '万' : String(v));
 function numD(n) {
   const S0 = NUMC[n.c], big = NGC[n.c], k = n.t / 0.95; if (!big) { const z = n.t < 0.12 ? 0.6 + (n.t / 0.12) * 0.7 : 1.3 - Math.min(0.3, (n.t - 0.12) * 2); X.globalAlpha = k > 0.65 ? (1 - k) / 0.35 : 1; txt(n.s, n.x, n.y - 46 * (1 - (1 - k) ** 2), S0[2] * (n.c == 'exp' || n.c == 'coin' || n.c == 'item' ? 1 : z), S0[0], S0[1], 900); X.globalAlpha = 1; return; }
-  const s = nFm(n.s), z = S0[2] * (n.c == 'crit' ? 1.15 : 1) * (n.t < 0.09 ? 1.9 - (n.t / 0.09) * 0.9 : 1), G = [...s].map((ch) => nGl(ch, n.c)), w = G.reduce((a, q) => a + q.w * 0.94, 0) * z; let x = n.x - w / 2; const y = n.y - 30 * (1 - (1 - k) ** 3); X.globalAlpha = k > 0.6 ? (1 - k) / 0.4 : 1;
-  if (n.c == 'crit' && !n.si && n.t < 0.6) { const al = X.globalAlpha; X.save(); vAdd(); vd('puff', '#ffb11e', n.x, y - z * 0.4, z * 3.4, z * 2.4, n.x, al * 0.55); X.restore(); X.globalAlpha = al; star(X, x - z * 0.24, y - z * 0.72, z * 0.72, z * 0.3, '#fff', 8); star(X, x - z * 0.24, y - z * 0.72, z * 0.56, z * 0.22, '#ffb11e', 8); }
+  const s = nFm(n.s), z = S0[2] * (n.c == 'crit' ? 1.15 : 1) * (n.t < 0.09 ? 1.9 - (n.t / 0.09) * 0.9 : 1), G = [...s].map((ch, i) => nGl(ch, n.c, !i)), w = G.reduce((a, q) => a + q.w * 0.94, 0) * z; let x = n.x - w / 2; const y = n.y - 30 * (1 - (1 - k) ** 3); X.globalAlpha = k > 0.6 ? (1 - k) / 0.4 : 1;
+  const sk = (n.c == 'hit' || n.c == 'crit') && dsNow(); if (sk) { const x9 = x; dsDeco(sk, n, x9, y, z, w); } else if (n.c == 'crit' && !n.si && n.t < 0.6) { const al = X.globalAlpha; X.save(); vAdd(); vd('puff', '#ffb11e', n.x, y - z * 0.4, z * 3.4, z * 2.4, n.x, al * 0.55); X.restore(); X.globalAlpha = al; star(X, x - z * 0.24, y - z * 0.72, z * 0.72, z * 0.3, '#fff', 8); star(X, x - z * 0.24, y - z * 0.72, z * 0.56, z * 0.22, '#ffb11e', 8); }
   G.forEach((q, i) => { X.drawImage(q.c, x - (11 / 56) * z, y - (60 / 56) * z + (i % 2 ? z * 0.05 : 0), q.W * z, q.H * z); x += q.w * 0.94 * z; }); X.globalAlpha = 1;
 }
 /** 打中：数字叠起来、爆一下 */
@@ -7658,7 +7669,7 @@ const SWB = [
   { n: '银河飞碟王', room: '银河航线', sp: ['ufo', ['rb', 0.7]], w: 92, h: 205, fl: 50, mv: 135, c: '#5ad8ff', e: '✨', el: 2, es: '超新星闪电', ps: ['breath', 'fly', 'spin', 'roar'], g: ['#04102e', '#2a8fd0', '#1d3f7a', '#10244f'], p: ['#7fb8d8', '#1c2f52', '#d9f6ff'], em: '🌟🔮✨' },
   { n: '圣火星凤', room: '星辰圣火台', sp: ['roc', ['rb', 0.8]], w: 90, h: 235, fl: 34, mv: 140, c: '#ff8a3c', e: '🔥', el: 0, es: '涅槃圣火', ps: ['fly', 'spin', 'jump', 'roar'], g: ['#1a0838', '#ff7a4a', '#7a2f7a', '#401a55'], p: ['#ffb03c', '#5a1f4a', '#fff0a8'], em: '🔥🌟✨' },
 ];
-ICO.swnote = () => { X.lineCap = 'round'; X.lineJoin = 'round'; [['#5a0f6e', 13], ['#ff8be6', 7]].forEach(([c, w]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(24, 46); X.lineTo(24, 15); X.lineTo(50, 10); X.lineTo(50, 41); X.stroke(); }); [[17, 47], [43, 42]].forEach(([x, y]) => { el(X, x, y, 12, 9.5, '#5a0f6e'); el(X, x, y, 9, 6.6, '#5ff0ff'); el(X, x - 3, y - 2, 3, 2, '#fff'); }); };
+ICO.swnote = () => { const bk = X; X = icG; X.lineCap = 'round'; X.lineJoin = 'round'; [['#5a0f6e', 13], ['#ff8be6', 7]].forEach(([c, w]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(24, 46); X.lineTo(24, 15); X.lineTo(50, 10); X.lineTo(50, 41); X.stroke(); }); [[17, 47], [43, 42]].forEach(([x, y]) => { el(X, x, y, 12, 9.5, '#5a0f6e'); el(X, x, y, 9, 6.6, '#5ff0ff'); el(X, x - 3, y - 2, 3, 2, '#fff'); }); X = bk; };
 /* ---- 首领：贴图染成蓝粉或彩虹，再套现成的动作 ---- */
 SWB.forEach((b, i) => {
   const k = (b.k = 'sw' + i), id = 'xw' + i; SPM[id] = b.sp; ESK[k] = b.es; POSE[k] = b.ps; MOBEL[k] = b.el;
@@ -7761,6 +7772,99 @@ function ltAdd(k, n) {
 }
 { const c0 = ctlUI; ctlUI = () => { c0(); if (!$('ltw')) { const b = document.createElement('div'); b.id = 'ltw'; $('ctl').appendChild(b); } }; }
 
+/* ============================ 4s. 伤害皮肤：只改伤害数字的样子，不加属性，用钻石买 ============================
+ * [编号, 名字, 分类, 钻石, 普通 [上,中,下,描边], 暴击 [上,中,下,描边], 花纹, 图案, 飞出来的小东西, 耳朵]
+ * 编号和价钱要和 SQL 的 rpg_ds_price 一样。图案写 sp:名字 = 用坐骑贴图，k10 = 世界首领神犬 */
+const DSC = ['全部', '节日', '可爱', '妖怪', '狗狗', '炫彩'];
+const DSL = [
+  ['xm', '圣诞糖杖', 1, 600, ['#ffffff', '#ff6b6b', '#d81f3a', '#5a0a14'], ['#ffffff', '#3ecf6a', '#0c8a3c', '#04381a'], 'candy', '🎄', '❄'], ['snow', '雪人派对', 1, 500, ['#ffffff', '#bfe9ff', '#4aa8e8', '#0d3a66'], ['#ffffff', '#8fd0ff', '#2a6fd8', '#0a2a5e'], 'snow', '⛄', '❄'],
+  ['cny', '新年爆竹', 1, 800, ['#fff3a8', '#ff7a3c', '#d9201a', '#5a0505'], ['#fffbd0', '#ffd21e', '#e88a00', '#7a1400'], 'star', '🧧', '🧨'], ['lamp', '元宵花灯', 1, 600, ['#fff0c0', '#ffa94d', '#e8590c', '#5e1b00'], ['#fff6b0', '#ff5a5a', '#c0122a', '#4d0010'], 'dot', '🏮', '✨'],
+  ['love', '甜蜜告白', 1, 600, ['#fff0f6', '#ff9ccb', '#f0468f', '#6b0a3a'], ['#ffe0ee', '#ff4d8d', '#c4124f', '#4d001f'], 'dot', '💖', '❤'], ['egg', '复活节彩蛋', 1, 500, ['#fffbe0', '#a8e86b', '#4bb04a', '#1b4a1a'], ['#fff0fb', '#c79bff', '#7a4be0', '#2c1266'], 'zig', '🐣', '🌷', 2],
+  ['hw', '万圣南瓜', 1, 700, ['#ffe9a0', '#ff9a2e', '#d95a00', '#2a0f33'], ['#e6c0ff', '#9a4dff', '#5a1fb0', '#1a0830'], 'drip', 'sp:pumpkin', '🦇'], ['fw', '盛夏烟火', 1, 700, ['#fff', '#7fe3ff', '#2f7bff', '#0a1f5e'], ['#fff6a0', '#ff8a5c', '#ff3d9a', '#4a0a4d'], 'star', '🎆', '🌟'],
+  ['straw', '草莓牛奶', 2, 500, ['#ffffff', '#ffc2d6', '#ff7fa8', '#8a1f45'], ['#ffd0dc', '#ff5a78', '#d81f45', '#5e0618'], 'seed', 'cstraw', '💗'], ['boba', '奶茶珍珠', 2, 500, ['#fff6e6', '#e8c49a', '#b9814f', '#3d210f'], ['#ffe9c9', '#c98a52', '#7a4a22', '#241106'], 'boba', '🧋', '🫧'],
+  ['cat', '猫咪贴贴', 2, 700, ['#ffffff', '#ffd9b0', '#f5a35a', '#5a2f10'], ['#ffffff', '#ffb3c9', '#f0708f', '#5e1a30'], 'paw', 'sp:neko', '🐾', 1], ['bun', '月兔软糖', 2, 700, ['#ffffff', '#f3dcff', '#c9a0f5', '#4d2a7a'], ['#ffffff', '#ffc8ea', '#ff8ac8', '#6b1f4d'], 'dot', 'sp:bunny', '🌙', 2],
+  ['panda', '熊猫团子', 2, 600, ['#ffffff', '#eef4e8', '#a9c98f', '#1f2a1a'], ['#f4ffe6', '#9be070', '#4a9a2e', '#142b0a'], '', 'sp:panda', '🌿', 3], ['duck', '小黄鸭', 2, 500, ['#fffde0', '#ffe45c', '#ffb81c', '#7a4300'], ['#fff6c0', '#ffb347', '#ff7a1c', '#6b2500'], 'wave', 'cduck', '💧'],
+  ['donut', '甜甜圈', 2, 600, ['#fff0f8', '#ff9fd6', '#c97a4a', '#5a2a14'], ['#f0e6ff', '#a98bff', '#b5703e', '#3d1a3a'], 'sprk', 'cdonut', '🌈'], ['sakura', '樱花雨', 2, 600, ['#ffffff', '#ffd6e8', '#ff9cc4', '#7a2a50'], ['#fff0f7', '#ff85bb', '#d9488b', '#5a1038'], 'petal', '🌸', '🌸'],
+  ['ghost', '捣蛋幽灵', 3, 700, ['#ffffff', '#d9f5ff', '#8fb8ff', '#23306b'], ['#f3e6ff', '#b58bff', '#6b3fd1', '#1c0d4a'], 'drip', 'sp:ghost', '👻'], ['oni', '赤面鬼王', 3, 900, ['#ffe0c0', '#ff6a4d', '#c21a1a', '#2e0505'], ['#fff0a0', '#ff8a1c', '#d11f0a', '#3d0505'], 'crack', 'sp:oni', '👹', 4],
+  ['kitsu', '九尾狐火', 3, 1000, ['#ffffff', '#a8f0ff', '#3f9bff', '#0f1f66'], ['#fff6e0', '#ff9ce8', '#a63dff', '#2e0a66'], 'fire', 'sp:fox', '🔥', 1], ['eye', '幻瞳魔眼', 3, 900, ['#f0e0ff', '#b06bff', '#6a1fc9', '#1a0438'], ['#ffd6f5', '#ff4dc4', '#8a0f8f', '#2b0238'], 'crack', 'sp:eye', '👁'],
+  ['witch', '魔女药水', 3, 900, ['#eaffc0', '#8fe04a', '#3a9a2e', '#10330c'], ['#f5d0ff', '#c65cff', '#7a1fc0', '#22043d'], 'drip', 'sp:witch', '🔮'], ['skull', '骷髅亡灵', 3, 800, ['#ffffff', '#e6dcc4', '#a8946a', '#1f170a'], ['#e0fff0', '#5ce0a0', '#1a8a5a', '#04261a'], 'crack', '💀', '🦴'],
+  ['bat', '血月蝙蝠', 3, 800, ['#ffd0d0', '#ff5a6b', '#a80f2a', '#1f0008'], ['#ffc0e0', '#e0218a', '#5e0a5a', '#14001a'], 'drip', '🦇', '🩸', 1], ['hole', '深渊吞噬', 3, 1200, ['#e6dcff', '#8f7bff', '#3a1fb0', '#080220'], ['#ffe0ff', '#d24bff', '#4a0fa0', '#0a0020'], 'star', 'sp:hole', '🌀', 4],
+  ['dog', '黑曜神犬', 4, 1500, ['#eef2ff', '#8f9cc0', '#39425f', '#14161f'], ['#fff6c0', '#ffc83d', '#b87400', '#1a1408'], 'spot', 'k10', '🦴', 5], ['corgi', '柯基屁屁', 4, 800, ['#ffffff', '#ffd9a0', '#f59b3c', '#5e2f08'], ['#fff3d0', '#ffb14d', '#e0701c', '#4d1f00'], 'paw', 'sp:corgi', '🐾', 1],
+  ['pomp', '飞机头狗狗', 4, 1000, ['#fff6d0', '#ffd34d', '#c98a00', '#1c1a2e'], ['#ffe0f0', '#ff6ab0', '#8a3fd1', '#1a1030'], 'bone', 'sp:pomp', '🦴', 1], ['brawl', '肌肉斗犬', 4, 1000, ['#ffe9d0', '#ffa36b', '#c9581c', '#2e1408'], ['#ffe0a0', '#ff6a2e', '#b01f0a', '#2b0a04'], 'crack', 'sp:brawl', '💪', 1],
+  ['gold', '纯金暴富', 5, 1500, ['#fffde0', '#ffe04d', '#d99a00', '#5a3500'], ['#ffffff', '#fff08a', '#ffb300', '#6b2a00'], 'shine', '💰', '💎'], ['ice', '极光冰晶', 5, 1200, ['#ffffff', '#b8fff4', '#3ec9e0', '#063a52'], ['#ffffff', '#9ad0ff', '#7a5cff', '#160f5a'], 'shine', '💎', '❄'],
+  ['bolt', '雷霆万钧', 5, 1200, ['#ffffff', '#fff36b', '#ffb800', '#2a2466'], ['#ffffff', '#8fe9ff', '#3f6bff', '#140f4d'], 'zig', '⚡', '⚡'], ['neon', '霓虹电音', 5, 1200, ['#e0ffff', '#3fe0ff', '#1f7bff', '#12063d'], ['#ffe6fb', '#ff4fd0', '#9a1fff', '#1f0540'], 'line', 'swnote', '🌟'],
+  ['fire', '烈焰焚天', 5, 1500, ['#fff6b0', '#ffa01e', '#e8330a', '#3d0500'], ['#fffbe0', '#ff6a1e', '#c4001a', '#2e0010'], 'fire', '🔥', '🔥'], ['star', '星河彩虹', 5, 2000, ['#fff', '#8fd3ff', '#7a6bff', '#170a45'], ['#fff', '#ffb3f0', '#7a6bff', '#170a45'], 'rain', '🌠', '🌟'],
+].map(([id, n, c, p, h, k, pat, ic, fly, ear]) => ({ id, n, c, p, hit: h, crit: k, pat, ic, fly, ear: ear || 0 }));
+const DSM = Object.fromEntries(DSL.map((q) => [q.id, q]));
+let DSV = null; // 正在预览的皮肤
+const dsNow = () => (DSV != null ? DSM[DSV] : me && DSM[me.ds_on]) || null, dsHas = (id) => (me.ds || []).includes(id);
+/* ---- 花纹：只画在字的上面 ---- */
+const DSP = {
+  candy(g, w, h) { g.fillStyle = '#ffffffd0'; for (let x = -h; x < w + h; x += 20) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 9, h); g.lineTo(x + 9 + h * 0.6, 0); g.lineTo(x + h * 0.6, 0); g.fill(); } },
+  snow(g, w, h) { g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 33); for (let x = 0; x < w; x += 12) g.quadraticCurveTo(x + 6, 45 - (x % 24 ? 0 : 6), x + 12, 32); g.lineTo(w, 0); g.fill(); },
+  drip(g, w, h, C) { g.fillStyle = C[3] + 'b0'; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 27); for (let x = 0, i = 0; x < w; x += 11, i++) { const L = [42, 30, 51, 34][i % 4]; g.quadraticCurveTo(x + 2, L, x + 5.5, L); g.quadraticCurveTo(x + 9, L, x + 11, 27); } g.lineTo(w, 0); g.fill(); },
+  star(g, w, h) { for (let i = 0; i < 7; i++) star(g, 6 + ((i * 0.618) % 1) * (w - 10), 22 + ((i * 0.377) % 1) * 40, i % 3 ? 4 : 6.5, 1.7, '#fff', 4); },
+  dot(g, w, h) { g.fillStyle = '#ffffffc0'; for (let y = 20, r = 0; y < h; y += 13, r++) for (let x = r % 2 ? 4 : 11; x < w; x += 15) { g.beginPath(); g.arc(x, y, 3.2, 0, TAU); g.fill(); } },
+  zig(g, w, h, C) { [30, 48].forEach((y, i) => { g.strokeStyle = i ? C[0] : '#ffffff'; g.lineWidth = 5; g.beginPath(); for (let x = -4, k = 0; x < w + 8; x += 8, k++) g[k ? 'lineTo' : 'moveTo'](x, y + (k % 2 ? 6 : -4)); g.stroke(); }); },
+  seed(g, w, h) { g.fillStyle = '#fff3b0'; for (let y = 24, r = 0; y < h; y += 11, r++) for (let x = r % 2 ? 6 : 12; x < w; x += 13) { g.beginPath(); g.ellipse(x, y, 1.7, 3, 0, 0, TAU); g.fill(); } },
+  boba(g, w, h) { g.fillStyle = '#ffffffb0'; g.fillRect(0, 14, w, 12); for (let i = 0; i < 9; i++) { const x = 5 + ((i * 0.618) % 1) * (w - 8), y = 46 + ((i * 0.41) % 1) * 15; g.fillStyle = '#2a1408'; g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); g.fillStyle = '#fff9'; g.beginPath(); g.arc(x - 1.6, y - 1.8, 1.4, 0, TAU); g.fill(); } },
+  paw(g, w, h, C) { g.fillStyle = C[3] + '9c'; [[0.3, 32], [0.72, 53]].forEach(([k, y]) => { const x = w * k; g.beginPath(); g.ellipse(x, y + 3, 5.4, 4.4, 0, 0, TAU); g.fill(); [-6, -2, 2, 6].forEach((d, i) => { g.beginPath(); g.arc(x + d, y - 3 - (i % 3 ? 2.4 : 0), 2, 0, TAU); g.fill(); }); }); },
+  wave(g, w, h) { g.fillStyle = '#5ac8ffc8'; g.beginPath(); g.moveTo(0, h); g.lineTo(0, 50); for (let x = 0; x < w; x += 14) g.quadraticCurveTo(x + 7, 41, x + 14, 50); g.lineTo(w, h); g.fill(); },
+  sprk(g, w, h) { ['#ffe45c', '#6be0ff', '#ff5a78', '#9bf07a', '#fff'].forEach((c, j) => { g.strokeStyle = c; g.lineWidth = 3.4; g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const q = i * 5 + j, x = 5 + ((q * 0.618) % 1) * (w - 8), y = 20 + ((q * 0.377) % 1) * 26, a = q * 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); g.stroke(); } }); },
+  petal(g, w, h) { for (let i = 0; i < 4; i++) { const x = 8 + ((i * 0.618) % 1) * (w - 12), y = 24 + i * 11; g.fillStyle = '#ffffffd8'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + Math.cos((k * TAU) / 5) * 3.8, y + Math.sin((k * TAU) / 5) * 3.8, 3, 0, TAU); g.fill(); } g.fillStyle = '#ffd34d'; g.beginPath(); g.arc(x, y, 2, 0, TAU); g.fill(); } },
+  crack(g, w, h, C) { g.strokeStyle = C[3] + 'd0'; g.lineWidth = 2.4; [[0.2, 14, 1], [0.8, 26, -1], [0.45, 44, 1]].forEach(([k, y, s]) => { const x = w * k; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6 * s, y + 9); g.lineTo(x - 1 * s, y + 14); g.lineTo(x + 7 * s, y + 25); g.moveTo(x + 6 * s, y + 9); g.lineTo(x + 13 * s, y + 7); g.stroke(); }); },
+  fire(g, w, h, C) { [[C[2], 38, 17], ['#fff3a0', 52, 12]].forEach(([c, y, a], j) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, h); g.lineTo(0, y); for (let x = 0, i = j; x < w; x += 11, i++) { g.quadraticCurveTo(x + 2, y - 2, x + 5, y - a * (i % 2 ? 1 : 0.55)); g.quadraticCurveTo(x + 8, y - 2, x + 11, y); } g.lineTo(w, h); g.fill(); }); },
+  spot(g, w, h, C) { g.fillStyle = C[3] + '70'; for (let i = 0; i < 8; i++) { g.beginPath(); g.ellipse(4 + ((i * 0.618) % 1) * w, 18 + ((i * 0.377) % 1) * 46, 5 + (i % 3) * 2, 4 + (i % 2) * 2, i, 0, TAU); g.fill(); } },
+  bone(g, w, h) { g.strokeStyle = g.fillStyle = '#ffffffe0'; g.lineWidth = 4; [[0.35, 28, 0.5], [0.65, 52, -0.4]].forEach(([k, y, a]) => { g.save(); g.translate(w * k, y); g.rotate(a); g.beginPath(); g.moveTo(-7, 0); g.lineTo(7, 0); g.stroke(); [[-8, -2.6], [-8, 2.6], [8, -2.6], [8, 2.6]].forEach(([x, b]) => { g.beginPath(); g.arc(x, b, 3, 0, TAU); g.fill(); }); g.restore(); }); },
+  shine(g, w, h) { [[0.05, 9], [0.5, 4]].forEach(([k, b]) => { g.fillStyle = '#ffffffc8'; g.beginPath(); g.moveTo(w * k, h); g.lineTo(w * k + b, h); g.lineTo(w * k + b + 26, 0); g.lineTo(w * k + 26, 0); g.fill(); }); star(g, w * 0.7, 28, 8, 2.2, '#fff', 4); },
+  line(g, w, h) { g.fillStyle = '#ffffff90'; for (let y = 16; y < h; y += 7) g.fillRect(0, y, w, 2); },
+  rain(g, w, h) { const G = g.createLinearGradient(0, 14, w, 64); ['#ff5a8a', '#ffb02e', '#ffee4d', '#4de08a', '#4db8ff', '#a66bff'].forEach((c, i) => G.addColorStop(i / 5, c)); g.fillStyle = G; g.fillRect(0, 0, w, h); DSP.star(g, w, h); },
+};
+/** 字头上的耳朵：1 尖耳 2 兔耳 3 圆耳 4 角 5 折耳狗 */
+function dsEar(g, w, C, k, p) {
+  const x0 = w * 0.3, x1 = w * 0.7, y = 20, D = (f) => { if (p) { g.strokeStyle = p[0]; g.lineWidth = p[1]; g.stroke(); } else { g.fillStyle = f || C[1]; g.fill(); } };
+  [[x0, -1], [x1, 1]].forEach(([x, s]) => { g.beginPath(); if (k == 1) { g.moveTo(x - 8, y + 4); g.lineTo(x + s * 5, y - 11); g.lineTo(x + 8, y + 4); g.closePath(); } else if (k == 2) g.ellipse(x + s * 1.5, y - 5, 4.6, 11.5, s * 0.22, 0, TAU); else if (k == 3) g.arc(x + s * 3, y - 1, 7.4, 0, TAU); else if (k == 4) { g.moveTo(x - 6, y + 4); g.quadraticCurveTo(x - s * 1, y - 8, x + s * 9, y - 13); g.quadraticCurveTo(x + s * 9, y - 1, x + 6, y + 4); g.closePath(); } else g.ellipse(x + s * 9, y + 3, 5.6, 11, s * -0.5, 0, TAU); D(k == 3 ? C[3] : k == 4 ? '#fff3c8' : C[1]); });
+}
+const DSG = {};
+function dsGl(ch, st, q, e1) { // e1：只有第一个字长耳朵，后面的看得清楚
+  const key = q.id + st + ch + (e1 ? 1 : '');  if (DSG[key]) return DSG[key]; const Z = 56, C = q[st], c = mkC(10, 10), g = c.getContext('2d', { willReadFrequently: false }), F = `900 ${Z}px "Arial Black", "PingFang SC", system-ui, sans-serif`, y = Z + 4; g.font = F; const w = Math.ceil(g.measureText(ch).width), W1 = w + 22, H1 = Z + 30, dig = /\d/.test(ch); c.width = W1; c.height = H1;
+  const ear = dig && e1 && q.ear; const ST = (s, l, dy) => { g.save(); g.translate(0, dy); g.font = F; g.lineJoin = 'round'; g.strokeStyle = s; g.lineWidth = l; g.strokeText(ch, 11, y); if (ear) dsEar(g, W1, C, ear, [s, l]); g.restore(); }; ST(C[3], 17, 3); ST('#ffffff', 8, 0); if (ear) dsEar(g, W1, C, ear);
+  const f = mkC(W1, H1), h = f.getContext('2d'); h.font = F; h.fillStyle = '#000'; h.fillText(ch, 11, y); h.globalCompositeOperation = 'source-atop'; const G = h.createLinearGradient(0, y - Z * 0.78, 0, y); G.addColorStop(0, C[0]); G.addColorStop(0.45, C[1]); G.addColorStop(1, C[2]); h.fillStyle = G; h.fillRect(0, 0, W1, H1); if (DSP[q.pat]) { h.save(); DSP[q.pat](h, W1, H1, C); h.restore(); } h.globalCompositeOperation = 'source-atop'; h.fillStyle = '#ffffff3c'; h.fillRect(0, 0, W1, y - Z * 0.46); g.drawImage(f, 0, 0);
+  return (DSG[key] = { c, w: w / Z, W: W1 / Z, H: H1 / Z });
+}
+{ const g0 = nGl; nGl = (ch, st, e) => { const q = (st == 'hit' || st == 'crit') && dsNow(); return q ? dsGl(ch, st, q, e) : g0(ch, st); }; }
+/* ---- 旁边的小图案：贴图缩小、加白边，画一次存着 ---- */
+const DSI = {};
+function dsIc(k) {
+  if (DSI[k]) return DSI[k]; const N = 104, c = mkC(N, N), g = c.getContext('2d'); let s, w, h, sx = 0, sy = 0, ok = 1;
+  if (k.startsWith('sp:') || k == 'k10') { if (k == 'k10') { const q = spGet('k10', 0), b = spBox(q); s = q.c; w = (b[2] - b[0]) * s.width; h = (b[3] - b[1]) * s.height; sx = b[0] * s.width + w * 0.44; sy = b[1] * s.height; w *= 0.56; h *= 0.66; } else { const m = SPI[k.slice(3)]; if (!m) return null; w = m.width; h = m.height; s = mkC(w, h); s.getContext('2d').drawImage(m, 0, 0); spLit(s); } }
+  else { s = ico(icK(k)); w = s.width; h = s.height; }
+  const z = (N - 14) / Math.max(w, h), t = mkC(N, N), T = t.getContext('2d'); T.drawImage(s, sx, sy, w, h, (N - w * z) / 2, (N - h * z) / 2, w * z, h * z); const o = mkC(N, N), O = o.getContext('2d'); O.drawImage(t, 0, 0); O.globalCompositeOperation = 'source-in'; O.fillStyle = '#fff'; O.fillRect(0, 0, N, N); for (let i = 0; i < 12; i++) g.drawImage(o, Math.cos((i * TAU) / 12) * 4.5, Math.sin((i * TAU) / 12) * 4.5); g.drawImage(t, 0, 0); return ok ? (DSI[k] = c) : c;
+}
+/** 数字左边的图案，暴击再飞出几个小东西。x 是数字最左边，y 是底线，z 是字高 */
+function dsDeco(q, n, x, y, z, w) {
+  const cr = n.c == 'crit', A = X.globalAlpha, t = n.t; if (!cr && n.si) return; const I1 = dsIc(q.ic); if (I1) { const s = z * (cr ? 1.75 : 1.2) * (t < 0.14 ? 0.5 + (t / 0.14) * 0.7 : 1.2 - Math.min(0.2, (t - 0.14) * 2)); X.save(); X.translate(x - s * 0.34, y - z * 0.42); X.rotate(Math.sin(t * 16) * 0.16 * (1 - t)); X.drawImage(I1, -s / 2, -s / 2, s, s); X.restore(); }
+  if (cr && !n.si && t < 0.75 && LITE < 2) { const F = dsIc(q.fly), k = t / 0.75; if (F) for (let i = 0; i < 5; i++) { const a = -2.7 + i * 0.58, d = z * (0.6 + k * 1.9), s = z * 0.62 * (1 - k * 0.5); X.globalAlpha = A * (1 - k); X.save(); X.translate(x + w / 2 + Math.cos(a) * d * 1.5, y - z * 0.4 + Math.sin(a) * d + k * k * z * 1.4); X.rotate(k * 4 * (i % 2 ? 1 : -1)); X.drawImage(F, -s / 2, -s / 2, s, s); X.restore(); } }
+  X.globalAlpha = A;
+}
+/* ---- 页面：商店 → 伤害皮肤 ---- */
+let dsS = null, dsC = 0; const dsN = [];
+const DSTH = {}, dsTh = (q) => { const ok = !q.ic.startsWith('sp:') || SPI[q.ic.slice(3)]; if (DSTH[q.id]) return DSTH[q.id]; const c = mkC(260, 150), b = X, v = DSV; X = c.getContext('2d'); DSV = q.id; try { X.scale(2, 2); numD({ x: 80, y: 44, t: 0.3, s: 888, c: 'hit' }); X.save(); X.translate(82, 69); X.scale(0.84, 0.84); numD({ x: 0, y: 14, t: 0.3, s: 9999, c: 'crit' }); X.restore(); } finally { X = b; DSV = v; } const u = c.toDataURL(); if (ok) DSTH[q.id] = u; return u; };
+const dsSel = () => dsS || (me && me.ds_on) || 'xm';
+function dsDraw(ts) {
+  cancelAnimationFrame(dsDraw.r); const c = $('dsc'); if (!c) return; dsDraw.r = requestAnimationFrame(dsDraw); const now = performance.now() / 1000, dt = now - (dsDraw.at || 0); if (dt < 0.03) return; dsDraw.at = now; const w = c.clientWidth, h = c.clientHeight, d = DPR; if (!w) return; if (c.width != Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+  if (now - (dsDraw.n || 0) > 0.42) { dsDraw.n = now; dsDraw.i = ((dsDraw.i || 0) + 1) % 6; const i = dsDraw.i, cr = i % 3 == 2, y = h - 78; if (cr) [0, 1, 2].forEach((j) => dsN.push({ x: w / 2 + (j % 2 ? 6 : -4), y: y - 8 - j * 30, t: 0, c: 'crit', s: 12000 + Math.floor(Math.random() * 80000), si: j })); else dsN.push({ x: w / 2 + (i % 2 ? 62 : -62), y: y - 4, t: 0, c: 'hit', s: 1000 + Math.floor(Math.random() * 8000) }); dsDraw.h = 0.2; }
+  dsDraw.h = Math.max(0, (dsDraw.h || 0) - dt); const b = X, v = DSV; X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); DSV = dsSel();
+  try { drawBg('hea', 200, W.cyMax || 0, w, h, now); X.fillStyle = '#8fd46a'; X.fillRect(0, h - 26, w, 26); X.fillStyle = '#c6f29a'; X.fillRect(0, h - 28, w, 5); X.save(); X.translate(w / 2 + (dsDraw.h > 0 ? R1(-3, 3) : 0), h - 26); X.scale(1.25, dsDraw.h > 0 ? 1.12 : 1.25); el(X, 0, 1, 26, 6, '#0003'); MD.pudding(now, null); X.restore(); for (let i = dsN.length; i--; ) { if ((dsN[i].t += Math.min(dt, 0.1)) > 0.95) dsN.splice(i, 1); } dsN.forEach(numD); X.globalAlpha = 1; } finally { X = b; DSV = v; }
+}
+async function dsBuy(id) {
+  const q = DSM[id]; if (me.diamonds < q.p) return msg('钻石不够，需要 💎' + f(q.p)); if (!await cfm(`花 ${f(q.p)} 钻石，买伤害皮肤「${q.n}」？永久拥有。`)) return; let r;
+  if (me.guest) { me.diamonds -= q.p; r = { ds: [...(me.ds || []), id], on: id, diamonds: me.diamonds }; } else r = await apiW('rpg_ds_buy', { p_id: id }); if (!r) return; me.ds = r.ds; me.ds_on = r.on; me.diamonds = r.diamonds; if (me.guest) gSave(); sfx('gift'); msg('已换上「' + q.n + '」'); hud(); rp();
+}
+async function dsSet(id) { let r = { on: id }; if (!me.guest) r = await apiW('rpg_ds_set', { p_id: id }); if (!r) return; me.ds_on = r.on; if (me.guest) gSave(); sfx('click'); msg(id ? '已换上「' + DSM[id].n + '」' : '已换回普通伤害数字'); rp(); }
+const dsH = () => { const id = dsSel(), q = DSM[id], own = dsHas(id), on = me.ds_on == id; return `<canvas id=dsc></canvas><div class="c dsi"><div class=x><b class=big>${q.n}</b> <span class=badge>${DSC[q.c]}</span><br><span class=m>只改伤害数字的样子，不加属性 · 有 ${(me.ds || []).length} / ${DSL.length}</span></div><button class="${on ? 'off' : 'bu'}" onclick="${on ? "dsSet('')" : own ? `dsSet('${id}')` : `dsBuy('${id}')`}">${on ? '取下' : own ? '使用' : '💎' + f(q.p)}</button></div>${SPL}<div class=dsk>${DSC.map((n, i) => `<button class="${dsC == i ? 'bu' : 'off'}" onclick="dsC=${i};rp(0)">${n}</button>`).join('')}</div><div class=dsg>${DSL.filter((x) => !dsC || x.c == dsC).map((x) => `<button class="${x.id == id ? 'on' : ''}" onclick="dsS='${x.id}';dsN.length=0;sfx('click');rp()"><img src="${dsTh(x)}" alt=""><b>${x.n}</b><small>${me.ds_on == x.id ? '使用中' : dsHas(x.id) ? '已拥有' : '💎' + f(x.p)}</small></button>`).join('')}</div>`; };
+{ const s0 = PN.shop; PN.shop = () => { const r = tabOf('shop', 'use') == 'ds' ? { t: s0().t, f: dsDraw, h: dsH() } : s0(); r.t.push(['ds', '伤害皮肤']); return r; }; }
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -7772,7 +7876,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.29.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.30.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
