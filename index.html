@@ -518,6 +518,21 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .dwt{text-align:center;padding:26px 0}.dwt i{display:block;width:84px;height:84px;margin:0 auto 8px;animation:dwt .42s ease-in-out infinite alternate}.dwt i ic-n{width:84px;height:84px}.dwt b{font-size:18px}@keyframes dwt{from{transform:rotate(-9deg) scale(.95)}to{transform:rotate(9deg) scale(1.08)}}#pp .ig>.gr{animation-duration:.22s}
 .adm{border-color:#e5432e!important}.sheet .admb.admb.admb{background:linear-gradient(#ff7a6b,#d32f1f);color:#fff;margin-top:10px}
 
+/* v1.28：坐骑、宠物、装饰的预览放大，点一下看更大的 */
+.spl #wc{height:232px}.spl .stg #wc{height:226px}.stk:has(.kcd) #wc{height:218px}.spl #ptc,.p-pet.spl .stk #ptc{height:176px}.p-event.spl #wc{height:210px}#pc{height:300px}#gwc{height:270px}
+.spl>.stk{max-height:74%}.p-pet.spl>.stk{max-height:78%}.stk #wc{cursor:zoom-in;transition:height .22s}.stk #wc.big{height:56vh;cursor:zoom-out}.spl>.stk:has(#wc.big){max-height:100%}
+.spl .stk .kcd{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:8px 11px!important}.spl .stk .kcd>*{grid-column:1/-1}.spl .stk .kcd .stars{margin-top:2px;font-size:15px;line-height:1.1}.spl .stk .kcd .kv{padding:2px 0}
+.pkg{grid-template-columns:repeat(4,minmax(0,1fr))!important}.pkg .it img{width:100%;height:100%;object-fit:contain}
+.bsp img{width:132px!important;height:132px!important}
+.p-cos .ig{grid-template-columns:repeat(4,minmax(0,1fr))!important}.p-cos .ig .it{aspect-ratio:1}.p-cos .pcg .it img,.pcg img{transform:scale(1.12)}
+
+#ulb{right:max(9px,calc(50vw - 270px));bottom:56px;width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center;border:0;overflow:visible;background:radial-gradient(circle,#0b2f3d 57%,#0000 59%),conic-gradient(#ffd23f var(--p,0deg),#0b2f3dcc 0)!important;box-shadow:0 3px 9px #0006!important}#ulb span{font-size:30px;line-height:1;filter:grayscale(.9) brightness(.6);pointer-events:none}#ulb span ic-n,#ulb span img,#ulb span canvas{width:36px;height:36px}#ulb i{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:900 15px/1 system-ui;color:#fff;text-shadow:0 0 3px #000,0 1px 3px #000;pointer-events:none}
+#ulb.ok{background:radial-gradient(circle,#ff9a1e 0,#c2310c 57%,#fff3a0 59%,#ffb11e 72%)!important;animation:ulb 1.1s infinite alternate}#ulb.ok span{filter:none}@keyframes ulb{to{box-shadow:0 0 20px 5px #ffc21e;transform:scale(1.06)}}@media(prefers-reduced-motion:reduce){#ulb.ok{animation:none}}
+.ulc{border:2.5px solid var(--k)!important;background:linear-gradient(140deg,color-mix(in srgb,var(--k) 22%,#fff),#fff 65%)!important}
+
+/* 预览大小跟着手机高度走，矮的手机下面也留得出列表 */
+.spl #wc{height:clamp(158px,25vh,240px)}.spl .stg #wc{height:clamp(170px,25vh,236px)}.stk:has(.kcd) #wc{height:clamp(140px,23.5vh,225px)}.spl #ptc,.p-pet.spl .stk #ptc{height:clamp(112px,20vh,186px)}.p-pet.spl .stk:has(.ig) #ptc{height:clamp(92px,16vh,150px)}.p-event.spl #wc{height:clamp(128px,18vh,190px)}.stk #wc.big{height:56vh!important}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -547,7 +562,8 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .crd{ background: #fff}
 .crb p{ background: #fff}
 .vrt{ background: linear-gradient(var(--b), var(--b))}
-.nwi{background:linear-gradient(100deg,var(--b),var(--a) 50%,var(--b))}}
+.nwi{background:linear-gradient(100deg,var(--b),var(--a) 50%,var(--b))}
+.ulc{background:linear-gradient(140deg,#fff,#fff 65%)!important}}
 
 </style>
 </head>
@@ -604,7 +620,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.27 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.28 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.27.sql
  * ==========================================================================*/
@@ -3745,9 +3761,9 @@ function scStatic(k, w, h, gy) {
 }
 /** 场景里会动的东西：[图案, 数量, 往哪飘, 大小] */
 const SCM = { us: ['⭐', 7, 'u', 7], usc: ['ccandy', 7, 'd', 10], usn: ['🦇', 6, 'x', 12], cn: ['🌸', 8, 'd', 8], cnb: ['🌿', 8, 'd', 9], cnn: ['🔥', 8, 'u', 9], jp: ['🌸', 16, 'd', 8], jpc: ['💰', 7, 'd', 10], jpn: ['👻', 5, 'x', 12], sky: ['✨', 10, 'u', 8], ice: ['❄️', 14, 'd', 7], city: ['✨', 9, 'u', 7] };
-function sceneDraw(k, w, h, gy, t) {
+function sceneDraw(k, w, h, gy, t) { if (h > 330) { const z = h / 300; X.save(); X.scale(z, z); sceneDraw(k, w / z, 300, gy / z, t); X.restore(); return; }
   if (!SCH[k]) {      // 用地图里的背景
-    X.save(); X.translate(0, gy + 10 - 0.55 * (h + 190)); X.scale(0.55, 0.55); drawBg(k, 240, W.cyMax, w / 0.55, h + 190, t); X.restore(); const C = k == 'isle' ? ['#a6dc74', '#58a84e'] : k == 'xm' ? ['#f1f8ff', '#b9d3ea'] : [mixc(BGC[k][2], '#ffffff', 0.18), sh(BGC[k][3], 0.8)], g = X.createLinearGradient(0, gy - 26, 0, h); g.addColorStop(0, C[0]); g.addColorStop(1, C[1]); X.fillStyle = g; X.beginPath(); X.moveTo(0, gy - 10); X.quadraticCurveTo(w / 2, gy - 34, w, gy - 10); X.lineTo(w, h); X.lineTo(0, h); X.fill(); return;
+    X.save(); const H1 = Math.max(h + 190, (gy + 16) / 0.55); X.translate(0, gy + 10 - 0.55 * H1); X.scale(0.55, 0.55); drawBg(k, 240, W.cyMax, w / 0.55, H1, t); X.restore(); const C = k == 'isle' ? ['#a6dc74', '#58a84e'] : k == 'xm' ? ['#f1f8ff', '#b9d3ea'] : [mixc(BGC[k][2], '#ffffff', 0.18), sh(BGC[k][3], 0.8)], g = X.createLinearGradient(0, gy - 26, 0, h); g.addColorStop(0, C[0]); g.addColorStop(1, C[1]); X.fillStyle = g; X.beginPath(); X.moveTo(0, gy - 10); X.quadraticCurveTo(w / 2, gy - 34, w, gy - 10); X.lineTo(w, h); X.lineTo(0, h); X.fill(); return;
   }
   X.drawImage(scStatic(k, w, h, gy), 0, 0, w, h); const [e, n, d, z] = SCM[k], A = X.globalAlpha;
   for (let i = 0; i < n; i++) { const q = (t * (0.06 + (i % 4) * 0.018) + i * 0.379) % 1, x = d == 'x' ? -20 + q * (w + 40) : (((i * 0.618) % 1) * w + Math.sin(t * 0.8 + i * 2) * 16), y = d == 'x' ? gy * (0.12 + ((i * 0.37) % 0.5)) + Math.sin(t * 2.2 + i) * 8 : d == 'u' ? gy - 12 - q * gy : -12 + q * gy; X.globalAlpha = A * (d == 'x' ? 0.85 : Math.min(1, Math.sin(q * Math.PI) * 1.6)); X.save(); X.translate(x, y); if (d == 'd') X.rotate(Math.sin(t * 1.4 + i) * 0.7); drawEmo(e, 0, 0, z * (0.8 + (i % 3) * 0.2)); X.restore(); } X.globalAlpha = A;
@@ -3859,11 +3875,11 @@ function spInk(src, w, h) {
 function spGet(id, fr = 0) {
   const p = spOk ? spOf(id) : null, key = id + (p ? '' : '_' + fr); if (SPC[key]) return SPC[key];
   if (p && SPI[p[0]]) {
-    const m = SPI[p[0]], S1 = SPS[p[0]], w = m.width, h = m.height, c = mkC(w, h), g = c.getContext('2d'); if (S1.fx) { g.translate(w, 0); g.scale(-1, 1); } g.drawImage(m, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); if (p[1]) spTint(c, w, h, p[1]);
+    const m = SPI[p[0]], S1 = SPS[p[0]], w = m.width, h = m.height, c = mkC(w, h), g = c.getContext('2d'); if (S1.fx) { g.translate(w, 0); g.scale(-1, 1); } g.drawImage(m, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); if (p[1]) spTint(c, w, h, p[1]); sp3d(c, 4);
     return (SPC[key] = { c, x: -S1.a[0] * S1.k, y: -S1.a[1] * S1.k, w: w * S1.k, h: h * S1.k });
   }
   const k = id[0] == 'k', z = k ? 1.3 : 2, W0 = k ? 330 : 190, H0 = k ? 250 : 150, c = mkC(W0 * z, H0 * z), bk = X, mf = MFR; X = c.getContext('2d'); X.scale(z, z); MFR = 1; try { mountV(id, W0 / 2, H0 - 14, 1, fr ? 0.36 : 0.121, fr, 1); } finally { X = bk; MFR = mf; }
-  const o = spInk(c, c.width, c.height), r = { c: o, x: -W0 / 2, y: -H0 + 14, w: W0, h: H0, v: 1 }; if (spOk || !spOf(id)) SPC[key] = r; return r;
+  const o = sp3d(spInk(c, c.width, c.height), 4), r = { c: o, x: -W0 / 2, y: -H0 + 14, w: W0, h: H0, v: 1 }; if (spOk || !spOf(id)) SPC[key] = r; return r;
 }
 /** 身后的光边：同一张图的彩色剪影，进化阶数越高越亮 */
 function spGlow(id, S1, col) {
@@ -3939,7 +3955,7 @@ function petSp(id, lv, g, fr) {
   const Z = 3, W0 = 116, H0 = 92, c = mkC(W0 * Z, H0 * Z), bk = X, t = 0.13 + fr * 0.2618; X = c.getContext('2d'); X.scale(Z, Z); X.translate(56, 76);
   const k = cosI(id).s, fly = [4, 5, 6, 7].includes(k) && !isEv(id), h = fly ? 12 + Math.sin(t * 4) * 4 : Math.abs(Math.sin(t * 6)) * 3, z = 0.86 * (ev >= 20 ? 1.18 : 1), q = (x, y) => [x * z, y * z - h], A = { hd: [...q(4.4, -26.5), 8.6 * z], ch: q(3.4, -9.6), bd: [...q(-4.6, -8.4), 8.4 * z, 6 * z] };
   try { if (g) petGear(A, g, 0, t); const a = X.globalAlpha; drawPetV(id, 0, 0, 1, t, ev); X.globalAlpha = a; if (g) petGear(A, g, 1, t); } finally { X = bk; }
-  return (PSP[key] = { c: spInk(c, c.width, c.height), x: -56, y: -76, w: W0, h: H0 });
+  return (PSP[key] = { c: sp3d(spInk(c, c.width, c.height), 3), x: -56, y: -76, w: W0, h: H0 });
 }
 const PZS = [1, 1.06, 1.5, 1.7, 1.95, 2.2, 2.5], PRC = ['', '', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'], petZ = (id, lv) => (id[0] == 'k' ? 0.52 : PZS[petRar(id)]) * (1 + Math.min(100, lv || 1) * 0.0035);
 function drawPet(id, x, y, f, t, lv = 1, g = null) {
@@ -4195,11 +4211,10 @@ function hit(m, mult, c, kb = 90, quiet) {
   const ea = elA(), em = elMul(ea, m.d.el); v *= em * elRes(ea < 0 ? 0 : elCnt(ea)) * (m.vul > 0 ? 1.15 : 1) * (P.st && P.st.e == 4 ? 0.75 : 1);
   if (m.d.def) v *= 100 / (100 + m.d.def);
   v = Math.max(1, Math.round(v));
-  dealM(m, v); if (m.dead) return num(m.x, m.y - 70, v, crit ? 'crit' : 'hit', crit);
+  dealM(m, v); if (m.dead) { num(m.x, m.y - 70, v, crit ? 'crit' : 'hit', crit); hitNum(m, m.y - (m.d.boss ? m.d.h * 0.72 : 62), v, crit, c, quiet); return; }
   m.hurt = 0.22; m.aggro = 8;
   if (!m.d.boss) m.kb = (m.x >= P.x ? 1 : -1) * kb;
-  num(m.x, m.y - (m.d.boss ? m.d.h * 0.8 + m.fy : 58) - Math.random() * 16, v, crit ? 'crit' : 'hit', crit);
-  burst(m.x, m.y - (m.d.boss ? 80 + m.fy : 24), c || '#fff', crit ? 9 : 5);
+  num(m.x, m.y - (m.d.boss ? m.d.h * 0.8 + m.fy : 58) - Math.random() * 16, v, crit ? 'crit' : 'hit', crit); hitNum(m, m.y - (m.d.boss ? m.d.h * 0.72 + m.fy : 62), v, crit, c, quiet);
   if (!quiet) sfx(crit ? 'crit' : 'hit');
   if (crit) W.shake = Math.max(W.shake, 3);
   if (em > 1 && Math.random() < 0.25) num(m.x + 24, m.y - (m.d.boss ? m.d.h * 0.6 + m.fy : 84), '克制！', 'weak');
@@ -4211,7 +4226,8 @@ function kill(m) {
   const bs = m.d.boss, l = bs && m.d.ch != null ? Math.max(m.d.lv, Math.min(me.level, bRq(m.d.ch, W.df))) : m.d.lv, gap = Math.min(me.level, bs ? MAXLV : 300) - l;
   S.kills++; if (!bs && MAP[W.id].ch != null) fdKill(MAP[W.id].ch);
   if (!(W.tw && W.tw.dg)) gainExp(Math.max(1, Math.round(mobx(l) * (bs ? 45 : 1) * xMul(m) * (gap > 10 ? Math.max(0.2, 1 - (gap - 10) * 0.08) : 1))), m);
-  burst(m.x, m.y - 26, '#fff', 14, 220);
+  if (m.d.boss) { W.dim = { t: 0, d: 1, a: 0.5 }; [0, 0.18, 0.36, 0.6].forEach((dl, i) => vFx('blast', { x: m.x + (i - 1.5) * 50, y: m.y - 60 - (i % 2) * 60, r: i == 3 ? 240 : 130, c: m.d.c, c2: '#fff3b0', d: 0.8, dl })); } else if (!ulKill) vFx('blast', { x: m.x, y: m.y - 26, r: 40, c: '#ffb11e', c2: '#ffffff', d: 0.34 });
+  cmb(0, 1);
   const q = QUEST[S.q.id - 1];
   if (q && S.q.on && q.mob == m.k && S.q.n < q.n) { S.q.n++; hud(); if (S.q.n == q.n) { msg('✅ 「' + q.t + '」完成，点左上角任务领奖'); sfx('qok'); } }
   const D = (o) => W.drops.push(Object.assign({ x: m.x + R1(-16, 16) * (bs ? 7 : 1), y: m.y - 24, vx: R1(-70, 70) * (bs ? 3 : 1), vy: R1(-330, -230), t: 0, fl: m.pl }, o));
@@ -4785,20 +4801,21 @@ function draw() {
   W.ports.forEach((p) => { if (!vis(p.x)) return; const c = p.d == 'b' ? '#ff4d4d' : '#7dd3fc'; for (let i = 0; i < 4; i++) { X.globalAlpha = 0.2 + i * 0.1; el(X, p.x, GY - 44, 34 - i * 7 + Math.sin(t * 4 + i) * 2, 48 - i * 9, i % 2 ? '#fff' : c); } X.globalAlpha = 1; for (let i = 0; i < 5; i++) { const k = (t * 0.6 + i / 5) % 1; X.globalAlpha = 1 - k; el(X, p.x + Math.sin(i * 2 + t * 2) * 22, GY - k * 88, 2.5, 2.5, '#fff'); } X.globalAlpha = 1; txt((p.d == 'l' ? '◀ ' : '') + MAP[p.to].n + (p.d == 'r' ? ' ▶' : ''), clamp(p.x, W.cx + 60, Math.max(W.cx + 60, W.cx + VW - 60)), GY - 104, 14, '#fff', '#0009'); });
   if (M.town && evOn()) xmasTree(1190, GY, t);
   if (M.town) npcs().forEach((n) => { if (!vis(n.x)) return; const fc = mode == 'play' && P.x < n.x ? -1 : 1; actD('n' + n.id, n.x, GY, [110, 190, 34], String(fc), 0.14, () => { drawChar(n.x, GY, { look: n.look, face: mode == 'play' && P.x < n.x ? -1 : 1, anim: 'idle', t: t + n.x, at: 0, wt: n.wt == null ? -1 : n.wt, wk: n.wk, hat: -1, top: -1, cape: n.id == 'tower' ? 5 : -1, shoe: -1, job: 'nov', cos: n.cos, acc: n.acc }); plate(n.x, GY, n.n, 'yellow'); }); const q = n.id == 'chief' && S && questMark(); txt(q || n.tag, n.x, GY - 88 + (q ? Math.sin(t * 5) * 3 : 0), q ? 26 : 12, q ? '#fde047' : '#e2e8f0', '#0008'); });
-  drawPools(t);
-  W.warn.forEach((w) => { const k = Math.min(1, w.t / w.d); X.globalAlpha = 0.25 + 0.2 * Math.sin(t * 22); el(X, w.x, w.y, w.r, 13, w.c); X.globalAlpha = 0.8; el(X, w.x, w.y, w.r * k, 13 * k, w.c); X.globalAlpha = 1; X.strokeStyle = '#fff'; X.lineWidth = 2; X.beginPath(); X.ellipse(w.x, w.y, w.r, 13, 0, 0, TAU); X.stroke(); });
+  m3b = 2; vBack(t); drawPools(t);
+  W.warn.forEach((w) => warnD(w, t));
   W.mobs.forEach((m) => {
     if (!vis(m.x, 150)) return;
     const d = m.d, hop = d.boss ? m.fy : d.fly ? d.fly + Math.sin(m.t * 3) * 6 : ['boba', 'bunny', 'snowball', 'egg'].includes(m.k) && m.vx ? Math.abs(Math.sin(m.t * 7)) * 9 : 0;
+    if (d.boss && !m.dead) bossCast(m, hop, t);
     if (d.boss && !m.dead) bossGlow(m.x, m.y - hop - d.h * 0.62, d.h * 1.05, d.c, t);
-    X.save(); X.globalAlpha = 0.22; el(X, m.x, m.y, d.w * 0.9, d.boss ? 9 : 4.5, '#000'); X.globalAlpha = 1;
+    X.save(); shD(m.x + 5, m.y + 1, d.w * (d.boss ? 1.25 : 1.35), d.boss ? 17 : 10);
     X.translate(m.x, m.y - hop); X.scale(m.face, 1);
     if (m.dead) { X.globalAlpha = Math.max(0, 1 - m.dead / (d.boss ? 1.2 : 0.45)); X.translate(0, -m.dead * 30); X.rotate(m.dead * 1.2); }
     else if (W.t - m.born < 0.4) { const k = (W.t - m.born) / 0.4; X.globalAlpha = k; X.scale(k, k); }
     if (m.hurt > 0) { X.filter = 'none'; X.translate(R1(-2, 2), 0); X.scale(1.06, 0.94); }
     if (d.boss) X.scale(1.25, 1.25);
     if (m.el) { X.scale(1.9, 1.9); if (!m.dead) { X.globalAlpha *= 0.5; X.strokeStyle = '#fde047'; X.lineWidth = 2; X.beginPath(); X.ellipse(0, 0, 34 + Math.sin(W.t * 5) * 3, 8, 0, 0, TAU); X.stroke(); X.globalAlpha *= 2; } }
-    if (d.boss && !m.dead) { poseB(m, m.t); const q = m.fist; MD[m.k](m.t, m); if (q) fistB(m); } else MD[m.k](m.t, m); X.restore();
+    if (d.boss && !m.dead) { poseB(m, m.t); const q = m.fist; MD[m.k](m.t, m); if (q) fistB(m); } else mobD(m); X.restore();
     if (!m.dead && !d.boss) { if (m.hp < m.hm) { X.fillStyle = '#000a'; rr(X, m.x - 23, m.y - hop - 72, 46, 7, 3); X.fill(); X.fillStyle = '#f43f5e'; rr(X, m.x - 21.5, m.y - hop - 70.5, 43 * (m.hp / m.hm), 4, 2); X.fill(); } const df = d.lv - (me ? me.level : 1); drawEmo(EL[d.el || 0].ic, m.x, m.y - hop - (m.hp < m.hm ? 82 : 72), 12); if (m.burn || m.slow > 0 || m.vul > 0) drawEmo(EL[m.burn ? 0 : m.slow > 0 ? 1 : 5].ic, m.x + 16, m.y - hop - 40, 15); txt('Lv.' + d.lv + ' ' + d.n, m.x, m.y + 16, 10.5, df > 5 ? '#fca5a5' : df < -10 ? '#cbd5e1' : '#fff', '#000a', 700); }
   });
   if (M.gw) gwDraw(t); if (M.wt) wtDraw(t);
@@ -4821,16 +4838,18 @@ function draw() {
   W.es.forEach((e) => { if (e.t < 0 || esFx(e, t)) return; X.globalAlpha = 0.45; el(X, e.x, e.y, e.r * 1.7, e.r * 1.7, e.c); X.globalAlpha = 1; el(X, e.x, e.y, e.r * 0.95, e.r * 0.95, e.c); if (e.spin) { X.save(); X.translate(e.x, e.y); X.rotate(e.t * e.spin); drawEmo(e.e, 0, 0, e.r * 1.35); X.restore(); } else drawEmo(e.e, e.x, e.y, e.r * 1.35); });
   W.shots.forEach((s) => { if (s.t < 0) return; X.save(); X.translate(s.x, s.y - (s.oy || 0) * Math.max(0, 1 - Math.abs(s.x - s.x0) / 170)); X.scale(s.f, 1); if (shotFx(s, t)) { X.restore(); return; } const c = s.a.c, j = jb(me.job); if (j == 'pir') { el(X, 0, 0, 7, 7, '#1f2937'); el(X, -2, -2, 2, 2, '#fff'); X.globalAlpha = 0.6; el(X, -13, 0, 9, 4, c); X.restore(); return; } X.globalAlpha = 0.4; poly(X, [[-34, -2], [0, -6], [0, 6], [-34, 2]], c); X.globalAlpha = 1; if (j == 'bow') { const k = s.a.big ? 1.9 : 1; X.scale(k, k); X.fillStyle = '#7c4a21'; X.fillRect(-20, -1.2, 32, 2.4); poly(X, [[12, -4.5], [21, 0], [12, 4.5]], '#e2e8f0'); poly(X, [[-20, 0], [-26, -5], [-14, 0], [-26, 5]], c); } else if (j == 'mag') { X.shadowColor = c; X.shadowBlur = 14; el(X, 0, 0, 9, 9, c); X.shadowBlur = 0; el(X, 1, -1, 5, 5, '#fff'); } else { X.rotate(t * 22); star(X, 0, 0, 12, 5, c); star(X, 0, 0, 6, 3, '#fff'); } X.restore(); });
   W.zones.forEach((z) => { if (zoneFx(z, t)) return; const n = 16; for (let i = 0; i < n; i++) { const k = (z.t * 2.4 + ((i * 7) % n) / n) % 1, x = z.x - z.r + ((i * 0.618) % 1) * z.r * 2, y = z.y - 320 + k * 320; X.globalAlpha = Math.min(1, (1 - k) * 4); if (jb(me.job) == 'mag') { X.save(); X.translate(x, y); X.rotate(k * 5); star(X, 0, 0, 13, 4, z.a.c, 6); X.restore(); } else { X.strokeStyle = z.a.c; X.lineWidth = 3.4; X.beginPath(); X.moveTo(x - 10, y - 32); X.lineTo(x, y); X.stroke(); poly(X, [[x - 5, y - 2], [x + 4, y - 5], [x + 2, y + 8]], '#fff'); } } X.globalAlpha = 0.25; el(X, z.x, z.y, z.r, 12, z.a.c); X.globalAlpha = 1; });
-  W.fx.forEach((q) => fxD(q));
-  W.nums.forEach((n) => { const [c, o, s] = NUMC[n.c], k = n.t / 0.95, z = n.t < 0.12 ? 0.6 + (n.t / 0.12) * 0.7 : 1.3 - Math.min(0.3, (n.t - 0.12) * 2); X.globalAlpha = k > 0.65 ? (1 - k) / 0.35 : 1; txt(n.s, n.x, n.y - 46 * (1 - (1 - k) ** 2), s * (n.c == 'exp' || n.c == 'coin' || n.c == 'item' ? 1 : z), c, o, 900); X.globalAlpha = 1; });
+  W.fx.forEach((q) => q.bk || fxD(q));
+  W.nums.forEach(numD);
   X.restore();
   if (evOn()) { X.fillStyle = '#fff'; for (let i = 0; i < 34; i++) { const z = 1 + (i % 3) * 0.7, x = ((((i * 83.7 + Math.sin(t * 0.8 + i) * 20 - W.cx * 0.3 * z) % (VW + 20)) + VW + 20) % (VW + 20)) - 10, y = ((i * 61.3 + t * 34 * z) % (VH + 20)) - 10; X.globalAlpha = 0.75; X.beginPath(); X.arc(x, y, z * 1.25, 0, TAU); X.fill(); } X.globalAlpha = 1; }
   // 屏幕固定：首领血条、地图名
   const top = (TOPH || 0) / SCALE + 8;
   if (W.boss && mode == 'play') { const b = W.boss, w = Math.min(420, VW - 40), x = VW / 2 - w / 2; txt(EL[b.d.el || 0].ic + ' Lv.' + (b.d.ch == null ? b.d.lv : bRq(b.d.ch, W.df)) + ' ' + b.d.n + (b.hp < b.hm / 2 && b.hp > 0 ? ' · 狂暴' : ''), VW / 2, top + 15, 15, '#fff', '#000b'); X.fillStyle = '#000b'; rr(X, x, top + 22, w, 15, 7); X.fill(); const g = X.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#fb923c'); g.addColorStop(1, '#dc2626'); X.fillStyle = g; if (b.hp > 0) { rr(X, x + 2, top + 24, (w - 4) * (b.hp / b.hm), 11, 5); X.fill(); } }
+  cmbD(top); ulD();
   if (bnT && mode == 'play') { const k = bnT.t, a = k < 0.25 ? k / 0.25 : k > 2.2 ? (2.8 - k) / 0.6 : 1; X.globalAlpha = Math.max(0, a); const y = top + 74; X.fillStyle = '#0007'; const g = X.createLinearGradient(0, 0, VW, 0); g.addColorStop(0, '#0000'); g.addColorStop(0.5, '#000a'); g.addColorStop(1, '#0000'); X.fillStyle = g; X.fillRect(0, y - 32, VW, 66); txt(bnT.a, VW / 2, y, 27, '#fff7d6', '#0009', 900); txt(bnT.b, VW / 2, y + 23, 14, '#fff', '#0009', 600); X.globalAlpha = 1; }
 }
 function fxD(q) {
+  if (q.t < 0) return; if (VXF[q.k]) { const k1 = Math.min(1, q.t / q.d); X.save(); VXF[q.k](q, k1, 1 - k1); X.restore(); X.globalAlpha = 1; return; }
   const k = q.t / q.d, a = 1 - k; X.globalAlpha = Math.max(0, a);
   if (q.k == 'dot') el(X, q.x, q.y, q.r * a, q.r * a, q.c);
   else if (q.k == 'ring') { X.strokeStyle = q.c; X.lineWidth = (q.w || 5) * a + 1; X.beginPath(); X.ellipse(q.x, q.y, q.r * (0.3 + 0.7 * k), q.r * (0.3 + 0.7 * k) * 0.62, 0, 0, TAU); X.stroke(); }
@@ -5279,7 +5298,7 @@ const jobReady = () => { const k = jTier(me.job); return k < 6 && me.level >= JL
 /* ---- 操作键 ---- */
 const press = (k) => {
   if (mode != 'play') return;
-  if (k == 'jp') I.jp = 1; else if (k == 'p0') drink(0); else if (k == 'p1') drink(1); else if (k == 'ride') tgRide(); else if (k == 'auto') tgAuto();
+  if (k == 'jp') I.jp = 1; else if (k == 'p0') drink(0); else if (k == 'p1') drink(1); else if (k == 'ride') tgRide(); else if (k == 'auto') tgAuto(); else if (k == 'ul') ulGo();
   else if (k[0] == 's' && !S.slot[+k[1]]) openP('skill'); else I[k] = 1;
 };
 const PTR = new Map();
@@ -5289,7 +5308,7 @@ $('ctl').addEventListener('pointerdown', (e) => {
 });
 const ptrUp = (e) => { const k = PTR.get(e.pointerId); if (!k) return; PTR.delete(e.pointerId); { if (k != 'jp') I[k] = 0; /* 跳跃按一下就算，点得再快也不会丢 */ const b = document.querySelector(`#ctl [data-k="${k}"]`); if (b) b.classList.remove('dn'); } };
 $('ctl').addEventListener('pointerup', ptrUp); $('ctl').addEventListener('pointercancel', ptrUp);
-const KEYM = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', KeyX: 'a', KeyZ: 'a', ControlLeft: 'a', Space: 'jp', AltLeft: 'jp', KeyA: 's0', KeyS: 's1', KeyD: 's2', KeyF: 's3', Digit1: 'p0', Digit2: 'p1', KeyR: 'ride', KeyT: 'auto' };
+const KEYM = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', KeyX: 'a', KeyZ: 'ul', ControlLeft: 'a', Space: 'jp', AltLeft: 'jp', KeyA: 's0', KeyS: 's1', KeyD: 's2', KeyF: 's3', Digit1: 'p0', Digit2: 'p1', KeyR: 'ride', KeyT: 'auto' };
 const KEYP = { KeyI: 'bag', KeyQ: 'quest', KeyK: 'skill', KeyC: 'stat', KeyG: 'cos', KeyM: 'map', Enter: 'chat' };
 const typing = () => /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
 addEventListener('keydown', (e) => {
@@ -5669,9 +5688,9 @@ let pcR = 0;
 function pcDraw() {
   const c = $('pc'); if (!c || !WHO) { pcR = 0; return; }
   pcR = requestAnimationFrame(pcDraw);
-  const w = c.clientWidth, d = DPR; if (c.width != Math.round(w * d)) { c.width = w * d; c.height = 232 * d; }
+  const w = c.clientWidth, d = DPR; if (c.width != Math.round(w * d)) { c.width = w * d; c.height = 300 * d; }
   const b = X, e = WHO.eq, T = (k) => (e[k] ? etr(e[k]) : -1); X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, 232);
-  try { sceneDraw(scenePv(WHO.wear), w, 232, 204, W.t); X.save(); const kz = (WHO.wear.m || '')[0] == 'k' || WHO.wear.p.some((x) => x[0] == 'k') ? 0.84 : WHO.wear.w ? 1.22 : 1.5; const hO = { jt: jTier(WHO.job), look: WHO.look, face: 1, anim: WHO.wear.m ? 'ride' : 'idle', t: W.t, at: 0, en: enT(e.weapon), wt: T('weapon'), wk: e.weapon ? ety(e.weapon) : 'sword', hat: T('hat'), top: T('top'), cape: T('cape'), shoe: T('shoe'), job: jb(WHO.job), cos: WHO.wear }, [kq0, by] = fitS(hO, w, 232, kz, WHO.wear.p.length ? 26 : 4, WHO.wear.t ? 40 : 26); const kq = WHO.wear.m && WHO.wear.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(WHO.wear)[0] + (WHO.wear.p.length > 2 ? 150 : 75))) : kq0; X.translate(w / 2 + (WHO.wear.p.length ? 26 : 4) * Math.min(1, kq), by); X.scale(kq, kq); const rd = WHO.wear.m, pts = () => WHO.wear.p.forEach((id, i) => drawPet(id, rd ? -ptOff(WHO.wear, i) : -62 - i * (id[0] == 'k' ? 96 : 42), 0, 1, W.t + i, WHO.wear.pl ? WHO.wear.pl[i] : 1, WHO.wear.pe && WHO.wear.pe[i])); if (!rd) pts(); hero(0, 0, hO); if (rd) pts(); titleTag(0, 5, WHO.wear.t, 0.9); X.restore(); } finally { X = b; }
+  try { sceneDraw(scenePv(WHO.wear), w, 300, 270, W.t); X.save(); const kz = (WHO.wear.m || '')[0] == 'k' || WHO.wear.p.some((x) => x[0] == 'k') ? 1.6 : WHO.wear.w ? 1.7 : 2; const hO = { jt: jTier(WHO.job), look: WHO.look, face: 1, anim: WHO.wear.m ? 'ride' : 'idle', t: W.t, at: 0, en: enT(e.weapon), wt: T('weapon'), wk: e.weapon ? ety(e.weapon) : 'sword', hat: T('hat'), top: T('top'), cape: T('cape'), shoe: T('shoe'), job: jb(WHO.job), cos: WHO.wear }, [kq0, by] = fitS(hO, w, 300, kz, WHO.wear.p.length ? 26 : 4, WHO.wear.t ? 40 : 26); const kq = WHO.wear.m && WHO.wear.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(WHO.wear)[0] + (WHO.wear.p.length > 2 ? 150 : 75))) : kq0; X.translate(w / 2 + (WHO.wear.p.length ? 26 : 4) * Math.min(1, kq), by); X.scale(kq, kq); const rd = WHO.wear.m, pts = () => WHO.wear.p.forEach((id, i) => drawPet(id, rd ? -ptOff(WHO.wear, i) : -62 - i * (id[0] == 'k' ? 96 : 42), 0, 1, W.t + i, WHO.wear.pl ? WHO.wear.pl[i] : 1, WHO.wear.pe && WHO.wear.pe[i])); if (!rd) pts(); hero(0, 0, hO); if (rd) pts(); titleTag(0, 5, WHO.wear.t, 0.9); X.restore(); } finally { X = b; }
 }
 async function like1() { const r = await api('rpg_like', { p_to: WHO.id }); if (!r) return; WHO.likes = r.likes; WHO.liked = true; me.dust = r.dust; sfx('claim'); msg(`❤️ 点赞成功，+2 星尘，今天还能赞 ${r.left} 次`); rp(); for (let i = 0; i < 12; i++) { const s = document.createElement('span'); s.className = 'hrt'; s.innerHTML = icH(pick1(['❤️', '💖', '💗'])); s.style.cssText = `left:${20 + Math.random() * 60}%;animation-delay:${i * 0.05}s`; $('pn').firstChild.append(s); setTimeout(() => s.remove(), 1900); } }
 async function block1() { const on = !WHO.blocked; if (on && !await cfm('拉黑后，你们互相收不到私聊和交易，你也看不到他的发言。确定吗？')) return; const r = await api('rpg_block_set', { p_to: WHO.id, p_on: on }); if (r === null) return; WHO.blocked = on; if (on) CHAT.list = CHAT.list.filter((x) => x.uid != WHO.id); msg(on ? '已拉黑' : '已解除拉黑'); rp(); }
@@ -5998,18 +6017,19 @@ function btTick() { clearTimeout(btTick.t); const L = document.querySelectorAll(
 const eqStage = () => { const c = ([s, n]) => (S.eq[s] ? itB(S.eq[s], `selU=${S.eq[s].u};rp()`, selU == S.eq[s].u, upCan(S.eq[s]) && 0) : `<div class="it em">${n}</div>`); return `<div class=stg><div class=stc>${SLOTS.slice(0, 4).map(c).join('')}</div><canvas id=wc></canvas><div class=stc>${SLOTS.slice(4).map(c).join('')}</div><div class=stp>⚔️ 战斗力 <b>${kf(pwr())}</b></div></div>`; };
 
 /* ---- 人物预览 ---- */
+let wcBig = false; // 点一下预览就放大，再点缩小
 function wcDraw() {
   const c = $('wc'); if (!c) { cosRAF = 0; return; }
   cosRAF = requestAnimationFrame(wcDraw);
-  const w = c.clientWidth, H = c.clientHeight, d = DPR; if (c.width != Math.round(w * d) || c.height != Math.round(H * d)) { c.width = Math.round(w * d); c.height = Math.round(H * d); }
+  if (!c.onclick) c.onclick = () => { wcBig = !wcBig; sfx('click'); }; if (c.classList.contains('big') != wcBig) c.classList.toggle('big', wcBig); const w = c.clientWidth, H = c.clientHeight, d = DPR; if (c.width != Math.round(w * d) || c.height != Math.round(H * d)) { c.width = Math.round(w * d); c.height = Math.round(H * d); }
   const b = X; X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, H);
-  const tab = pnl == 'cos' ? tabOf('cos', 'k') : '', tT = tab == 't', pv = { ...me.wear, p: [...me.wear.p] }; if (selC) { if (selC[0] == 'T') (pv.t = selC.slice(1), pv.t2 = pv.t3 = null); else if (selC[0] == 'q') QTY.forEach((k) => (k == 'p' ? (pv.p = [qId('p', +selC[1])]) : (pv[k] = qId(k, +selC[1])))); else if (selC[0] == 'y') YTY.forEach((k) => (pv[k] = yId(k, +selC[1]))); else if (selC[0] == 'x') ['c', 'o', 'b'].forEach((k) => (pv[k] = fId(k, +selC.slice(1)))); else if (selC[0] == 'k') { pv.m = selC; pv.p = []; pv.t = null; } else if (selC[0] == 'p') { if (!pv.p.includes(selC)) pv.p = [selC, ...pv.p].slice(0, 3); } else pv[selC[0]] = selC; }
+  const tab = pnl == 'cos' ? tabOf('cos', 'k') : '', tT = tab == 't', pv = { ...me.wear, p: [...me.wear.p] }; if (selC) { if (selC[0] == 'T') (pv.t = selC.slice(1), pv.t2 = pv.t3 = null); else if (selC[0] == 'q') QTY.forEach((k) => (k == 'p' ? (pv.p = [qId('p', +selC[1])]) : (pv[k] = qId(k, +selC[1])))); else if (selC[0] == 'y') YTY.forEach((k) => (pv[k] = yId(k, +selC[1]))); else if (selC[0] == 'x') ['c', 'o', 'b'].forEach((k) => (pv[k] = fId(k, +selC.slice(1)))); else if (selC[0] == 'k') { pv.m = selC; pv.p = []; pv.t = null; } else if (selC[0] == 'p') { pv.p = [selC]; } else pv[selC[0]] = selC; }
   if (pv.m) { const n = (mtP && selC == pv.m ? mtP : 0) || (me.cos.includes(pv.m) ? mtLv(pv.m) : 1); if (n > 1 && mtCan(pv.m)) pv.mt = n; else delete pv.mt; }
   ['s', 'a'].forEach((k) => { const v = pv[k]; if (!v) return; const n = (mtP && selC == v ? mtP : 0) || (me.cos.includes(v) ? evoLv(v) : 1); if (n > 1 && evoCan(v)) pv[k + 't'] = n; else delete pv[k + 't']; }); // 点哪一阶就预览哪一阶
   if (tab == 's') { delete pv.a; delete pv.at; } else if (tab == 'a') { delete pv.s; delete pv.st; } else if ('mk'.includes(tab || '-')) { delete pv.a; delete pv.at; delete pv.s; delete pv.st; } // 看哪一类，就不让别的大特效挡住它
   if (tab == 'y') { delete pv.a; delete pv.at; delete pv.s; delete pv.st; } else if (tab && 'cobhfe'.includes(tab)) ['a', 'at', 's', 'st', 'w'].forEach((k) => delete pv[k]); // 看衣服、帽子时只留人物，看得清楚
   const ride = tab == 'th' || tab == 'q' ? pv.m : pv.m && (selC && selC[0] != 'T' ? 'mk'.includes(selC[0]) : 'mk'.includes(tab || '-')), bag = pnl == 'bag'; let gy = H - (tT ? 78 : 28); if (bag) pv.p = pv.p.filter((x) => x[0] == 'p').slice(0, 1);
-  const kb = (ride && pv.m[0] == 'k') || pv.p.some((x) => x[0] == 'k'), kf1 = Math.min(1.4, pv.s ? (gy - 14) / (46 + wskOf(pv.s).L * 1.08 * evoZ(pv.s, pv.st)) : 9, pv.a ? (gy - 8) / ((pv.at > 8 ? 186 : cosI(pv.a).r > 1 ? 152 : 122) * evoZ(pv.a, pv.at)) : 9), kz = tab == 's' || tab == 'a' ? kf1 : tab == 'th' || tab == 'q' || tab == 'y' ? Math.min(ride ? 0.86 : 1.2, kf1) : kb ? 0.8 : bag ? (pv.w ? 0.98 : 1.3) : tT ? (pv.t2 ? 0.86 : 1.1) : ride && isEv(pv.m) && EVI[pv.m].nw ? Math.min(1.25, (gy - 8) / ((58 - MTA[cosI(pv.m).s].hd[1]) * mtZ(pv.m, pv.mt))) : ride && pv.mt ? 1.2 / Math.sqrt(mtZ(pv.m, pv.mt)) : pv.w ? 1.12 : 1.4; const D = myDraw(), px0 = tT ? 0 : pv.p.length && !bag ? 24 : 0; D.cos = pv; const hO = { look: me.look, face: 1, anim: ride ? 'ride' : 'idle', t: W.t, at: 0, mv: 0, ...D }, [kq0, gy1] = fitS(hO, w, H, kz, px0, tT ? 78 : bag ? 46 : 28); gy = gy1; const kq = ride && pv.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(pv)[0] + (pv.p.length > 2 ? 150 : 75))) : kq0;
+  const kb = (ride && pv.m[0] == 'k') || pv.p.some((x) => x[0] == 'k'), kf1 = Math.min(1.4, pv.s ? (gy - 14) / (46 + wskOf(pv.s).L * 1.08 * evoZ(pv.s, pv.st)) : 9, pv.a ? (gy - 8) / ((pv.at > 8 ? 186 : cosI(pv.a).r > 1 ? 152 : 122) * evoZ(pv.a, pv.at)) : 9), kz = tab == 's' || tab == 'a' ? kf1 : tab == 'th' || tab == 'q' || tab == 'y' ? Math.min(ride ? 1.6 : 1.7, kf1 * 1.2) : kb ? 2.6 : bag ? (pv.w ? 1.4 : 1.7) : tT ? (pv.t2 ? 0.86 : 1.1) : ride && isEv(pv.m) && EVI[pv.m].nw ? 2.4 : ride ? 2.4 : pv.w ? 1.9 : 2.3; const D = myDraw(), px0 = tT ? 0 : pv.p.length && !bag ? 24 : 0; D.cos = pv; const hO = { look: me.look, face: 1, anim: ride ? 'ride' : 'idle', t: W.t, at: 0, mv: 0, ...D, ...(bag ? {} : { jt: 0, en: tab == 's' ? D.en : 0 }) }, [kq0, gy1] = fitS(hO, w, H, kz, px0, tT ? 78 : bag ? 46 : 28); gy = gy1; const kq = !ride && !tT && pv.p.length ? Math.min(kq0, (w / 2 - 8) / (92 + (pv.p.length - 1) * (pv.p[0][0] == 'k' ? 96 : 40))) : ride && pv.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(pv)[0] + (pv.p.length > 2 ? 150 : 75))) : kq0;
   try {
     // 舞台：天空、远山、草地和圆台
     sceneDraw(scenePv(pv, selC), w, H, gy, W.t);
@@ -7413,6 +7433,200 @@ function dxAdd(n) {
   return Math.max(1, Math.round(a + (n - a) * 0.1));
 }
 const dxH = () => { if (me.level < 200) return ''; const p = Math.min(100, (dxI()[1] / dxCap()) * 100); return `<div class=c><div class=kv style="border:0"><span>今天的满额经验</span><b>${f(p, 1)}%</b></div><div class=pb1><i style="width:${p}%"></i></div><p class=m style="margin:6px 0 0">200 级以后，每天打怪的满额经验有上限，拿完以后打怪经验是 10%。拿满大约升 ${f(DAYX / needX(me.level), 1).replace(/\.0$/, '')} 级。</p></div>`; };
+
+/* ============================ 4o. v1.28：新特效层、立体上光、伤害数字 ============================
+ * 特效都用预先画好的发光小图叠加出来，不在每一帧里算渐变，所以又亮又不卡。全部是原创画法 */
+const VTX = {}, vHex = (c) => (typeof c == 'string' && /^#[0-9a-f]{6}/i.test(c) ? c.slice(0, 7) : '#ffd34d');
+/** 发光贴图：glow 光团 puff 火云 ring 冲击环 cres 刀光 ray 光芒 seal 法阵 bar 光柱 arc 旋风带 shard 冰晶 */
+function vt(kind, c0) {
+  const c = vHex(c0), key = kind + c; if (VTX[key]) return VTX[key]; const N = kind == 'seal' ? 320 : 192, h = N / 2, C = mkC(kind == 'bar' ? 96 : N, kind == 'bar' ? 128 : N), g = C.getContext('2d'), L = lit(c, 0.55), r = rng(hash(key));
+  const rad = (x, y, R, S) => { const G = g.createRadialGradient(x, y, 0, x, y, R); S.forEach(([p, q]) => G.addColorStop(p, q)); g.fillStyle = G; g.fillRect(x - R, y - R, R * 2, R * 2); };
+  if (kind == 'glow') rad(h, h, h, [[0, L], [0.14, c + 'ee'], [0.42, c + '77'], [1, c + '00']]);
+  else if (kind == 'puff') { const D = dk(c, 0.62); for (let i = 0; i < 26; i++) { const a = r() * TAU, u = i / 26, d = (1 - u) * h * 0.56, R = h * (0.2 + r() * 0.24), q = u < 0.35 ? D : u < 0.8 ? c : L; g.globalAlpha = 0.5; rad(h + Math.cos(a) * d, h + Math.sin(a) * d, R, [[0, q], [0.55, q + '99'], [1, q + '00']]); } g.globalAlpha = 0.75; g.lineCap = 'round'; for (let i = 0; i < 7; i++) { const a = r() * TAU, d = h * (0.3 + r() * 0.35); g.strokeStyle = i % 2 ? '#fff' : L; g.lineWidth = 2 + r() * 4; g.beginPath(); g.arc(h, h, d, a, a + 0.5 + r() * 0.9); g.stroke(); } }
+  else if (kind == 'ring') { rad(h, h, h, [[0, c + '00'], [0.62, c + '00'], [0.8, c + 'aa'], [0.88, '#ffffff'], [0.92, L], [1, c + '00']]); g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 9; i++) { const a = r() * TAU; g.globalAlpha = 0.5; g.lineWidth = h * 0.3; g.beginPath(); g.arc(h, h, h * 0.85, a, a + 0.14); g.stroke(); } }
+  else if (kind == 'cres') { for (let i = 0; i < 22; i++) { const q = i / 21; g.strokeStyle = q > 0.9 ? '#ffffff' : q > 0.72 ? L : q > 0.35 ? c : dk(c, 0.7); g.globalAlpha = 0.1 + q * q * 0.8; g.lineWidth = 3.4; g.beginPath(); const sp = 0.5 + q * 0.95; g.ellipse(h * 0.62, h, h * (0.5 + q * 0.42), h * (0.62 + q * 0.32), 0, -sp, sp); g.stroke(); } }
+  else if (kind == 'ray') { const G = g.createLinearGradient(0, 0, N, 0); G.addColorStop(0, '#ffffff'); G.addColorStop(0.25, L); G.addColorStop(1, c + '00'); g.fillStyle = G; g.beginPath(); g.moveTo(0, h - 5); g.quadraticCurveTo(N * 0.3, h - 26, N, h); g.quadraticCurveTo(N * 0.3, h + 26, 0, h + 5); g.fill(); }
+  else if (kind == 'bar') { const G = g.createLinearGradient(0, 0, 96, 0); [[0, c + '00'], [0.18, c + '77'], [0.38, c + 'dd'], [0.5, L], [0.62, c + 'dd'], [0.82, c + '77'], [1, c + '00']].forEach(([p, q]) => G.addColorStop(p, q)); g.fillStyle = G; g.fillRect(0, 0, 96, 128); g.globalCompositeOperation = 'destination-out'; const F = g.createLinearGradient(0, 0, 0, 44); F.addColorStop(0, '#000'); F.addColorStop(1, '#0000'); g.fillStyle = F; g.fillRect(0, 0, 96, 44); }
+  else if (kind == 'arc') { for (let i = 0; i < 26; i++) { const a = r() * TAU, d = h * (0.55 + r() * 0.4); g.strokeStyle = i % 3 ? c : i % 2 ? '#fff' : L; g.globalAlpha = 0.25 + r() * 0.6; g.lineWidth = 2 + r() * 7; g.lineCap = 'round'; g.beginPath(); g.arc(h, h, d, a, a + 0.8 + r() * 1.7); g.stroke(); } }
+  else if (kind == 'shard') { const P = (x, w, y0, a) => { const G = g.createLinearGradient(x - w, 0, x + w, 0); G.addColorStop(0, '#ffffff'); G.addColorStop(0.42, L); G.addColorStop(0.5, c); G.addColorStop(1, dk(c, 0.55)); g.globalAlpha = a; g.fillStyle = G; g.beginPath(); g.moveTo(x, y0); g.lineTo(x + w, y0 + w * 2.4); g.lineTo(x + w * 0.62, N); g.lineTo(x - w * 0.62, N); g.lineTo(x - w, y0 + w * 2.4); g.closePath(); g.fill(); g.strokeStyle = '#ffffffcc'; g.lineWidth = 2; g.stroke(); }; P(h, 24, 2, 0.95); }
+  else if (kind == 'seal') {
+    g.translate(h, h); g.strokeStyle = c; g.lineCap = 'round'; rad(0, 0, h, [[0, c + '00'], [0.5, c + '18'], [0.9, c + '44'], [1, c + '00']]);
+    const ci = (R, w, q) => { g.strokeStyle = q || c; g.lineWidth = w; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke(); }; ci(h * 0.93, 7, c); ci(h * 0.93, 2.4, '#fff'); ci(h * 0.76, 4, L); ci(h * 0.44, 5, c); ci(h * 0.44, 1.6, '#fff'); ci(h * 0.2, 3, L);
+    for (let j = 0; j < 2; j++) { g.strokeStyle = j ? '#fff' : c; g.lineWidth = j ? 1.8 : 6; for (let i = 0; i < 3; i++) { g.save(); g.rotate((i * TAU) / 9); g.beginPath(); for (let p = 0; p <= 3; p++) { const a = (p * TAU) / 3; g.lineTo(Math.cos(a) * h * 0.75, Math.sin(a) * h * 0.75); } g.stroke(); g.restore(); } }
+    for (let i = 0; i < 24; i++) { g.save(); g.rotate((i * TAU) / 24); g.translate(0, -h * 0.845); g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.beginPath(); const m = i % 4; if (m == 0) { g.moveTo(0, -9); g.lineTo(6, 0); g.lineTo(0, 9); g.lineTo(-6, 0); g.closePath(); } else if (m == 1) { g.arc(0, 0, 3, 0, TAU); g.moveTo(8, 0); g.arc(0, 0, 8, 0, 2.2); } else if (m == 2) { g.arc(-3, 0, 8, -1.1, 1.1); g.moveTo(5, 0); g.arc(4, 0, 1.5, 0, TAU); } else { g.moveTo(0, 8); g.quadraticCurveTo(-9, 0, 0, -9); g.quadraticCurveTo(9, 0, 0, 8); }g.stroke(); g.restore(); }
+    for (let i = 0; i < 9; i++) { g.save(); g.rotate((i * TAU) / 9); star(g, 0, -h * 0.6, 9, 3, '#fff', 4); g.restore(); }
+  }
+  return (VTX[key] = C);
+}
+/** 叠加画一张发光图 */
+const vLum = (c) => (parseInt(c.slice(1, 3), 16) + parseInt(c.slice(3, 5), 16) + parseInt(c.slice(5, 7), 16)) / 765;
+const vd = (kind, c, x, y, w, h, rot, al) => { if (al <= 0.01) return; const gl = kind == 'glow' && vLum(vHex(c)) > 0.3; X.globalCompositeOperation = gl ? 'lighter' : 'source-over'; X.globalAlpha = Math.min(1, al) * (gl ? 0.5 : 1); if (rot) { X.save(); X.translate(x, y); X.rotate(rot); X.drawImage(vt(kind, c), -w / 2, -h / 2, w, h); X.restore(); } else X.drawImage(vt(kind, c), x - w / 2, y - h / 2, w, h); };
+const vRay = (c, x, y, a, len, w, al) => { X.globalAlpha = Math.max(0, Math.min(1, al)); X.save(); X.translate(x, y); X.rotate(a); X.drawImage(vt('ray', c), 0, -w / 2, len, w); X.restore(); };
+const vAdd = () => { X.globalCompositeOperation = 'source-over'; }, vNor = () => { X.globalCompositeOperation = 'source-over'; };
+/** 背后先压暗一圈，亮的背景上也看得清 */
+const vDark = (c, x, y, R, al) => { vNor(); vd('glow', dk(vHex(c), 0.22), x, y, R * 2.3, R * 2.3, 0, al * 0.62); vAdd(); };
+const vQ = (n) => (LITE ? Math.ceil(n * 0.55) : n), rnd = (s, i) => { const v = Math.sin((s + 1) * 127.1 + i * 311.7) * 43758.5453; return v - Math.floor(v); };
+const VXF = {
+  /** 爆炸：光团、冲击环、光芒、火云、火花 */
+  Vblast(q, k, a) {
+    const e = eo(k), R = q.r, c = q.c, c2 = q.c2 || lit(vHex(c), 0.5), sy = q.sy || 1; X.save(); X.translate(q.x, q.y); X.scale(1, sy); vDark(c, 0, 0, R, a);
+    for (let i = 0; i < vQ(10); i++) { const an = rnd(q.s, i) * TAU, d = R * 0.78 * e * (0.5 + rnd(q.s, i + 20) * 0.7), z = R * (0.6 + rnd(q.s, i + 40) * 0.5) * (0.55 + e * 0.65); vd('puff', i % 3 ? c : c2, Math.cos(an) * d, Math.sin(an) * d - (q.up ? k * R * 0.5 : 0), z, z, an + k * 2, a * 0.85); }
+    for (let i = 0; i < vQ(11); i++) { const an = (i / 11) * TAU + rnd(q.s, i + 60) * 0.6, L = R * (0.9 + rnd(q.s, i + 70) * 1.1) * (0.4 + e * 0.75); vRay(i % 2 ? c2 : c, Math.cos(an) * R * 0.12, Math.sin(an) * R * 0.12, an, L, R * 0.2 * a + 4, a * 0.9); }
+    vd('ring', c, 0, 0, R * 2.5 * (0.25 + e * 0.8), R * 2.5 * (0.25 + e * 0.8), k, a); if (k > 0.12) { const j = eo((k - 0.12) / 0.88); vd('ring', c2, 0, 0, R * 1.8 * j, R * 1.8 * j, -k * 2, a * 0.8); }
+    vd('glow', c, 0, 0, R * 2 * (0.7 + e * 0.5), R * 2 * (0.7 + e * 0.5), 0, a * a); vd('glow', '#ffffff', 0, 0, R * 1.2 * (1 - k), R * 1.2 * (1 - k), 0, 1 - k * 1.6);
+    for (let i = 0; i < vQ(14); i++) { const an = rnd(q.s, i + 90) * TAU, d = R * (0.35 + rnd(q.s, i + 110) * 1.35) * e, L = R * 0.3 * a; vRay(c2, Math.cos(an) * d, Math.sin(an) * d + k * k * R * 0.3, an + Math.PI, L, 5, a); } X.restore();
+  },
+  /** 几道大刀光 */
+  Vslash(q, k) {
+    const n = q.n || 2; X.save(); X.translate(q.x, q.y); X.scale(q.f || 1, 1); vDark(q.c, q.r * 0.4, 0, q.r, 1 - k);
+    for (let i = 0; i < n; i++) { const t0 = (i / n) * 0.42, z = clamp((k - t0) / (1 - 0.42), 0, 1); if (!z) continue; const e = eo(Math.min(1, z * 1.5)), al = 1 - z, A = q.an ? q.an[i % q.an.length] : [-0.5, 0.45, -0.1, 0.9][i % 4], S = q.r * 2 * (0.62 + e * 0.5) * (1 + i * 0.08); X.save(); X.rotate(A + (i % 2 ? 0.9 : -0.9) * (1 - e)); X.scale(1, i % 2 ? -1 : 1); vd('cres', q.c, q.r * 0.14, 0, S, S, 0, al); vd('cres', q.c2 || '#ffffff', q.r * 0.18, 0, S * 0.86, S * 0.7, 0, al * 0.9); X.restore(); for (let j = 0; j < vQ(6); j++) { const an = -1.1 + rnd(q.s, i * 9 + j) * 2.2, d = q.r * (0.6 + e * 0.7); vRay(q.c2 || q.c, Math.cos(an) * d, Math.sin(an) * d, an, q.r * 0.5 * al, 7, al); } }
+    vd('glow', q.c, q.r * 0.55, 0, q.r * 1.4, q.r * 1.1, 0, (1 - k) * 0.7); X.restore();
+  },
+  /** 旋转的法阵；flat 贴地 */
+  Vseal(q, k) { const i = Math.min(1, k * 5), al = i * Math.min(1, (1 - k) * 3), S = q.r * 2 * (0.5 + eo(i) * 0.5); X.save(); X.translate(q.x, q.y); if (q.flat) X.scale(1, 0.26); vNor(); vd('glow', dk(vHex(q.c), 0.2), 0, 0, S * 1.15, S * 1.15, 0, al * 0.5); vAdd(); vd('seal', q.c, 0, 0, S, S, k * (q.sp || 2.4), al); vd('seal', q.c2 || q.c, 0, 0, S * 0.6, S * 0.6, -k * 3.6, al * 0.8); vd('arc', q.c, 0, 0, S * 1.16, S * 1.16, k * 6, al * 0.7); X.restore(); },
+  /** 冲天光柱 */
+  Vpillar(q, k, a) {
+    const g1 = Math.min(1, k * 6), w = q.r * (0.35 + g1 * 0.9) * (1 - k * 0.55), H = q.h || 430; X.save(); X.translate(q.x, q.y); vNor(); X.globalAlpha = a * 0.5; X.drawImage(vt('bar', dk(vHex(q.c), 0.25)), -w * 1.9, -H, w * 3.8, H); vAdd(); X.globalAlpha = a; X.drawImage(vt('bar', q.c), -w * 1.4, -H, w * 2.8, H); X.globalAlpha = a * 0.75; X.drawImage(vt('bar', '#ffffff'), -w * 0.3, -H, w * 0.6, H);
+    for (let i = 0; i < vQ(7); i++) { const u = (k * 1.7 + i / 7) % 1, z = q.r * (0.9 + u * 0.6); vd('puff', i % 2 ? q.c : q.c2 || q.c, Math.sin(i * 2.4 + k * 9) * w * 0.7, -u * H * 0.8, z, z * 1.3, i + k * 3, a * (1 - u)); }
+    const e = eo(k); X.save(); X.scale(1, 0.3); vd('ring', q.c, 0, 0, q.r * 3.4 * (0.3 + e), q.r * 3.4 * (0.3 + e), 0, a); vd('glow', q.c, 0, 0, q.r * 3.2, q.r * 3.2, 0, a); X.restore();
+    for (let i = 0; i < vQ(9); i++) { const an = -Math.PI / 2 + (i - 4) * 0.3; vRay(q.c2 || q.c, 0, 0, an, q.r * (1 + rnd(q.s, i)) * (0.4 + e), 11 * a + 2, a); } vNor(); for (let i = 0; i < 6; i++) { const u = k * (0.8 + rnd(q.s, i + 9) * 0.5); X.globalAlpha = a; X.save(); X.translate((i - 2.5) * q.r * 0.5 * (0.6 + k * 1.5), -Math.sin(Math.min(1, u) * Math.PI) * q.r * (0.9 + rnd(q.s, i))); X.rotate(k * 9 + i); const z = 4 + rnd(q.s, i + 3) * 6; poly(X, [[-z, -z * 0.5], [z * 0.4, -z], [z, z * 0.5], [-z * 0.3, z]], '#4b3a34'); poly(X, [[-z, -z * 0.5], [z * 0.4, -z], [0, 0]], '#8b7265'); X.restore(); } X.restore();
+  },
+  /** 横向光炮 */
+  Vbeam(q, k, a) { const g1 = Math.min(1, k * 6), w = q.r * g1 * (1 - k * k), L = q.len || 420; X.save(); X.translate(q.x, q.y); X.scale(q.f || 1, 1); vNor(); X.save(); X.rotate(Math.PI / 2); X.globalAlpha = a * 0.55; X.drawImage(vt('bar', dk(vHex(q.c), 0.25)), -w * 2, -L * g1, w * 4, L * g1); X.globalAlpha = Math.min(1, a * 1.6); X.drawImage(vt('bar', q.c), -w * 1.5, -L * g1, w * 3, L * g1); X.drawImage(vt('bar', '#ffffff'), -w * 0.5, -L * g1, w, L * g1); X.restore(); for (let i = 0; i < vQ(9); i++) { const u = (k * 2.2 + i / 9) % 1; vd('puff', i % 2 ? q.c : q.c2 || q.c, u * L * g1, Math.sin(i * 2 + k * 14) * w * 0.8, w * 2.4, w * 1.8, i + k * 4, a * 0.9); } vd('ring', q.c2 || q.c, 6, 0, w * 1.5, w * 4.4, 0, a); vd('ring', q.c, L * 0.4 * g1, 0, w * 1.2, w * 3.6, 0, a * 0.7); vd('glow', q.c, 0, 0, w * 5, w * 5, 0, a); vd('glow', '#ffffff', 0, 0, w * 2.4, w * 2.4, 0, a); vd('glow', q.c, L * g1, 0, w * 5, w * 5, 0, a); X.restore(); },
+  /** 龙卷、漩涡 */
+  Vvort(q, k, a) { const al = Math.min(1, k * 6) * Math.min(1, a * 2.2); X.save(); X.translate(q.x, q.y); vDark(q.c, 0, -q.r * 0.5, q.r, al); for (let i = 0; i < vQ(8); i++) { const u = i / 8, w = q.r * (1.1 + u * 1.3) * (0.7 + eo(k) * 0.4), y = -u * q.r * 1.35 + 6; X.save(); X.translate(Math.sin(k * 12 + i) * 8, y); X.scale(1, 0.3); vd('arc', i % 2 ? q.c2 || q.c : q.c, 0, 0, w, w, (k * 16 + i * 0.8) * (q.f || 1), al); X.restore(); } for (let i = 0; i < vQ(8); i++) { const u = (k * 1.6 + rnd(q.s, i)) % 1, an = i * 2 + k * 12; vd('puff', q.c, Math.cos(an) * q.r * (0.4 + u * 0.7), -u * q.r * 1.4, q.r * 0.6, q.r * 0.6, an, al * 0.6 * (1 - u)); } X.save(); X.scale(1, 0.26); vd('ring', q.c, 0, 0, q.r * 2.8 * eo(k), q.r * 2.8 * eo(k), 0, a); X.restore(); X.restore(); },
+  /** 冰晶从地里炸出来 */
+  Vice(q, k, a) { const e = eo(Math.min(1, k * 3.2)), al = Math.min(1, a * 2.4), n = vQ(13); X.save(); X.translate(q.x, q.y); vDark(q.c, 0, -q.r * 0.3, q.r, a); X.save(); X.scale(1, 0.26); vd('glow', q.c, 0, 0, q.r * 2.8, q.r * 2.8, 0, a); vd('ring', q.c, 0, 0, q.r * 2.6 * eo(k), q.r * 2.6 * eo(k), 0, a); X.restore(); vNor(); for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) / ((n - 1) / 2), H = q.r * (0.95 - Math.abs(u) * 0.45 + rnd(q.s, i) * 0.4) * e, w = q.r * 0.34; X.save(); X.translate(u * q.r * 0.86, 4); X.rotate(u * 0.75); X.globalAlpha = al * 0.93; X.drawImage(vt('shard', q.c), -w / 2, -H, w, H); X.restore(); } vAdd(); for (let i = 0; i < vQ(16); i++) { const an = -Math.PI * rnd(q.s, i + 30), d = q.r * (0.3 + rnd(q.s, i + 50) * 1.2) * eo(k); vd('glow', q.c2 || '#ffffff', Math.cos(an) * d, Math.sin(an) * d, 16, 16, 0, a); } vd('puff', q.c, 0, -q.r * 0.2, q.r * 2.3, q.r * 1.1, k, a * 0.8); vd('glow', '#ffffff', 0, -q.r * 0.25, q.r * 1.7 * (1 - k), q.r * 1.7 * (1 - k), 0, 1 - k * 2); X.restore(); },
+  /** 粗闪电：从 (x, y) 劈到 (x2, y2) */
+  Vzap(q, k, a) { const r = rng(Math.floor(q.s * 90) + Math.floor(k * 5) * 17), P = []; for (let i = 0; i <= 9; i++) { const u = i / 9, o = i && i < 9 ? 1 : 0; P.push([q.x + (q.x2 - q.x) * u + (r() - 0.5) * 46 * o, q.y + (q.y2 - q.y) * u + (r() - 0.5) * 30 * o]); } X.save(); vAdd(); X.lineCap = X.lineJoin = 'round'; const S = (L, w, c, al) => { X.globalAlpha = al; X.strokeStyle = c; X.lineWidth = w; X.beginPath(); L.forEach((p, i) => (i ? X.lineTo(...p) : X.moveTo(...p))); X.stroke(); }; const B = [P]; [3, 5, 7].forEach((i) => { const [x, y] = P[i]; B.push([[x, y], [x + (r() - 0.5) * 90, y + r() * 50], [x + (r() - 0.5) * 150, y + 30 + r() * 70]]); }); B.forEach((L, i) => { const z = i ? 0.45 : 1; S(L, 20 * z, vHex(q.c), a * 0.35); S(L, 9 * z, lit(vHex(q.c), 0.4), a * 0.8); S(L, 3.4 * z, '#ffffff', a); }); vd('glow', q.c, q.x2, q.y2, 130 * a + 30, 130 * a + 30, 0, a); vd('ring', q.c, q.x2, q.y2, 150 * eo(k), 150 * eo(k), 0, a); X.restore(); },
+  /** 打中怪物的一下 */
+  Vhit(q, k, a) { const e = eo(k), R = q.r; X.save(); X.translate(q.x, q.y); vAdd(); vd('glow', q.c, 0, 0, R * 2.4, R * 2.4, 0, a); vd('puff', q.c, 0, 0, R * 2 * (0.5 + e), R * 2 * (0.5 + e), q.s, a); vd('ring', q.c, 0, 0, R * 2.3 * e, R * 2.3 * e, 0, a); for (let i = 0; i < (q.big ? 9 : 6); i++) { const an = rnd(q.s, i) * TAU; vRay(i % 2 ? '#ffffff' : q.c, 0, 0, an, R * (0.9 + rnd(q.s, i + 9) * 1.1) * (0.5 + e * 0.6), (q.big ? 13 : 8) * a + 1, a); } vd('glow', '#ffffff', 0, 0, R * 1.3 * (1 - k), R * 1.3 * (1 - k), 0, 1 - k * 1.8); X.restore(); },
+  Vshard(q, k, a) { X.save(); vAdd(); vRay(q.c, q.x, q.y, q.an, q.r * a, 9, a); X.restore(); },
+};
+VXF.slash = (q, k, a) => VXF.Vslash({ ...q, x: q.x - q.f * 14, n: q.big ? 2 : 1, an: [q.up ? 0.35 : -0.2, 0.5], s: q.s || 1, c2: '#ffffff', r: q.r * 1.35 }, k, a);
+VXF.pillar = (q, k, a) => VXF.Vpillar({ ...q, s: q.s || Math.abs(q.x % 7), h: 400, r: q.r * 0.8 }, k, a);
+VXF.bolt = (q, k, a) => VXF.Vzap({ ...q, s: q.s || Math.abs(q.x % 5) }, k, a);
+VXF.ring = (q, k, a) => { X.save(); vAdd(); X.translate(q.x, q.y); X.scale(1, 0.62); const z = q.r * 2.2 * (0.3 + 0.75 * eo(k)); vd('ring', q.c, 0, 0, z, z, k, a); X.restore(); };
+const vFx = (k, o) => fxA({ s: Math.random() * 99, ...o, k: 'V' + k, t: -(o.dl || 0) });
+/* ---- 每个技能怎么搭配。[类型, 横向, 纵向, 大小倍数, 时长, 延迟, 其他] ---- */
+const VPAL = { nov: ['#ffc21e', '#fff3b0'], war: ['#ff7a1a', '#ffd84d'], war10: ['#ffb81e', '#fff6c8'], mag: ['#8a5cff', '#6fd8ff'], mag3: ['#7a6bff', '#fff07a'], mag8: ['#4ac2ff', '#e6fbff'], mag9: ['#5a7bff', '#fff07a'], mag10: ['#a34dff', '#ff7ad8'], bow: ['#2fdc7a', '#eaffb0'], bow8: ['#ff641e', '#ffd34d'], bow9: ['#ff5a1e', '#ffe08a'], bow10: ['#ffb21e', '#fff6c8'], thf: ['#a53cff', '#ff6ad8'], thf10: ['#6a4dff', '#ffe9a0'], pir: ['#ff741e', '#ffe08a'], pir6: ['#2aa0ff', '#c8f4ff'], pir10: ['#ff4a3c', '#ffd34d'] };
+const VSK = {
+  nov1: [['blast', 40, -36, 0.4, 0.4]], war1: [['slash', 20, -44, 0.95, 0.42, 0, { n: 2 }], ['blast', 80, -30, 0.6, 0.45, 0.08]], war3: [['vort', 0, 0, 0.9, 0.6], ['slash', 0, -44, 1, 0.5, 0.05, { n: 3 }]], war6: [['blast', 50, -36, 0.7, 0.45]],
+  war8: [['seal', 0, -90, 0.8, 0.9, 0, { bk: 1 }], ['blast', -120, -20, 0.6, 0.5, 0.3, { up: 1 }], ['blast', 120, -20, 0.6, 0.5, 0.38, { up: 1 }], ['pillar', 0, 0, 0.42, 0.6, 0.44], ['blast', 0, -40, 1, 0.65, 0.44, { up: 1 }]], war9: [['slash', 40, -44, 1.15, 0.55, 0, { n: 4, an: [-0.8, 0.8, -0.3, 0.3] }], ['blast', 100, -40, 0.95, 0.5, 0.2]],
+  war10: [['seal', 0, -130, 0.95, 1, 0, { bk: 1 }], ['pillar', 70, 0, 0.5, 0.7, 0.2], ['pillar', -80, 0, 0.32, 0.6, 0.3], ['pillar', 190, 0, 0.32, 0.6, 0.36], ['blast', 70, -30, 1, 0.7, 0.24, { up: 1 }], ['slash', 40, -60, 1.1, 0.5, 0.3, { n: 4 }]],
+  mag1: [['seal', 34, -44, 0.42, 0.45], ['blast', 40, -42, 0.38, 0.4]], mag3: [['seal', 0, -190, 0.5, 0.6, 0, { bk: 1 }], ['zap', 60, 0, 1, 0.4], ['zap', 160, 0, 1, 0.4, 0.1]], mag8: [['seal', 0, 0, 0.8, 1, 0, { flat: 1, bk: 1 }], ['ice', 0, 0, 0.8, 0.9, 0.08], ['blast', 0, -50, 0.75, 0.6, 0.1]], mag9: [['seal', 0, -200, 0.6, 0.7, 0, { bk: 1 }], ['zap', 50, 0, 1, 0.45], ['zap', 140, 0, 1, 0.45, 0.08], ['zap', 230, 0, 1, 0.45, 0.16], ['blast', 140, -24, 0.7, 0.5, 0.12]],
+  mag10: [['seal', 0, -150, 0.9, 1.1, 0, { bk: 1 }], ['vort', 0, 0, 1, 0.9, 0.1], ['pillar', -90, 0, 0.3, 0.6, 0.25], ['pillar', 90, 0, 0.3, 0.6, 0.33], ['blast', 0, -90, 1, 0.8, 0.35]],
+  bow1: [['blast', 46, -40, 0.24, 0.32], ['beam', 40, -40, 0.026, 0.25, 0, { len: 260 }]], bow3: [['seal', 0, 0, 0.5, 0.5, 0, { flat: 1, bk: 1 }], ['pillar', 14, 0, 0.18, 0.4]], bow6: [['blast', 20, -30, 0.4, 0.4], ['vort', 0, 0, 0.32, 0.45]], bow7: [['seal', 40, -40, 0.18, 0.5, 0, { bk: 1 }], ['beam', 40, -40, 0.09, 0.45, 0, { len: 620 }], ['blast', 50, -40, 0.22, 0.4]], bow8: [['seal', 0, 0, 0.5, 0.7, 0, { flat: 1, bk: 1 }], ['pillar', 0, 0, 0.24, 0.5], ['blast', 0, -60, 0.6, 0.6, 0.06]],
+  bow9: [['seal', 40, -44, 0.24, 0.55, 0, { bk: 1 }], ['beam', 40, -40, 0.11, 0.5, 0, { len: 560 }], ['slash', 40, -44, 0.3, 0.45, 0, { n: 3 }], ['blast', 60, -40, 0.32, 0.5]], bow10: [['seal', 0, -170, 0.9, 1.1, 0, { bk: 1 }], ['blast', 90, -230, 0.6, 0.8], ['pillar', -110, 0, 0.26, 0.6, 0.2], ['pillar', 40, 0, 0.3, 0.6, 0.3], ['pillar', 180, 0, 0.26, 0.6, 0.4]],
+  thf1: [['blast', 40, -38, 0.24, 0.3]], thf3: [['slash', 40, -40, 0.7, 0.4, 0, { n: 3 }]], thf7: [['slash', 40, -40, 0.95, 0.5, 0, { n: 4, an: [-0.9, 0.9, 0, -0.4] }], ['blast', 80, -38, 0.5, 0.4, 0.1]], thf8: [['seal', 0, -70, 0.6, 0.7, 0, { bk: 1 }], ['vort', 0, 0, 0.7, 0.6], ['blast', 0, -50, 0.85, 0.6, 0.12]], thf9: [['slash', 40, -44, 1, 0.5, 0, { n: 4 }], ['blast', 60, -40, 0.6, 0.45, 0.1]], thf10: [['seal', 0, -165, 0.85, 1.1, 0, { bk: 1 }], ['slash', 0, -60, 1.05, 0.7, 0.12, { n: 4, an: [-0.9, 2.4, 0.9, 3.8] }], ['blast', 0, -50, 1, 0.7, 0.3]],
+  pir1: [['blast', 50, -38, 0.3, 0.3]], pir3: [['blast', 50, -40, 0.4, 0.35]], pir6: [['vort', 0, 0, 0.9, 0.6], ['slash', 0, -40, 1.1, 0.5, 0, { n: 2 }], ['blast', 0, -20, 0.8, 0.5, 0.15]], pir8: [['seal', 0, -150, 0.6, 0.8, 0, { bk: 1 }], ['beam', 40, -44, 0.09, 0.5, 0.05, { len: 460 }], ['blast', 120, -30, 0.7, 0.6, 0.2, { up: 1 }]], pir9: [['seal', 44, -40, 0.28, 0.5, 0, { bk: 1 }], ['beam', 44, -40, 0.12, 0.55, 0, { len: 560 }], ['blast', 60, -40, 0.42, 0.5]], pir10: [['seal', 0, -160, 0.8, 1, 0, { bk: 1 }], ['beam', 30, -44, 0.12, 0.6, 0.05, { len: 560 }], ['blast', -90, -20, 0.6, 0.6, 0.25, { up: 1 }], ['blast', 130, -20, 0.8, 0.7, 0.34, { up: 1 }]],
+};
+const vPalOf = (fam) => VPAL[fam] || VPAL[fam.replace(/\d+$/, '')] || VPAL.nov;
+function skVfx(a, RY) { // 普通技能只加一小层光，大场面留给必杀技
+  const [fam, T] = skFam(a.id), L = (VSK[fam] || []).filter((q) => !(q[6] && q[6].bk)).slice(0, 1); if (!L.length) return; const [c, c2] = vPalOf(fam), f1 = P.face, R = clamp(a.r, 110, 220);
+  L.forEach(([k, dx, dy, z, d, dl = 0, o = {}]) => { if (k == 'pillar') k = 'blast'; const r = Math.min(k == 'beam' ? 22 : 105, (k == 'beam' ? clamp(a.r, 260, 460) : R) * z * 0.62), X0 = P.x + dx * f1, y = P.y - RY; if (k == 'zap') return vFx('zap', { x: X0 + 16, y: y - 230, x2: X0, y2: y - 14, c, d, dl }); vFx(k, { x: X0, y: y + dy, r, c, c2, d: d * 0.85, dl: 0, f: f1, ...o, ...(o.len ? { len: o.len * 0.6 } : {}) }); });
+}
+{ const f0 = skFx; skFx = (a, RY) => { skVfx(a, RY); f0(a, RY); }; }
+/** 压暗背景，再画需要放在人后面的法阵 */
+function vBack(dtT) { const q = W.dim; if (q) { q.t0 = q.t0 == null ? dtT : q.t0; const k = (dtT - q.t0) / q.d; if (k >= 1) W.dim = null; else { X.globalAlpha = q.a * Math.min(1, k * 8) * Math.min(1, (1 - k) * 2.4); X.fillStyle = '#0a0620'; X.fillRect(W.cx - 20, W.cy - 20, VW + 40, VH + 40); X.globalAlpha = 1; } } W.fx.forEach((f) => f.bk && f.t >= 0 && fxD(f)); }
+/* ---- 飞行物、落下的技能、首领的招式：加一层光 ---- */
+{ const s0 = shotFx; shotFx = (s, t) => { const c = s.a.id ? vPalOf(skFam(s.a.id)[0])[0] : s.a.c, z = s.a.big || s.a.id ? 1.35 : 0.9; X.save(); vAdd(); vRay(c, 8, 0, Math.PI, 118 * z, 30 * z, 0.95); vd('glow', c, 0, 0, 62 * z, 62 * z, 0, 0.95); vd('puff', c, -16 * z, 0, 46 * z, 34 * z, t * 9, 0.8); X.restore(); X.globalAlpha = 1; return s0(s, t); }; }
+{ const z0 = zoneFx; zoneFx = (z, t) => { const c = z.a.id ? vPalOf(skFam(z.a.id)[0]) : [z.a.c, '#ffffff'], al = Math.min(1, z.t * 7); X.save(); X.translate(z.x, z.y); vAdd(); X.save(); X.scale(1, 0.24); vd('seal', c[0], 0, 0, z.r * 2, z.r * 2, t * 1.4, al * 0.6); X.restore(); for (let i = 0; i < 2; i++) { const u = (t * 1.9 + i * 0.2) % 1, x = (rnd(i, Math.floor(t * 1.9 + i * 0.2)) - 0.5) * z.r * 1.8; X.globalAlpha = al * (1 - u) * 0.8; X.drawImage(vt('bar', c[i % 2]), x - 16, -330, 32, 330); X.save(); X.translate(x, 0); X.scale(1, 0.5); vd('ring', c[0], 0, 0, 120 * eo(u), 120 * eo(u), 0, al * (1 - u)); X.restore(); vd('puff', c[0], x, -16, 90 * (0.4 + u), 70 * (0.4 + u), i, al * (1 - u)); } X.restore(); X.globalAlpha = 1; return z0(z, t); }; }
+{ const e0 = esFx; esFx = (e, t) => { if (!e.tor && !e.fin) { const v = Math.hypot(e.vx, e.vy), an = Math.atan2(-e.vy, -e.vx), z = e.r / 13; X.save(); vNor(); vd('glow', dk(vHex(e.c), 0.25), e.x, e.y, 76 * z, 76 * z, 0, 0.5); vAdd(); if (v > 40) vRay(e.c, e.x, e.y, an, 92 * z, 34 * z, 0.95); vd('glow', e.c, e.x, e.y, 74 * z, 74 * z, 0, 0.95); vd('arc', e.c, e.x, e.y, 58 * z, 58 * z, t * 9, 0.8); X.restore(); X.globalAlpha = 1; } return e0(e, t); }; }
+/** 红圈：贴地法阵 + 往里收的光 */
+function warnD(w, t) { const k = Math.min(1, w.t / w.d), c = w.c || '#ff3b3b'; X.save(); X.translate(w.x, w.y); vNor(); X.globalAlpha = 0.3 + 0.12 * Math.sin(t * 22); el(X, 0, 0, w.r, 13, '#ff2a2a'); vAdd(); X.save(); X.scale(1, 0.24); vd('seal', '#ff4a3c', 0, 0, w.r * 2.2, w.r * 2.2, t * 2.4, 0.9); vd('ring', c, 0, 0, w.r * 2.3 * (1.5 - k * 0.5), w.r * 2.3 * (1.5 - k * 0.5), 0, k); X.restore(); X.globalAlpha = k * 0.55; X.drawImage(vt('bar', c), -w.r * 0.7 * k, -240 * k, w.r * 1.4 * k, 240 * k); X.restore(); X.strokeStyle = '#fff'; X.globalAlpha = 0.9; X.lineWidth = 2; X.beginPath(); X.ellipse(w.x, w.y, w.r * k, 13 * k, 0, 0, TAU); X.stroke(); X.globalAlpha = 1; }
+/** 首领蓄力：背后法阵、往身上吸的光 */
+function bossCast(m, hop, t) { const u = m.cast > 0 && m.cm ? clamp(1 - m.cast / m.cm, 0, 1) : m.vsl > W.t ? clamp((m.vsl - W.t) / 0.5, 0, 1) : 0; if (!u) return; const h = m.d.h, c = m.d.c, x = m.x, y = m.y - hop - h * 0.55, S = h * 2.1 * (0.6 + u * 0.4); X.save(); vNor(); vd('glow', dk(vHex(c), 0.2), x, y, S * 1.3, S * 1.3, 0, u * 0.6); vAdd(); vd('seal', c, x, y, S, S, t * 1.8, u); vd('arc', c, x, y, S * 1.15, S * 1.15, -t * 5, u * 0.8); for (let i = 0; i < vQ(9); i++) { const q = (t * 1.6 + i / 9) % 1, an = i * 2.4; vRay(c, x + Math.cos(an) * S * 0.8 * (1 - q), y + Math.sin(an) * S * 0.8 * (1 - q), an, h * 0.42, 9, q * u); } X.restore(); X.globalAlpha = 1; }
+{ const b0 = bossSk; bossSk = (m, p, rage) => { const c = m.d.c, x = m.x + m.face * m.d.w * 0.6, y = m.y - m.fy - m.d.h * 0.5; m.vsl = W.t + 0.5; W.dim = { t: 0, d: 0.7, a: rage ? 0.42 : 0.28 }; vFx('blast', { x, y, r: m.d.h * (rage ? 0.95 : 0.75), c, c2: lit(vHex(c), 0.5), d: 0.6 }); if (p == '3' || rage) { vFx('vort', { x: m.x, y: m.y, r: m.d.h * 0.7, c, c2: '#ffffff', d: 0.7 }); W.shake = Math.max(W.shake, 8); } b0(m, p, rage); }; }
+/** 光束加粗、加光 */
+function beamGlow(b, t) { if (b.t < b.d) return; const u = (b.t - b.d) / b.on, a = 1 - u * u; X.save(); X.translate(b.x, b.y); X.rotate(b.a); vNor(); X.save(); X.rotate(Math.PI / 2); X.globalAlpha = 0.6 * a; X.drawImage(vt('bar', dk(vHex(b.c), 0.25)), -b.w * 2.4, -b.len, b.w * 4.8, b.len); X.globalAlpha = a; X.drawImage(vt('bar', b.c), -b.w * 1.9, -b.len, b.w * 3.8, b.len); X.drawImage(vt('bar', '#ffffff'), -b.w * 0.6, -b.len, b.w * 1.2, b.len); X.restore(); for (let i = 0; i < vQ(9); i++) { const q = (t * 2.4 + i / 9) % 1; vd('puff', b.c, q * b.len, Math.sin(i * 2 + t * 16) * b.w, b.w * 3, b.w * 2.4, i, a * 0.9); } vd('glow', b.c, 0, 0, b.w * 7, b.w * 7, 0, a); vd('ring', b.c, 8, 0, b.w * 2.4, b.w * 6, 0, a); X.restore(); X.globalAlpha = 1; }
+{ const h0 = drawHaz; drawHaz = (t) => { h0(t); (W.beam || []).forEach((b) => beamGlow(b, t)); }; }
+/* ---- 立体上光：从一张平面图算出鼓起来的形状，左上打光、右下压暗、边上反光、底下加厚 ---- */
+function sp3d(c, thick = 3) {
+  const w = c.width, h = c.height, z = Math.min(1, 150 / Math.max(w, h)), a = Math.max(8, Math.round(w * z)), b = Math.max(8, Math.round(h * z)), s = mkC(a, b), g = s.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0, a, b); const I = g.getImageData(0, 0, a, b), d = I.data, n = a * b, A = new Float32Array(n), M = new Float32Array(n);
+  for (let i = 0; i < n; i++) { A[i] = d[i * 4 + 3] / 255; M[i] = A[i]; }
+  const blur = (S, r) => { const T = new Float32Array(n), O = new Float32Array(n), k = r * 2 + 1; for (let y = 0; y < b; y++) { let v = 0; for (let x = -r; x < a; x++) { if (x + r < a) v += S[y * a + x + r]; if (x - r - 1 >= 0) v -= S[y * a + x - r - 1]; if (x >= 0) T[y * a + x] = v / k; } } for (let x = 0; x < a; x++) { let v = 0; for (let y = -r; y < b; y++) { if (y + r < b) v += T[(y + r) * a + x]; if (y - r - 1 >= 0) v -= T[(y - r - 1) * a + x]; if (y >= 0) O[y * a + x] = v / k; } } return O; };
+  const m = Math.max(a, b), H = new Float32Array(n); [[0.025, 0.28], [0.06, 0.42], [0.12, 0.6]].forEach(([r, k]) => { const B = blur(blur(A, Math.max(1, Math.round(m * r))), Math.max(1, Math.round(m * r))); for (let i = 0; i < n; i++) H[i] += B[i] * B[i] * k; });
+  const E1 = blur(blur(A, Math.max(1, Math.round(m * 0.03))), Math.max(1, Math.round(m * 0.03))), Lu = new Float32Array(n); for (let i = 0; i < n; i++) Lu[i] = ((d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255) * A[i]; const L1 = blur(Lu, 1); for (let i = 0; i < n; i++) H[i] += L1[i] * 0.05;
+  const o = g.createImageData(a, b), q = o.data, K = m * 0.17; for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) { const i = y * a + x; if (A[i] < 0.02) continue; const nx = (H[y * a + Math.max(0, x - 1)] - H[y * a + Math.min(a - 1, x + 1)]) * K, ny = (H[Math.max(0, y - 1) * a + x] - H[Math.min(b - 1, y + 1) * a + x]) * K, l = Math.hypot(nx, ny, 1), X1 = nx / l, Y1 = ny / l, Z1 = 1 / l, D = -X1 * 0.5 - Y1 * 0.68 + Z1 * 0.54, sp = Math.pow(Math.max(0, -X1 * 0.32 - Y1 * 0.44 + Z1 * 0.84), 26), rim = Math.max(0, X1 * 0.75 + Y1 * 0.3 - 0.42), v = D - 0.54, j = i * 4;
+    const ed = Math.max(0, 1 - E1[i] * 1.12), ra = Math.min(0.7, rim * 2.6) * Math.min(1, ed * 2.6), ba = v > 0 ? Math.min(0.66, v * 0.95 + (sp > 0.93 ? (sp - 0.93) * 3.4 : 0)) : Math.min(0.62, -v * 0.8), T = ra + ba * (1 - ra) || 1, mix = (r1, b1) => (r1 * ra + b1 * ba * (1 - ra)) / T, up = v > 0;
+    q[j] = mix(150, up ? 255 : 34); q[j + 1] = mix(225, up ? 252 : 10); q[j + 2] = mix(255, up ? 232 : 62); q[j + 3] = T * 255 * Math.min(1, A[i] * A[i] * 1.4); }
+  g.putImageData(o, 0, 0); const t = c.getContext('2d'); t.save(); t.setTransform(1, 0, 0, 1, 0, 0); t.globalAlpha = 1; t.globalCompositeOperation = 'source-atop'; t.imageSmoothingEnabled = true; t.drawImage(s, 0, 0, w, h);
+  if (thick) { const e = mkC(w, h), f2 = e.getContext('2d'); f2.drawImage(c, 0, 0); f2.globalCompositeOperation = 'source-in'; f2.fillStyle = '#2a1238'; f2.fillRect(0, 0, w, h); f2.globalCompositeOperation = 'destination-in'; for (let i = 0; i < 4; i++) f2.drawImage(c, 0, 0); t.globalCompositeOperation = 'destination-over'; const u = Math.max(1, (m / Math.max(a, b)) * (Math.max(w, h) / 300)); for (let i = 1; i <= thick; i++) { t.globalAlpha = 1; t.drawImage(e, i * 0.55 * u, i * u); } }
+  t.restore(); return c;
+}
+/* ---- 小怪也变立体：先画成 12 张动作图，再上光；画一次用很久，反而更省 ---- */
+const M3 = {}, M3W = 150, M3H = 124; let m3b = 0;
+function mobSp(k, fr) { const key = k + fr; let q = M3[key]; if (q) { q.u = W.t; return q; } if (m3b < 1) return null; m3b--; const Z = 2.2, c = mkC(M3W * Z, M3H * Z), bk = X; X = c.getContext('2d'); X.setTransform(Z, 0, 0, Z, (M3W / 2) * Z, (M3H - 18) * Z); try { X.save(); MD[k](fr * 0.145, null); X.restore(); } finally { X = bk; } q = M3[key] = { c: sp3d(spInk(c, c.width, c.height), 4), u: W.t }; const L = Object.keys(M3); if (L.length > 96) L.sort((a, b) => M3[a].u - M3[b].u).slice(0, 24).forEach((x) => { delete M3[x]; }); return q; }
+function mobD(m) { if (m.d.boss || MD[m.k].length > 1) return MD[m.k](m.t, m); const q = mobSp(m.k, Math.floor(m.t / 0.145) % 12); if (!q) return MD[m.k](m.t, m); X.drawImage(q.c, -M3W / 2, -(M3H - 18), M3W, M3H); }
+/** 贴地的软影子 */
+const shD = (x, y, w, h) => X.drawImage(vt('glow', '#000000'), x - w, y - h, w * 2, h * 2);
+VTX['glow#000000'] = (() => { const c = mkC(128, 128), g = c.getContext('2d'), G = g.createRadialGradient(64, 64, 0, 64, 64, 64); G.addColorStop(0, '#000000aa'); G.addColorStop(0.5, '#00000066'); G.addColorStop(1, '#00000000'); g.fillStyle = G; g.fillRect(0, 0, 128, 128); return c; })();
+/* ---- 伤害数字：每个字先画好（渐变、白边、深色外框），同一只怪连续受伤就叠成一列 ---- */
+const NGL = {}, NGC = { hit: ['#fff6b0', '#ffb11e', '#f0590a', '#5a1500'], crit: ['#fff2a0', '#ff6fc4', '#e0128a', '#3b0a5c'], hurt: ['#f3e0ff', '#b57bff', '#6d28d9', '#220a4a'], weak: ['#ffffff', '#7be7ff', '#0e86b8', '#06304a'], burn: ['#ffe0b0', '#ff7a2a', '#c22a00', '#3d0a00'] };
+function nGl(ch, st) { const key = st + ch; if (NGL[key]) return NGL[key]; const Z = 56, C = NGC[st], c = mkC(10, 10), g = c.getContext('2d'), F = `900 ${Z}px "Arial Black", "PingFang SC", system-ui, sans-serif`; g.font = F; const w = Math.ceil(g.measureText(ch).width); c.width = w + 22; c.height = Z + 30; g.font = F; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; const y = Z + 4; g.strokeStyle = C[3]; g.lineWidth = 17; g.strokeText(ch, 11, y + 3); g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.strokeText(ch, 11, y); const G = g.createLinearGradient(0, y - Z * 0.78, 0, y); G.addColorStop(0, C[0]); G.addColorStop(0.48, C[1]); G.addColorStop(1, C[2]); g.fillStyle = G; g.fillText(ch, 11, y); g.save(); g.beginPath(); g.rect(0, 0, w + 22, y - Z * 0.44); g.clip(); g.fillStyle = '#ffffff66'; g.fillText(ch, 11, y); g.restore(); return (NGL[key] = { c, w: w / Z, W: (w + 22) / Z, H: (Z + 30) / Z }); }
+const nFm = (v) => (typeof v != 'number' ? String(v) : v >= 1e8 ? (v / 1e8).toFixed(v < 1e10 ? 2 : 0) + '亿' : v >= 1e7 ? Math.round(v / 1e4) + '万' : String(v));
+function numD(n) {
+  const S0 = NUMC[n.c], big = NGC[n.c], k = n.t / 0.95; if (!big) { const z = n.t < 0.12 ? 0.6 + (n.t / 0.12) * 0.7 : 1.3 - Math.min(0.3, (n.t - 0.12) * 2); X.globalAlpha = k > 0.65 ? (1 - k) / 0.35 : 1; txt(n.s, n.x, n.y - 46 * (1 - (1 - k) ** 2), S0[2] * (n.c == 'exp' || n.c == 'coin' || n.c == 'item' ? 1 : z), S0[0], S0[1], 900); X.globalAlpha = 1; return; }
+  const s = nFm(n.s), z = S0[2] * (n.c == 'crit' ? 1.15 : 1) * (n.t < 0.09 ? 1.9 - (n.t / 0.09) * 0.9 : 1), G = [...s].map((ch) => nGl(ch, n.c)), w = G.reduce((a, q) => a + q.w * 0.94, 0) * z; let x = n.x - w / 2; const y = n.y - 30 * (1 - (1 - k) ** 3); X.globalAlpha = k > 0.6 ? (1 - k) / 0.4 : 1;
+  if (n.c == 'crit' && !n.si && n.t < 0.6) { const al = X.globalAlpha; X.save(); vAdd(); vd('puff', '#ffb11e', n.x, y - z * 0.4, z * 3.4, z * 2.4, n.x, al * 0.55); X.restore(); X.globalAlpha = al; star(X, x - z * 0.24, y - z * 0.72, z * 0.72, z * 0.3, '#fff', 8); star(X, x - z * 0.24, y - z * 0.72, z * 0.56, z * 0.22, '#ffb11e', 8); }
+  G.forEach((q, i) => { X.drawImage(q.c, x - (11 / 56) * z, y - (60 / 56) * z + (i % 2 ? z * 0.05 : 0), q.W * z, q.H * z); x += q.w * 0.94 * z; }); X.globalAlpha = 1;
+}
+/** 打中：数字叠起来、爆一下 */
+let vhN = 0;
+function hitNum(m, y, v, crit, c, quiet) { const n = W.nums[W.nums.length - 1]; if (n) { m.ni = W.t - (m.nt || -9) < 0.42 ? ((m.ni || 0) + 1) % 8 : 0; m.nt = W.t; n.x = m.x + (m.ni % 2 ? 5 : -5); n.y = y - m.ni * 27 - (Math.floor(m.x / 42) % 3) * 16; n.si = m.ni; } vhN = W.fx.reduce((a, q) => a + (q.k == 'Vhit'), 0); if (vhN < (LITE ? 6 : 13)) vFx('hit', { x: m.x + R1(-14, 14), y: m.y - (m.d.boss ? 60 + m.fy + Math.random() * m.d.h * 0.4 : 26 + (m.d.fly || 0)), r: crit ? 52 : 34, big: crit, c: vHex(c && c != '#ffffff' && c != '#fff' ? c : '#ffb11e'), d: crit ? 0.36 : 0.26 }); if (!quiet || crit) cmb(1, 0); }
+/* ---- 连击、连杀 ---- */
+let CMB = { n: 0, t: -9, k: 0, kt: -9, ks: 0 };
+function cmb(h, k) { if (CMB.w !== W.id) CMB = { n: 0, t: -9, k: 0, kt: -9, ks: 0, w: W.id }; if (h) { CMB.n = W.t - CMB.t < 2.6 ? CMB.n + 1 : 1; CMB.t = W.t; } if (k) { CMB.k = W.t - CMB.kt < 1 ? CMB.k + 1 : 1; CMB.kt = W.t; if (CMB.k > 2) CMB.ks = W.t; } }
+function cmbD(top) {
+  if (mode != 'play' || CMB.w !== W.id) return; const a = W.t - CMB.t, g = (s, x, y, z, st, al) => { const G = [...s].map((c) => nGl(c, st)); let q = x - (G.reduce((u, r) => u + r.w, 0) * z) / 2; X.globalAlpha = al; G.forEach((r) => { X.drawImage(r.c, q - (11 / 56) * z, y - (60 / 56) * z, r.W * z, r.H * z); q += r.w * z; }); X.globalAlpha = 1; };
+  if (CMB.n > 4 && a < 2.2) { const z = a < 0.1 ? 1.5 - a * 5 : 1, al = a > 1.7 ? (2.2 - a) * 2 : 1; g(String(CMB.n), 66, VH * 0.42, 34 * z, CMB.n > 49 ? 'crit' : 'hit', al); g('连击', 66, VH * 0.42 + 30, 24, 'hit', al); }
+  const b = W.t - CMB.kt; if (CMB.k > 2 && b < 1.5 && !bnT) { const x = VW / 2, y = top + 108, z = b < 0.12 ? 1.8 - b * 6.6 : 1, al = b > 1.1 ? (1.5 - b) * 2.5 : 1; X.save(); X.translate(x, y - 16); X.scale(z, z); X.globalAlpha = al; X.rotate(-0.03); star(X, 0, 0, 92, 56, '#7a1400', 14); star(X, 0, 0, 84, 50, '#ffb11e', 14); star(X, 0, 0, 66, 40, '#ffe45c', 14); X.restore(); g('连杀', x, y - 20, 24 * z, 'burn', al); g('×' + CMB.k, x, y + 18, 36 * z, 'crit', al); }
+}
+
+/* ============================ 4p. 必杀技：每个职业一招，清掉整张地图的小怪，冷却 60 秒 ============================
+ * 小怪直接打倒；首领、精英、试炼塔、公会战和世界首领只受到大量伤害，不会被秒 */
+const ULCD = 60, ULX = 12; // 冷却秒数；对首领和精英的伤害 = 一次普攻 × 12
+const USK = {
+  war: { n: '焚天灭地', ic: '🔥', c: ['#ff6a1a', '#ffd84d'], d: '烈焰法阵升起，巨刃横扫整张地图' }, mag: { n: '星河陨灭', ic: '🌌', c: ['#3f9bff', '#c08bff'], d: '冰晶、雷电和星河一起落下' }, bow: { n: '万箭归阳', ic: '☀️', c: ['#ffa61e', '#8dff7a'], d: '把太阳拉到头顶，光箭穿过整张地图' },
+  thf: { n: '永夜千刃', ic: '🌙', c: ['#9a3cff', '#ff6ad8'], d: '天色全黑，千道刀光同时出鞘' }, pir: { n: '怒海轰鸣', ic: '💥', c: ['#ff4a2c', '#5ad8ff'], d: '两侧主炮齐射，再来一轮地毯式轰炸' },
+};
+const ulK = () => (me && me.job != 'nov' ? USK[jb(me.job)] : null), ulCd = () => { const n = Date.now(); if (S.ul > n + ULCD * 1000) S.ul = n + ULCD * 1000; /* 手机改过时间也不会卡住 */ return Math.max(0, ((S.ul || 0) - n) / 1000); };
+let ulQ = [], ulKill = 0, ulA = 0, ulT = 0;
+const ulHard = (m) => !!(m.d.boss || m.el || m.wb || (W.tw && (W.tw.gw || W.tw.wb || (!W.tw.dg && !W.tw.wt))));
+function ulGo(auto) {
+  const k = ulK(); if (!k) return auto || msg('Lv.10 转职后才有必杀技'); if (P.dead || P.dash) return; if (ulCd() > 0) return auto || msg('必杀技还要 ' + Math.ceil(ulCd()) + ' 秒');
+  if (MAP[W.id].town || !live0()) return auto || msg('到野外、副本或首领房间再用'); const L = W.mobs.filter((m) => !m.dead && W.t - m.born > 0.3); if (!L.length) return auto || msg('现在没有怪物');
+  S.ul = Date.now() + ULCD * 1000; P.at = 0.001; P.atD = 1; P.atS = null; P.pk = 'ult'; P.inv = Math.max(P.inv, 1.7); if (P.lad) P.lad = null; W.dim = { t: 0, d: 2.1, a: 0.72 }; W.ulf = { t: W.t, k }; sfx('aoe'); setTimeout(() => sfx('boom'), 700);
+  ulQ = L.map((m) => ({ m, w: W.id, t: W.t + 0.8 + Math.min(0.55, Math.abs(m.x - P.x) / 2200) })); ulFx(k); ulBtn(); saveSoon();
+}
+function ulFx(k) {
+  const j = jb(me.job), T = Math.max(1, jTier(me.job)), [c, c2] = k.c, x = P.x, y = P.y, z = 0.86 + T * 0.05, F = (t, dx, dy, r, d, dl, o) => vFx(t, { x: x + dx, y: y + dy, r: r * z, c, c2, d, dl, f: 1, ...o });
+  F('seal', 0, -150, 270, 2, 0, { bk: 1, sp: 3 }); F('seal', 0, 0, 330, 2, 0.05, { bk: 1, flat: 1, sp: 4 }); [0, 0.12, 0.24].forEach((d) => F('ring0', 0, -60, 300, 0.45, d));
+  if (j == 'war') { [[0, 0.35], [0.8, 0.52], [1.6, 0.69]].forEach(([a, d], i) => F('slash', 0, -110, 250, 0.6, d, { n: 4, f: i % 2 ? -1 : 1, an: [a - 0.9, a + 0.2, a + 0.9, a - 0.3] })); [-210, -105, 0, 105, 210].forEach((q, i) => F('pillar', q, 0, 74, 0.75, 0.72 + Math.abs(i - 2) * 0.09)); F('blast', 0, -90, 270, 0.85, 0.86, { up: 1 }); }
+  else if (j == 'mag') { F('vort', 0, 0, 210, 1.1, 0.2); F('ice', 0, 0, 270, 1.1, 0.68); for (let i = 0; i < 7; i++) { const q = -240 + i * 80; F('zap', q + 30, -420, 1, 0.42, 0.4 + ((i * 3) % 7) * 0.1, { x2: x + q, y2: y - 14 }); } F('blast', 0, -120, 260, 0.85, 0.9, { c: c2, c2: c }); }
+  else if (j == 'bow') { F('blast', 0, -290, 190, 1.1, 0.12); for (let i = 0; i < 7; i++) F('pillar', -240 + i * 80, 0, 40, 0.65, 0.5 + ((i * 3) % 7) * 0.07, { c: i % 2 ? c2 : c }); [1, -1].forEach((f1) => F('beam', 0, -44, 40, 0.7, 0.62, { f: f1, len: 560 })); F('blast', 0, -80, 265, 0.8, 0.88, { up: 1 }); }
+  else if (j == 'thf') { [[-120, -170, 0.3], [130, -120, 0.42], [-40, -60, 0.54], [90, -210, 0.66], [0, -110, 0.78]].forEach(([a, b, d], i) => F('slash', a, b, 240, 0.55, d, { n: 3, f: i % 2 ? -1 : 1, an: [i * 0.7 - 1, i * 0.7 + 0.4, i - 0.6], c: i % 2 ? c2 : c })); F('vort', 0, 0, 170, 0.9, 0.5); F('blast', 0, -100, 270, 0.85, 0.92); }
+  else { [1, -1].forEach((f1) => F('beam', 20 * f1, -44, 46, 0.75, 0.38, { f: f1, len: 560 })); [[-190, -30], [150, -150], [-80, -190], [220, -20], [-230, -170], [60, -40]].forEach(([a, b], i) => F('blast', a, b, 125, 0.65, 0.55 + i * 0.09, { up: 1, c: i % 3 ? c : c2 })); F('pillar', 0, 0, 110, 0.8, 0.9); F('blast', 0, -90, 265, 0.85, 0.98, { up: 1 }); }
+}
+/** 往里收、再爆开的光圈 */
+VXF.Vring0 = (q, k, a) => { const z = q.r * 2.2 * (1 - eo(k)) + 30; X.save(); X.translate(q.x, q.y); vd('ring', q.c, 0, 0, z, z, k * 3, Math.min(1, k * 4) * 0.9); for (let i = 0; i < vQ(9); i++) { const an = i * 0.7 + q.s, d = q.r * (1 - k) * 1.1; vRay(q.c2, Math.cos(an) * d, Math.sin(an) * d, an, 90 * a + 20, 10, 0.9); } X.restore(); };
+function ulStep() {
+  if (ulQ.length) { for (let i = ulQ.length; i--; ) { const q = ulQ[i]; if (q.w !== W.id) { ulQ.splice(i, 1); continue; } if (W.t < q.t) continue; ulQ.splice(i, 1); const m = q.m; if (m.dead || !W.mobs.includes(m) || !live0()) continue; const hd = ulHard(m), v = Math.max(1, Math.round(ST.dmg * ULX * R1(0.92, 1.08) * (m.d.def ? 100 / (100 + m.d.def) : 1))), n = hd ? Math.max(1, Math.min(v, Math.ceil(m.hm * (m.d.boss ? 0.25 : 0.5)))) : Math.max(v * 3, Math.ceil(m.hp) + 1), y = m.y - (m.d.boss ? m.d.h * 0.72 + m.fy : 62); W.shake = Math.max(W.shake, 13); [0.36, 0.3, 0.34].forEach((u) => { num(m.x, y, Math.max(1, Math.round(n * u)), 'crit', 1); hitNum(m, y, n * u, true, ulK() ? ulK().c[0] : '#ffb11e', 1); }); ulKill = 1; try { dealM(m, n); } finally { ulKill = 0; } } }
+  if (AUTO && S.ua !== 0 && mode == 'play' && (ulT -= 0.025) <= 0) { ulT = 0.5; if (ulK() && ulCd() <= 0 && !P.dead && !P.lad && P.on) { const n = W.mobs.filter((m) => !m.dead && W.t - m.born > 0.5 && Math.abs(m.x - P.x) < VW * 0.6).length; if (W.boss && !W.boss.dead ? W.t - W.boss.born > 2 : n > 3) ulGo(1); } }
+}
+{ const s0 = step; step = (dt) => { s0(dt); if (mode == 'play') ulStep(); }; }
+/** 出招时横着划过的大字 */
+function ulD() {
+  const q = W.ulf; if (!q) return; const t = W.t - q.t; if (t > 1.15 || t < 0) { W.ulf = null; return; } const a = t < 0.12 ? t / 0.12 : t > 0.8 ? Math.max(0, (1.15 - t) / 0.35) : 1, y = VH * 0.71, e = eo(Math.min(1, t * 4)), [c, c2] = q.k.c; X.save(); X.translate(0, y); X.rotate(-0.07); X.globalAlpha = a * 0.92; const G = X.createLinearGradient(0, 0, VW, 0); G.addColorStop(0, dk(c, 0.3)); G.addColorStop(0.5, c); G.addColorStop(1, dk(c, 0.3)); X.fillStyle = G; X.fillRect(-30, -46 * e, VW + 60, 92 * e); X.fillStyle = c2; X.fillRect(-30, -50 * e, VW + 60, 4); X.fillRect(-30, 46 * e, VW + 60, 4); X.globalAlpha = a * 0.5; X.fillStyle = '#fff'; for (let i = 0; i < 9; i++) { const u = (t * 2.6 + i * 0.37) % 1; X.fillRect(VW - u * (VW + 260), -40 + ((i * 29) % 80), 130, 2); }
+  X.globalAlpha = a; X.save(); X.beginPath(); X.rect(-30, -90, VW + 60, 135); X.clip(); X.translate(78 - (1 - e) * 200, 92); X.scale(2.1, 2.1); drawChar(0, 0, { look: me.look, face: 1, anim: 'idle', t: 1, at: 0.45, cb: 2, pk: 'ult', wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: jb(me.job), cos: { p: [], c: me.wear.c, h: me.wear.h, f: me.wear.f, o: me.wear.o } }); X.restore();
+  const z = 50 * (t < 0.16 ? 1.7 - t * 4.4 : 1), g = [...q.k.n].map((h) => nGl(h, 'burn')); let x = VW * 0.6 - (g.reduce((u, r) => u + r.w, 0) * z) / 2 + (1 - e) * 220; X.globalAlpha = a; g.forEach((r) => { X.drawImage(r.c, x - (11 / 56) * z, 18 - (60 / 56) * z, r.W * z, r.H * z); x += r.w * z; }); X.restore(); X.globalAlpha = 1;
+}
+/* ---- 按钮：亮了就能放，暗的时候倒数 ---- */
+function ulBtn() { const e = $('ulb'); if (!e) return; const k = ulK(), c = k ? ulCd() : 0, s = k ? (c > 0 ? String(Math.ceil(c)) : '') : '10级', key = (k ? k.ic : '🔒') + s; e.style.setProperty('--p', k ? (1 - c / ULCD) * 360 + 'deg' : '0deg'); e.classList.toggle('ok', !!k && c <= 0); if (e.dataset.s != key) { e.dataset.s = key; e.innerHTML = icz(`<span>${k ? k.ic : '🔒'}</span><i>${s || '必杀'}</i>`); } }
+setInterval(() => { if (mode == 'play' && !document.hidden) ulBtn(); }, 250);
+{ const c0 = ctlUI; ctlUI = () => { c0(); if (!$('ulb')) { const b = document.createElement('button'); b.id = 'ulb'; b.dataset.k = 'ul'; b.setAttribute('aria-label', '必杀技'); $('ctl').appendChild(b); } ulBtn(); }; }
+{ const p0 = PN.skill; PN.skill = () => { const r = p0(), k = ulK(), n = k || USK.war; r.h = `<div class="c ulc" style="--k:${n.c[0]}"><div class=r><div class=t3 style="--k:${n.c[0]}">${k ? k.ic : '🔒'}</div><div style="flex:1"><b class=big>${k ? k.n : '必杀技'}</b> <span class=badge>${k ? '本职业专属' : 'Lv.10 转职后开放'}</span><br><span class=m>${k ? k.d + '。' : ''}一次清掉整张地图的小怪，冷却 ${ULCD} 秒，不耗蓝。首领、精英和试炼塔的怪不会被秒，但会掉很多血（首领一次最多掉 25%）。</span></div></div><button class="${S.ua !== 0 ? '' : 'off'} wide" onclick="S.ua=S.ua===0?1:0;sfx('click');rp();saveSoon()">自动战斗时自动放：${S.ua !== 0 ? '开' : '关'}</button></div>` + r.h; return r; }; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
