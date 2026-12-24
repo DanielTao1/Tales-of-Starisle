@@ -493,7 +493,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .spl #wc{height:158px}.spl .stk .c{margin-bottom:0;margin-top:7px;padding:9px 11px}.spl .stg{margin-bottom:7px;grid-template-columns:46px 1fr 46px}.spl .stc{gap:5px}.spl .stc .it{width:46px;height:46px}.spl .stg #wc{height:199px}.spl .it.em{font-size:11px}
 .spl .kcd .stars,.spl .stk .kcd{margin-top:6px}.spl .stk .kcd .big{font-size:16px}.spl .stk .kcd .big3,.spl .stk .kcd .wide{padding:8px;margin-top:4px;font-size:14px}.spl #ptc{height:140px}.spl .eqi{max-height:178px;overflow:auto}
 .cdt{display:block;width:100%;margin-top:7px;padding:7px;font-size:13px;border-radius:11px}
-#pty{position:fixed;left:8px;top:calc(var(--tp,110px) + 76px);width:166px;z-index:8;pointer-events:none;background:#0b2f3dcc;border:2px solid #7be0ea88;border-radius:13px;padding:6px 6px 4px;color:#fff}.pth{display:block;font-size:12px;margin:0 0 4px 2px;color:#ffe9a0}
+#pty{position:fixed;left:8px;top:calc(var(--tp,110px) + 76px);width:166px;z-index:8;pointer-events:none;background:#0b2f3dcc;border:2px solid #7be0ea88;border-radius:13px;padding:6px 6px 4px;color:#fff}#pty.off{width:auto;padding:0 6px}#pty .pth{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:34px;margin:-6px 0 2px;padding:0 2px;font-size:12px;color:#ffe9a0;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none}#pty.off .pth{margin:0}.pth b{font-size:12px}.pth i{font:800 11px/20px system-ui;padding:0 8px;border-radius:10px;background:#ffffff2e;color:#fff}
 .ptr{position:relative;display:flex;align-items:center;gap:5px;height:33px;margin-bottom:3px;border-radius:8px;background:#ffffff14;overflow:hidden;padding:0 5px 0 2px}.ptr>i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff9a3c99,#ffcf4a55);transition:width .4s}.ptr.me>i{background:linear-gradient(90deg,#2fd08a99,#8ff0c055)}.ptr>*{position:relative}.ptr>div{flex:1;min-width:0}.ptr b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptr small{display:block;font-size:9.5px;opacity:.85}.ptr em{font-style:normal;font-weight:800;font-size:12px;text-align:right}
 .pta{flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;background:#d7f3f5;display:block}.pta img{margin-top:-1px}.dmr{display:flex;align-items:center;gap:8px;margin-top:8px}.dmr .pta{width:36px;height:36px}.dmr>b{width:16px;text-align:center}.dmr .x{flex:1;min-width:0}
 #fdw{position:fixed;left:8px;bottom:calc(var(--nb,90px) + 128px);z-index:9}#fdw.bmp>*{animation:fwb .35s}@keyframes fwb{40%{transform:scale(1.09)}}.fwc{display:flex;align-items:center;gap:7px;background:linear-gradient(#ffffff,#e9fbff);border:2.5px solid var(--k);border-radius:15px;padding:6px 8px;color:#23535d;box-shadow:0 4px 12px #0005}.fwc img{width:44px;height:44px;object-fit:contain}.fwc b{display:block;font-size:12.5px}.fwc small{display:block;font-size:10.5px;opacity:.8}.fwn{font-weight:900;font-size:18px;color:#e06a00}.fwc button{margin:0;padding:8px 11px;font-size:13px;border-radius:11px}.fwb{margin:0!important;display:flex;align-items:center;gap:4px;padding:3px 10px 3px 4px!important;border-radius:20px!important;background:#0b2f3dcc!important;border:2px solid var(--k)!important;color:#ffe9a0!important}.fwb img{width:28px;height:28px;object-fit:contain}
@@ -638,7 +638,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.35 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.36 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.35.sql
  * ==========================================================================*/
@@ -2845,7 +2845,7 @@ const RDK = [
   { x: -19, h: 111, s: 44, f: [[3, -260, 200, 200]] }, { x: 1, h: 172, s: 0, f: 'nest' }, { x: 20, h: 86, s: 42, up: 14, f: [] }, { x: -2, h: 86, s: 40, up: 22, f: [[19, -260, 200, 300]] }, { x: -31, h: 95, s: 42, f: [[-14, -330, 260, 236]] }, { x: -18, h: 101, s: 44, f: [[10, -300, 240, 242]] },
 ];
 const starN = (i) => (me && me.stars && +me.stars[i]) || 0;
-let rdOf = (c) => { const m = c.m, k = m[0] == 'k', R = k ? RDK[+m.slice(1)] || RDK[0] : RDM[cosI(m).s], z = mtZ(m, c.mt); return { ...R, x: R.x * z, h: R.h * z + (R.up || 0), z }; };
+let rdOf = (c) => { const m = c.m, k = m[0] == 'k', R = k ? RDK[+m.slice(1)] || RDK[0] : RDM[cosI(m).s], z = mtZ(m, c.mt); return { ...R, x: R.x * z, h: (R.h + (R.up || 0)) * z, z }; };
 const rideH = (c) => rdOf(typeof c == 'string' ? { m: c } : c).h - 14;
 let MFR = 0; // 1 = 正在画前层，不重复画光和影子
 function saddle(x, y, w, f, c, o) {
@@ -2856,13 +2856,13 @@ function saddle(x, y, w, f, c, o) {
   X.restore();
 }
 function rider(x, y, o) {
-  const c = o.cos, R = rdOf(c), f = o.face, bob = R.sp ? spBob(c.m, o.t, o.mv)[0] * R.z : o.mv ? Math.abs(Math.sin(o.t * 11)) * 5 : 0, rx = x + f * R.x, hy = y - R.h - bob, A = X.globalAlpha;
+  const c = o.cos, R = rdOf(c), f = o.face, U = R.sp ? (R.sp.up || 0) * R.z : 0, [b0, ti0, sq0] = spBob(c.m, o.t, o.mv), ly = (U - R.h) * sq0, cs = Math.cos(ti0), sn = Math.sin(ti0), rx = x + f * (R.x * cs - ly * sn), hy = y - U - b0 * R.z + R.x * sn + ly * cs, A = X.globalAlpha; // 人坐的点也跟着坐骑一起倾
   if (c.w) { X.save(); X.translate(rx, hy + 13); X.scale(0.8 * f, 0.8); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); X.globalAlpha = A; } // 翅膀在坐骑后面完整展开
   mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt);
   X.save(); if (!R.sp || R.s) { X.beginPath(); X.rect(rx - 400, hy - 500, 800, 501); X.clip(); } const oc = { ...o, noShadow: 1, cos: { ...c, w: null } }; drawChar(rx, hy + 13, { ...oc, part: 'body' }); X.restore();
   if (R.s) saddle(rx, hy, R.s * Math.min(1.25, R.z), f, c.m[0] == 'k' ? [lit(BX(kNo(c.m)).c, 0.25), sh(BX(kNo(c.m)).c, 0.5)] : ['#ef4444', '#7f1d1d'], o);
-  if (R.sp && R.f.length) { const S1 = spGet(c.m), [b2, ti, sq] = spBob(c.m, o.t, o.mv), k = R.sp.k, q = S1.c.width / SPD[spOf(c.m)[0]][0]; X.save(); X.translate(x, y - (R.sp.up || 0) * R.z - b2 * R.z); X.scale(f * R.z, R.z); X.rotate(ti); R.f.forEach(([a, b, w, h]) => X.drawImage(S1.c, a * q, b * q, w * q, h * q, S1.x + a * k, (S1.y + b * k) * sq, w * k, h * k * sq)); if (c.mt > 1) { X.translate(0, 0); mtArmor(spR(c.m), 1.05, c.mt, o.t); } X.restore(); }
-  else if (R.f.length) { X.save(); X.translate(x, y - (R.up || 0)); X.scale(f * R.z, R.z); X.beginPath(); if (R.f == 'nest') X.arc(0, -143.5, 33, 0, TAU); else R.f.forEach((q) => X.rect(...q)); X.clip(); X.scale(f / R.z, 1 / R.z); X.scale(1, 1); X.translate(-x, -(y - (R.up || 0))); MFR = 1; try { mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt); } finally { MFR = 0; X.restore(); } }
+  if (R.sp && R.f.length) { const S1 = spGet(c.m), [b2, ti, sq] = spBob(c.m, o.t, o.mv), k = R.sp.k, q = S1.c.width / SPD[spOf(c.m)[0]][0]; X.save(); X.translate(x, y - (R.sp.up || 0) * R.z - b2 * R.z); X.scale(f * R.z, R.z); X.rotate(ti); R.f.forEach(([a, b, w, h]) => X.drawImage(S1.c, a * q, b * q, w * q, h * q, S1.x + a * k, (S1.y + b * k) * sq, w * k, h * k * sq)); if (c.mt > 1 && mtCan(c.m)) { X.scale(1, sq); mtArmor(spR(c.m), 1.05, c.mt, o.t); } X.restore(); }
+  else if (R.f.length) { X.save(); X.translate(x, y - (R.up || 0) * R.z); X.scale(f * R.z, R.z); X.beginPath(); if (R.f == 'nest') X.arc(0, -143.5, 33, 0, TAU); else R.f.forEach((q) => X.rect(...q)); X.clip(); X.scale(f / R.z, 1 / R.z); X.scale(1, 1); X.translate(-x, -(y - (R.up || 0) * R.z)); MFR = 1; try { mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt); } finally { MFR = 0; X.restore(); } }
   drawChar(rx, hy + 13, { ...oc, part: 'arm' }); // 拿武器的手最后画，永远在最外面
   X.globalAlpha = A;
 }
@@ -3190,7 +3190,7 @@ const MTA = {
 };
 const MTK = [
   { hd: [80, -160, 17], ch: [47, -84], bd: [0, -74, 52, 28], tl: [-46, -76], w: 6 }, { hd: [80, -159, 17], ch: [47, -84], bd: [0, -74, 52, 28], tl: [-46, -76], w: 7 }, { hd: [54, -188, 20], ch: [22, -72], bd: [0, -92, 46, 38], tl: [-74, -52], w: 2 }, { hd: [48, -124, 20], ch: [24, -58], bd: [-34, -58, 54, 28], tl: [-98, -58], w: 5 }, { hd: [3, -198, 24], ch: [3, -46], bd: [3, -52, 56, 26], tl: [-70, -34], w: 3 },
-  { hd: [58, -170, 22], ch: [40, -66], bd: [-16, -90, 68, 46], tl: [-84, -100], w: 4 }, { hd: [6, -244, 28], ch: [2, -38], bd: [0, -62, 40, 40], tl: [-62, -16], w: 9 }, { hd: [58, -101, 16], ch: [44, -48], bd: [-4, -66, 88, 28], tl: [-104, -72], w: 8 }, { hd: [80, -162, 15], ch: [47, -84], bd: [0, -74, 52, 28], tl: [-40, -72], w: 1 }, { hd: [108, -220, 17], ch: [18, -72], bd: [0, -88, 56, 42], tl: [-88, -36], w: 2 }, { hd: [66, -196, 17], ch: [50, -56], bd: [-10, -84, 60, 34], tl: [-70, -104], w: 6 },
+  { hd: [58, -170, 22], ch: [40, -66], bd: [-16, -90, 68, 46], tl: [-84, -100], w: 4 }, { hd: [6, -244, 28], ch: [2, -38], bd: [0, -62, 40, 40], tl: [-62, -16], w: 9 }, { hd: [58, -101, 16], ch: [44, -48], bd: [-4, -66, 88, 28], tl: [-104, -72], w: 8 }, { hd: [80, -162, 15], ch: [47, -84], bd: [0, -74, 52, 28], tl: [-40, -72], w: 1 }, { hd: [108, -220, 17], ch: [18, -72], bd: [0, -88, 56, 42], tl: [-138, -50], w: 2 }, { hd: [66, -196, 17], ch: [50, -56], bd: [-10, -84, 60, 34], tl: [-70, -104], w: 6 },
 ];
 /** 一片刀叶形的甲片 */
 const mtB = (x, y, a, l, w, c) => { X.save(); X.translate(x, y); X.rotate(a); X.beginPath(); X.moveTo(-w * 0.55, 0); X.quadraticCurveTo(-w * 1.1, -l * 0.45, 0, -l); X.quadraticCurveTo(w * 1.1, -l * 0.45, w * 0.55, 0); X.closePath(); X.fillStyle = lg(-l, 0, c[0], c[1]); X.fill(); X.strokeStyle = c[2]; X.lineWidth = Math.max(0.8, w * 0.16); X.lineJoin = 'round'; X.stroke(); X.strokeStyle = '#ffffff90'; X.lineWidth = Math.max(0.5, w * 0.1); X.beginPath(); X.moveTo(0, -l * 0.12); X.lineTo(0, -l * 0.78); X.stroke(); X.restore(); };
@@ -3203,7 +3203,7 @@ function mtBack(R, u, n, t, mv) {
   { const r = rx * (1.5 + n * 0.1), g = X.createRadialGradient(bx, by, 3, bx, by, r); g.addColorStop(0, C[1]); g.addColorStop(1, 'rgba(0,0,0,0)'); X.globalAlpha = A * (0.24 + n * 0.045 + Math.sin(t * 3) * 0.05); X.fillStyle = g; X.beginPath(); X.arc(bx, by, r, 0, TAU); X.fill(); }
   if (n > 5) { X.save(); X.translate(bx, by - ry * 0.4); X.rotate(t * 0.35); const k = n > 7 ? 14 : 10, l = rx * (1.35 + n * 0.09); for (let i = 0; i < k; i++) { X.rotate(TAU / k); X.globalAlpha = A * (i % 2 ? 0.1 : 0.2); poly(X, [[-u * 1.6, -rx * 0.3], [u * 1.6, -rx * 0.3], [u * 7, -l], [-u * 7, -l]], n > 8 ? mtCol(9, t, i * 26)[1] : C[i % 2]); } X.restore(); }
   if (n > 2) { // 脚下法阵
-    X.save(); X.translate(bx, 0); X.scale(1, 0.24); X.rotate(t * 0.6); const q = rx * (1.15 + n * 0.035); X.globalAlpha = A * 0.9; X.strokeStyle = C[0]; X.lineWidth = u * 2.6; X.beginPath(); X.arc(0, 0, q, 0, TAU); X.stroke(); X.lineWidth = u * 1.4; X.strokeStyle = C[1]; X.beginPath(); X.arc(0, 0, q * 0.8, 0, TAU); X.stroke();
+    X.save(); X.translate(bx, MTG); X.scale(1, 0.24); X.rotate(t * 0.6); const q = rx * (1.15 + n * 0.035); X.globalAlpha = A * 0.9; X.strokeStyle = C[0]; X.lineWidth = u * 2.6; X.beginPath(); X.arc(0, 0, q, 0, TAU); X.stroke(); X.lineWidth = u * 1.4; X.strokeStyle = C[1]; X.beginPath(); X.arc(0, 0, q * 0.8, 0, TAU); X.stroke();
     const p = n < 5 ? 3 : n < 7 ? 5 : n < 9 ? 6 : 8, st = p == 5 || p == 6 ? 2 : p == 8 ? 3 : 1; [0, 1].slice(0, p == 5 || p == 8 ? 1 : 2).forEach((j) => { X.beginPath(); for (let i = 0; i <= p; i++) { const a = ((i * st) / p) * TAU + j * (Math.PI / p); X.lineTo(Math.cos(a) * q * 0.8, Math.sin(a) * q * 0.8); } X.stroke(); }); X.restore();
   }
   if (n > 7) { // 身后的星轮
@@ -3242,18 +3242,25 @@ function mtFront(R, u, n, t) {
   const A = X.globalAlpha, m = X.globalCompositeOperation, C = mtCol(n, t), [bx, by, rx, ry] = R.bd, [hx, hy, hw] = R.hd; X.globalCompositeOperation = 'lighter';
   for (let i = 0; i < n * 2; i++) { const q = (t * 0.55 + i / (n * 2)) % 1; X.globalAlpha = A * Math.sin(q * Math.PI); const px = bx + (((i * 0.618) % 1) - 0.5) * rx * 2.7, py = -q * (ry * 2 + Math.abs(by)) * 1.15; i % 3 ? el(X, px, py, u * 1.7 * (1 - q * 0.4), u * 1.7 * (1 - q * 0.4), i % 2 ? C[0] : C[1]) : star(X, px, py, u * 4.6, u * 1.3, '#fff', 4); }
   if (n > 7) for (let i = 0; i < n - 4; i++) { const a = t * 1.7 + (i * TAU) / (n - 4), y = by + Math.sin(a) * ry * 0.5, c = n > 8 ? mtCol(9, t, i * 72) : C; X.globalAlpha = A * (Math.sin(a) > -0.1 ? 0.95 : 0.3); el(X, bx + Math.cos(a) * rx * 1.36, y, u * 4.6, u * 4.6, c[1]); el(X, bx + Math.cos(a) * rx * 1.36, y, u * 2.2, u * 2.2, '#fff'); }
-  if (n > 8) { const y = hy - u * 25 + Math.sin(t * 2.4) * u; [[3, C[1]], [1.2, '#fff']].forEach(([w, c]) => { X.globalAlpha = A; X.strokeStyle = c; X.lineWidth = u * w; X.beginPath(); X.ellipse(hx, y, hw * 1.5, hw * 0.42, 0, 0, TAU); X.stroke(); }); }
+  if (n > 8) { const y = hy - u * 25; [[3, C[1]], [1.2, '#fff']].forEach(([w, c]) => { X.globalAlpha = A; X.strokeStyle = c; X.lineWidth = u * w; X.beginPath(); X.ellipse(hx, y, hw * 1.5, hw * 0.42, 0, 0, TAU); X.stroke(); }); }
   X.globalCompositeOperation = m; X.globalAlpha = A;
+}
+/** 坐骑身上的东西都在这里画：和坐骑贴图用同一套上下跳、前后倾、呼吸伸缩，所以永远贴在身上。
+ * fn 里用的坐标 = 挂点表（MTA、MTK、spR）的坐标；MTG = 这时地面在哪个高度 */
+let MTG = 0;
+function mtIn(id, x, y, f, t, mv, z, fn) {
+  const sp = spOk && spOf(id), k = id[0] == 'k', i = k ? +id.slice(1) : cosI(id).s, up = sp ? (SPS[sp[0]].up || 0) * z : 0, [b, tilt, sq] = spBob(id, t, mv), g0 = MTG; let s1 = 1, H = 0;
+  if (!sp) { const fr = mv && Math.sin(t * 13) > 0 ? 1 : 0, tt = fr ? 0.36 : 0.121; s1 = k ? 0.78 : 1; H = (k && RDK[i].up ? RDK[i].up : 0) + (fr ? Math.abs(Math.sin(tt * 13)) * 3 : 0) + (k && [0, 1, 8].includes(i) ? Math.sin(tt * 4.4) * 3 * s1 : 0) + (!k && i == 7 ? 5 - Math.sin(tt * 5) * 2 : 0); }      // 手绘坐骑的图是固定两张，挂点要对准图里的位置
+  X.save(); X.translate(x, y - up - b * z); X.scale(f * z, z); X.rotate(tilt); X.scale(1, sq); if (!sp) { X.translate(0, -H); X.scale(s1, s1); } MTG = ((up / z + b) / sq + H) / s1; try { fn(); } finally { MTG = g0; X.restore(); }
 }
 /** 坐骑总入口：n = 阶，z = 大小。MFR 时只画挡在人物前面的身体和护甲 */
 function mount(id, x, y, f, t, mv, z = 1, n = 1) {
   if (!(n > 1) || !mtCan(id)) return mount0(id, x, y, f, t, mv, z, n);
-  const k = id[0] == 'k', i = k ? +id.slice(1) : cosI(id).s, R = spR(id, k ? MTK[i] : MTA[i]), u = R.sp ? 1.05 : k ? 2.05 : i > 9 ? 1.12 : 1, s = z * (k && !R.sp ? 0.78 : 1), up = R.sp ? (SPS[spOf(id)[0]].up || 0) * z : (k && RDK[i].up) || 0, bob = mv ? Math.abs(Math.sin(t * 13)) * 3 : 0;
-  const fr = (g, dy) => { X.save(); X.translate(x, y - dy); X.scale(f * s, s); g(); X.restore(); }, h = R.sp ? up + spBob(id, t, mv)[0] * z : up + bob * (k ? 1 : s) + (k && [0, 1, 8].includes(i) ? Math.sin(t * 4.4) * 3 * s : 0) + (!R.sp && !k && i == 7 ? (5 - Math.sin(t * 5) * 2) * s : 0);
-  if (!MFR && LITE < 2) fr(() => mtBack(R, u, n, t, mv), h * 0.4);
+  const k = id[0] == 'k', i = k ? +id.slice(1) : cosI(id).s, R = spR(id, k ? MTK[i] : MTA[i]), u = R.sp ? 1.05 : k ? 2.05 : i > 9 ? 1.12 : 1, fr = (g) => mtIn(id, x, y, f, t, mv, z, g);
+  if (!MFR && LITE < 2) fr(() => mtBack(R, u, n, t, mv));
   mount0(id, x, y, f, t, mv, z, n);
-  fr(() => mtArmor(R, u, n, t), h);
-  if (!MFR && LITE < 2) fr(() => mtFront(R, u, n, t), h * 0.4);
+  fr(() => mtArmor(R, u, n, t));
+  if (!MFR && LITE < 2) fr(() => mtFront(R, u, n, t));
 }
 
 
@@ -4008,7 +4015,7 @@ function drawPet(id, x, y, f, t, lv = 1, g = null) {
     X.globalAlpha = A * (0.5 + Math.sin(t * 3) * 0.1); const G = petGl(c), q = H * (1.7 + r * 0.05); X.drawImage(G, x - q / 2, y - H * 0.52 - q / 2, q, q); X.globalAlpha = A;
     if (r > 3) { X.save(); X.translate(x, y - H * 0.55); X.rotate(t * 0.45); for (let i = 0; i < 8; i++) { X.rotate(TAU / 8); X.globalAlpha = A * (i % 2 ? 0.16 : 0.3); poly(X, [[-1.5, -H * 0.28], [1.5, -H * 0.28], [5, -H * 0.95], [-5, -H * 0.95]], r > 5 ? ['#ff5a7a', '#ffb53d', '#ffe94a', '#4be08a', '#4bb8ff', '#a86bff', '#ff7ad0', '#7ad8ff'][i] : r > 4 && i % 2 ? '#7ad0ff' : c); } X.restore(); X.globalAlpha = A; }
   }
-  if (id[0] == 'k') { const K = mtZ('k00', 1); void K; const R = spR(id, MTK[kNo(id)]), s = z * (R.sp ? 1 : 0.78), a = { hd: R.hd, ch: R.ch, bd: [R.bd[0] - R.bd[2] * 0.12, R.bd[1], R.bd[2] * 0.72, R.bd[3] * 0.72], k: 1 }, dy = ((R.sp ? SPS[spOf(id)[0]].up || 0 : RDK[kNo(id)].up || 0) + spBob(id, t, 1)[0]) * z, gg = (p) => { if (!g) return; X.save(); X.translate(x, y - dy); X.scale(f * s, s); petGear(a, g, p, t); X.restore(); }; gg(0); mount0(id, x, y, f, t, 1, z); gg(1); }
+  if (id[0] == 'k') { const K = mtZ('k00', 1); void K; const R = spR(id, MTK[kNo(id)]), a = { hd: R.hd, ch: R.ch, bd: [R.bd[0] - R.bd[2] * 0.12, R.bd[1], R.bd[2] * 0.72, R.bd[3] * 0.72], k: 1 }, gg = (p) => { if (g) mtIn(id, x, y, f, t, 1, z, () => petGear(a, g, p, t)); }; gg(0); mount0(id, x, y, f, t, 1, z); gg(1); }
   else { const S1 = petSp(id, lv, g, Math.floor(t * 7.6) % 4), b = Math.sin(t * 5) * 0.03; X.save(); X.translate(x, y); X.scale(f * z, z * (1 + b)); X.drawImage(S1.c, S1.x, S1.y, S1.w, S1.h); X.restore(); }
   if (fx) { // 环绕的光点、往上飘的星星
     const c = PRC[r], n = r + 1; for (let i = 0; i < n; i++) { const a = t * 1.6 + (i * TAU) / n, s = Math.sin(a); X.globalAlpha = A * (s > -0.2 ? 0.95 : 0.35); const px = x + Math.cos(a) * H * 0.62, py = y - H * 0.42 + s * H * 0.16; el(X, px, py, 2.6, 2.6, r > 5 ? `hsl(${(i * 52 + t * 60) % 360},100%,68%)` : i % 2 && r == 5 ? '#7ad0ff' : c); el(X, px, py, 1.2, 1.2, '#fff'); }
@@ -7111,8 +7118,9 @@ const dmG = (q) => { const T = W.tm; if (!T || !q.s || typeof q.s != 'object') r
 const dmL = () => { const T = W.tm, D = T.dm || {}, L = [{ id: me.id, n: me.username, c: me.name_color, v: me.vip, k: me.look, w: me.wear, p: pwr(), me: 1 }]; W.others.forEach((o, id) => { if (o.mate) L.push({ id, n: o.n, c: o.c, v: o.v, k: o.look, w: o.cos, p: o.pw || 0 }); }); const s = L.reduce((a, x) => a + (x.d = D[x.id] || 0), 0) || 1; L.forEach((x) => (x.q = Math.round((x.d / s) * 100))); return L.sort((a, b) => b.d - a.d); };
 function ptyUI() {
   const e = lay('pty'), T = W.tm, on = mode == 'play' && T && !P.dead && [...W.others.values()].some((o) => o.mate); e.style.display = on ? 'block' : 'none'; if (!on) { ptyUI.h = ''; return; }
-  const L = dmL(), h = `<b class=pth>队伍 ${L.length} 人 · 伤害</b>` + L.slice(0, 5).map((x, i) => `<div class="ptr ${x.me ? 'me' : ''}"><i style="width:${x.q}%"></i><span class=pta>${charImg(x.k, { h: x.w.h, f: x.w.f, c: x.w.c })}</span><div><b>${E(x.n)}</b><small>⚔️${kf(Math.round(x.p))}</small></div><em>${kf(Math.round(x.d))}<small>${x.q}%</small></em></div>`).join('');
-  if (h != ptyUI.h) { ptyUI.h = h; e.innerHTML = icz(h); }
+  if (!$('ptb')) { e.innerHTML = '<button class=pth id=pth><b></b><i></i></button><div id=ptb></div>'; $('pth').onclick = () => { ptyUI.off = !ptyUI.off; LS.s('rpg_pty', ptyUI.off ? 1 : 0); sfx('click'); ptyUI.h = ''; ptyUI(); }; ptyUI.h = ''; }
+  if (ptyUI.off == null) ptyUI.off = !!LS.g('rpg_pty', 0); const L = dmL(), off = ptyUI.off, h = off ? 'off' + L.length : L.slice(0, 5).map((x, i) => `<div class="ptr ${x.me ? 'me' : ''}"><i style="width:${x.q}%"></i><span class=pta>${charImg(x.k, { h: x.w.h, f: x.w.f, c: x.w.c })}</span><div><b>${E(x.n)}</b><small>⚔️${kf(Math.round(x.p))}</small></div><em>${kf(Math.round(x.d))}<small>${x.q}%</small></em></div>`).join('');
+  if (h != ptyUI.h) { ptyUI.h = h; e.classList.toggle('off', off); const q = $('pth'); q.firstChild.textContent = off ? `队伍 ${L.length} 人` : `队伍 ${L.length} 人 · 伤害`; q.lastChild.textContent = off ? '显示' : '隐藏'; q.setAttribute('aria-expanded', !off); $('ptb').innerHTML = off ? '' : icz(h); }
 }
 setInterval(() => { if (me) { ptyUI(); fwUI(); } }, 450);
 const dmEnd = (k, l) => { if (W.tm) DML1 = { k, l, L: dmL() }; };
