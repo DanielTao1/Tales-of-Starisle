@@ -638,9 +638,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.34 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.35 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.34.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.35.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -1361,7 +1361,7 @@ const NPC = [
   { id: 'event', ev: 1, n: '圣诞使者 铃铛', x: 150, look: { g: 'f', sk: '#fde0c8', hs: 1, hc: '#c9a227', ts: 2, tc: '#dc2626', bc: '#334155' }, cos: { c: 'c50', o: 'o50', b: 'b50' }, tag: '圣诞活动' },
 ];
 /** 活动 NPC 只在活动期间出现 */
-const npcs = () => NPC.filter((n) => !n.ev || evOn());
+const npcs = () => (typeof W != 'undefined' && MAP[W.id] && MAP[W.id].spa ? [] : NPC).filter((n) => !n.ev || evOn());
 
 /* ---- 任务：编号、等级、钻石要和 SQL 的 rpg_quests 一致 ---- */
 const QT = [
@@ -1528,7 +1528,7 @@ const RH4 = ['x.xx.x.x', 'x..x..x.', 'xxx.x.x.', 'x.x.xxx.', 'x...x.xx', '.xx.x.
 const mHz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 /** 按地图编号写出一首 16 小节的曲子（A A' B A''），第二遍换编配 */
 function song(id) {
-  const M = MAP[id] || MAP.town, bs = !!M.bossMob, st = M.town ? (evOn() ? MST.xm : MST.town) : M.tower ? MST.tower : MST[M.sk] || MST.town, k = bs ? 3 : M.ch != null ? 'abc'.indexOf(id[1]) : 0, r = rng(hash('song' + id) + 77), pk = (a) => a[Math.floor(r() * a.length)];
+  const M = MAP[id] || MAP.town, bs = !!M.bossMob, st = M.spa ? MST.spa : M.town ? (evOn() ? MST.xm : MST.town) : M.tower ? MST.tower : MST[M.sk] || MST.town, k = bs ? 3 : M.ch != null ? 'abc'.indexOf(id[1]) : 0, r = rng(hash('song' + id) + 77), pk = (a) => a[Math.floor(r() * a.length)];
   for (let i = 0; i < 5; i++) r();
   const sc = SCL[bs && ['maj', 'mix', 'lyd'].includes(st.sc) ? 'har' : st.sc], w3 = st.w3 && !bs, n = w3 ? 6 : 8, pn = st.pn && !bs, P1 = st.pg[k % st.pg.length], P2 = st.pg[(k + 1) % st.pg.length];
   const S = { id, bs, r: st.r + [0, -3, 2, -5][k], bpm: bs ? Math.max(150, st.bpm + 34) : st.bpm + [0, 7, -6][k], sc, n, ld: bs ? 'lead' : st.ld[k % st.ld.length], ar: bs ? 'saw' : st.ar, dr: bs ? 'heavy' : st.dr, ap: pk(w3 ? ['0.1.2.', '012121', '0.2.1.'] : ['0.2.1.2.', '01210121', '0.1.2.1.', '0212.212', '0..1..2.']), sw: ['tea', 'bg'].includes(M.sk) && !bs ? 0.12 : 0, ch: [], ml: [] };
@@ -4225,9 +4225,9 @@ function goMap(id, from) {
   if (!MAP[id]) id = 'town';
   if (MAP[id].bossMob && mode == 'play' && !bOpen(MAP[id].ch, S.df)) { msg(`Lv.${bRq(MAP[id].ch, S.df) - 5} 才能挑战 ${BOSS[MAP[id].ch].n}`); if (from) { P.x = clamp(P.x - 90, 40, W.w - 40); P.go = null; } return; }
   build(id);
-  me.map = MAP[id].tower ? 'town' : id;
-  W.tw = null; if (MAP[id].wb) wbInit(); else if (MAP[id].sw != null) swInit(); else if (MAP[id].gw) gwInit(); else if (MAP[id].wt) wtInit(); else if (MAP[id].dg) dgWave(); else if (MAP[id].tower) towerNext(); if (!AQ) AUTO = MAP[id].town || S.ab === 0 ? 0 : 1; P.ai = null; P.go = null; P.tgt = null; P.hold = 0; P.pets = null; P.st = null; W.es = []; { const q = P.ride; P.ride = me.wear.m && S.ride !== 0 && !noRide() ? 1 : 0; if (q && !P.ride && me.wear.m && S.ride !== 0) setTimeout(() => noRide() && msg('打首领和副本要下坐骑，出来后自动骑上'), 1500); if ($('ctl')) rideBtn(); } if ($('aut')) $('aut').classList.toggle('autoOn', !!AUTO);
-  if (!MAP[id].bossMob && !MAP[id].tower && !S.vis.includes(id)) S.vis.push(id);
+  me.map = MAP[id].tower || MAP[id].spa ? 'town' : id;
+  W.tw = null; if (MAP[id].wb) wbInit(); else if (MAP[id].sw != null) swInit(); else if (MAP[id].gw) gwInit(); else if (MAP[id].wt) wtInit(); else if (MAP[id].dg) dgWave(); else if (MAP[id].tower) towerNext(); if (!AQ) AUTO = MAP[id].town || S.ab === 0 ? 0 : 1; P.ai = null; P.go = null; P.tgt = null; P.hold = 0; P.pets = null; P.st = null; W.es = []; { const q = P.ride; P.ride = me.wear.m && S.ride !== 0 && !noRide() ? 1 : 0; if (q && !P.ride && me.wear.m && S.ride !== 0) setTimeout(() => noRide() && !MAP[W.id].spa && msg('打首领和副本要下坐骑，出来后自动骑上'), 1500); if ($('ctl')) rideBtn(); } if ($('aut')) $('aut').classList.toggle('autoOn', !!AUTO);
+  if (!MAP[id].bossMob && !MAP[id].tower && !MAP[id].spa && !S.vis.includes(id)) S.vis.push(id);
   const p = W.ports.find((q) => q.to == from);
   Object.assign(P, { x: p ? clamp(p.x, 60, W.w - 60) : MAP[id].town ? 580 : 130, y: GY, vx: 0, vy: 0, on: W.plats[0], lad: null, dash: null, inv: 1.5 });
   if (p) P.face = p.x > W.w / 2 ? -1 : 1;
@@ -4268,7 +4268,7 @@ function kill(m) {
   m.dead = 0.001; m.hp = 0; sfx(m.d.boss ? 'bossdie' : 'kill');
   const bs = m.d.boss, l = bs && m.d.ch != null ? Math.max(m.d.lv, Math.min(me.level, bRq(m.d.ch, W.df))) : m.d.lv, gap = Math.min(me.level, bs ? MAXLV : 300) - l;
   S.kills++; if (!bs && MAP[W.id].ch != null) fdKill(MAP[W.id].ch);
-  if (!(W.tw && (W.tw.dg || W.tw.sw != null))) gainExp(Math.max(1, Math.round(mobx(l) * (bs ? 45 : 1) * xMul(m) * (gap > 10 ? Math.max(0.2, 1 - (gap - 10) * 0.08) : 1))), m);
+  if (W.id != 'tower' && !(W.tw && (W.tw.dg || W.tw.sw != null))) gainExp(Math.max(1, Math.round(mobx(l) * (bs ? 45 : 1) * xMul(m) * (gap > 10 ? Math.max(0.2, 1 - (gap - 10) * 0.08) : 1))), m);
   if (m.d.boss) { W.dim = { t: 0, d: 1, a: 0.5 }; [0, 0.18, 0.36, 0.6].forEach((dl, i) => vFx('blast', { x: m.x + (i - 1.5) * 50, y: m.y - 60 - (i % 2) * 60, r: i == 3 ? 240 : 130, c: m.d.c, c2: '#fff3b0', d: 0.8, dl })); } else if (!ulKill) vFx('blast', { x: m.x, y: m.y - 26, r: 40, c: '#ffb11e', c2: '#ffffff', d: 0.34 });
   cmb(0, 1);
   const q = QUEST[S.q.id - 1];
@@ -4351,7 +4351,7 @@ const near = (r, dy = 70, front = 1) => W.mobs.filter((m) => !m.dead && W.t - m.
 const BASIC = { nov: ['melee', 72, 1], war: ['melee', 86, 2], mag: ['proj', 290, 1, '#c4b5fd'], bow: ['proj', 370, 1, '#bbf7d0'], thf: ['proj', 300, 1, '#fde68a'], pir: ['proj', 270, 1, '#fdba74'] };
 /** 骑着坐骑时身体更宽，近战够得更远一点；出招的光画在人物手的高度 */
 /** 打首领和副本的地方要下坐骑；章节地图、村子、试炼塔可以骑 */
-const noRide = () => { const M = MAP[W.id] || {}; return !!(M.bossMob || M.sw != null || M.wb || M.gw || M.dg || M.wt); };
+const noRide = () => { const M = MAP[W.id] || {}; return !!(M.bossMob || M.sw != null || M.wb || M.gw || M.dg || M.wt || M.spa); };
 const rideR = () => (P.ride && me.wear.m ? (me.wear.m[0] == 'k' ? 45 : 16) : 0);
 const rideY = () => (P.ride && me.wear.m ? rideH(me.wear) : 0);
 function basic() {
@@ -4839,11 +4839,11 @@ function draw() {
   X.save(); X.translate(-W.cx + sx, -W.cy + sy);
   W.props.forEach((p) => vis(p.x) && drawEmo(p.e, p.x, p.y - p.s * 0.52 + Math.sin(t * 1.4 + p.b), p.s));
   W.lads.forEach((l) => { if (!vis(l.x)) return; X.fillStyle = sh(M.c[1], 0.62); X.fillRect(l.x - 14, l.y1 - 6, 5, l.y2 - l.y1 + 6); X.fillRect(l.x + 9, l.y1 - 6, 5, l.y2 - l.y1 + 6); X.fillStyle = M.c[0]; for (let y = l.y1 + 8; y < l.y2 - 3; y += 17) { rr(X, l.x - 13, y, 26, 5, 2); X.fill(); } });
-  if (M.town) TOWNH.forEach((h) => vis(h[0], 160) && house(...h, t));
+  if (M.town && !M.spa) TOWNH.forEach((h) => vis(h[0], 160) && house(...h, t));
   W.plats.forEach((p) => (p.g || (p.x2 > W.cx && p.x1 < W.cx + VW)) && plat(p, M.c));
   W.lads.forEach((l) => { if (!vis(l.x)) return; X.fillStyle = sh(M.c[1], 0.62); X.fillRect(l.x - 14, l.y1 - 6, 5, 34); X.fillRect(l.x + 9, l.y1 - 6, 5, 34); X.fillStyle = M.c[2]; rr(X, l.x - 13, l.y1 + 10, 26, 5, 2); X.fill(); });
   W.ports.forEach((p) => { if (!vis(p.x)) return; const c = p.d == 'b' ? '#ff4d4d' : '#7dd3fc'; for (let i = 0; i < 4; i++) { X.globalAlpha = 0.2 + i * 0.1; el(X, p.x, GY - 44, 34 - i * 7 + Math.sin(t * 4 + i) * 2, 48 - i * 9, i % 2 ? '#fff' : c); } X.globalAlpha = 1; for (let i = 0; i < 5; i++) { const k = (t * 0.6 + i / 5) % 1; X.globalAlpha = 1 - k; el(X, p.x + Math.sin(i * 2 + t * 2) * 22, GY - k * 88, 2.5, 2.5, '#fff'); } X.globalAlpha = 1; txt((p.d == 'l' ? '◀ ' : '') + MAP[p.to].n + (p.d == 'r' ? ' ▶' : ''), clamp(p.x, W.cx + 60, Math.max(W.cx + 60, W.cx + VW - 60)), GY - 104, 14, '#fff', '#0009'); });
-  if (M.town && evOn()) xmasTree(1190, GY, t);
+  if (M.town && !M.spa && evOn()) xmasTree(1190, GY, t);
   if (M.town) npcs().forEach((n) => { if (!vis(n.x)) return; const fc = mode == 'play' && P.x < n.x ? -1 : 1; actD('n' + n.id, n.x, GY, [110, 190, 34], String(fc), 0.14, () => { drawChar(n.x, GY, { look: n.look, face: mode == 'play' && P.x < n.x ? -1 : 1, anim: 'idle', t: t + n.x, at: 0, wt: n.wt == null ? -1 : n.wt, wk: n.wk, hat: -1, top: -1, cape: n.id == 'tower' ? 5 : -1, shoe: -1, job: 'nov', cos: n.cos, acc: n.acc }); plate(n.x, GY, n.n, 'yellow'); }); const q = n.id == 'chief' && S && questMark(); txt(q || n.tag, n.x, GY - 88 + (q ? Math.sin(t * 5) * 3 : 0), q ? 26 : 12, q ? '#fde047' : '#e2e8f0', '#0008'); });
   m3b = 2; vBack(t); drawPools(t);
   W.warn.forEach((w) => warnD(w, t));
@@ -5303,7 +5303,7 @@ const E = (s) => esc(s);
 function clearI() { Object.keys(I).forEach((k) => (I[k] = 0)); document.querySelectorAll('.cb.dn').forEach((b) => b.classList.remove('dn', 'on')); }
 
 /* ---- 面板 ---- */
-const PNN = { sbw: '🌌 星域世界首领', pwup: '⚔️ 提升战斗力', bag: '🎒 装备', quest: '📜 任务', skill: '✨ 技能', stat: '📊 属性', cos: '👗 外观', map: '🗺️ 地图', more: '☰ 更多', draw: '🎁 外观召唤', shop: '🛒 小满杂货店', smith: '🔨 强化与合成', job: '🌈 转职', gem: '💎 宝石', brl: '⚡ 麻痹手环', ck: '📅 每日签到', board: '🏆 排行榜', chat: '💬 聊天', skin: '🎨 皮肤与名字', set: '⚙️ 设置', tower: '🗼 试炼塔', vip: '👑 VIP', pay: '💎 充值中心', friend: '👥 好友', gw: '💀 公会战', wt: '👥 世界组队', team: '⚔️ 组队', pet: '🐾 宠物养成', guild: '🛡️ 公会', trade: '🤝 交易', who: '👤 玩家', offer: '🤝 当面交易', event: '🎄 圣诞活动', battle: '⚔️ 战斗', dg: '⚔️ 每日副本', daily: '📋 任务中心', arena: '⚔️ 竞技场', wb: '🦴 世界首领' };
+const PNN = { sbw: '🌌 星域世界首领', pwup: '⚔️ 提升战斗力', bag: '🎒 装备', quest: '📜 任务', skill: '✨ 技能', stat: '📊 属性', cos: '👗 外观', map: '🗺️ 地图', more: '☰ 更多', draw: '🎁 外观召唤', shop: '🛒 小满杂货店', smith: '🔨 强化与合成', job: '🌈 转职', gem: '💎 宝石', brl: '⚡ 麻痹手环', spa: '🍵 云雾温泉', ck: '📅 每日签到', board: '🏆 排行榜', chat: '💬 聊天', skin: '🎨 皮肤与名字', set: '⚙️ 设置', tower: '🗼 试炼塔', vip: '👑 VIP', pay: '💎 充值中心', friend: '👥 好友', gw: '💀 公会战', wt: '👥 世界组队', team: '⚔️ 组队', pet: '🐾 宠物养成', guild: '🛡️ 公会', trade: '🤝 交易', who: '👤 玩家', offer: '🤝 当面交易', event: '🎄 圣诞活动', battle: '⚔️ 战斗', dg: '⚔️ 每日副本', daily: '📋 任务中心', arena: '⚔️ 竞技场', wb: '🦴 世界首领' };
 const PN = {};
 /** 后台数据回来时的刷新：保留正在输入的内容和光标 */
 function rpA() {
@@ -5879,10 +5879,10 @@ const GRP = {
   char: [['bag', '装备'], ['smith', '强化'], ['skill', '技能'], ['gem', '宝石'], ['brl', '手环'], ['stat', '属性'], ['job', '转职']],
   pet: ['p', 'm', 'k'], collect: ['s', 'w', 'c', 'o', 'b', 'h', 'f', 'e', 'a', 'th', 'q', 'x', 't', 'g'], summon: [],
 };
-const grpOf = () => (pnl == 'draw' ? 'summon' : pnl == 'pet' ? 'pet' : pnl == 'cos' ? (GRP.pet.includes(tabOf('cos', 'k')) ? 'pet' : 'collect') : ['tower', 'event', 'dg', 'daily', 'wb', 'sbw', 'gw', 'wt'].includes(pnl) ? 'battle' : Object.keys(GRP).slice(0, 2).find((g) => GRP[g].some((x) => x[0] == pnl)) || null);
+const grpOf = () => (pnl == 'draw' ? 'summon' : pnl == 'pet' ? 'pet' : pnl == 'cos' ? (GRP.pet.includes(tabOf('cos', 'k')) ? 'pet' : 'collect') : ['tower', 'event', 'dg', 'daily', 'wb', 'sbw', 'gw', 'wt', 'spa'].includes(pnl) ? 'battle' : Object.keys(GRP).slice(0, 2).find((g) => GRP[g].some((x) => x[0] == pnl)) || null);
 const DOTS = {
   quest: () => { const q = QUEST[S.q.id - 1]; return questReady() || (q && !S.q.on && me.level >= q.lv); }, bag: () => RD.eq() || RD.gift(), smith: () => RD.up() || RD.fuse(), skill: () => spLeft() > 0 && skOf(me.job).some((k) => (S.sk[k] || 0) < skMax(k)), stat: () => apLeft() > 0, job: () => jobReady(), gem: () => gemDot(), brl: () => brlCan(),
-  board: () => wkDot() || bdDot('all') || bdDot('atk') || bdDot('like') || bdDot('hp') || bdDot('pow'), arena: () => arDot(), battle: () => !me.ck.claimed || wbDot() || swDot() || dgDot() || dtDot() || evDot() || !!INB.reqs || gwDot() || vipCan() || vgN() > 0, map: () => 0,
+  board: () => wkDot() || bdDot('all') || bdDot('atk') || bdDot('like') || bdDot('hp') || bdDot('pow'), arena: () => arDot(), battle: () => !me.ck.claimed || spaDot() || wbDot() || swDot() || dgDot() || dtDot() || evDot() || !!INB.reqs || gwDot() || vipCan() || vgN() > 0, map: () => 0,
 };
 const gDot = { battle: () => ['battle', 'quest', 'arena', 'board'].some((k) => DOTS[k]()), char: () => GRP.char.some(([k]) => DOTS[k]()), pet: () => ['p', 'k', 'm'].some(newIn) || RD.frag() || ptDot(), collect: () => GRP.collect.some((k) => k.length == 1 && COS[k] && newIn(k)) || cosUpN() || RD.title() || RD.mile(), summon: () => RD.draw() };
 
@@ -5906,7 +5906,7 @@ function rp(keep = 1) {
 function rp1(keep) {
   const b = $('pb'), y0 = $('scb'), y = y0 ? y0.scrollTop : b.scrollTop, r = ((TLZ = 1), PN[pnl]()), T = r.t || [], G = grpOf(), cur = tabs[pnl] || (T[0] && T[0][0]); b.className = 'pb p-' + pnl;
   const tb = ([k, n, dt]) => `<button class="${cur == k ? 'on' : ''}" onclick="if(pnl=='cos')clrC(tabOf('cos','k'));tabs['${pnl}']='${k}';selU=null;selC=null;rp(0)">${n}${dotH(dt)}</button>`;
-  const own = G == 'battle' || G == 'char', top = own ? T : [], bot = own ? GRP[G].map(([k, n]) => `<button class="${(['tower', 'event', 'dg', 'daily', 'wb', 'sbw', 'gw', 'wt'].includes(pnl) ? 'battle' : pnl) == k ? 'on' : ''}" onclick="openP('${k}')">${n}${dotH(DOTS[k]())}</button>`).join('') : (pnl == 'cos' ? GRP[G].map((k) => T.find((x) => x[0] == k)).filter(Boolean) : T).map(tb).join('');
+  const own = G == 'battle' || G == 'char', top = own ? T : [], bot = own ? GRP[G].map(([k, n]) => `<button class="${(['tower', 'event', 'dg', 'daily', 'wb', 'sbw', 'gw', 'wt', 'spa'].includes(pnl) ? 'battle' : pnl) == k ? 'on' : ''}" onclick="openP('${k}')">${n}${dotH(DOTS[k]())}</button>`).join('') : (pnl == 'cos' ? GRP[G].map((k) => T.find((x) => x[0] == k)).filter(Boolean) : T).map(tb).join('');
   const pt = $('pt'), gt = $('gt'), a = pt.scrollLeft, c = gt.scrollLeft; pt.style.display = top.length ? 'flex' : 'none'; pt.innerHTML = icz(top.map(tb).join('')); gt.innerHTML = icz(bot); pt.scrollLeft = a; gt.scrollLeft = c; keepOn(pt); keepOn(gt);
   $('ptt').textContent = pnl == 'cos' ? (T.find(([k]) => k == cur) || ['', '外观'])[1].replace(/^\S+\s/, '') : PNN[pnl].replace(/^\S+\s/, '');
   { const q = r.h.split(SPL), sp = q.length > 1 && b.clientHeight > 360; b.classList.toggle('spl', sp); TLZ = 0; const h1 = thHole(icz(sp ? `<div class=stk>${q[0]}</div><div class=scr id=scb>${q[1]}</div>` : q.join(''))), k1 = pnl + '|' + cur + '|' + sp; if (keep && rp.k == k1 && b.firstChild) mphSet(b, h1); else b.innerHTML = h1; rp.k = k1; thRun(); (sp ? $('scb') : b).scrollTop = keep ? y : 0; }
@@ -6045,7 +6045,7 @@ PN.battle = () => {
   dgFresh();
   if (t == 'dgs') return { t: T, h: swH() + Object.entries(DGK).map(([k, D]) => bn(banner1('dg' + k, D.n, D.d, D.sk, D.c, artI(D.art)), dgLeft(k) ? `今天还能打 ${dgLeft(k)} 次` : '今天打完了', dgLeft(k) ? D.q : '#64748b', `openP('dg','${k}')`, { d: me.dg && dgTop() && dgLeft(k), n: D.n })).join('') + `<p class=m style="text-align:center">你的战斗力 ${f(pwr())}，最高可打难度 ${dgTop() || '—'}</p>` };
   const wbB = () => bn(banner1('wb', WB.n, '世界首领 · 全服一起打', 'cny', ['#fde047', '#7c2d12'], artWb), wbOpen() ? '开放中 ' + hms(wbLeft()) : hms(wbLeft()) + ' 后开', wbOpen() ? '#c2410c' : '#475569', "openP('wb')", { d: wbDot(), n: WB.n });
-  if (t == 'lim') return { t: T, h: swB() + wtB() + wbB() + (evOn() ? bn(banner1('ev', me.ev.name, '打怪收集碎片，换 22 件限定', 'xm', ['#fde047', '#991b1b'], () => { X.translate(16, 2); X.scale(-0.92, 0.92); XM.mount(0, 1.2, 0, 0); }), `还剩 ${evLeft()[0]} 天 ${evLeft()[1]} 小时`, '#b91c1c', "openP('event')", { d: evDot(), n: me.ev.name }) : '<p style="text-align:center;margin:40px 0">现在没有限时活动，留意下一次吧。</p>') };
+  if (t == 'lim') return { t: T, h: spaBn() + swB() + wtB() + wbB() + (evOn() ? bn(banner1('ev', me.ev.name, '打怪收集碎片，换 22 件限定', 'xm', ['#fde047', '#991b1b'], () => { X.translate(16, 2); X.scale(-0.92, 0.92); XM.mount(0, 1.2, 0, 0); }), `还剩 ${evLeft()[0]} 天 ${evLeft()[1]} 小时`, '#b91c1c', "openP('event')", { d: evDot(), n: me.ev.name }) : '<p style="text-align:center;margin:40px 0">现在没有限时活动，留意下一次吧。</p>') };
   const gwB = () => bn(banner1('gw', '公会战', '亡者王座 · 第一名拿骷髅王套装', 'gk', ['#ffe08a', '#5b1ca8'], () => { X.translate(4, 0); X.scale(-0.46, 0.46); MD.skk(1.2, null); }), gwOpen() ? '开放中 ' + hms(gwLeft()) : dhms(gwLeft()) + ' 后开', gwOpen() ? '#7c1fd0' : '#475569', "openP('gw')", { d: gwDot(), n: '公会战' });
   if (t == 'guild') return { t: T, h: gwB() + bn(banner1('gd', me.guild ? '公会大厅' : '加入公会', '一起升级，全员加攻击', 'isle', ['#60a5fa', '#1e3a8a'], artI([['🛡️', -6, -48, 86], ['👑', -6, -98, 34]])), me.guild ? E(me.guild.name) + ` · ${me.guild.lv} 级` : '去看看', '#2563eb', "openP('guild')", { d: INB.reqs, n: '公会' }) + bn(banner1('gc', '公会频道', '和队友聊天', 'hea', ['#f9a8d4', '#9d174d'], artI([['💬', -4, -50, 84], ['❤️', 48, -92, 28]])), '聊天', '#be185d', "openP('chat','g')", { n: '公会聊天' }) + bn(banner1('gt', '玩家交易所', '买卖外观', 'cny', ['#fde047', '#7c2d12'], artI([['🤝', 0, -48, 86], ['💎', 58, -88, 32], ['💰', -56, -20, 32]])), 'Lv.15 开放', '#b45309', "openP('trade')", { d: INB.offers, n: '交易' }) };
   const ch = MAP[bestStage()].ch, mb = CHAP[ch][3][1];
@@ -6278,9 +6278,9 @@ function duF(ts) {
 let BOTS = [];
 async function ldBots() { if (!me || me.guest || !sb || mode != 'play' || ldBots.b) return; ldBots.b = 1; try { const id = me.id, r = await sb.rpc('rpg_bots', {}); if (r.data && me && me.id == id) { BOTS = r.data; botSync(); } } catch (e) {} finally { ldBots.b = 0; } }
 function botSync() {
-  if (mode != 'play' || !me || me.guest) return; const here = MAP[W.id].tower || MAP[W.id].bossMob ? [] : BOTS.filter((b) => b.map == W.id).slice(0, 4), ids = here.map((b) => b.id);
+  if (mode != 'play' || !me || me.guest) return; const here = MAP[W.id].spa ? spaBots() : MAP[W.id].tower || MAP[W.id].bossMob ? [] : BOTS.filter((b) => b.map == W.id).slice(0, 4), ids = here.map((b) => b.id);
   [...W.others.entries()].forEach(([k, o]) => { if (o.bot && !ids.includes(k)) W.others.delete(k); });
-  here.forEach((b) => { const o0 = W.others.get(b.id), e = eqD(b.eq || {}), x = 160 + Math.random() * (W.w - 320), m = { en: enT(fixState({ ap: 1, eq: b.eq || {} }).eq.weapon), n: b.n, c: b.c, l: b.l, j: b.j, at: b.at, fr: afT(afV(fixState({ ap: 1, eq: b.eq || {} }).eq)), k: b.k, g: b.g, gp: b.gp, e: [Math.min(6, e.wt), e.wk, Math.min(6, e.hat), Math.min(6, e.top), Math.min(6, e.cape), Math.min(6, e.shoe)], w: { ...b.w, ul: b.ul }, v: b.v, x, y: GY }; addO(b.id, m); const o = W.others.get(b.id); o.bot = 1; if (!o0) { o.pl = W.plats[0]; o.w0 = Math.random() * 3; o.gl = null; } });
+  here.forEach((b) => { const o0 = W.others.get(b.id), e = eqD(b.eq || {}), x = 160 + Math.random() * (W.w - 320), m = { en: enT(fixState({ ap: 1, eq: b.eq || {} }).eq.weapon), n: b.n, c: b.c, l: b.l, j: b.j, at: b.at, fr: afT(afV(fixState({ ap: 1, eq: b.eq || {} }).eq)), k: b.k, g: b.g, gp: b.gp, e: [Math.min(6, e.wt), e.wk, Math.min(6, e.hat), Math.min(6, e.top), Math.min(6, e.cape), Math.min(6, e.shoe)], w: { ...b.w, ul: b.ul, ...(MAP[W.id].spa ? { m: null } : {}) }, v: b.v, x, y: GY }; addO(b.id, m); const o = W.others.get(b.id); o.bot = 1; if (!o0) { o.pl = W.plats[0]; o.w0 = Math.random() * 3; o.gl = null; } });
 }
 function stepBots(dt) {
   W.others.forEach((o) => {
@@ -6289,13 +6289,13 @@ function stepBots(dt) {
     if (!W.plats.includes(o.pl)) o.pl = W.plats[0];
     if ((o.w0 -= dt) > 0) { o.mv = 0; o.anim = idle; if (o.hitM && !o.at) { const m = o.hitM; if (m.dead || !W.mobs.includes(m) || Math.abs(m.x - o.x) > 320) o.hitM = null; else { o.face = m.x > o.x ? 1 : -1; o.at = 0.001; o.cb = ((o.cb || 0) + 1) % 3; } } o.tx = o.x; o.ty = o.y; return; }
     if (!o.gl) {
-      const ms = town ? [] : W.mobs.filter((m) => !m.dead && !m.d.boss), m = ms.length && Math.random() < 0.85 ? pick1(ms) : null, p = m ? m.pl : pick1(town ? [W.plats[0]] : W.plats), rg = ['war', 'nov'].includes(o.job) ? 56 : 190; o.gl = { p, m, x: clamp(m ? m.x + (Math.random() < 0.5 ? -rg : rg) : R1(p.x1 + 30, p.x2 - 30), p.x1 + 20, p.x2 - 20), t: 0 }; if (Math.random() < 0.05) o.em = { e: pick1(EMOTE), t: W.t + 2.6 };
+      const ms = town ? [] : W.mobs.filter((m) => !m.dead && !m.d.boss), m = ms.length && Math.random() < 0.85 ? pick1(ms) : null, p = m ? m.pl : pick1(town ? [W.plats[0]] : W.plats), rg = ['war', 'nov'].includes(o.job) ? 56 : 190; o.gl = { p, m, x: clamp(m ? m.x + (Math.random() < 0.5 ? -rg : rg) : MAP[W.id].spa ? spaX() : R1(p.x1 + 30, p.x2 - 30), p.x1 + 20, p.x2 - 20), t: 0 }; if (Math.random() < 0.05) o.em = { e: pick1(EMOTE), t: W.t + 2.6 };
     }
     if ((o.gl.t += dt) > 16) { o.gl = null; return; }
     let tx = o.gl.x, l = null; if (o.pl != o.gl.p) { const s = ladTo(o.pl, o.gl.p); if (!s) { o.gl = null; return; } tx = s.l.x; l = s; }
     const dx = tx - o.x; if (Math.abs(dx) > sp + 1) { o.face = dx > 0 ? 1 : -1; o.x += Math.sign(dx) * sp; o.anim = ride ? 'ride' : 'walk'; o.mv = 1; }
     else if (l) { const y = l.v < 0 ? l.l.y1 : l.l.y2; o.lad = { x: l.l.x, y, p: W.plats.find((q) => q.y == y && q.x1 <= l.l.x && q.x2 >= l.l.x) || W.plats[0] }; }
-    else { o.hitM = o.gl.m; o.w0 = o.gl.m ? R1(2.5, 6) : R1(1.5, 7); o.gl = null; o.mv = 0; o.anim = idle; }
+    else { o.hitM = o.gl.m; o.w0 = o.gl.m ? R1(2.5, 6) : R1(1.5, 7) * (MAP[W.id].spa ? 5 : 1); o.gl = null; o.mv = 0; o.anim = idle; }
     o.tx = o.x; o.ty = o.y;
   });
 }
@@ -6377,7 +6377,7 @@ async function dgQuit() {
 }
 /* ---- 主画面的计时条：世界首领、首领复活 ---- */
 function tmBar() {
-  const e = $('tmb'); if (!e || mode != 'play') return; const L = [], op = wbOpen(); if (me.level >= 10 && !me.guest && WT && WT.left > 0) L.push(['世界组队', WT.n + ' 人 · 剩 ' + hm(Math.ceil(WT.left / 60)), "openP('wt')", 1]); if (me.level >= 15 && !me.guest) { const o = gwOpen(); if (me.guild && (o || nyDow() == 0)) L.push(['公会战', o ? '剩 ' + hms(gwLeft()) : hms(gwLeft()) + ' 后开', "openP('gw')", o]); } if (me.level >= 15 && !me.guest) L.push([op ? '世界首领' : '世界首领', op ? '剩 ' + hms(wbLeft()) : hms(wbLeft()) + ' 后开', "openP('wb')", op]);
+  const e = $('tmb'); if (!e || mode != 'play') return; const L = [], op = wbOpen(); if (me.level >= 5 && SPAI && (MAP[W.id].spa || spaLeft() > 0)) L.push(['云雾温泉', MAP[W.id].spa ? `剩 ${spMS(spaLeft())}${SPAST.on ? ' 泡汤中' : ''}` : `还能泡 ${Math.ceil(spaLeft() / 60)} 分钟`, "openP('spa')", 1]); if (me.level >= 10 && !me.guest && WT && WT.left > 0) L.push(['世界组队', WT.n + ' 人 · 剩 ' + hm(Math.ceil(WT.left / 60)), "openP('wt')", 1]); if (me.level >= 15 && !me.guest) { const o = gwOpen(); if (me.guild && (o || nyDow() == 0)) L.push(['公会战', o ? '剩 ' + hms(gwLeft()) : hms(gwLeft()) + ' 后开', "openP('gw')", o]); } if (me.level >= 15 && !me.guest) L.push([op ? '世界首领' : '世界首领', op ? '剩 ' + hms(wbLeft()) : hms(wbLeft()) + ' 后开', "openP('wb')", op]);
   const cd = BOSS.map((b, i) => [bossLeft(bI(i)), i]).filter((x) => x[0]).sort((a, b) => a[0] - b[0])[0]; if (cd) L.push([BOSS[cd[1]].n, mmss(cd[0]) + ' 复活', "openP('battle','boss')", 0]);
   const dg = me.dg ? Object.keys(DGK).reduce((n, k) => n + dgLeft(k), 0) : 0; if (me.dg && me.level >= 5) L.push(['每日副本', dg ? '还能打 ' + dg + ' 次' : hms(86400 - nySec()) + ' 刷新', "openP('battle','dgs')", dg]);
   const h = L.map(([n, t, c, on]) => `<button class="${on ? 'on' : ''}" onclick="${c}">⏳<b>${n}</b><span>${t}</span></button>`).join(''); if (tmBar.h != h || !e.firstChild) { tmBar.h = h; e.innerHTML = icz(h); }
@@ -8070,6 +8070,101 @@ function GGEM(fn, a, no) {
   return G;
 }
 
+/* ============================ 4v. 云雾温泉：全天开放的多人活动 ============================
+ * 每天 30 分钟，只有泡在水里才算时间，每秒 100 金币（1 分钟 6,000）。瀑布后面藏着秘境，宝箱每天开一次。
+ * 时间和奖励都由服务器结算，数值和 SQL 的 rpg_spa_* 一样 */
+const SPSEC = 1800, SPAGD = 100, SPAPC = [300, 600, 1000, 1500], SPBX = { dia: 888, stone: 1000 }, SPTK = 100, spMax = (v) => (v > 18 ? 4 : v > 14 ? 3 : v > 9 ? 2 : v > 5 ? 1 : 0);
+MAP.spa = { n: '云雾温泉', sk: 'spa', w: 2420, l: 'town', town: 1, spa: 1, em: '🌸', lv: '泡在水里，每分钟 6,000 金币', L: 0, c: ['#a98a68', '#5a4030', '#e2c7a0'] };
+MAP.spac = { n: '瀑布秘境', sk: 'spac', w: 1100, l: 'spa', town: 1, spa: 2, em: '✨', lv: '你找到隐藏地图了', L: 0, c: ['#4d5fa8', '#1d2450', '#9fb8ff'] };
+BGC.spa = ['#2c2a63', '#ffb7a0', '#6d5a9c', '#47407c']; BGC.spac = ['#0c1236', '#3b56b0', '#26336f', '#182150']; MST.spa = { r: 62, sc: 'maj', bpm: 74, ld: ['bell', 'flute'], ar: 'pluck', dr: 'soft', pg: [[0, 5, 3, 4], [3, 4, 0, 5]] };
+const SPO = [[430, 860], [1060, 1560], [1760, 2060]], SPW = 2255, SPB = 700, spPool = (x) => W.id == 'spa' && SPO.find(([a, b]) => x > a + 12 && x < b - 12), spaX = () => { if (W.id != 'spa') return R1(200, 900); if (Math.random() < 0.85) { const [a, b] = pick1(SPO); return R1(a + 50, b - 50); } return R1(150, 2100); };
+const spaBots = () => { if (W.id != 'spa' || !BOTS.length) return []; const k = Math.floor(Date.now() / 36e5); return Array.from({ length: Math.min(4, BOTS.length) }, (_, i) => BOTS[(k + i * 2) % BOTS.length]).filter((b, i, L) => L.indexOf(b) == i); };
+let SPAI = null; const SPAST = { on: 0, b: 0, t: 0, n: 0, open: 0 };
+const spTot = () => SPSEC * (1 + (SPAI ? SPAI.buy : 0)), spaLeft = () => (SPAI ? Math.max(0, spTot() - SPAI.used - (SPAST.on ? Math.min(40, (Date.now() - SPAI.at) / 1000) : 0)) : SPSEC), spMS = (s) => mmss(Math.floor(s)), spaDot = () => !!(SPAI && SPAI.d == tday() && (SPAI.used < 1 || (SPAI.used >= SPSEC && !SPAI.task)));
+function spSet(r) { SPAI = { ...r, at: Date.now(), d: tday() }; }
+async function ldSpa() { if (ldSpa.b || !me) return; ldSpa.b = 1; try { const r = await apiW('rpg_spa_info', {}); if (r) { spSet(r); if (pnl == 'spa' || pnl == 'battle') rp(); } } finally { ldSpa.b = 0; } }
+function spaGo() { if (lockRoom() || P.dead) return; if (AQ) stopAQ(); closeP(); goMap('spa'); }
+async function spaBuy() { const n = SPAI ? SPAI.buy : 0, m = spMax(me.vip), c = SPAPC[n]; if (!m) return openP('vip'); if (n >= m) return msg('今天的购买次数用完了'); if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c)); if (!await cfm(`花 ${f(c)} 钻石，今天多泡 30 分钟？`)) return; const r = await apiW('rpg_spa_buy', {}); if (!r) return; me.diamonds = r.diamonds; spSet(r); sfx('buy'); msg('温泉时间 +30 分钟'); hud(); rp(); }
+async function spaClaim(k) { const r = await apiW('rpg_spa_claim', { p_k: k }); if (!r) return; spSet(r); const w = r.rw; if (k == 'box') { SPAST.open = W.t; W.shake = 8; sfx('gift'); for (let i = 0; i < 5; i++) burst(SPB + R1(-40, 40), GY - 60, ['#ffe27a', '#6fe3ff', '#ffffff'][i % 3], 16, 340); await new Promise((q) => setTimeout(q, 900)); } if (!me) return; rewGo(k == 'box' ? '秘境宝箱' : '今日任务：泡满 30 分钟', rwL(w), () => { takeR(w); rp(); }); }
+/** 泡进去开始计时，每 15 秒结算一次，离开时再结算 */
+async function spTick(k) {
+  if (SPAST.b) return; SPAST.b = 1; const id = me.id; try {
+    const r = await apiW('rpg_spa_tick', { p_st: k }); SPAST.t = Date.now(); if (!r || !me || me.id != id) { if (!r) SPAST.on = 0; return; } const had = SPAI ? SPAI.used : 0; spSet(r); SPAST.on = k == 'out' ? 0 : 1; if (r.coin) { me.coins += r.coin; ltAdd('c', r.coin); hud(); saveSoon(); }
+    if (k != 'in' && r.used >= spTot() && had < r.used) { banner('今天的温泉时间用完了', me.vip > 5 ? '可以在温泉页购买时间' : '明天再来泡'); sfx('claim'); }
+  } finally { SPAST.b = 0; }
+}
+setInterval(() => {
+  if (mode != 'play' || !me || !W.id) return; if (SPAI && SPAI.d != tday()) SPAI = null; if (!SPAI && !SPAST.b && Date.now() - (ldSpa.t || 0) > 20000 && (me.guest || me.dg)) { ldSpa.t = Date.now(); ldSpa(); }
+  const q = !P.dead && P.y > GY - 60 && !!spPool(P.x), L = spaLeft(); if (q && !SPAST.q) { sfx('drink'); for (let i = 0; i < 14; i++) fxA({ k: 'dot', x: P.x + R1(-26, 26), y: GY - 6, vx: R1(-90, 90), vy: R1(-230, -90), c: '#d8f6ff', d: 0.6, r: 5 }); } SPAST.q = q;
+  if (q && SPAI && !SPAST.on && L > 0 && !SPAST.b && Date.now() - SPAST.t > 1500) return void spTick('in'); if (!SPAST.on) return;
+  if (!q) return void spTick('out'); if (L <= 0 || Date.now() - SPAST.t > 15000) return void spTick('go'); if (!document.hidden) num(P.x, P.y - 84, '+' + SPAGD, 'coin');
+}, 1000);
+/* ---- 进出、隐藏入口、宝箱 ---- */
+{ const g0 = goMap; goMap = (id, from) => { g0(id, from); const M = MAP[W.id]; if (!M.spa) return; W.props = []; P.on = W.plats[0]; P.y = GY; P.x = M.spa > 1 ? 170 : from == 'spac' ? SPW - 110 : 200; P.face = from == 'spac' ? -1 : 1; W.cx = P.x - VW / 2; };
+  const f0 = findAct; findAct = () => { const M = MAP[W.id]; if (M.spa == 1 && Math.abs(P.x - SPW) < 62) return (findAct.w = findAct.w || { o: { n: 'w' }, k: 'fall', n: '走进瀑布后面' }); if (M.spa == 2 && Math.abs(P.x - SPB) < 80) { const c = SPAI && SPAI.box; if (findAct.c !== c) { findAct.c = c; findAct.b = { o: { n: 'b' }, k: 'box', n: c ? '今天已经打开过' : '打开宝箱' }; } return findAct.b; } return f0(); };
+  const a0 = act; act = () => { const a = P.act; if (a && !P.dead && a.k == 'fall') { goMap('spac'); return true; } if (a && !P.dead && a.k == 'box') { if (SPAI && !SPAI.box) spaClaim('box'); else msg('宝箱每天能开一次，明天再来'); return true; } return a0(); };
+  const t0 = tapAt; tapAt = (e) => { const M = MAP[W.id], x = e.clientX / SCALE + W.cx, y = e.clientY / SCALE + W.cy, z = M.spa == 1 ? SPW : M.spa == 2 ? SPB : 0; if (mode == 'play' && !P.dead && z && Math.abs(x - z) < 66 && y > GY - 260 && y < GY + 30) { P.go = { t: 0, x: z, pl: W.plats[0], act: () => { P.act = findAct(); act(); } }; P.ai = null; P.tgt = null; P.hold = 0; sfx('tap'); return; } return t0(e); }; }
+/* ---- 背景 ---- */
+{ const d0 = drawBg; drawBg = (th, cx, cy, vw, vh, t) => {
+  if (th != 'spa' && th != 'spac') return d0(th, cx, cy, vw, vh, t); const B = BGC[th], g = X.createLinearGradient(0, 0, 0, vh); if (th == 'spa') { [[0, '#1d2258'], [0.38, '#5a4a9a'], [0.66, '#e58aa6'], [0.85, '#ffc9a3']].forEach(([a, c]) => g.addColorStop(a, c)); } else { g.addColorStop(0, B[0]); g.addColorStop(1, B[1]); } X.fillStyle = g; X.fillRect(0, 0, vw, vh); const b = vh * 0.72 - (cy - W.cyMax) * 0.2;
+  for (let i = 0; i < 40; i++) { X.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(t * 0.9 + i * 1.7)); X.fillStyle = '#fff'; const z = i % 6 ? 1.6 : 2.8; X.fillRect((i * 173.3) % vw, (i * 71.7) % (vh * 0.4), z, z); } X.globalAlpha = 1;
+  if (th == 'spa') {
+    const mx = vw * 0.74, my = vh * 0.2; X.globalAlpha = 0.16; el(X, mx, my, 86, 86, '#fff3c8'); el(X, mx, my, 64, 64, '#fff3c8'); X.globalAlpha = 1; el(X, mx, my, 44, 44, '#fff6d6'); el(X, mx - 12, my - 8, 8, 7, '#f3e2b4'); el(X, mx + 14, my + 12, 11, 9, '#f3e2b4');
+    [[0.08, 420, 190, '#6a5596', 1], [0.2, 330, 130, '#4f447f', 0], [0.36, 250, 80, '#383466', 0]].forEach(([k, w, h, c, sn], j) => { const o = -((cx * k) % w) - w; for (let x = o; x < vw + w; x += w) { X.fillStyle = c; X.beginPath(); X.moveTo(x - w * 0.62, b + 70); X.quadraticCurveTo(x - w * 0.12, b - h * 0.6, x, b - h); X.quadraticCurveTo(x + w * 0.12, b - h * 0.6, x + w * 0.62, b + 70); X.fill(); if (sn) poly(X, [[x, b - h], [x - 30, b - h * 0.68], [x - 12, b - h * 0.74], [x, b - h * 0.62], [x + 13, b - h * 0.75], [x + 30, b - h * 0.68]], '#fff4fa'); } X.fillStyle = c; X.fillRect(0, b + 68, vw, vh); void j; });
+  } else for (let i = 0; i < 16; i++) { const x = ((i * 137 - cx * 0.3) % (vw + 160) + vw + 160) % (vw + 160) - 80, h = 90 + ((i * 53) % 130), up = i % 2, y = up ? -10 : vh, s = up ? 1 : -1, c = ['#6fd8ff', '#b58bff', '#ff9be8'][i % 3]; X.globalAlpha = 0.5; poly(X, [[x - 22, y], [x, y + s * h], [x + 22, y]], sh(c, 0.6)); poly(X, [[x - 22, y], [x, y + s * h], [x - 3, y]], c); X.globalAlpha = 1; }
+}; }
+/* ---- 场景：先画人后面的，再画盖在人身上的水 ---- */
+const spStm = (x, y, w, t, n) => { for (let i = 0; i < n; i++) { const k = (t * 0.13 + i / n) % 1, r = 60 + k * 90; X.globalAlpha = Math.sin(k * Math.PI) * 0.3; X.drawImage(vt('glow', '#f4fbff'), x + ((i * 0.618) % 1) * w - r + Math.sin(t * 0.6 + i) * 18, y - k * 170 - r * 0.7, r * 2, r * 1.4); } X.globalAlpha = 1; };
+function spWave(a, b, y, t, d) { X.beginPath(); X.moveTo(a, y + d); for (let x = a; x <= b; x += 14) X.lineTo(x, y + Math.sin(x * 0.045 + t * 2.2) * 2.4 + Math.sin(x * 0.021 - t * 1.4) * 2); X.lineTo(b, y); X.lineTo(b, y + d - 14); X.quadraticCurveTo(b, y + d, b - 18, y + d); X.lineTo(a + 18, y + d); X.quadraticCurveTo(a, y + d, a, y + d - 14); X.closePath(); }
+const spRock = (x, y, w, h, c) => { el(X, x, y + 2, w + 2.5, h + 2.5, sh(c, 0.42)); el(X, x, y, w, h, c); X.globalAlpha = 0.45; el(X, x - w * 0.25, y - h * 0.35, w * 0.5, h * 0.32, '#ffffff'); X.globalAlpha = 1; };
+const spLamp = (x, y, t, s = 1) => { const a = Math.sin(t * 1.3 + x) * 0.07; X.save(); X.translate(x, y); X.rotate(a); X.scale(s, s); X.globalAlpha = 0.55; X.drawImage(vt('glow', '#ff9a3c'), -52, -30, 104, 104); X.globalAlpha = 1; X.fillStyle = '#4a1c10'; X.fillRect(-1, -14, 2, 14); rr(X, -15, 0, 30, 36, 13); X.fillStyle = '#7a1c12'; X.fill(); rr(X, -13, 2, 26, 32, 11); X.fillStyle = '#ff6a3c'; X.fill(); rr(X, -7, 3, 14, 30, 7); X.fillStyle = '#ffd98a'; X.fill(); X.fillStyle = '#4a1c10'; X.fillRect(-8, -2, 16, 5); X.fillRect(-8, 33, 16, 5); X.restore(); };
+function spBack(t) {
+  // 竹林、樱花、石灯、小屋
+  [160, 905, 1000, 1610, 1705, 2110].forEach((x, j) => { if (!vis(x, 120)) return; for (let i = 0; i < 4; i++) { const u = x + i * 17 - 26, h = 170 + ((i * 47 + j * 31) % 80), s = Math.sin(t * 0.9 + i + j) * 6; X.strokeStyle = '#1f5a34'; X.lineWidth = 11; X.beginPath(); X.moveTo(u, GY); X.quadraticCurveTo(u, GY - h * 0.6, u + s, GY - h); X.stroke(); X.strokeStyle = i % 2 ? '#5fb85f' : '#7ccc6a'; X.lineWidth = 7; X.stroke(); for (let k = 0; k < 4; k++) { const y = GY - h * (0.45 + k * 0.17), d = k % 2 ? 1 : -1; X.save(); X.translate(u + s * 0.6, y); X.rotate(d * (0.5 + Math.sin(t + k) * 0.08)); el(X, d * 17, 0, 17, 5, k % 2 ? '#3f9a4c' : '#66bd58'); X.restore(); } } });
+  [[950, 1.02, '#b5483a', '#fff1d6', '🏮'], [300, 0.95, '#3f6f8f', '#fff6e4', '🍵']].forEach((h) => vis(h[0], 160) && house(...h, t));
+  [380, 905, 1012, 1605, 1712, 2100].forEach((x) => { if (!vis(x)) return; X.fillStyle = '#4a2a1a'; X.fillRect(x - 4, GY - 132, 8, 132); X.fillRect(x - 4, GY - 132, 34, 6); spLamp(x + 26, GY - 116, t); });
+  SPO.forEach(([a, b], j) => { if (b < W.cx - 40 || a > W.cx + VW + 40) return; const c = ['#59cfe0', '#5fd6c4', '#ff9fc0'][j]; rr(X, a - 14, GY - 16, b - a + 28, 64, 26); X.fillStyle = '#3a2c2c'; X.fill(); for (let x = a; x <= b; x += 31) spRock(x, GY - 15 - ((x * 7) % 5), 19, 10, ['#9a8f8c', '#b3a7a0', '#857b80'][Math.floor(x / 31) % 3]); const g = X.createLinearGradient(0, GY - 12, 0, GY + 44); g.addColorStop(0, lit(c, 0.35)); g.addColorStop(1, sh(c, 0.55)); X.fillStyle = g; spWave(a, b, GY - 10, t, 50); X.fill();
+    for (let x = a - 2; x <= b + 4; x += 34) spRock(x, GY + 41 + ((x * 3) % 4), 20, 10, ['#b3a7a0', '#857b80', '#9a8f8c'][Math.floor(x / 34) % 3]); [a - 6, b + 6].forEach((x) => { spRock(x, GY + 20, 15, 19, '#a89c96'); spRock(x, GY - 6, 17, 13, '#8c8287'); }); });
+  if (vis(SPW, 260)) spFall(t);
+}
+/** 瀑布：后面藏着入口 */
+function spFall(t) {
+  const x = SPW, T = GY - 380; [[-1, '#5d5670'], [1, '#544d68']].forEach(([s, c]) => { poly(X, [[x + s * 50, GY + 4], [x + s * 52, T + 20], [x + s * 88, T - 26], [x + s * 150, T + 40], [x + s * 190, GY - 160], [x + s * 215, GY + 4]], sh(c, 0.6)); poly(X, [[x + s * 56, GY + 2], [x + s * 60, T + 26], [x + s * 88, T - 12], [x + s * 140, T + 46], [x + s * 176, GY - 154], [x + s * 200, GY + 2]], c); poly(X, [[x + s * 62, T + 60], [x + s * 88, T - 6], [x + s * 132, T + 50], [x + s * 96, T + 90]], '#79c46a'); });
+  X.fillStyle = '#2f2a4a'; X.fillRect(x - 58, T + 14, 116, GY - T - 12);
+  X.fillStyle = '#120f26'; X.beginPath(); X.ellipse(x, GY - 62, 44, 72, 0, 0, TAU); X.fill(); X.globalAlpha = 0.5 + Math.sin(t * 2) * 0.25; X.drawImage(vt('glow', '#8fe9ff'), x - 60, GY - 130, 120, 130); X.globalAlpha = 1;
+  const n = Math.abs(P.x - x) < 90 ? 0.34 : 0.82; X.globalAlpha = n; const g = X.createLinearGradient(x - 56, 0, x + 56, 0); g.addColorStop(0, '#7fc8ea'); g.addColorStop(0.5, '#e8faff'); g.addColorStop(1, '#7fc8ea'); X.fillStyle = g; X.fillRect(x - 54, T + 14, 108, GY - T - 14); X.fillStyle = '#ffffff'; for (let i = 0; i < 15; i++) { const y = ((t * 420 + i * 97) % 400) - 20, u = x - 50 + ((i * 37) % 100); X.globalAlpha = n * 0.75; rr(X, u, T + 14 + Math.max(0, y), 3 + (i % 3), Math.min(56, Math.max(0, GY - T - 20 - y)), 2); X.fill(); } X.globalAlpha = 1;
+  for (let i = 0; i < 9; i++) { const k = (t * 0.9 + i / 9) % 1; X.globalAlpha = 0.6 * (1 - k); el(X, x - 60 + ((i * 41) % 120), GY - 6 - k * 26, 12 + k * 16, 9 + k * 10, '#f2fcff'); } X.globalAlpha = 1; for (let i = 0; i < 3; i++) { const k = (t * 0.5 + i / 3) % 1; X.globalAlpha = Math.sin(k * Math.PI); star(X, x + Math.sin(i * 2.4 + t) * 30, GY - 40 - k * 70, 7, 2.2, '#ffe27a', 4); } X.globalAlpha = 1;
+}
+function spCave(t) {
+  [[90, 0.9], [330, 1.25], [500, 0.8], [900, 1.3], [1030, 1]].forEach(([x, z], j) => { if (!vis(x, 100)) return; const C = ['#6fd8ff', '#b58bff', '#ff9be8'][j % 3]; X.globalAlpha = 0.4 + Math.sin(t * 1.5 + j) * 0.12; X.drawImage(vt('glow', C), x - 110 * z, GY - 170 * z, 220 * z, 220 * z); X.globalAlpha = 1; [[-26, 60, -0.35], [24, 74, 0.3], [0, 118, 0]].forEach(([d, h, r], i) => { X.save(); X.translate(x + d * z, GY + 2); X.rotate(r); X.scale(z, z); const c = i % 2 ? lit(C, 0.2) : C; poly(X, [[-15, 0], [-13, -h * 0.7], [0, -h], [13, -h * 0.7], [15, 0]], sh(C, 0.45)); poly(X, [[-12, -1], [-10, -h * 0.68], [0, -h * 0.94], [0, -1]], lit(c, 0.45)); poly(X, [[0, -1], [0, -h * 0.94], [10, -h * 0.68], [12, -1]], c); X.restore(); }); });
+  const o = !!(SPAI && SPAI.box), x = SPB, y = GY; X.globalAlpha = 0.8; X.save(); X.translate(x, y - 40); X.rotate(t * 0.2); for (let i = 0; i < 12; i++) { X.rotate(TAU / 12); X.globalAlpha = i % 2 ? 0.28 : 0.45; poly(X, [[-5, -20], [5, -20], [i % 2 ? 16 : 24, -150], [i % 2 ? -16 : -24, -150]], '#ffe89a'); } X.restore(); X.globalAlpha = 1;
+  [[-74, 13], [70, 16], [-52, 9], [88, 8]].forEach(([d, r], i) => drawEmo(i % 2 ? '💎' : '🪨', x + d, y - r, r * 2.4)); rr(X, x - 62, y - 14, 124, 16, 5); X.fillStyle = '#6f7fc4'; X.fill(); rr(X, x - 54, y - 60, 108, 48, 7); X.fillStyle = '#4a2208'; X.fill(); rr(X, x - 50, y - 57, 100, 42, 5); X.fillStyle = '#b5651f'; X.fill(); X.fillStyle = '#8a4712'; [-26, 0, 26].forEach((d) => X.fillRect(x + d - 1, y - 57, 2, 42)); X.fillStyle = '#ffc93c'; [-48, 38].forEach((d) => X.fillRect(x + d, y - 60, 10, 48)); X.fillRect(x - 54, y - 60, 108, 6);
+  X.save(); X.translate(x, y - 58); if (o) { X.translate(0, -16); X.scale(1, -0.42); X.globalAlpha = 1; } X.beginPath(); X.moveTo(-54, 2); X.lineTo(-54, -14); X.quadraticCurveTo(-50, -44, -20, -44); X.lineTo(20, -44); X.quadraticCurveTo(50, -44, 54, -14); X.lineTo(54, 2); X.closePath(); X.fillStyle = '#4a2208'; X.fill(); X.save(); X.clip(); X.fillStyle = o ? '#7a3f12' : '#d07a28'; X.fillRect(-50, -40, 100, 40); X.fillStyle = '#ffffff30'; X.fillRect(-50, -38, 100, 9); X.fillStyle = '#ffc93c'; X.fillRect(-48, -46, 10, 48); X.fillRect(38, -46, 10, 48); X.fillRect(-54, -5, 108, 7); X.restore(); X.restore();
+  if (o) { X.globalAlpha = 0.9; X.drawImage(vt('glow', '#ffe27a'), x - 60, y - 105, 120, 80); X.globalAlpha = 1; } else { rr(X, x - 12, y - 68, 24, 27, 6); X.fillStyle = '#7a4a00'; X.fill(); rr(X, x - 10, y - 66, 20, 23, 5); X.fillStyle = '#ffe27a'; X.fill(); el(X, x, y - 57, 4, 4, '#4a2208'); X.fillStyle = '#4a2208'; X.fillRect(x - 1.6, y - 56, 3.2, 9); } txt(o ? '今天已打开' : '神秘宝箱', x, y - 122 + Math.sin(t * 2.4) * 3, 15, '#ffe27a', '#000b', 900);
+}
+{ const p0 = drawPools; drawPools = (t) => { const s = MAP[W.id].spa; if (s == 1) spBack(t); else if (s == 2) spCave(t); p0(t); };
+  const h0 = drawHaz; drawHaz = (t) => { h0(t); if (MAP[W.id].spa != 1) return; SPO.forEach(([a, b], j) => { if (b < W.cx - 80 || a > W.cx + VW + 80) return; const c = ['#59cfe0', '#5fd6c4', '#ff9fc0'][j]; X.globalAlpha = 0.6; X.fillStyle = lit(c, 0.12); spWave(a + 3, b - 3, GY - 9, t, 42); X.fill(); X.globalAlpha = 0.85; X.strokeStyle = '#ffffff'; X.lineWidth = 2.4; X.beginPath(); for (let x = a + 6; x <= b - 6; x += 14) X.lineTo(x, GY - 9 + Math.sin(x * 0.045 + t * 2.2) * 2.4 + Math.sin(x * 0.021 - t * 1.4) * 2); X.stroke(); X.globalAlpha = 0.5; for (let i = 0; i < 7; i++) { const x = a + 30 + ((i * 97 + t * 9) % (b - a - 60)); X.fillStyle = '#fff'; rr(X, x, GY + 4 + (i % 3) * 9, 22, 2.4, 1); X.fill(); } X.globalAlpha = 1; for (let i = 0; i < 3; i++) { const x = a + 50 + ((i * 151) % (b - a - 100)) + Math.sin(t * 0.5 + i * 2) * 14, y = GY - 12 + Math.sin(t * 2 + i) * 2; if (i) { X.save(); X.translate(x, y + 3); X.rotate(t * 0.4 + i); [0, 1, 2, 3, 4].forEach((q) => el(X, Math.cos(q * 1.257) * 4.4, Math.sin(q * 1.257) * 2.6, 3.4, 2.4, '#ffb3d1')); X.restore(); } else { el(X, x, y, 13, 8, '#ffc81e'); el(X, x + 8, y - 9, 7.5, 7, '#ffd84d'); poly(X, [[x + 14, y - 10], [x + 21, y - 7], [x + 14, y - 5]], '#ff7a1c'); el(X, x + 10, y - 11, 1.5, 1.7, '#222'); } } spStm(a, GY - 6, b - a, t, Math.max(3, Math.round((b - a) / 90))); }); };
+  /** 泡在水里的人往下沉一点 */
+  const dp = (x, y) => { const q = SPO.find(([a, b]) => x > a && x < b); if (!q) return 0; return 28 * clamp(Math.min(x - q[0], q[1] - x) / 34, 0, 1) * clamp(1 - (GY - y) / 60, 0, 1); }, d0 = draw; draw = () => { if (MAP[W.id].spa != 1) return d0(); const L = [P, ...(P.pets || []), ...W.others.values()].map((o) => [o, o.y]); try { L.forEach(([o, y]) => (o.y = y + dp(o.x, y))); d0(); } finally { L.forEach(([o, y]) => (o.y = y)); } }; }
+/* ---- 页面 ---- */
+const spaB1 = () => banner1('spa', '云雾温泉', '一起泡汤，每分钟 6,000 金币', 'spa', ['#ffd9a0', '#5b2a6e'], () => { el(X, 0, -6, 92, 20, '#3a2c2c'); el(X, 0, -9, 84, 15, '#59cfe0'); X.save(); X.translate(-14, 0); X.scale(1.05, 1.05); drawChar(0, 10, { look: me.look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: { c: me.wear.c, h: me.wear.h, f: me.wear.f, p: [] } }); X.restore(); X.globalAlpha = 0.7; el(X, 0, -4, 82, 13, '#8fe3ee'); X.globalAlpha = 1; spLamp(66, -96, 1, 0.8); }), spaBn = () => bn(spaB1(), !SPAI ? '全天开放' : spaLeft() > 0 ? `还能泡 ${Math.ceil(spaLeft() / 60)} 分钟` : '今天泡完了', SPAI && spaLeft() <= 0 ? '#64748b' : '#c2577e', "openP('spa')", { d: spaDot(), n: '云雾温泉' });
+PN.spa = () => {
+  if (!SPAI) { ldSpa(); return { h: '<p class=m>加载中…</p>' }; } const n = SPAI.buy, m = spMax(me.vip), c = SPAPC[n], u = Math.min(SPAI.used, SPSEC), L = spaLeft(), here = MAP[W.id].spa, can = n < m, ok = SPAI.used >= SPSEC && !SPAI.task;
+  return { h: `<div class=dgh><img src="${spaB1()}" alt="云雾温泉"><span>全天 24 小时开放</span></div><div class=arh><div><small>今天还剩</small><b>${spMS(L)}</b></div><div><small>每分钟</small><b>💰${f(SPAGD * 60)}</b></div><div><small>今天已得</small><b>💰${kf(SPAI.used * SPAGD)}</b></div></div>
+${here ? '<button class="off wide" onclick="closeP();goMap(\'town\')">离开温泉，回星屿村</button>' : `<button class="b1 wide" onclick="spaGo()">进入温泉</button>`}
+<div class=c style="margin-top:10px"><div class=kv><span>买时间</span><b>今天 ${n} / ${m} 次</b></div>${can ? `<button class="bu wide" onclick="spaBuy()">+30 分钟 💎${f(c)}</button>` : `<button class="wide off" onclick="openP('vip')">${m ? '今天买完了' : 'VIP6 开始可以购买'}</button>`}<p class=m style="margin:8px 0 0">VIP6 每天 1 次，SVIP1 2 次，SVIP6 3 次，SSVIP1 4 次。价格依次 💎${SPAPC.map((x) => f(x)).join('、')}。</p></div>
+<div class=c><b>今天的任务</b><div class=li><div class=bi>${icH('⏳')}</div><div class=x><b>泡满 30 分钟</b><div class=pb1 style="margin:4px 0 0"><i style="width:${(u / SPSEC) * 100}%"></i><span>${Math.floor(u / 60)} / 30 · 💎${SPTK}</span></div></div>${SPAI.task ? '<span class=m>已领取</span>' : `<button class="${ok ? 'bu' : 'off'}" style="position:relative" ${ok ? '' : 'disabled'} onclick="spaClaim('task')">领取${dotH(ok)}</button>`}</div><div class=li><div class=bi>${icH('🎁')}</div><div class=x><b>找到隐藏地图的宝箱</b><br><span class=m>💎${SPBX.dia} · 强化石 ×${f(SPBX.stone)}。听说温泉里水声最大的地方有秘密。</span></div><span class=m>${SPAI.box ? '已打开' : '没打开'}</span></div></div>
+<p class=m style="text-align:center">泡在水里才会扣时间、给金币，离开水就暂停。没用完的时间今天可以随时再来，纽约时间 0 点重新计算。</p>` };
+};
+/* ---- 试玩 ---- */
+function GSPA(fn, a, no) {
+  const g = (me.gspa = me.gspa && me.gspa.d == tday() ? me.gspa : { d: tday(), used: 0, buy: 0, box: false, task: false }), now = Date.now(), out = (o) => ({ used: g.used, buy: g.buy, box: g.box, task: g.task, ...o });
+  if (fn == 'rpg_spa_tick') { let s = 0; if (a.p_st != 'in' && g.at) s = Math.max(0, Math.min(Math.floor((now - g.at) / 1000), 40, SPSEC * (1 + g.buy) - g.used)); g.used += s; g.at = a.p_st == 'out' ? 0 : now; return out({ coin: s * SPAGD }); }
+  if (fn == 'rpg_spa_buy') { const m = spMax(me.vip), c = SPAPC[g.buy]; if (g.buy >= m) return no('今天不能再买了'); if (me.diamonds < c) return no('钻石不够'); g.buy++; return out({ diamonds: me.diamonds - c }); }
+  if (fn == 'rpg_spa_claim') { if (a.p_k == 'box') { if (g.box) return no('今天已经打开过了'); g.box = true; return out({ rw: GPLUS('boss_x', { ...SPBX }) }); } if (g.used < SPSEC) return no('还没泡满 30 分钟'); if (g.task) return no('已经领过了'); g.task = true; return out({ rw: GPLUS('boss_x', { dia: SPTK }) }); }
+  return out({});
+}
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -8081,7 +8176,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.34.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.35.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -8243,6 +8338,7 @@ function GUEST(fn, a) {
     case 'rpg_ck_fix': { if (ckMiss() < 1) return no('没有漏签的日子'); const d = ckNext(), [c, g] = CKR(d); return { day: d, total: me.ck.total + 1, coins: c, dia: g, diamonds: me.diamonds - 50 + g, miss: ckMiss() - 1, usd: ckU(d), cents: usdN() + ckU(d) * 100 }; }
     case 'rpg_task_claim': case 'rpg_dg_more': case 'rpg_scr_buy': case 'rpg_scb_buy': case 'rpg_boss_revive': case 'rpg_dc_claim': case 'rpg_cb_claim': case 'rpg_dg_sweep_all': case 'rpg_tower_claim': case 'rpg_ck_more': case 'rpg_mp_buy': case 'rpg_mp_claim': case 'rpg_usd_pack': return GPLUS(fn, a, no);
     case 'rpg_pet_feed': case 'rpg_pet_buy': case 'rpg_pet_eq': case 'rpg_pet_best': case 'rpg_pet_merge': case 'rpg_pet_sell': return GPET(fn, a, no);
+    case 'rpg_spa_info': case 'rpg_spa_tick': case 'rpg_spa_buy': case 'rpg_spa_claim': return GSPA(fn, a, no);
     case 'rpg_gem_act': case 'rpg_brl_up': case 'rpg_job_reset': case 'rpg_jobtk_buy': return GGEM(fn, a, no);
     case 'rpg_board': return { rows: [] };
   }
