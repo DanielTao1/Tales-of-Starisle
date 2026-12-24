@@ -629,7 +629,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.31 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.32 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.30.sql
  * ==========================================================================*/
@@ -3862,7 +3862,7 @@ const SPS = {
 Object.values(SPS).forEach((q) => { if (!q.w && q.s[0] < 31) q.s[0] -= 24; });
 /* 哪只坐骑用哪张图，t 是染色 [颜色, 浓度]，'rb' = 彩虹 */
 const SPN = ['panda', 'bunny', 'tanuki', 'ghost', 'corgi', 'balloon', 'fox', 'dragon', 'deer', 'pumpkin'];
-const SPT = [['#e8eef8', 0.34, 'l'], ['#ff7fbf', 0.55], ['#ff8a2a', 0.5], ['#f5c400', 0.55], ['#2fbf5a', 0.5], ['#1c9bea', 0.55], ['#8b4df0', 0.55], ['#3a4668', 0.75, 'd'], ['#ffb300', 0.72, 'g'], ['rb', 0.62]];
+const SPT = [['#e8eef8', 0.1], ['#ff7fbf', 0.6], ['#ff8a2a', 0.5], ['#f5c400', 0.55], ['#22c55e', 0.8], ['#1c9bea', 0.86], ['#8b4df0', 0.62], ['#4a5fc0', 0.82, 'd'], ['#ffb300', 0.72, 'g'], ['rb', 0.62]];
 const SPM = { k00: ['crow'], k01: ['roc'], k02: ['rex'], k03: ['nian'], k11: ['angler'], k12: ['pizza'], k13: ['crab'], k14: ['burgk'], k15: ['empress'], k16: ['ufo'], k17: ['pomp'], k18: ['brawl'], k19: ['hole'], k20: ['champ'], mr0: ['nian', ['#ff7a00', 0.6, 'g']], ma1: ['crow', ['#e2641a', 0.8]], ma2: ['pumpkin'], ma3: ['cart'], ma4: ['bear'], ma6: ['bunny'], ma7: ['tanuki'], mb0: ['prince'], mb1: ['witch'], mc1: ['balloon'], mc2: ['corgi'], ma5: ['neko', ['#ff8a1f', 0.62, 'd']], ma9: ['eye', ['#e0182d', 0.7]], mb2: ['lion'], mb3: ['panda'], mb4: ['fox'], mb5: ['dragon'], mb6: ['neko'], mb8: ['oni'], mb9: ['eagle', ['#3b2358', 0.86, 'd']], mc0: ['eagle'],
   mq0: ['cart', ['#ff4fb0', 0.45]], mq1: ['dragon', ['bp', 0.8]], mq2: ['fox', ['bp', 0.5]], mq3: ['witch', ['bp', 0.42]], mq4: ['eye', ['bp', 0.72]], mz0: ['nian', ['rb', 0.8]], mz2: ['roc', ['rb', 0.8]], mg0: ['dragon', ['#5a2f8f', 0.88, 'd']], mx0: ['deer'], mx1: ['bear', ['#dceaff', 0.75, 'l']] };
 const spOf = (id) => { if (SPM[id]) return SPM[id]; if (id[0] != 'm' || !/^m\d\d$/.test(id)) return null; const c = cosI(id); return [c.s == 3 && c.p > 4 ? 'prince' : SPN[c.s], SPT[c.p]]; };
@@ -3881,13 +3881,13 @@ function spTint(c, w, h, [col, a, md]) {
 function spInk(src, w, h) {
   const s = mkC(w, h), g = s.getContext('2d'), o = mkC(w, h), q = o.getContext('2d'); g.drawImage(src, 0, 0); { const D1 = g.getImageData(0, 0, w, h), d = D1.data; for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 150 ? 255 : 0; g.putImageData(D1, 0, 0); } g.globalCompositeOperation = 'source-in'; g.fillStyle = '#3a2340'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 12; i++) q.drawImage(s, Math.cos((i * TAU) / 12) * 3.2, Math.sin((i * TAU) / 12) * 3.2);
-  const p = src.getContext('2d'); p.setTransform(1, 0, 0, 1, 0, 0); p.globalCompositeOperation = 'source-atop'; const L = p.createLinearGradient(0, 0, 0, h); L.addColorStop(0.15, 'rgba(255,255,255,.26)'); L.addColorStop(0.5, 'rgba(255,255,255,0)'); L.addColorStop(1, 'rgba(90,40,140,.07)'); p.fillStyle = L; p.fillRect(0, 0, w, h); q.drawImage(src, 0, 0); return o;
+  const p = src.getContext('2d'); p.setTransform(1, 0, 0, 1, 0, 0); p.globalCompositeOperation = 'source-atop'; const L = p.createLinearGradient(0, 0, 0, h); L.addColorStop(0.15, 'rgba(255,255,255,.12)'); L.addColorStop(0.5, 'rgba(255,255,255,0)'); L.addColorStop(1, 'rgba(90,40,140,.07)'); p.fillStyle = L; p.fillRect(0, 0, w, h); q.drawImage(src, 0, 0); return o;
 }
 /** 取坐骑贴图：{c 画布, x, y, w, h}，坐标以脚下为原点、朝右 */
-/** 把坐骑的颜色提亮：暗的地方变亮并带一点蓝紫，彩色更鲜艳，不会黑乎乎一团 */
+/** 让坐骑的颜色又亮又清楚：中间调提亮、深色保持深、彩色更鲜艳，不会发白也不会黑乎乎一团 */
 function spLit(c, k = 1) {
-  const g = c.getContext('2d'), I = g.getImageData(0, 0, c.width, c.height), d = I.data, L = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) { const v = i / 255; L[i] = 255 * (v + (0.07 + 0.93 * Math.pow(v, 0.68) - v) * k); }
-  for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; let r = L[d[i]], b = L[d[i + 1]], e = L[d[i + 2]]; const m = r * 0.3 + b * 0.59 + e * 0.11, s = 1 + 0.55 * k, q = Math.max(0, 1 - m / 130) * k; r = m + (r - m) * s + q * 20; b = m + (b - m) * s + q * 6; e = m + (e - m) * s + q * 48; d[i] = r; d[i + 1] = b; d[i + 2] = e; }
+  const g = c.getContext('2d'), I = g.getImageData(0, 0, c.width, c.height), d = I.data, L = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) { const v = i / 255; const u = Math.pow(v, 0.74); L[i] = 255 * (v + (u - 0.055 * Math.sin(TAU * u) - v) * k); }
+  for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; let r = L[d[i]], b = L[d[i + 1]], e = L[d[i + 2]]; const m = r * 0.3 + b * 0.59 + e * 0.11, s = 1 + 0.5 * k, q = Math.max(0, 1 - m / 110) * k; r = m + (r - m) * s + q * 7; b = m + (b - m) * s + q * 2; e = m + (e - m) * s + q * 20; d[i] = r; d[i + 1] = b; d[i + 2] = e; }
   g.putImageData(I, 0, 0); return c;
 }
 function spGet(id, fr = 0) {
@@ -7577,8 +7577,8 @@ function sp3d(c, thick = 3, dk1 = 1) {
   const blur = (S, r) => { const T = new Float32Array(n), O = new Float32Array(n), k = r * 2 + 1; for (let y = 0; y < b; y++) { let v = 0; for (let x = -r; x < a; x++) { if (x + r < a) v += S[y * a + x + r]; if (x - r - 1 >= 0) v -= S[y * a + x - r - 1]; if (x >= 0) T[y * a + x] = v / k; } } for (let x = 0; x < a; x++) { let v = 0; for (let y = -r; y < b; y++) { if (y + r < b) v += T[(y + r) * a + x]; if (y - r - 1 >= 0) v -= T[(y - r - 1) * a + x]; if (y >= 0) O[y * a + x] = v / k; } } return O; };
   const m = Math.max(a, b), H = new Float32Array(n); [[0.025, 0.28], [0.06, 0.42], [0.12, 0.6]].forEach(([r, k]) => { const B = blur(blur(A, Math.max(1, Math.round(m * r))), Math.max(1, Math.round(m * r))); for (let i = 0; i < n; i++) H[i] += B[i] * B[i] * k; });
   const E1 = blur(blur(A, Math.max(1, Math.round(m * 0.03))), Math.max(1, Math.round(m * 0.03))), Lu = new Float32Array(n); for (let i = 0; i < n; i++) Lu[i] = ((d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255) * A[i]; const L1 = blur(Lu, 1); for (let i = 0; i < n; i++) H[i] += L1[i] * 0.05;
-  const o = g.createImageData(a, b), q = o.data, K = m * 0.17; for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) { const i = y * a + x; if (A[i] < 0.02) continue; const nx = (H[y * a + Math.max(0, x - 1)] - H[y * a + Math.min(a - 1, x + 1)]) * K, ny = (H[Math.max(0, y - 1) * a + x] - H[Math.min(b - 1, y + 1) * a + x]) * K, l = Math.hypot(nx, ny, 1), X1 = nx / l, Y1 = ny / l, Z1 = 1 / l, D = -X1 * 0.5 - Y1 * 0.68 + Z1 * 0.54, sp = Math.pow(Math.max(0, -X1 * 0.32 - Y1 * 0.44 + Z1 * 0.84), 26), rim = Math.max(0, X1 * 0.75 + Y1 * 0.3 - 0.42), v = D - 0.54, j = i * 4;
-    const ed = Math.max(0, 1 - E1[i] * 1.12), ra = Math.min(0.7, rim * 2.6) * Math.min(1, ed * 2.6), ba = v > 0 ? Math.min(0.66, v * 0.95 + (sp > 0.93 ? (sp - 0.93) * 3.4 : 0))   : Math.min(0.62, -v * 0.8) * dk1, T = ra + ba * (1 - ra) || 1, mix = (r1, b1) => (r1 * ra + b1 * ba * (1 - ra)) / T, up = v > 0;
+  const LB = dk1 < 1 ? blur(Lu, 2) : null, o = g.createImageData(a, b), q = o.data, K = m * 0.17; for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) { const i = y * a + x; if (A[i] < 0.02) continue; const nx = (H[y * a + Math.max(0, x - 1)] - H[y * a + Math.min(a - 1, x + 1)]) * K, ny = (H[Math.max(0, y - 1) * a + x] - H[Math.min(b - 1, y + 1) * a + x]) * K, l = Math.hypot(nx, ny, 1), X1 = nx / l, Y1 = ny / l, Z1 = 1 / l, D = -X1 * 0.5 - Y1 * 0.68 + Z1 * 0.54, sp = Math.pow(Math.max(0, -X1 * 0.32 - Y1 * 0.44 + Z1 * 0.84), 26), rim = Math.max(0, X1 * 0.75 + Y1 * 0.3 - 0.42), v = D - 0.54, j = i * 4;
+    const ed = Math.max(0, 1 - E1[i] * 1.12), ra = Math.min(0.7, rim * 2.6) * Math.min(1, ed * 2.6) * (LB ? 0.5 : 1), ba = v > 0 ? Math.min(0.66, v * 0.95 + (sp > 0.93 ? (sp - 0.93) * 3.4 : 0)) * (LB ? 0.1 + 0.62 * clamp((LB[i] - 0.16) * 2.4, 0, 1) : 1)   : Math.min(0.62, -v * 0.8) * dk1, T = ra + ba * (1 - ra) || 1, mix = (r1, b1) => (r1 * ra + b1 * ba * (1 - ra)) / T, up = v > 0;
     q[j] = mix(150, up ? 255 : 34); q[j + 1] = mix(225, up ? 252 : 10); q[j + 2] = mix(255, up ? 232 : 62); q[j + 3] = T * 255 * (dk1 < 1 ? clamp((A[i] - 0.62) * 2.9, 0, 1) : Math.min(1, A[i] * A[i] * 1.4)); }
   g.putImageData(o, 0, 0); const t = c.getContext('2d'); t.save(); t.setTransform(1, 0, 0, 1, 0, 0); t.globalAlpha = 1; t.globalCompositeOperation = 'source-atop'; t.imageSmoothingEnabled = true; t.drawImage(s, 0, 0, w, h);
   if (thick) { const e = mkC(w, h), f2 = e.getContext('2d'); f2.drawImage(c, 0, 0); f2.globalCompositeOperation = 'source-in'; f2.fillStyle = dk1 < 1 ? '#5b4390' : '#2a1238'; f2.fillRect(0, 0, w, h); f2.globalCompositeOperation = 'destination-in'; for (let i = 0; i < (dk1 < 1 ? 9 : 4); i++) f2.drawImage(c, 0, 0); t.globalCompositeOperation = 'destination-over'; const u = Math.max(1, (m / Math.max(a, b)) * (Math.max(w, h) / 300)); for (let i = 1; i <= thick; i++) { t.globalAlpha = 1; t.drawImage(e, i * 0.55 * u, i * u); } }
