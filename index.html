@@ -684,9 +684,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.50 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.51 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.50.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.51.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -4619,11 +4619,12 @@ function calc() {
   const bv = (b) => (P.buffs[b] ? P.buffs[b].v : 0);
   const main = (j.main ? a[j.main] : Math.max(a.s, a.d, a.i, a.l)) + g.main, sec = j.sec ? a[j.sec] : 10;
   const atk = 3 + g.atk, sb = setB(setNow()), ja = JTA[jTier(me.job)], cr0 = 0.05 + g.crit / 100 + pv('crit') + bv('crit') + (jb(me.job) == 'thf' ? 0.1 : 0) + sb.c / 100 + gm.c / 100;
+  const hx = 1 + (setP(me.wear)[1] + cardB()[1] + Math.floor(petB()[1] / 100)) / 100;
   ST = {
     a, main, atk,
     dmg: ((main * 4 + sec) * atk) / 100 * (1 + bv('atk')) * (1 + (cosAll100() + (VB.atk(me.vip) + gLv() + cardB()[0]) * 100 + petB()[0]) / 100 / 100) * (1 + sb.a / 100) * (1 + ja / 100),
     def: Math.round((4 + me.level * 0.8 + g.def) * (1 + bv('def')) * (1 + sb.h / 100)),
-    hpM: Math.round((50 + j.hp * me.level + g.hp) * (1 + pv('hp')) * (1 + (setP(me.wear)[1] + cardB()[1] + Math.floor(petB()[1] / 100)) / 100) * (1 + sb.h / 100)),
+    hpM: Math.round((50 + j.hp * me.level + g.hp) * (1 + pv('hp')) * hx * (1 + sb.h / 100)), hx,
     mpM: Math.round((30 + j.mp * me.level) * (1 + pv('mp'))),
     mpR: 1 + pv('mp') * 2,
     crit: Math.min(1, cr0), gm,
@@ -4636,13 +4637,21 @@ function calc() {
   S.hp = clamp(S.hp, 0, ST.hpM); S.mp = clamp(S.mp, 0, ST.mpM);
 }
 const atkAll = () => Math.round(ST.dmg * 10); // 名字下面显示的总攻击力
-const power = () => Math.round(ST.dmg * (1 + ST.crit * (ST.cd - 1)) * 3 + ST.hpM * 0.4 + ST.def * 4);
+/** 战斗力（v1.51）：五个职业用同一把尺子。暴击按影侠和弓手里高的那个算，生命按战士算，看的都是自己第 5 个技能的等级，
+ *  所以换职业不会变。只影响显示、排行和门槛，不影响真正的伤害和生命。和 SQL 的 rpg_pow 一样 */
+const power = () => {
+  const L = Math.min(20, S.sk[jb(me.job) + '5'] || 0), g = ST.gm.c / 100, c0 = 0.05 + ST.g.crit / 100 + (P.buffs.crit ? P.buffs.crit.v : 0) + ST.sb.c / 100 + g, d0 = 1.5 + ST.sb.d / 100;
+  const e = (c, d) => 1 + Math.min(1, c) * (d + Math.min(g, Math.max(0, c - 1)) * 0.1 - 1), k = Math.max(e(c0 + 0.1 + (L ? skv('thf5', L) : 0), d0), e(c0, d0 + (L ? skv('bow5', L) : 0)));
+  const hp = Math.round((50 + JOB.war.hp * me.level + ST.g.hp) * (1 + (L ? skv('war5', L) : 0)) * ST.hx * (1 + ST.sb.h / 100)); return Math.round(ST.dmg * k * 3 + hp * 0.4 + ST.def * 4);
+};
+/** 职业自己的真实强度（以前的算法）：决定怪物有多硬、打人多痛，难度跟以前一样 */
+const powR = () => Math.round(ST.dmg * (1 + ST.crit * (ST.cd - 1)) * 3 + ST.hpM * 0.4 + ST.def * 4);
 
 /* ---- 建地图：同一张图每次都一样；每层平台都有梯子，保证能到 ---- */
 const emos = (e) => (typeof Intl != 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter().segment(e)].map((x) => x.segment) : Array.from(e).filter((c) => c != '\uFE0F' && c.trim()));
 function build(id) {
   const m = MAP[id], r = rng(hash(id) + 11);
-  W.pw = me && S ? pwr() : 0; W.df = m.ch != null ? (S && S.df) || 0 : 0; Object.assign(W, { id, w: m.w, plats: [{ x1: 0, x2: m.w, y: GY, g: 1 }], lads: [], props: [], ports: [], mobs: [], shots: [], pools: [], drops: [], fx: [], nums: [], zones: [], warn: [], es: [], beam: [], todo: [], pull: null, spawnT: 0, boss: null, bt: 0, bout: 0, bh: 0, bk: 0, br: null, bg: null, bossT: 0 });
+  W.pw = me && S ? pwO() : 0; W.df = m.ch != null ? (S && S.df) || 0 : 0; Object.assign(W, { id, w: m.w, plats: [{ x1: 0, x2: m.w, y: GY, g: 1 }], lads: [], props: [], ports: [], mobs: [], shots: [], pools: [], drops: [], fx: [], nums: [], zones: [], warn: [], es: [], beam: [], todo: [], pull: null, spawnT: 0, boss: null, bt: 0, bout: 0, bh: 0, bk: 0, br: null, bg: null, bossT: 0 });
   W.others.clear();
   if (m.bossMob || (m.tower && !m.wt)) W.plats.push({ x1: 150, x2: 400, y: GY - TIERH }, { x1: 900, x2: 1150, y: GY - TIERH }, { x1: 480, x2: 820, y: GY - TIERH * 2 });
   else if (m.town) { }
@@ -4677,7 +4686,7 @@ function mob(k, x, pl, mul = 1, lv = 0) {
   const M = MAP[W.id], d = { ...MOB[k] };
   if (!d.boss) d.lv = lv || dLv((M.L || 1) + (Math.random() < 0.5 ? 0 : 2), W.df || 0);
   else { d.w *= 1.12; if (d.ch != null) d.lv = dLv(d.lv, W.df || 0); }
-  const hp = d.boss && d.ch != null ? bHp(d.lv) : Math.round(mobHp(d.lv) * (d.hpx || 1) * mul * dzM(d.lv, W.pw || 1, M.tower ? 0.12 : 0)); if (d.boss && d.ch != null) { W.bt = BLIM; W.bout = 0; W.bh = bHard(d.lv, pwr()) * lerpT(BATX, d.lv); }
+  const hp = d.boss && d.ch != null ? bHp(d.lv) : Math.round(mobHp(d.lv) * (d.hpx || 1) * mul * dzM(d.lv, W.pw || 1, M.tower ? 0.12 : 0)); if (d.boss && d.ch != null) { W.bt = BLIM; W.bout = 0; W.bh = bHard(d.lv, pwO()) * lerpT(BATX, d.lv); }
   const o = { mul, k, d, x, y: pl.y, pl, hp, hm: hp, vx: 0, face: Math.random() < 0.5 ? -1 : 1, t: Math.random() * 9, aggro: 0, hurt: 0, dead: 0, think: 0, kb: 0, born: W.t, sp: 3, fy: d.fly || 0 };
   W.mobs.push(o);
   if (d.boss) W.boss = o;
@@ -6567,7 +6576,7 @@ PN.draw = () => {
 /* ============================ 4d. 每日副本、每日任务 ============================
  * 次数、奖励、最高通关难度都在数据库里；战斗力在网页里算。三波怪，90 秒内清完就通关。 */
 /** 不算临时增益的战斗力 */
-const pwr = () => { const b = P.buffs; if (!b || !Object.keys(b).length) return power(); P.buffs = {}; calc(); const v = power(); P.buffs = b; calc(); return v; };
+const noBf = (fn) => { const b = P.buffs; if (!b || !Object.keys(b).length) return fn(); P.buffs = {}; calc(); const v = fn(); P.buffs = b; calc(); return v; }, pwr = () => noBf(power), pwO = () => noBf(powR);
 const DGK = {
   cat: { n: '猫世界', d: '三只猫首领，单人、组队都能打', ic: 'cth1', sk: 'cat', c: ['#ffd1e4', '#7a2f8a'], q: '#c02672', art: [['cth2', -58, -34, 74], ['cth3', 62, -34, 74], ['cth1', 2, -46, 98]] },
   luck: { n: '幸运副本', d: '七种奖励一次拿齐，每天 3 次', ic: 'lkcl', sk: 'luck', c: ['#fde68a', '#15803d'], q: '#16a34a', art: [['lkcat', -10, -46, 96], ['lkcl', 56, -56, 40], ['lkbag', 62, -14, 40], ['💎', -66, -14, 30], ['💰', -66, -66, 28]] },
@@ -6636,7 +6645,7 @@ async function dgGo(k, l, tm) {
   if (AQ) stopAQ(); closeP(); Object.assign(MAP.dg, { n: DGK[k].n, sk: DGK[k].sk, lv: '难度 ' + l + (k == 'usd' ? ' · 90 秒内打倒它' : k == 'luck' ? ' · 120 秒打倒猫猫王' : k == 'cat' ? ' · 150 秒打倒三只猫' : ' · 90 秒清完 3 波'), L: DGL[l - 1] }); MAP.dg.c = MAP[CHL[Math.max(0, CHAP.findIndex((c) => c[1] == DGK[k].sk))] + 'a'].c; if (k == 'luck') MAP.dg.c = LKC; if (k == 'cat') MAP.dg.c = CTG; MAP.dg.em = k == 'cat' ? '🐾✨🐟' : k == 'luck' ? '🍀✨💰' : '✨💎🌟'; P.buffs = {}; calc(); S.hp = ST.hpM; S.mp = ST.mpM; dgGo.p = { k, l, tm }; goMap('dg'); if (tm) { tmEnter(tm); banner('组队副本', tmIn().length + ' 人一起 · ' + DGK[k].n); }
 }
 function dgWave() {
-  const o = dgGo.p || { k: 'coin', l: 1 }, T = (W.tw = W.tw || { dg: o, f: 0, t: dgTm(o.k), gap: 0, s: 0 }), ks = CHAP[chOf(o.l * 10)][3][1], n = [6, 8, 5][T.f], tn = o.tm ? o.tm.m.filter((x) => x.st == 'in').length : 1, tz = 1 + 0.35 * (tn - 1), tk = (m, i) => { if (!o.tm) return m; m.tk = T.f * 100 + i; if (W.tm && W.tm.q[m.tk]) { m.hp = Math.max(1, m.hp - m.hm * W.tm.q[m.tk]); delete W.tm.q[m.tk]; } return m; }; if (o.k == 'cat') return ctWave(o, T, tz, tk); const lkB = o.k == 'luck' && T.f == 2; if (o.k == 'usd' || lkB) { T.f = 3; const lv = DGL[o.l - 1], nd = dgP('usd', o.l), m = mob(lkB ? 'luck' : 'usd', 860, W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.36 * lerpT(DGU, o.l) * tz * (lkB ? 0.6 : 1)); tk(m, 0); W.bh = lerpT(BATX, lv) * 0.8 * Math.max(0.6, Math.min(2, Math.pow(nd / Math.max(1, pwr()), 0.8))); m.born = W.t + 0.5; if (lkB) { banner('招财猫猫王出现！', '打倒它，幸运袋就装满'); W.shake = 8; } return; } T.f++;
+  const o = dgGo.p || { k: 'coin', l: 1 }, T = (W.tw = W.tw || { dg: o, f: 0, t: dgTm(o.k), gap: 0, s: 0 }), ks = CHAP[chOf(o.l * 10)][3][1], n = [6, 8, 5][T.f], tn = o.tm ? o.tm.m.filter((x) => x.st == 'in').length : 1, tz = 1 + 0.35 * (tn - 1), tk = (m, i) => { if (!o.tm) return m; m.tk = T.f * 100 + i; if (W.tm && W.tm.q[m.tk]) { m.hp = Math.max(1, m.hp - m.hm * W.tm.q[m.tk]); delete W.tm.q[m.tk]; } return m; }; if (o.k == 'cat') return ctWave(o, T, tz, tk); const lkB = o.k == 'luck' && T.f == 2; if (o.k == 'usd' || lkB) { T.f = 3; const lv = DGL[o.l - 1], nd = dgP('usd', o.l), m = mob(lkB ? 'luck' : 'usd', 860, W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.36 * lerpT(DGU, o.l) * tz * (lkB ? 0.6 : 1)); tk(m, 0); W.bh = lerpT(BATX, lv) * 0.8 * Math.max(0.6, Math.min(2, Math.pow(nd / Math.max(1, pwO()), 0.8))); m.born = W.t + 0.5; if (lkB) { banner('招财猫猫王出现！', '打倒它，幸运袋就装满'); W.shake = 8; } return; } T.f++;
   for (let i = 0; i < n; i++) { const el1 = T.f == 3 && !i, p = el1 || i > 1 ? W.plats[0] : pick1(W.plats), m = mob(DGM[o.k] ? DGM[o.k][(T.f * 7 + i * 3) % DGM[o.k].length] : o.tm ? ks[(T.f * 7 + i * 3) % ks.length] : pick1(ks), el1 ? 860 : R1(Math.max(p.x1 + 40, p.g ? 260 : 0), p.x2 - 40), p, (el1 ? 6 : 0.8) * tz * lerpT(DGH, o.l), DGL[o.l - 1]); m.born = W.t + 0.5; if (el1) m.el = 1; tk(m, i); }
   if (T.f > 1) banner(T.f == 3 ? '守关怪物出现！' : '第 ' + T.f + ' 波', DGK[o.k].n);
 }
@@ -7211,7 +7220,7 @@ setInterval(() => { if (mode == 'play' && me && me.dg && !document.hidden && !in
 const twU = (x) => (x <= 50 ? 3 : x <= 100 ? 6 : x <= 200 ? 9 : x <= 300 ? 15 : x <= 400 ? 25 : x <= 500 ? 40 : 60), twM = () => Math.floor((S.tower || 0) / 10) * 10, twCan = () => { let s = 0; for (let i = (me.tw_got || 0) + 10; i <= twM(); i += 10) s += twU(i); return s; };
 /* 战斗力适合打第几层（按 5 个职业的模拟结果取偏稳的值）。一键挑战：VIP3 开启，由服务器核对。和 SQL 的 rpg_tower_fit 一样 */
 const TWB = [[10, 9], [40, 9], [74, 14], [120, 24], [200, 31], [300, 30], [500, 5.3], [900, 0.4]], TWE = [[120, 0.45], [200, 0.35], [300, 0.25]], TWV = 3;
-const twFit = () => { const l = me.level; return clamp(Math.floor(lerpT(TWB, l) * Math.pow(Math.max(0.05, pwr() / pwStd(l)), lerpT(TWE, l)) * ({ war: 1, nov: 1, thf: 1.3 }[jb(me.job)] || 1.8)), 1, 1000); }, twTo = () => Math.max(twFit(), twM() + 1);
+const twFit = () => { const l = me.level; return clamp(Math.floor(lerpT(TWB, l) * Math.pow(Math.max(0.05, pwO() / pwStd(l)), lerpT(TWE, l)) * ({ war: 1, nov: 1, thf: 1.3 }[jb(me.job)] || 1.8)), 1, 1000); }, twTo = () => Math.max(twFit(), twM() + 1);
 /* 跳过的层也给金币和强化石，和自己打的一样多；每一层每天补一次（今天补到第几层 = me.tw_jn）。和 SQL 的 rpg_tower_jump 一样 */
 const twJn = () => (me.tw_jd == tday() ? me.tw_jn || 0 : 0), twSk = (from, n) => { const a = Math.max(from, twJn() + 1), k = Math.max(0, n - a), s = k ? ((a + n - 1) * k) / 2 : 0; return { a, k, coin: 60 * k + s * me.level * 6, stone: 3 * k }; };
 async function twJump() {
@@ -7307,7 +7316,7 @@ function gwMates() { const L = ((GW && GW.mate) || []); if (!L.length) return; W
 function stepGw(dt) {
   const T = W.tw; if (T.end) return; T.s += dt; if (W.tm) { W.tm.bot = 1; try { stepMates(dt); } finally { W.tm.bot = 0; } }
   if (W.mobs.filter((m) => !m.dead && !m.d.boss).length < 9 && (T.sp = (T.sp || 0) - dt) <= 0) { T.sp = 0.5; gwSpawn(); }
-  if ((T.kt -= dt) <= 0 && !W.mobs.some((m) => m.k == 'skk' && !m.dead)) { T.kt = 22; const lv = me.level, m = mob('skk', clamp(P.x + (P.x < W.w / 2 ? 420 : -420), 160, W.w - 160), W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(pwr() * lerpT(BHX, lv) * 0.26); W.bh = lerpT(BATX, lv) * 0.62; m.born = W.t; banner('亡者之王现身！', '打倒它掉 5 顶皇冠'); sfx('bossup'); }
+  if ((T.kt -= dt) <= 0 && !W.mobs.some((m) => m.k == 'skk' && !m.dead)) { T.kt = 22; const lv = me.level, m = mob('skk', clamp(P.x + (P.x < W.w / 2 ? 420 : -420), 160, W.w - 160), W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(pwO() * lerpT(BHX, lv) * 0.26); W.bh = lerpT(BATX, lv) * 0.62; m.born = W.t; banner('亡者之王现身！', '打倒它掉 5 顶皇冠'); sfx('bossup'); }
   if (!P.dead) T.cr = T.cr.filter((c) => { if (Math.abs(c.x - P.x) < 46 && Math.abs(c.y - P.y) < 74) { T.c++; sfx('coin'); num(c.x, c.y - 40, '👑 +1', 'coin'); burst(c.x, c.y - 18, '#ffd34d', 8); return false; } return true; });
   if (P.dead || (T.t -= dt) <= 0) { T.end = 1; gwEnd(T); }
 }
@@ -8298,7 +8307,7 @@ async function swGo(i) {
   const p = pwr(); if (p < SWP[i] * 0.6) return msg(`战斗力至少要 ${f(SWP[i] * 0.6)}`); if (p < SWP[i] * 0.85 && !await cfm(`推荐战斗力 ${f(SWP[i])}，你现在 ${f(p)}，会比较难打。输了不扣次数，要去吗？`)) return; if (lockRoom() || P.dead) return;
   roomB = 1; let r; try { r = await apiW('rpg_sw_start', { p_b: i }, 1); } finally { roomB = 0; } if (!r || mode != 'play' || P.dead || inRoom()) return; if (AQ) stopAQ(); closeP(); P.buffs = {}; calc(); S.hp = ST.hpM; S.mp = ST.mpM; goMap('sw' + i);
 }
-function swInit() { const i = MAP[W.id].sw, lv = (i + 2) * 10; W.tw = { sw: i, f: 1, t: BLIM, gap: 0, s: 0 }; const m = mob('sw' + i, 960, W.plats[0]); m.d.lv = lv; m.hp = m.hm = bHp(lv); W.bh = bHard(lv, pwr()) * lerpT(BATX, lv); m.born = W.t + 0.5; m.face = -1; }
+function swInit() { const i = MAP[W.id].sw, lv = (i + 2) * 10; W.tw = { sw: i, f: 1, t: BLIM, gap: 0, s: 0 }; const m = mob('sw' + i, 960, W.plats[0]); m.d.lv = lv; m.hp = m.hm = bHp(lv); W.bh = bHard(lv, pwO()) * lerpT(BATX, lv); m.born = W.t + 0.5; m.face = -1; }
 function stepSw(dt) {
   const T = W.tw, i = T.sw; if (T.end || P.dead) return; T.s += dt;
   if (T.gap) { if ((T.gap -= dt) <= 0) { T.end = 1; swEnd(T); } return; }
@@ -8959,7 +8968,7 @@ const CTN = [['ct1', '第 1 关：橘白大王'], ['ct2', '第 2 关：圆眼虎
 /** 三只猫的血量倍数：实测每只大约打 10–20 秒 */
 const CTH = [[1, 10], [3, 10], [5, 5], [7, 4.6], [10, 2.2], [14, 1.6], [20, 1.4], [30, 1.3]];
 function ctWave(o, T, tz, tk) {
-  const i = T.f++, lv = DGL[o.l - 1], nd = dgP('cat', o.l), m = mob(CTN[i][0], 860, W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.36 * lerpT(DGU, o.l) * tz * [0.24, 0.27, 0.31][i] * lerpT(CTH, o.l)); tk(m, 0); m.born = W.t + 0.5; W.bh = lerpT(BATX, lv) * 0.72 * Math.max(0.6, Math.min(2, Math.pow(nd / Math.max(1, pwr()), 0.8)));
+  const i = T.f++, lv = DGL[o.l - 1], nd = dgP('cat', o.l), m = mob(CTN[i][0], 860, W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.36 * lerpT(DGU, o.l) * tz * [0.24, 0.27, 0.31][i] * lerpT(CTH, o.l)); tk(m, 0); m.born = W.t + 0.5; W.bh = lerpT(BATX, lv) * 0.72 * Math.max(0.6, Math.min(2, Math.pow(nd / Math.max(1, pwO()), 0.8)));
   for (let j = 1; j < 3; j++) { const p = pick1(W.plats), q = mob(DGM.cat[(i + j) % 3], R1(Math.max(p.x1 + 40, p.g ? 260 : 0), p.x2 - 40), p, 0.6 * tz * lerpT(DGH, o.l), lv); q.born = W.t + 0.5; tk(q, j); } W.boss = m;
   banner(CTN[i][1], ['它最爱玩毛线球', '小心它左右猛扑', '打倒它就通关'][i]); W.shake = 6;
 }
@@ -9499,7 +9508,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.50.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.51.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
