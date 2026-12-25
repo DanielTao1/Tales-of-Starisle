@@ -684,9 +684,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.51 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.52 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.51.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.52.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -2168,7 +2168,7 @@ const EMP = [
   () => ['cool', { fa: -2.55, ba: 0.5, rot: -0.04 }], (k) => ['joy', { fa: 0.72 + Math.abs(Math.sin(k * 11)) * 0.4 - 0.5, ba: -0.72 - Math.abs(Math.sin(k * 11)) * 0.4 + 0.5 }], (k) => ['sleep', { rot: Math.sin(Math.min(1, k / 1.3) * Math.PI) * 0.62, fa: -0.1, ba: 0.1 }], () => ['wink', { fa: -2.5, ba: 0.6, rot: -0.05 }], (k) => ['shy', { fa: 0.5, ba: -0.5, rot: Math.sin(k * 6) * 0.05 }], (k) => ['', { fa: -2.3 + Math.sin(k * 7) * 0.2, ba: 2.3 - Math.sin(k * 7) * 0.2 }],
   (k) => ['laugh', { fa: k < 0.35 ? -0.6 : -2.2, ba: 0.4, dy: k > 0.2 && k < 0.7 ? -Math.sin((k - 0.2) * 6.28) * 9 : 0 }], (k) => ['love', { fa: -1.35, ba: -1.15, rot: 0.1 + Math.sin(k * 5) * 0.03, dx: 9 }], (k) => ['love', { fa: 2.46, ba: -2.46, rot: Math.sin(k * 4) * 0.05 }], (k) => ['wink', { fa: k < 0.35 ? -0.5 : -1.55, ba: 0.4, dx: k > 0.3 ? 3 : 0 }], (k) => ['laugh', { fa: -1.9 + Math.sin(k * 8) * 0.7, ba: 1.9 + Math.sin(k * 8) * 0.7, rot: Math.sin(k * 8) * 0.13, dy: -Math.abs(Math.sin(k * 8)) * 7 }], (k) => ['joy', { fa: k < 0.4 ? -0.9 : -1.75, ba: 0.4 }], () => ['wink', { fa: -2.55, ba: 0.5, rot: 0.05 }], () => ['', { fa: 0, ba: 0.1 }],
 ];
-const emOf = (o) => { const e = o.em; if (!e || !(e.t > W.t) || o.anim == 'climb' || o.anim == 'dead') return null; const i = EMOTE.indexOf(e.e); return i < 0 ? null : EMP[i](Math.max(0, 2.6 - (e.t - W.t))); };
+const emOf = (o) => { const e = o.em; if (!e || !(e.t > W.t) || o.anim == 'climb' || o.anim == 'climbr' || o.anim == 'dead') return null; const i = EMOTE.indexOf(e.e); return i < 0 ? null : EMP[i](Math.max(0, 2.6 - (e.t - W.t))); };
 /** 头上的对话泡：白底粗墨线，跟参考图一样 */
 function emoteD(x, y, e, t) {
   const q = t - e.t + 2.6, k = q < 0.16 ? 0.4 + q * 4.6 : 1 - Math.max(0, 0.5 - Math.abs(q - 0.26)) * 0, o = Math.min(1, (e.t - t) * 6), A = X.globalAlpha; X.save(); X.globalAlpha = A * Math.max(0, o); X.translate(x + 26, y - 98 + Math.sin(t * 4) * 1.5); X.scale(k, k);
@@ -4402,10 +4402,10 @@ function spGlow(id, S1, col) {
 }
 const spBob = (id, t, mv) => { const p = spOf(id), S1 = p && SPS[p[0]], fly = (S1 && S1.up) || 0; return [fly ? Math.sin(t * 3.4) * 4 : mv ? Math.abs(Math.sin(t * 11)) * 5 : 0, mv ? Math.sin(t * 11) * (fly ? 0.02 : 0.045) : 0, fly ? 1 : 1 + Math.sin(t * (mv ? 22 : 3)) * (mv ? 0.025 : 0.012)]; };
 function mount0(id, x, y, f, t, mv, z = 1, n = 1) {
-  const p = spOf(id), S1 = spGet(id, p || !mv ? 0 : Math.sin(t * 13) > 0 ? 1 : 0), up = ((p && spOk && SPS[p[0]].up) || 0) * z, [b, tilt, sq] = spBob(id, t, mv), r = cosI(id).r, A = X.globalAlpha;
+  const p = spOf(id), S1 = Y3A ? y3Of(id) : spGet(id, p || !mv ? 0 : Math.sin(t * 13) > 0 ? 1 : 0), up = ((p && spOk && SPS[p[0]].up) || 0) * z, [b, tilt, sq] = spBob(id, t, mv), r = cosI(id).r, A = X.globalAlpha;
   if (!MFR) {
     X.globalAlpha = A * 0.15; el(X, x, y, S1.w * (S1.v ? 0.18 : 0.27) * z, 4.4 * z, '#2a1a5a'); X.globalAlpha = A;
-    if (r > 1 && LITE < 2) { const C = n > 1 ? mtCol(n, 0)[1] : id[0] == 'k' ? BX(kNo(id)).c : ['', '', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'][r], G = spGlow(id, S1, C), q = S1.w / S1.c.width; X.globalAlpha = A * (0.75 + Math.sin(t * 3) * 0.2); X.save(); X.translate(x, y - up - b * z); X.scale(f * z, z); X.rotate(tilt); X.drawImage(G.c, S1.x - G.p * q, S1.y * sq - G.p * q, (G.c.width / G.z) * q, (G.c.height / G.z) * q); X.restore(); X.globalAlpha = A; }
+    if (r > 1 && LITE < 2) { const C = n > 1 ? mtCol(n, 0)[1] : id[0] == 'k' ? BX(kNo(id)).c : ['', '', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'][r], G = spGlow(S1.id || id, S1, C), q = S1.w / S1.c.width; X.globalAlpha = A * (0.75 + Math.sin(t * 3) * 0.2); X.save(); X.translate(x, y - up - b * z); X.scale(f * z, z); X.rotate(tilt); X.drawImage(G.c, S1.x - G.p * q, S1.y * sq - G.p * q, (G.c.width / G.z) * q, (G.c.height / G.z) * q); X.restore(); X.globalAlpha = A; }
   }
   X.save(); X.translate(x, y - up - b * z); X.scale(f * z, z); X.rotate(tilt); X.drawImage(S1.c, S1.x, S1.y * sq, S1.w, S1.h * sq); if (id == 'mg0' && !MFR) { emb('👑', 21, -122, 34); emb('💀', 25, -52, 26); if (LITE < 2) for (let i = 0; i < 5; i++) flm(-46 + i * 20, 2, 6, 24 + Math.sin(t * 9 + i * 2) * 7, t + i, '#8b35e0', '#ffd34d'); } X.restore();
   if (!MFR && r > 1 && LITE < 2) for (let i = 0; i < r + 2; i++) { const q = (t * 0.5 + i / (r + 2)) % 1; X.globalAlpha = A * Math.sin(q * Math.PI); star(X, x + (((i * 0.618) % 1) - 0.5) * 120 * z, y - 8 - q * 100 * z, 6, 1.8, i % 2 ? '#fff' : '#fff3a0', 4); } X.globalAlpha = A;
@@ -4836,7 +4836,7 @@ const BASIC = { nov: ['melee', 72, 1], war: ['melee', 86, 2], mag: ['proj', 290,
 /** 打首领和副本的地方要下坐骑；章节地图、村子、试炼塔可以骑 */
 const noRide = () => { const M = MAP[W.id] || {}; return !!(M.bossMob || M.sw != null || M.wb || M.gw || M.dg || M.wt || M.spa || M.vl); };
 const rideR = () => (P.ride && me.wear.m ? (mD(me.wear)[0] == 'k' ? 45 : 16) : 0);
-const rideY = () => (P.ride && me.wear.m && animOf() == 'ride' ? rideH(me.wear) : 0);
+const rideY = () => (P.ride && me.wear.m && ['ride', 'climbr'].includes(animOf()) ? rideH(me.wear) : 0);
 function basic() {
   if (P.at > 0 || P.dead || P.lad || P.dash) return;
   const b = BASIC[jb(me.job)], mel = b[0] == 'melee';
@@ -4959,7 +4959,7 @@ function stepP(dt) {
   if (P.lad) {
     const L = P.lad;
     P.x += (L.x - P.x) * Math.min(1, dt * 16);
-    P.y += (K.d - K.u) * 165 * dt; P.vy = 0;
+    P.y += (K.d - K.u) * 165 * (P.ride && !vlOn() ? mSpd(me.wear.m) : 1) * dt; P.vy = 0; // 骑着坐骑爬得更快
     if (P.y <= L.y1) { P.y = L.y1; P.lad = null; P.on = W.plats.find((p) => p.y == L.y1 && p.x1 <= P.x && p.x2 >= P.x) || null; K.u = 0; }
     else if (P.y >= L.y2) { P.y = L.y2; P.lad = null; P.on = W.plats.find((p) => p.y == L.y2 && p.x1 <= P.x && p.x2 >= P.x) || null; }
     if (K.jp) { K.jp = 0; P.lad = null; P.vy = JUMPV * 0.6; P.vx = mv * ST.spd; sfx('jump'); }
@@ -5294,7 +5294,7 @@ function bubble(x, y, t) {
 }
 const vis = (x, m = 90) => x > W.cx - m && x < W.cx + VW + m;
 const myDraw = () => { const e = S.eq, w = e.weapon; return { en: enT(w), wt: w ? etr(w) : -1, wk: w ? ety(w) : 'sword', hat: e.hat ? etr(e.hat) : -1, top: e.top ? etr(e.top) : -1, cape: e.cape ? etr(e.cape) : -1, shoe: e.shoe ? etr(e.shoe) : -1, job: jb(me.job), jt: jTier(me.job), cos: me.wear || {} }; };
-const animOf = () => (P.dead || VL.bed ? 'dead' : P.lad ? (vlOn() ? 'idle' : 'climb') : P.ride && !(P.em && P.em.t > W.t && Math.abs(P.vx) < 28) ? 'ride' : !P.on ? 'jump' : Math.abs(P.vx) > 28 && !P.stun ? 'walk' : 'idle');
+const animOf = () => (P.dead || VL.bed ? 'dead' : P.lad ? (vlOn() ? 'idle' : P.ride && me.wear.m ? 'climbr' : 'climb') : P.ride && !(P.em && P.em.t > W.t && Math.abs(P.vx) < 28) ? 'ride' : !P.on ? 'jump' : Math.abs(P.vx) > 28 && !P.stun ? 'walk' : 'idle');
 
 function draw() {
   const M = MAP[W.id], t = W.t, th = BGC[M.sk] ? M.sk : 'd';
@@ -5325,7 +5325,7 @@ function draw() {
     if (m.hurt > 0) { X.filter = 'none'; X.translate(R1(-2, 2), 0); X.scale(1.06, 0.94); }
     if (d.boss) X.scale(1.25, 1.25);
     if (m.el) { X.scale(1.9, 1.9); if (!m.dead) { X.globalAlpha *= 0.5; X.strokeStyle = '#fde047'; X.lineWidth = 2; X.beginPath(); X.ellipse(0, 0, 34 + Math.sin(W.t * 5) * 3, 8, 0, 0, TAU); X.stroke(); X.globalAlpha *= 2; } }
-    if (d.boss && !m.dead) { poseB(m, m.t); const q = m.fist; MD[m.k](m.t, m); if (q) fistB(m); } else mobD(m); X.restore();
+    if (d.boss && !m.dead) { poseB(m, m.t); const q = m.fist; bossD(m); if (q) fistB(m); } else mobD(m); X.restore();
     if (!m.dead && !d.boss) { if (m.hp < m.hm) { X.fillStyle = '#000a'; rr(X, m.x - 23, m.y - hop - 72, 46, 7, 3); X.fill(); X.fillStyle = '#f43f5e'; rr(X, m.x - 21.5, m.y - hop - 70.5, 43 * (m.hp / m.hm), 4, 2); X.fill(); } const df = d.lv - (me ? me.level : 1); drawEmo(EL[d.el || 0].ic, m.x, m.y - hop - (m.hp < m.hm ? 82 : 72), 12); if (m.burn || m.slow > 0 || m.vul > 0) drawEmo(EL[m.burn ? 0 : m.slow > 0 ? 1 : 5].ic, m.x + 16, m.y - hop - 40, 15); txt('Lv.' + d.lv + ' ' + d.n, m.x, m.y + 16, 10.5, df > 5 ? '#fca5a5' : df < -10 ? '#cbd5e1' : '#fff', '#000a', 700); }
   });
   if (M.gw) gwDraw(t); if (M.wt) wtDraw(t);
@@ -6749,7 +6749,7 @@ function botSync() {
 function stepBots(dt) {
   W.others.forEach((o) => {
     if (!o.bot) return; const ride = o.cos.m, sp = (ride ? 190 : 135) * dt, idle = ride ? 'ride' : 'idle', town = MAP[W.id].town;
-    if (o.lad) { o.anim = 'climb'; o.y += Math.sign(o.lad.y - o.y) * 120 * dt; o.x = o.lad.x; if (Math.abs(o.y - o.lad.y) < 4) { o.y = o.lad.y; o.pl = o.lad.p; o.lad = null; } o.tx = o.x; o.ty = o.y; return; }
+    if (o.lad) { o.anim = ride ? 'climbr' : 'climb'; o.y += Math.sign(o.lad.y - o.y) * (ride ? 240 : 120) * dt; o.x = o.lad.x; if (Math.abs(o.y - o.lad.y) < 7) { o.y = o.lad.y; o.pl = o.lad.p; o.lad = null; } o.tx = o.x; o.ty = o.y; return; }
     if (!W.plats.includes(o.pl)) o.pl = W.plats[0];
     if ((o.w0 -= dt) > 0) { o.mv = 0; o.anim = idle; if (o.hitM && !o.at) { const m = o.hitM; if (m.dead || !W.mobs.includes(m) || Math.abs(m.x - o.x) > 320) o.hitM = null; else { o.face = m.x > o.x ? 1 : -1; o.at = 0.001; o.cb = ((o.cb || 0) + 1) % 3; } } o.tx = o.x; o.ty = o.y; return; }
     if (!o.gl) {
@@ -7220,7 +7220,7 @@ setInterval(() => { if (mode == 'play' && me && me.dg && !document.hidden && !in
 const twU = (x) => (x <= 50 ? 3 : x <= 100 ? 6 : x <= 200 ? 9 : x <= 300 ? 15 : x <= 400 ? 25 : x <= 500 ? 40 : 60), twM = () => Math.floor((S.tower || 0) / 10) * 10, twCan = () => { let s = 0; for (let i = (me.tw_got || 0) + 10; i <= twM(); i += 10) s += twU(i); return s; };
 /* 战斗力适合打第几层（按 5 个职业的模拟结果取偏稳的值）。一键挑战：VIP3 开启，由服务器核对。和 SQL 的 rpg_tower_fit 一样 */
 const TWB = [[10, 9], [40, 9], [74, 14], [120, 24], [200, 31], [300, 30], [500, 5.3], [900, 0.4]], TWE = [[120, 0.45], [200, 0.35], [300, 0.25]], TWV = 3;
-const twFit = () => { const l = me.level; return clamp(Math.floor(lerpT(TWB, l) * Math.pow(Math.max(0.05, pwO() / pwStd(l)), lerpT(TWE, l)) * ({ war: 1, nov: 1, thf: 1.3 }[jb(me.job)] || 1.8)), 1, 1000); }, twTo = () => Math.max(twFit(), twM() + 1);
+const twFit = () => { const l = me.level; return clamp(Math.floor(lerpT(TWB, l) * Math.pow(Math.max(0.05, pwO() / pwStd(l)), lerpT(TWE, l)) * ({ war: 1, nov: 1, thf: 1.3 }[jb(me.job)] || 1.8)), 1, 1000); }, twNx = () => Math.min(1000, (S.tower || 0) + 1), twTo = () => Math.max(twFit(), twNx());
 /* 跳过的层也给金币和强化石，和自己打的一样多；每一层每天补一次（今天补到第几层 = me.tw_jn）。和 SQL 的 rpg_tower_jump 一样 */
 const twJn = () => (me.tw_jd == tday() ? me.tw_jn || 0 : 0), twSk = (from, n) => { const a = Math.max(from, twJn() + 1), k = Math.max(0, n - a), s = k ? ((a + n - 1) * k) / 2 : 0; return { a, k, coin: 60 * k + s * me.level * 6, stone: 3 * k }; };
 async function twJump() {
@@ -7232,8 +7232,8 @@ setInterval(() => { let e = $('twj'); const T = W.tw, n = mode == 'play' && W.id
 let twFrom = 0; function twGoF(n) { twFrom = n; twGo(); }
 async function twGet() { if (!me.guest && !(await saveNow())) return msg('先存档才能领取，请稍后再试'); const r = await apiW('rpg_tower_claim', {}, 1); if (!r) return; me.tw_got = r.got; rewGo('试炼塔第 ' + r.got + ' 层', rwL(r), () => { takeR(r); rp(); }); }
 PN.tower = () => {
-  const b = S.tower || 0, u = twCan(), g = me.tw_got || 0, st = twM() + 1, lk = me.level < 10, L = Array.from({ length: 9 }, (_, i) => Math.max(10, g - 10) + i * 10);
-  return { h: `<img class=pyb src="${banner1('twp', '试炼塔', '每 10 层拿一次美元', 'hw', ['#c4b5fd', '#3b0764'], artI([['🗼', -4, -52, 104], ['usd', 60, -26, 42], ['✨', -60, -74, 30]]))}" alt="试炼塔"><div class=c style="text-align:center"><b class=big>最高第 ${b} 层</b><p class=m>每层 60 秒，越往上越强。每层给金币和强化石。${me.bosses.includes('tower') ? '' : '今天第一次打到第 5 层，另外送 💎15。'}</p><div class=twb><p>你的战斗力大约能打到第 <b>${twFit()}</b> 层</p><button class="b1 wide" ${lk ? 'disabled' : ''} onclick="twJump()">${(me.vip || 0) < TWV ? '🔒 一键挑战（VIP3 开启）' : `⚡ 一键挑战，直达第 ${twTo()} 层`}</button>${((q) => (q.k ? `<p style="margin:8px 0 0">跳过的 ${q.k} 层也有奖励</p><b>💰${kf(q.coin)}　🪨${f(q.stone)}</b>` : ''))(twSk(1, twTo()))}<p class=m>跳过的层，金币和强化石直接给，每一层每天补一次。打过直达的那一层，中间的美元也能一起领。</p></div>${st > 1 ? `<div class=r><button ${lk ? 'disabled' : ''} onclick="twGoF(0)">从第 1 层</button><button class=bu ${lk ? 'disabled' : ''} onclick="twGoF(${st - 1})">从第 ${st} 层继续</button></div>` : `<button class="bu wide" ${lk ? 'disabled' : ''} onclick="twGoF(0)">${lk ? 'Lv.10 开放' : '进入试炼塔'}</button>`}</div>
+  const b = S.tower || 0, u = twCan(), g = me.tw_got || 0, st = twNx(), lk = me.level < 10, L = Array.from({ length: 9 }, (_, i) => Math.max(10, g - 10) + i * 10);
+  return { h: `<img class=pyb src="${banner1('twp', '试炼塔', '每 10 层拿一次美元', 'hw', ['#c4b5fd', '#3b0764'], artI([['🗼', -4, -52, 104], ['usd', 60, -26, 42], ['✨', -60, -74, 30]]))}" alt="试炼塔"><div class=c style="text-align:center"><b class=big>最高第 ${b} 层</b><p class=m>每层 60 秒，越往上越强。每层给金币和强化石。${me.bosses.includes('tower') ? '' : '今天第一次打到第 5 层，另外送 💎15。'}</p><div class=twb><p>${twFit() > b ? `你的战斗力大约能打到第 <b>${twFit()}</b> 层` : `已经打到第 <b>${b}</b> 层，从下一层继续`}</p><button class="b1 wide" ${lk ? 'disabled' : ''} onclick="twJump()">${(me.vip || 0) < TWV ? '🔒 一键挑战（VIP3 开启）' : `⚡ 一键挑战，直达第 ${twTo()} 层`}</button>${((q) => (q.k ? `<p style="margin:8px 0 0">跳过的 ${q.k} 层也有奖励</p><b>💰${kf(q.coin)}　🪨${f(q.stone)}</b>` : ''))(twSk(1, twTo()))}<p class=m>跳过的层，金币和强化石直接给，每一层每天补一次。打过直达的那一层，中间的美元也能一起领。</p></div>${st > 1 ? `<div class=r><button ${lk ? 'disabled' : ''} onclick="twGoF(0)">从第 1 层</button><button class=bu ${lk ? 'disabled' : ''} onclick="twGoF(${st - 1})">从第 ${st} 层继续</button></div>` : `<button class="bu wide" ${lk ? 'disabled' : ''} onclick="twGoF(0)">${lk ? 'Lv.10 开放' : '进入试炼塔'}</button>`}</div>
 <button class="${u ? 'bu' : 'off'} wide" style="position:relative;margin-bottom:10px" ${u ? '' : 'disabled'} onclick="twGet()">${u ? `领取 $${u}` : `打到第 ${g + 10} 层可以领 $${twU(g + 10)}`}${dotH(u)}</button>
 <div class=c><b>层数奖励</b> <span class=m>每一档领一次</span>${L.map((x) => `<div class=kv><span>第 ${x} 层</span><b>${icH('usd')}$${twU(x)}　${x <= g ? '<span class=m>已领取</span>' : x <= b ? '<span style="color:#16a34a">可领取</span>' : '<span class=m>未到</span>'}</b></div>`).join('')}</div><div class=c><b>每 10 层给多少</b>${[['1–50 层', 3], ['51–100 层', 6], ['101–200 层', 9], ['201–300 层', 15], ['301–400 层', 25], ['401–500 层', 40], ['500 层以上', 60]].map(([a, v]) => `<div class=kv><span>${a}</span><b>$${v}</b></div>`).join('')}</div>` };
 };
@@ -7374,7 +7374,7 @@ function poseB(m, t) {
   if (k == 'jump') { if (wd) { sy = 1 - a * 0.24; sx = 1 + a * 0.16; } else { y = m.leap ? 0 : Math.sin(b * Math.PI) * 120; const u = m.leap ? m.leap.t / m.leap.d : b; r = -0.32 + u * 0.62; sy = 1.1; sx = 0.94; } }
   else if (k == 'fly') { const u = wd ? a : back; y = 150 * u; r = Math.sin(t * 7) * 0.05 + (wd ? -0.12 * a : 0.2 * back); wingE(m, t, u, C); }
   else if (k == 'hammer') { if (wd) { r = -0.34 * a; y = 12 * a; } else { r = 0.3 * back; sy = 1 - 0.1 * back; dx = 20 * back; } }
-  else if (k == 'spin') { if (wd) { r = -0.16 * a; sx = 1 - 0.1 * a; } else { sx = Math.cos(b * TAU * 2); if (Math.abs(sx) < 0.16) sx = 0.16; y = Math.sin(b * Math.PI) * 26; } }
+  else if (k == 'spin') { if (wd) { r = -0.16 * a; sx = 1 - 0.1 * a; } else { y = Math.sin(b * Math.PI) * 26; } }
   else if (k == 'roar') { if (wd) { sy = 1 - 0.13 * a; sx = 1 + 0.08 * a; r = 0.1 * a; } else { const q = 1 + 0.2 * back + Math.sin(t * 60) * 0.02 * back; sx = sy = q; r = -0.2 * back; } }
   else if (k == 'stomp') { if (wd) { r = -0.42 * a; y = 36 * a; } else { sy = 1 - 0.18 * back; sx = 1 + 0.14 * back; } }
   else if (k == 'charge') { if (wd) { r = -0.14 * a; dx = -26 * a + Math.sin(t * 40) * 3 * a; } else { r = 0.22; sx = 1.14; sy = 0.92; y = Math.abs(Math.sin(t * 16)) * 14; } }
@@ -7993,7 +7993,7 @@ const ptOff = (c, i) => { const [a, b] = mtW(c); return i == 1 ? -(b + 22) : i ?
 /** 画别的玩家：人物、坐骑、宠物、称号、名字一起缓存 */
 function othD(o, ok, t) {
   if (o.em && o.em.t > t && o.anim == 'ride' && !o.mv) o = { ...o, anim: 'idle' }; // 做动作时先下坐骑
-  const c = o.cos || {}, rh = o.anim == 'ride' && c.m ? rideH(c) : 0, pr = pvRk(ok), big = c.m || c.w || c.a || c.s || pr || o.jt, ps = (c.p || []).slice(0, 3), nt = (c.t ? 1 : 0) + (c.t2 ? 1 : 0) + (c.t3 ? 1 : 0);
+  const c = o.cos || {}, rh = (o.anim == 'ride' || o.anim == 'climbr') && c.m ? rideH(c) : 0, pr = pvRk(ok), big = c.m || c.w || c.a || c.s || pr || o.jt, ps = (c.p || []).slice(0, 3), nt = (c.t ? 1 : 0) + (c.t2 ? 1 : 0) + (c.t3 ? 1 : 0);
   const b = [big ? 310 : ps.length ? 200 : 130, 130 + rh + (big ? Math.max(nt * 50 + 75, 235) : nt * 50 + 30), 122], at = o.at > 0 ? Math.min(3, Math.floor(o.at * 4)) : -1; o.lite = 0;
   actD('o' + ok, o.x, o.y, b, [o.anim, o.face, o.mv ? 1 : 0, at, o.l, o.v, o.n, o.c, o.atk, o.g, o.em && o.em.t > t ? o.em.e : ''].join(), W.others.size > 12 ? 0.12 : 0.085, () => {
     const rd = o.anim == 'ride' && c.m, pts = () => ps.forEach((id, i) => drawPet(pSk(c, id), o.x - o.face * (rd ? ptOff(c, i) : 46 + i * 38), o.y, o.face, t + i, c.pl ? c.pl[i] : 1, c.pe && c.pe[i])); if (!rd) pts();
@@ -8821,7 +8821,7 @@ setInterval(() => {
  * 单人动作随时能做；双人互动会先走到对方身边，面对面一起做。电脑玩家也会回应 */
 const emOn = (o, t) => o.em && o.em.t > t;
 function emote(i) { P.em = { e: EMOTE[i], t: W.t + 2.6 }; closeP(); sfx('pop'); netSend('e', { i }); }
-const iaNear = () => { let b = null, d = 1e9; W.others.forEach((o, k) => { const q = Math.abs(o.x - P.x) + Math.abs(o.y - P.y) * 3; if (q < d && o.anim != 'climb') { d = q; b = k; } }); return b && [b, d]; };
+const iaNear = () => { let b = null, d = 1e9; W.others.forEach((o, k) => { const q = Math.abs(o.x - P.x) + Math.abs(o.y - P.y) * 3; if (q < d && o.anim != 'climb' && o.anim != 'climbr') { d = q; b = k; } }); return b && [b, d]; };
 /** 做双人互动。id 不给就找最近的人 */
 function iaGo(i, id) {
   closeP(); if (mode != 'play' || P.dead) return; if (!id) { const n = iaNear(); if (!n || n[1] > 900) return msg('附近没有其他玩家，走近一点再试'); id = n[0]; }
@@ -9497,6 +9497,91 @@ function hdUp() {
 }
 { const h0 = hud; hud = (f) => { h0(f); if (mode == 'play') hdUp(); }; const c0 = ctlUI; ctlUI = () => { c0(); hdUp(); }; }
 
+/* ============================ 5f. 立体转身（v1.52）：坐骑和首领有正面、背面，爬梯子也能骑 ============================
+ * 原来只有一张侧面图。这里按“离边越远越厚”把它鼓成立体模型，再绕竖直的轴转过去看，每个角度算一次就存起来。
+ * Y3P：f 转多少度正好面对玩家（0 = 原图就是正面），p 背面要抹掉的脸和肚子 [x, y, 半宽, 半高, 颜色]，都是贴图里的像素 */
+const Y3P = {
+crow:{f:28,p:[[262,60,40,38],[256,150,42,52]]},roc:{f:40,p:[[185,88,44,40],[175,165,42,48]]},rex:{f:42,p:[[245,62,62,52],[208,180,52,75]]},nian:{f:40,p:[[205,110,95,92],[215,205,42,32]]},deer:{f:45,p:[[240,145,62,50],[240,215,28,34]]},panda:{f:45,p:[[215,130,66,58]]},dragon:{f:45,p:[[165,105,66,64],[150,200,46,52]]},lion:{f:35,p:[[125,90,66,66],[130,170,38,34]]},eagle:{f:45,p:[[178,70,68,62],[172,152,38,32]]},corgi:{f:35,p:[[190,72,66,56],[190,152,38,38]]},fox:{f:40,p:[[185,95,64,52]]},neko:{f:20,p:[[135,90,66,54],[165,172,46,50]]},tanuki:{f:30,p:[[162,102,66,48],[180,178,34,46]]},oni:{f:30,p:[[125,102,66,48]]},ghost:{f:20,p:[[105,120,46,44]]},prince:{f:15,p:[[125,112,50,42],[130,188,34,38]]},witch:{f:20,p:[[125,128,50,44]]},angler:{f:42,p:[[215,95,90,76]]},bunny:{f:15,p:[[122,105,50,42],[130,168,50,46]]},
+bear:{f:0,p:[[85,92,48,46],[188,85,52,46],[150,190,80,50]]},brawl:{f:0,p:[[140,85,50,48],[140,165,48,52]]},burgk:{f:0,p:[[150,62,74,32],[150,125,78,24]]},cart:{f:0,p:[]},champ:{f:0,p:[[118,60,32,32,'#7a6238'],[118,132,42,40]]},crab:{f:0,p:[[150,100,70,46],[150,150,84,44]]},balloon:{f:0,p:[[82,232,28,14]]},empress:{f:0,p:[[118,125,62,95,'#5a1f3f']]},eye:{f:0,p:[[140,110,66,62]]},hole:{f:0,p:[[150,110,88,70]]},pizza:{f:0,p:[[130,112,58,80]]},pomp:{f:0,p:[[125,112,54,38],[125,182,52,62]]},pumpkin:{f:0,p:[[140,95,54,44]]},ufo:{f:0,p:[[150,80,58,50]]},
+k04:{f:0,p:[[225,215,62,34]]},k05:{f:40,p:[[300,190,54,50]]},k06:{f:0,p:[[221,190,46,38]]},k07:{f:42,p:[[290,205,50,34]]},k08:{f:40,p:[[290,130,30,34]]},k09:{f:45,p:[[325,95,38,28],[345,165,38,28]]},k10:{f:40,p:[[283,160,42,54]]}};
+/** 把一张侧面图变成立体模型：离边越远越厚（像吹气），再绕竖直的轴转 th 度。正数转向玩家，负数转开 */
+function y3Src(c, pt) {
+  const w = c.width, h = c.height, D = c.getContext('2d').getImageData(0, 0, w, h).data, n = w * h, M = new Uint8Array(n); for (let i = 0; i < n; i++) M[i] = D[i * 4 + 3] > 110 ? 1 : 0;
+  // 到边缘的距离（两遍扫描），再抹平一点
+  const E = new Float32Array(n), A = 1, B = 1.414; for (let i = 0; i < n; i++) E[i] = M[i] ? 1e4 : 0; const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : E[y * w + x]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (M[i]) E[i] = Math.min(at(x - 1, y) + A, at(x, y - 1) + A, at(x - 1, y - 1) + B, at(x + 1, y - 1) + B); }
+  for (let y = h; y--; ) for (let x = w; x--; ) { const i = y * w + x; if (M[i]) E[i] = Math.min(E[i], at(x + 1, y) + A, at(x, y + 1) + A, at(x + 1, y + 1) + B, at(x - 1, y + 1) + B); }
+  const R = Math.max(w, h) * 0.24, Z = new Float32Array(n); for (let i = 0; i < n; i++) if (M[i]) { const d = Math.min(E[i], R); Z[i] = Math.sqrt(d * (2 * R - d)) * 0.98; }
+  const T = new Float32Array(n), r = Math.max(2, Math.round(w / 45)); for (let q = 0; q < 2; q++) { for (let y = 0; y < h; y++) { let s = 0; for (let x = -r; x < w; x++) { if (x + r < w) s += Z[y * w + x + r]; if (x - r - 1 >= 0) s -= Z[y * w + x - r - 1]; if (x >= 0) T[y * w + x] = s / (2 * r + 1); } } for (let x = 0; x < w; x++) { let s = 0; for (let y = -r; y < h; y++) { if (y + r < h) s += T[(y + r) * w + x]; if (y - r - 1 >= 0) s -= T[(y - r - 1) * w + x]; if (y >= 0) Z[y * w + x] = s / (2 * r + 1); } } }
+  for (let i = 0; i < n; i++) if (!M[i]) Z[i] = 0; else Z[i] = Math.min(Z[i], E[i] * 2.2);
+  const B0 = Math.max(6, Math.min(w, h) / 32), Q = []; for (let i = 0; i < n; i++) if (M[i] && E[i] < B0) Q.push(i); Q.sort((a, b) => E[b] - E[a]); Q.forEach((i) => { let k = 0, r = 0, g = 0, b = 0; for (const j of [i - 1, i + 1, i - w, i + w, i - w - 1, i - w + 1, i + w - 1, i + w + 1]) if (M[j] && E[j] > E[i]) { r += D[j * 4]; g += D[j * 4 + 1]; b += D[j * 4 + 2]; k++; } if (k) { D[i * 4] = r / k; D[i * 4 + 1] = g / k; D[i * 4 + 2] = b / k; } });
+  // 背面的颜色：把脸和肚子抹掉（从周围的颜色往里填）
+  const K = new Uint8ClampedArray(D); (pt || []).forEach(([cx, cy, rx, ry, col]) => {
+    const L = [], S = new Uint8Array(n), rgb = col && [1, 3, 5].map((q) => parseInt(col.slice(q, q + 2), 16)); for (let y = Math.max(0, cy - ry | 0); y < Math.min(h, cy + ry); y++) for (let x = Math.max(0, cx - rx | 0); x < Math.min(w, cx + rx); x++) { const i = y * w + x; if (M[i] && E[i] > 4 && ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1) { if (rgb) { const u = Math.min(1, (1 - Math.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)) * 3.5); for (let q = 0; q < 3; q++) K[i * 4 + q] = K[i * 4 + q] * (1 - u) + rgb[q] * u; } else { L.push(i); S[i] = 1; } } }
+    if (rgb || !L.length) return; const lum = (j) => K[j * 4] * 0.3 + K[j * 4 + 1] * 0.59 + K[j * 4 + 2] * 0.11, G = []; L.forEach((i) => [i - 1, i + 1, i - w, i + w].forEach((j) => { if (!S[j] && M[j]) G.push(lum(j)); })); if (!G.length) return; G.sort((a, b) => a - b); const lo = G[(G.length * 0.6) | 0] * 0.62, F = new Map(), st = 3;
+    for (let y = Math.max(0, cy - ry | 0); y < cy + ry + st; y += st) for (let x = Math.max(0, cx - rx | 0); x < cx + rx + st; x += st) { let r = 0, g = 0, b = 0, k = 0; for (let a = 0; a < 16; a++) { const ux = Math.cos(a * 0.3927), uy = Math.sin(a * 0.3927); for (let d = 1; d < 130; d += 2) { const X1 = Math.round(x + ux * d), Y1 = Math.round(y + uy * d); if (X1 < 0 || Y1 < 0 || X1 >= w || Y1 >= h) break; const j = Y1 * w + X1; if (S[j]) continue; if (!M[j]) break; if (lum(j) < lo) { if (d > 124) break; continue; } const v = 1 / (d * d); r += K[j * 4] * v; g += K[j * 4 + 1] * v; b += K[j * 4 + 2] * v; k += v; break; } } F.set(((x / st) | 0) + ',' + ((y / st) | 0), k ? [r / k, g / k, b / k] : null); }
+    const P0 = L.map((i) => { const q = F.get((((i % w) / st) | 0) + ',' + (((i / w | 0) / st) | 0)), e = 1 - Math.sqrt(((i % w - cx) / rx) ** 2 + ((((i / w) | 0) - cy) / ry) ** 2); return q ? [i, q, Math.min(1, e * 7)] : 0; }); P0.forEach((p) => { if (!p) return; const [i, q, u] = p; for (let z = 0; z < 3; z++) K[i * 4 + z] = K[i * 4 + z] * (1 - u) + q[z] * u; });
+  });
+  let x0 = w, x1 = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (M[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; } return { w, h, D, K, M, Z, cx: (x0 + x1) / 2 };
+}
+function y3Turn(s, deg) {
+  const { w, h, D, K, M, Z, cx } = s, th = (deg * Math.PI) / 180, c = Math.cos(th), n = Math.sin(th), W2 = Math.ceil(w * 1.12), o = hzCv(W2, h); const g = o.getContext('2d'), I = g.createImageData(W2, h), O = I.data, zb = new Float32Array(W2);
+  for (let y = 0; y < h; y++) {
+    zb.fill(-1e9); let T = D, px = 0, pz = 0, pi = 0; const seg = (X1, Z1, i, face, lx, ny) => { // 画一小段：从上一个点到这个点
+      if (face > -0.05) { const u0 = Math.max(0, Math.ceil(Math.min(px, X1) - 0.01)), u1 = Math.min(W2 - 1, Math.floor(Math.max(px, X1) + 0.01)), sh = Math.max(0.66, Math.min(1.12, 0.8 + 0.26 * Math.max(0, face) - 0.08 * lx - 0.14 * ny)); for (let u = u0; u <= u1; u++) { const f = X1 != px ? (u - px) / (X1 - px) : 1, zz = pz + (Z1 - pz) * f; if (zz > zb[u]) { zb[u] = zz; const q = (f < 0.5 ? pi : i) * 4, j = (y * W2 + u) * 4; O[j] = T[q] * sh; O[j + 1] = T[q + 1] * sh; O[j + 2] = T[q + 2] * sh; O[j + 3] = 255; } } } px = X1; pz = Z1; pi = i; };
+    for (const side of [1, -1]) { T = side > 0 ? D : K; let on = 0;
+      for (let x = 0; x <= w; x++) { const i = y * w + x, dx = x - cx; if (x == w || !M[i]) { if (on) { on = 0; seg((dx - 0.5) * c + W2 / 2, (dx - 0.5) * n, pi, 1, 0, 0); } continue; } const z = Z[i] * side, X1 = dx * c - z * n + W2 / 2, Z1 = dx * n + z * c;
+        if (!on) { on = 1; px = (dx - 0.5) * c + W2 / 2; pz = (dx - 0.5) * n; pi = i; seg(X1, Z1, i, 1, 0, 0); continue; }
+        const nx = -(Z[i] - Z[pi]), ny = y > 0 && M[i - w] ? Z[i - w] - Z[i] : 0, l = 1 / Math.sqrt(1 + nx * nx + ny * ny); seg(X1, Z1, i, (nx * n + side * c) * l, (nx * c - side * n) * l, ny * l); } }
+  }
+  g.putImageData(I, 0, 0); const e = hzCv(W2, h); const q = e.getContext('2d'); q.drawImage(o, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#3a2340'; q.fillRect(0, 0, W2, h);
+  const r = hzCv(W2, h); const v = r.getContext('2d'); for (let i = 0; i < 8; i++) v.drawImage(e, Math.cos(i * 0.785) * 2.2, Math.sin(i * 0.785) * 2.2); v.drawImage(o, 0, 0); return r;
+}
+
+/* ---- 存起来：模型最多 8 个，角度图最多 56 张，每一帧最多算 1 张，不会卡 ---- */
+const Y3S = new Map(), Y3C = new Map(), Y3T = { t: -1, n: 0 }; let Y3A = 0;
+const lruG = (m, k) => { const v = m.get(k); if (v) { m.delete(k); m.set(k, v); } return v; }, lruP = (m, k, v, n) => { m.set(k, v); while (m.size > n) m.delete(m.keys().next().value); return v; };
+const y3Q = (id) => Y3P[(spOk && spOf(id) ? spOf(id) : [id])[0]] || { f: 0, p: [] }, y3F = (id) => y3Q(id).f, y3B = (id) => (y3F(id) ? -138 : 180);
+/** 某个角度的图，格式和 spGet 一样。q 是原图 */
+function y3Img(id, q, deg) {
+  const g0 = LITE > 1 ? 45 : 15; let a = Math.round(deg / g0) * g0; while (a > 180) a -= 360; while (a <= -180) a += 360; if (!a) return q; const k = id + (q.v ? 'v' : '') + '@' + a, o = lruG(Y3C, k); if (o) return o;
+  if (Y3T.t != W.t) { Y3T.t = W.t; Y3T.n = 0; } if (Y3T.n >= 1) return y3Img.last && y3Img.last.id == id ? y3Img.last.o : q; Y3T.n++;
+  const s = lruG(Y3S, id) || lruP(Y3S, id, y3Src(q.c, q.p || y3Q(id).p), 8), c = y3Turn(s, a), z = q.w / s.w, u = Math.min(1, Math.abs(a) / 60), r = { c, x: (q.x + s.cx * z) * (1 - u) - (c.width * z) / 2, y: q.y, w: c.width * z, h: q.h, v: q.v, id: k }; y3Img.last = { id, o: r }; return lruP(Y3C, k, r, 56);
+}
+/** 手绘的坐骑和首领先画成一张大图，再转 */
+const y3Of = (id) => { const q = spGet(id, 0); return Y3A ? y3Img(id, q, Y3A) : q; };
+/* ---- 骑着坐骑爬梯子：看到的是坐骑和人的背面 ---- */
+{ const h0 = hero0; hero0 = (x, y, o) => {
+  if (o.anim != 'climbr') return h0(x, y, o); const c = o.cos || {}; if (!c.m) return h0(x, y, { ...o, anim: 'climb' });
+  if (c.a) { const a = X.globalAlpha; aura(c.a, x, y, o.t, c.at); X.globalAlpha = a; } const R = rdOf(c), t = o.t, S1 = spGet(c.m), H = S1.h * R.z, hs = Math.max(R.h, H * 0.42), A = X.globalAlpha;
+  X.save(); X.translate(x, y - Math.abs(Math.sin(t * 9)) * 5); X.rotate(Math.sin(t * 9) * 0.055); Y3A = y3B(c.m) + Math.sin(t * 4.5) * 8; try { mount0(c.m, 0, 0, 1, t, 0, R.z, c.mt || 1); } finally { Y3A = 0; }
+  X.save(); X.beginPath(); X.rect(-420, -hs - 520, 840, 523); X.clip(); drawChar(0, -hs + 15, { ...o, anim: 'climb', noShadow: 1, t: t * 0.6 }); X.restore(); if (R.s) { X.fillStyle = '#5b3517'; rr(X, -R.s * 0.42, -hs - 2, R.s * 0.84, 8, 4); X.fill(); X.strokeStyle = '#2b1810'; X.lineWidth = 1.6; X.stroke(); } X.restore(); X.globalAlpha = A;
+}; }
+/* ---- 首领：出招时面对玩家，飞起来时背对，转身和旋转都是真的转一圈 ---- */
+function y3Boss(m, t) {
+  const id = m.y3id, f = y3F(id), F = f || 30, fr = f, bk = y3B(id); if (m.vf == null) m.vf = m.face; if (m.vf != m.face && m.tn == null) m.tn = 0; const k = m.cast > 0 && m.cm ? bPose(m, m.mv) : m.pt != null ? m.pk : m.leap ? 'jump' : m.rush > 0 ? 'charge' : '', b = m.pt != null && m.pk ? clamp(m.pt / POSD[m.pk], 0, 1) : 0, dt = clamp(t - (m.y3t || t), 0, 0.1); m.y3t = t;
+  if (k == 'spin' && m.pt != null) { m.tn = null; m.vf = m.face; m.yw = 0; return b < 1 ? b * 720 : 0; }
+  let g = 0; if (k == 'roar' || k == 'stomp') g = fr; else if (k == 'jump' || k == 'fly') g = m.cast > 0 ? fr : m.leap ? (m.leap.t / m.leap.d < 0.5 ? bk : fr) : b < 0.45 ? bk : fr; else if (!k && Math.abs(m.vx || 0) < 5 && (t + m.x * 0.001) % 6.5 < 2.4) g = fr;
+  if (m.tn != null) { m.tn += dt / 0.34; if (m.tn >= 0.5) m.vf = m.face; if (m.tn >= 1) m.tn = null; else { m.yw = F * (m.tn < 0.5 ? m.tn * 2 : 2 - m.tn * 2); return m.yw; } }
+  const y0 = m.yw || 0; m.yw = y0 + clamp(g - y0, -420 * dt, 420 * dt); return m.yw + (m.yw ? Math.sin(t * 2.2) * 9 : 0);
+}
+{ const p0 = poseB; poseB = (m, t) => { p0(m, t); m.y3 = m.d.boss && !m.dead ? y3Boss(m, t) : 0; }; }
+/** 不在首领伙伴里的首领（美元首领、猫、招财猫……）：用它自己的画法先画一张侧面图 */
+/** 画出来的首领（不是贴图）：背面要抹掉的脸，单位是地图上的像素，(0,0) 是脚底中间 */
+const Y3GP = (() => { const u = (o) => Object.fromEntries(Object.entries(o).map(([k, L]) => [k, L.map(([x, y, a, b, c]) => [(x - 5) * 26.4, (y - 7) * 26.4, a * 26.4, b * 26.4, c])])); return u({ usd: [[5, 1.8, 2.1, 1.1, '#45685e'], [5, 3.6, 1.7, 1.8, '#45685e']], skk: [[5, 0.2, 1.1, 1.3, '#5b4a78'], [5, 3, 2, 2, '#3b1266']], luck: [[5, 1.4, 2.9, 2], [5, 5.1, 1.5, 1.5]], ct1: [[5, 1.3, 2.5, 1.7], [5, 4.6, 1.4, 1.9, '#e0903f']], ct2: [[7.2, 1.7, 2.1, 1.7], [7.2, 4.2, 1.4, 1]], ctm: [[5, 6.2, 0.7, 0.6]], ctf: [[5.9, 6.1, 0.9, 0.7, '#6fbfe6']], cty: [[5, 5.9, 0.7, 0.7]], sw0: [[3.3, 2.6, 1.4, 1.2], [6.5, 2.1, 1.6, 1.4], [4.9, 5.2, 1.7, 1]], sw1: [[6.9, 1.7, 1.6, 1.3]], sw2: [[6.7, 2, 1.4, 0.9]], sw3: [[4.2, 2.5, 1.6, 1.3, '#eadcf4']], sw4: [[5, 2.6, 2.2, 2.2, '#5a2fc0']], sw5: [[5, 2.2, 1.9, 1.2], [4.9, 4.3, 1.7, 1.2]] }); })();
+const Y3G = new Map(); function y3Gen(k, h) {
+  const o = lruG(Y3G, k); if (o) return o; h = Math.max(h, 120); const z = Math.min(1.5, 290 / (h * 1.6)), w = h * 2.6, H = h * 2.4, ox = w / 2, oy = H - h * 0.2, c0 = hzCv(Math.ceil(w * z), Math.ceil(H * z)), g = c0.getContext('2d'), b = X; X = g; try { X.setTransform(z, 0, 0, z, ox * z, oy * z); MD[k](0.4, null); } finally { X = b; }
+  // 只留有画的那一块，转起来更快
+  const W0 = c0.width, H0 = c0.height, D = g.getImageData(0, 0, W0, H0).data; let x0 = W0, x1 = 0, y0 = H0, y1 = 0; for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) if (D[(y * W0 + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < x0) { x0 = y0 = 0; x1 = y1 = 9; } x0 = Math.max(0, x0 - 3); y0 = Math.max(0, y0 - 3); const cw = x1 - x0 + 4, ch = y1 - y0 + 4, c = hzCv(cw, ch); c.getContext('2d').drawImage(c0, -x0, -y0);
+  return lruP(Y3G, k, { c, x: x0 / z - ox, y: y0 / z - oy, w: cw / z, h: ch / z, v: 1, p: (Y3GP[k] || []).map(([x, y, a, b, q]) => [(x + ox) * z - x0, (y + oy) * z - y0, a * z, b * z, q]) }, 4);
+}
+function bossD(m) {
+  const a = m.y3 || 0, fl = m.vf != null && m.vf != m.face; if (Math.abs(a) < 7.5 && !fl) return MD[m.k](m.t, m); X.save(); if (fl) X.scale(-1, 1);
+  try { if (m.y3k) { Y3A = a; MD[m.k](m.t, m); } else { const q = y3Img('g_' + m.k, y3Gen(m.k, m.d.h || 120), a); X.drawImage(q.c, q.x, q.y, q.w, q.h); } } finally { Y3A = 0; X.restore(); }
+}
+{ const m0 = mob; mob = (...a) => { const m = m0(...a); if (m && m.d.boss) { const i = [...Array(21).keys()].find((j) => BX(j).k == m.k); m.y3k = i != null ? 1 : 0; m.y3id = i != null ? kId(i) : 'g_' + m.k; } return m; }; }
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -9508,7 +9593,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.51.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.52.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -9682,7 +9767,7 @@ function GUEST(fn, a) {
 
 /* ---- 同一张地图的其他玩家（Supabase Realtime）---- */
 let CHN = null, netOk = 0, lastP = '', lastPT = 0;
-const ACT = ['idle', 'walk', 'jump', 'climb', 'dead', 'ride'];
+const ACT = ['idle', 'walk', 'jump', 'climb', 'dead', 'ride', 'climbr'];
 const meta = () => { const d = myDraw(); return { v: me.vip, n: me.username, c: me.name_color, l: me.level, j: me.job, g: me.guild ? me.guild.name : '', gp: me.guild ? [me.guild.role, me.guild.h ? 1 : 0, me.guild.lv] : null, at: atkAll(), fr: afNow(), en: d.en, k: me.look, e: [d.wt, d.wk, d.hat, d.top, d.cape, d.shoe], w: me.wear, x: Math.round(P.x), y: Math.round(P.y) }; };
 function netLeave() { tmOff(); if (CHN) { try { sb.removeChannel(CHN); } catch (e) {} CHN = null; } netOk = 0; W.others.clear(); }
 function netJoin(id) {
