@@ -728,7 +728,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.67 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.69 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.67.sql
  * ==========================================================================*/
@@ -3375,15 +3375,17 @@ function saddle(x, y, w, f, c, o) {
 function rider(x, y, o) {
   const c = o.cos, R = rdOf(c), f = o.face, U = R.sp ? (R.sp.up || 0) * R.z : 0, [b0, ti0, sq0] = spBob(c.m, o.t, o.mv), lv0 = RLV, TM = X.getTransform(); if (!RGO) { const S1 = spGet(c.m); RLV = 1; RLS = Math.hypot(TM.a, TM.b) * R.z * (S1.w / S1.c.width); }
   try {
-  const se = spOk ? rgSeat(c.m, o.t, o.mv) : [0, 0, 0], ly = (U - R.h + se[1] * R.z) * sq0, cs = Math.cos(ti0), sn = Math.sin(ti0), lx = R.x + se[0] * R.z, rx = x + f * (lx * cs - ly * sn), hy = y - U - b0 * R.z + lx * sn + ly * cs, A = X.globalAlpha, rot = f * (ti0 + se[2] * 0.8), pr = o.mv ? 0.965 + 0.035 * Math.abs(Math.sin(o.t * 11)) : 1 + Math.sin(o.t * 2.7) * 0.008; // 人坐的点跟着坐骑的身体走
-  const RT = () => { X.save(); X.translate(rx, hy); X.rotate(rot); X.scale(2 - pr, pr); X.translate(-rx, -hy); }; // 人、翅膀、鞍和武器跟坐骑一起倾斜、一起颠
+  const se = spOk ? rgSeat(c.m, o.t, o.mv) : [0, 0, 0], ly = (U - R.h + se[1] * R.z) * sq0, cs = Math.cos(ti0), sn = Math.sin(ti0), lx = R.x + se[0] * R.z, rx = x + f * (lx * cs - ly * sn), bk = R.sp && R.f.length > 0, hy = y - U - b0 * R.z + lx * sn + ly * cs + (!R.sp && !R.s && c.m != 'k04' ? 9 : 0), pc = R.s ? '#6b4423' : bk ? '' : pkCol(c.m), pw = R.s ? R.s * Math.min(1.25, R.z) * 0.44 : 14, ph = R.s ? 4.6 : 3.6, dn = bk ? 13 : 16, cy = hy - (R.s ? 5 : 9), A = X.globalAlpha, rot = f * (ti0 + se[2] * 0.8), pr = o.mv ? 0.965 + 0.035 * Math.abs(Math.sin(o.t * 11)) : 1 + Math.sin(o.t * 2.7) * 0.008; // 人坐的点跟着坐骑的身体走
+  const RT = () => { X.save(); if (RGO && (LITE || W.others.size > 6)) return; X.translate(rx, hy); X.rotate(rot); X.scale(2 - pr, pr); X.translate(-rx, -hy); }; // 人、翅膀、鞍和武器跟坐骑一起倾斜、一起颠
   if (c.w) { RT(); X.translate(rx, hy + 13); X.scale(0.8 * f, 0.8); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); X.globalAlpha = A; } // 翅膀在坐骑后面完整展开
   mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt);
-  RT(); if (R.sp && !R.s && !R.f.length) el(X, rx, hy - 6, 14, 4.4, '#1a083060'); if (!R.sp || R.s) { X.beginPath(); X.rect(rx - 400, hy - 500, 800, 501); X.clip(); } const oc = { ...o, noShadow: 1, cos: { ...c, w: null } }; drawChar(rx, hy + 13, { ...oc, part: 'body' }); X.restore();
+  RT(); if (!bk) { if (R.s || R.sp) pkBack(rx, cy, pw, ph, pc); pkClip(rx, cy, pw, ph); } // 腰以下都在坐骑里面
+  const oc = { ...o, noShadow: 1, cos: { ...c, w: null } }; drawChar(rx, hy + dn, { ...oc, part: 'body' }); X.restore();
+  if (R.sp && !R.s && !bk) { RT(); pkFront(rx, cy, pw, ph, pc); X.restore(); }
   if (R.s) { RT(); saddle(rx, hy, R.s * Math.min(1.25, R.z), f, c.m[0] == 'k' ? [lit(BX(kNo(c.m)).c, 0.25), sh(BX(kNo(c.m)).c, 0.5)] : ['#ef4444', '#7f1d1d'], o); X.restore(); }
   if (R.sp && R.f.length) { const S1 = spGet(c.m), [b2, ti, sq] = spBob(c.m, o.t, o.mv), k = R.sp.k, q = S1.c.width / SPD[spOf(c.m)[0]][0]; X.save(); X.translate(x, y - (R.sp.up || 0) * R.z - b2 * R.z); X.scale(f * R.z, R.z); X.rotate(ti); rgPart(c.m, S1, o.t, o.mv, sq, R.f, q); if (c.mt > 1 && mtCan(c.m)) { X.scale(1, sq); mtArmor(rgHd(c.m, spR(c.m), o.t, o.mv), 1.05, c.mt, o.t); } X.restore(); }
   else if (R.f.length) { X.save(); X.translate(x, y - (R.up || 0) * R.z); X.scale(f * R.z, R.z); X.beginPath(); if (R.f == 'nest') X.arc(0, -143.5, 33, 0, TAU); else R.f.forEach((q) => X.rect(...q)); X.clip(); X.scale(f / R.z, 1 / R.z); X.scale(1, 1); X.translate(-x, -(y - (R.up || 0) * R.z)); MFR = 1; try { mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt); } finally { MFR = 0; X.restore(); } }
-  RT(); drawChar(rx, hy + 13, { ...oc, part: 'arm' }); X.restore(); // 拿武器的手最后画，永远在最外面
+  RT(); drawChar(rx, hy + dn, { ...oc, part: 'arm' }); X.restore(); // 拿武器的手最后画，永远在最外面
   X.globalAlpha = A;
   } finally { RLV = lv0; }
 }
@@ -4379,18 +4381,18 @@ const SPD = {
  * 每只坐骑只在第一次出现时画好一张图存着，之后每帧只贴一次图，比原来一笔一笔画省很多。
  * SPS：k 大小，a 脚下的点，s 坐的位置，w 鞍宽，f 盖在人物前面的区域，h 头 [x,y,半宽]，c 胸口。都是贴图里的像素 */
 const SPS = {
-  crow: { k: 0.62, a: [205, 262], s: [172, 140], w: 0, f: [[203, 0, 97, 269]], h: [262, 66, 34, 0.22, 1], c: [257, 178] },
-  roc: { k: 0.62, a: [160, 250], s: [98, 150], w: 0, f: [[122, 0, 178, 258]], h: [178, 50, 38, 0.3, 1], c: [180, 168], up: 16 },
+  crow: { k: 0.62, a: [205, 262], s: [172, 140], w: 0, f: [], h: [262, 66, 34, 0.22, 1], c: [257, 178] },
+  roc: { k: 0.62, a: [160, 250], s: [98, 150], w: 0, f: [], h: [178, 50, 38, 0.3, 1], c: [180, 168], up: 16 },
   rex: { k: 0.62, a: [150, 270], s: [104, 118], w: 50, f: [[150, 0, 150, 280]], h: [218, 12, 36, 0.05], c: [214, 128] },
-  nian: { k: 0.62, a: [150, 290], s: [70, 172], w: 0, f: [[98, 0, 202, 298]], h: [172, 27, 46, 0.05], c: [218, 192] },
-  deer: { k: 0.5, a: [150, 284], s: [112, 166], w: 0, f: [[142, 0, 158, 292]], h: [194, 72, 36], c: [213, 198] },
-  panda: { k: 0.46, a: [140, 252], s: [70, 122], w: 0, f: [[114, 0, 156, 262]], h: [206, 78, 44], c: [197, 212] },
+  nian: { k: 0.62, a: [150, 290], s: [70, 172], w: 0, f: [], h: [172, 27, 46, 0.05], c: [218, 192] },
+  deer: { k: 0.5, a: [150, 284], s: [112, 166], w: 0, f: [], h: [194, 72, 36], c: [213, 198] },
+  panda: { k: 0.46, a: [140, 252], s: [70, 122], w: 0, f: [], h: [206, 78, 44], c: [197, 212] },
   dragon: { k: 0.54, a: [115, 262], s: [72, 145], w: 0, f: [], h: [142, 42, 38, 0.08], c: [172, 170] },
   lion: { k: 0.54, a: [115, 262], s: [62, 150], w: 0, f: [], h: [118, 20, 36], c: [132, 168] },
-  eagle: { k: 0.54, a: [130, 262], s: [62, 160], w: 0, f: [[92, 0, 151, 270]], h: [165, 12, 38, 0.15], c: [178, 152], up: 10 },
-  corgi: { k: 0.46, a: [140, 250], s: [76, 168], w: 0, f: [[116, 0, 154, 256]], h: [186, 36, 34], c: [192, 148] },
+  eagle: { k: 0.54, a: [130, 262], s: [62, 160], w: 0, f: [], h: [165, 12, 38, 0.15], c: [178, 152], up: 10 },
+  corgi: { k: 0.46, a: [140, 250], s: [76, 168], w: 0, f: [], h: [186, 36, 34], c: [192, 148] },
   balloon: { k: 0.76, a: [82, 262], s: [76, 224], w: 0, f: [[0, 212, 164, 58]], h: [82, 4, 20], c: [70, 238], up: 24 },
-  fox: { k: 0.48, a: [150, 262], s: [96, 166], w: 0, f: [[122, 0, 129, 270]], h: [183, 38, 30, 0.05], c: [195, 168] },
+  fox: { k: 0.48, a: [150, 262], s: [96, 166], w: 0, f: [], h: [183, 38, 30, 0.05], c: [195, 168] },
   neko: { k: 0.5, a: [110, 262], s: [46, 126], w: 0, f: [], h: [130, 30, 38], c: [142, 140] },
   tanuki: { k: 0.46, a: [140, 262], s: [45, 116], w: 0, f: [], h: [144, 14, 38, 0.14], c: [176, 175] },
   oni: { k: 0.54, a: [118, 230], s: [48, 123], w: 0, f: [], h: [132, 50, 34], c: [138, 145] },
@@ -5400,7 +5402,7 @@ function draw() {
     X.globalAlpha = P.inv > 0 && !P.dash && !P.fly && Math.sin(t * 34) > 0 ? 0.45 : 1;
     const pts = () => P.pets && P.pets.forEach((q) => drawPet(pSk(me.wear, q.id), q.x, q.y, q.f, t + q.i, petLv(q.id), petG(q.id))), rdg = rideY() > 0; if (!rdg) pts();
     const pr = pvRk(me.id); if (pr) pvFx(P.x, P.y - rideY(), P.y, pr, t, 1);
-    selfD(() => hero(P.x, P.y, { em: P.em, look: me.look, face: P.face, anim: animOf(), t: P.t, at: P.dash ? 0.5 : P.at, pk: P.pk, cb: P.atS && P.atS.cb, mv: Math.abs(P.vx) > 28, air: !P.on, ...D }));
+    selfD(() => hero(P.x, P.y, { em: P.em, look: me.look, face: P.face, anim: animOf(), t: P.t, at: P.dash ? 0.5 : P.at, pk: P.pk, cb: P.atS && P.atS.cb, mv: Math.abs(P.vx) > 28, air: !P.on, jp: jpP(), ...D }));
     X.globalAlpha = 1; if (pr) pvFx(P.x, P.y - rideY(), P.y, pr, t, 0); if (rdg) pts();
     actD('me', P.x, P.y, [170, 330 + rideY(), 104], [me.level, atkAll(), me.vip, me.wear.t, me.wear.t2, me.wear.t3, me.name_color].join(), 0.07, () => tags(P.x, P.y, { v: me.vip, n: me.username, c: me.name_color, l: me.level, atk: atkAll(), fr: afNow(), t: me.wear.t, t2: me.wear.t2, t3: me.wear.t3, up: 96 + rideY(), g: me.guild && me.guild.name, gp: me.guild && [me.guild.role, me.guild.h, me.guild.lv] })); if (P.em && P.em.t > t) emoteD(P.x, P.y - rideY(), P.em, t);
     drawBad(t); iaFx(t);
@@ -8026,8 +8028,8 @@ const ptOff = (c, i) => { const [a, b] = mtW(c); return i == 1 ? -(b + 22) : i ?
 function othD(o, ok, t) {
   if (o.em && o.em.t > t && o.anim == 'ride' && !o.mv) o = { ...o, anim: 'idle' }; // 做动作时先下坐骑
   const c = o.cos || {}, rh = (o.anim == 'ride' || o.anim == 'climbr') && c.m ? rideH(c) : 0, pr = pvRk(ok), big = c.m || c.w || c.a || c.s || pr || o.jt, ps = (c.p || []).slice(0, 3), nt = (c.t ? 1 : 0) + (c.t2 ? 1 : 0) + (c.t3 ? 1 : 0);
-  const b = [big ? 310 : ps.length ? 200 : 130, 130 + rh + (big ? Math.max(nt * 50 + 75, 235) : nt * 50 + 30), 122], at = o.at > 0 ? Math.min(3, Math.floor(o.at * 4)) : -1; o.lite = 0;
-  actD('o' + ok, o.x, o.y, b, [o.anim, o.face, o.mv ? 1 : 0, at, o.l, o.v, o.n, o.c, o.atk, o.g, o.em && o.em.t > t ? o.em.e : ''].join(), o.rk > 6 ? 0.2 : W.others.size > 8 ? 0.12 : 0.085, () => {
+  const b = [big ? 310 : ps.length ? 200 : 130, 130 + rh + (big ? Math.max(nt * 50 + 75, 235) : nt * 50 + 30), 122], at = o.at > 0 ? Math.min(3, Math.floor(o.at * 4)) : -1; o.lite = 0; o.jp = (o.anim == 'ride' && c.m) ? jpO(o) : 0;
+  actD('o' + ok, o.x, o.y, b, [o.anim, o.face, o.jp ? 1 : 0, o.mv ? 1 : 0, at, o.l, o.v, o.n, o.c, o.atk, o.g, o.em && o.em.t > t ? o.em.e : ''].join(), o.rk > 6 ? 0.2 : W.others.size > 8 ? 0.12 : 0.085, () => {
     const lt = LITE; if (o.rk > 6) LITE = 2; try {
     const rd = o.anim == 'ride' && c.m, pts = () => ps.forEach((id, i) => drawPet(pSk(c, id), o.x - o.face * (rd ? ptOff(c, i) : 46 + i * 38), o.y, o.face, t + i, c.pl ? c.pl[i] : 1, c.pe && c.pe[i])); if (!rd) pts();
     if (pr) pvFx(o.x, o.y - rh, o.y, pr, t, 1); G3O = RGO = 1; try { hero(o.x, o.y, o); } finally { G3O = RGO = 0; } if (pr) pvFx(o.x, o.y - rh, o.y, pr, t, 0); if (rd) pts();
@@ -8039,7 +8041,7 @@ function othD(o, ok, t) {
 let SLO = 0;
 function selfD(f) {
   if (FPS < 47) SLO = 1; else if (FPS > 57) SLO = 0; if (!SLO) return f();
-  const A = X.globalAlpha; actD('self', P.x, P.y, [310, 370 + rideY(), 122], [P.face, animOf(), P.at > 0 ? 1 : 0, P.em && P.em.t > W.t ? P.em.e : ''].join(), 0.04, f); X.globalAlpha = A;
+  const A = X.globalAlpha; actD('self', P.x, P.y, [310, 370 + rideY(), 122], [P.face, animOf(), P.on ? 1 : 0, P.at > 0 ? 1 : 0, P.em && P.em.t > W.t ? P.em.e : ''].join(), 0.04, f); X.globalAlpha = A;
 }
 /* ---- 200 级以后：每天前 6000 只同级怪的经验是满的，之后打怪经验只有 10% ---- */
 const dxCap = () => DAYX * mobx(me.level), dxI = () => { if (!S.dx || S.dx[0] != tday()) S.dx = [tday(), 0]; return S.dx; };
@@ -8165,7 +8167,7 @@ function sp3d(c, thick = 3, dk1 = 1) {
   const m = Math.max(a, b), H = new Float32Array(n); [[0.025, 0.28], [0.06, 0.42], [0.12, 0.6]].forEach(([r, k]) => { const B = blur(blur(A, Math.max(1, Math.round(m * r))), Math.max(1, Math.round(m * r))); for (let i = 0; i < n; i++) H[i] += B[i] * B[i] * k; });
   const E1 = blur(blur(A, Math.max(1, Math.round(m * 0.03))), Math.max(1, Math.round(m * 0.03))), Lu = new Float32Array(n); for (let i = 0; i < n; i++) Lu[i] = ((d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255) * A[i]; const L1 = blur(Lu, 1); for (let i = 0; i < n; i++) H[i] += L1[i] * 0.05;
   const LB = dk1 < 1 ? blur(Lu, 2) : null, o = g.createImageData(a, b), q = o.data, K = m * 0.17; for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) { const i = y * a + x; if (A[i] < 0.02) continue; const nx = (H[y * a + Math.max(0, x - 1)] - H[y * a + Math.min(a - 1, x + 1)]) * K, ny = (H[Math.max(0, y - 1) * a + x] - H[Math.min(b - 1, y + 1) * a + x]) * K, l = Math.hypot(nx, ny, 1), X1 = nx / l, Y1 = ny / l, Z1 = 1 / l, D = -X1 * 0.5 - Y1 * 0.68 + Z1 * 0.54, sp = Math.pow(Math.max(0, -X1 * 0.32 - Y1 * 0.44 + Z1 * 0.84), 26), rim = Math.max(0, X1 * 0.75 + Y1 * 0.3 - 0.42), v = D - 0.54, j = i * 4;
-    const ed = Math.max(0, 1 - E1[i] * 1.12), ra = Math.min(0.7, rim * 2.6) * Math.min(1, ed * 2.6) * (LB ? 0.5 : 1), ba = v > 0 ? Math.min(0.66, v * 0.95 + (sp > 0.93 ? (sp - 0.93) * 3.4 : 0)) * (LB ? 0.1 + 0.62 * clamp((LB[i] - 0.16) * 2.4, 0, 1) : 1)   : Math.min(0.62, -v * 0.8) * dk1, T = ra + ba * (1 - ra) || 1, mix = (r1, b1) => (r1 * ra + b1 * ba * (1 - ra)) / T, up = v > 0;
+    const ed = Math.max(0, 1 - E1[i] * 1.12), ra = Math.min(0.7, rim * 2.6) * Math.min(1, ed * 2.6) * (LB ? 0.5 : 1), ba = v > 0 ? Math.min(0.66, v * 0.95 + (sp > 0.93 ? (sp - 0.93) * 3.4 : 0)) * (LB ? 0.1 + 0.62 * clamp((LB[i] - 0.16) * 2.4, 0, 1) : 1)   : Math.min(0.62, -v * 0.8) * dk1, T = ra + ba * (1 - ra) || 1e-6, mix = (r1, b1) => (r1 * ra + b1 * ba * (1 - ra)) / T, up = v > 0;
     q[j] = mix(150, up ? 255 : 34); q[j + 1] = mix(225, up ? 252 : 10); q[j + 2] = mix(255, up ? 232 : 62); q[j + 3] = T * 255 * (dk1 < 1 ? clamp((A[i] - 0.62) * 2.9, 0, 1) : Math.min(1, A[i] * A[i] * 1.4)); }
   g.putImageData(o, 0, 0); const t = c.getContext('2d'); t.save(); t.setTransform(1, 0, 0, 1, 0, 0); t.globalAlpha = 1; t.globalCompositeOperation = 'source-atop'; t.imageSmoothingEnabled = true; t.drawImage(s, 0, 0, w, h);
   if (thick) { const e = mkC(w, h), f2 = e.getContext('2d'); f2.drawImage(c, 0, 0); f2.globalCompositeOperation = 'source-in'; f2.fillStyle = dk1 < 1 ? '#5b4390' : '#2a1238'; f2.fillRect(0, 0, w, h); f2.globalCompositeOperation = 'destination-in'; for (let i = 0; i < (dk1 < 1 ? 9 : 4); i++) f2.drawImage(c, 0, 0); t.globalCompositeOperation = 'destination-over'; const u = Math.max(1, (m / Math.max(a, b)) * (Math.max(w, h) / 300)); for (let i = 1; i <= thick; i++) { t.globalAlpha = 1; t.drawImage(e, i * 0.55 * u, i * u); } }
@@ -9762,9 +9764,9 @@ const y3Of = (id) => { const q = spGet(id, 0), k = y3K(id), p = spOf(id); return
 }; }
 /* ---- 首领：出招时面对玩家，飞起来时背对；转身时很快地翻过去，图本身不变形 ---- */
 function y3Boss(m, t) {
-  const kk = m.y3k ? y3K(m.y3id) : m.y3id, ok = (v) => (kk != 'lung' && y3Has(kk, v) ? v : 0), k = m.cast > 0 && m.cm ? bPose(m, m.mv) : m.pt != null ? m.pk : m.leap ? 'jump' : m.rush > 0 ? 'charge' : '', b = m.pt != null && m.pk ? clamp(m.pt / POSD[m.pk], 0, 1) : 0, dt = clamp(t - (m.y3t || t), 0, 0.1); m.y3t = t; m.y3s = 1; if (m.vf == null) { m.vf = m.face; m.vw = 0; }
+  const kk = m.y3k ? y3K(m.y3id) : m.y3id, ok = (v) => (kk != 'lung' && kk != 'k09' && kk != 'hydra' && y3Has(kk, v) ? v : 0), k = m.cast > 0 && m.cm ? bPose(m, m.mv) : m.pt != null ? m.pk : m.leap ? 'jump' : m.rush > 0 ? 'charge' : '', b = m.pt != null && m.pk ? clamp(m.pt / POSD[m.pk], 0, 1) : 0, dt = clamp(t - (m.y3t || t), 0, 0.1); m.y3t = t; m.y3s = 1; if (m.vf == null) { m.vf = m.face; m.vw = 0; }
   if (k == 'spin' && m.pt != null && b < 1) { m.tn = null; const u = b * 8, i = (u | 0) % 4; m.vf = i == 2 ? -m.face : m.face; m.vw = [0, ok(1), 0, ok(2)][i]; m.y3s = 0.62 + 0.38 * Math.sin((u % 1) * Math.PI); return m.vw; }
-  let g = 0; if (k == 'roar' || k == 'stomp') g = ok(1); else if (k == 'jump' || k == 'fly') g = m.cast > 0 ? ok(1) : m.leap ? (m.leap.t / m.leap.d < 0.5 ? ok(2) : ok(1)) : b < 0.45 ? ok(2) : ok(1); else if (!k && Math.abs(m.vx || 0) < 5 && (t + m.x * 0.001) % 6.5 < 2.4) g = ok(1);
+  let g = 0; if (k == 'roar' || k == 'stomp') g = ok(1); else if (k == 'jump') g = 0; else if (k == 'fly') g = m.cast > 0 ? ok(1) : m.leap ? (m.leap.t / m.leap.d < 0.5 ? ok(2) : ok(1)) : b < 0.45 ? ok(2) : ok(1); else if (!k && Math.abs(m.vx || 0) < 5 && (t + m.x * 0.001) % 6.5 < 2.4) g = ok(1);
   if (m.tn == null && (g != m.vw || m.vf != m.face)) m.tn = 0; if (m.tn != null) { m.tn += dt / 0.2; if (m.tn >= 0.5) { m.vw = g; m.vf = m.face; } m.y3s = m.tn >= 1 ? 1 : 1 - 0.4 * Math.sin(m.tn * Math.PI); if (m.tn >= 1) m.tn = null; } return m.vw;
 }
 { const p0 = poseB; poseB = (m, t) => { p0(m, t); m.y3 = m.d.boss && !m.dead ? y3Boss(m, t) : 0; if (m.dead) { m.vf = m.face; m.y3s = 1; } }; }
@@ -9774,8 +9776,8 @@ const Y3G = new Map(); function y3Gen(k, h) {
   return lruP(Y3G, k, { c, x: -w / 2, y: -(H - h * 0.2), w, h: H, v: 1 }, 4);
 }
 function bossD(m) {
-  const v = m.y3 || 0, fl = m.vf != null && m.vf != m.face, s = m.y3s || 1; if (!v && !fl && s > 0.99) return MD[m.k](m.t, m); X.save(); X.scale((fl ? -1 : 1) * s, 1);
-  try { if (!v) MD[m.k](m.t, m); else if (m.y3k) { Y3A = v; MD[m.k](m.t, m); } else { const q = y3Img('g_' + m.k, m.k, v, y3Gen(m.k, m.d.h || 120)); X.rotate(Math.sin(m.t * 2.6) * 0.02); X.drawImage(q.c, q.x, q.y, q.w, q.h); } } finally { Y3A = 0; X.restore(); }
+  const v = m.y3 || 0, fl = m.vf != null && m.vf != m.face, s = m.y3s || 1; if (!v && !fl && s > 0.99) return mdJ(m); X.save(); X.scale((fl ? -1 : 1) * s, 1);
+  try { if (!v) mdJ(m); else if (m.y3k) { Y3A = v; MD[m.k](m.t, m); } else { const q = y3Img('g_' + m.k, m.k, v, y3Gen(m.k, m.d.h || 120)); X.rotate(Math.sin(m.t * 2.6) * 0.02); X.drawImage(q.c, q.x, q.y, q.w, q.h); } } finally { Y3A = 0; X.restore(); }
 }
 /** 首领出来以后，先在空闲时把正面和背面画好，出招时就不会顿一下 */
 function y3Warm(m) { const kk = m.y3k ? y3K(m.y3id) : m.y3id; [1, 2].forEach((v, i) => { if (y3Has(kk, v)) setTimeout(() => { if (!spOk || !W.mobs.includes(m)) return; const a = Y3A; Y3A = v; try { if (m.y3k) y3Of(m.y3id); else y3Img('g_' + m.k, m.k, v, y3Gen(m.k, m.d.h || 120)); } finally { Y3A = a; } }, 350 + i * 300); }); }
@@ -10165,11 +10167,11 @@ function rgPos(R, clip, u, x, y, H, wt) {
 let RGL = null, rgBad = 0, rgBud = 0, rgAt = 0, rgMt = 0, rgPx = 0, RGO = 0, RGK = null, RGN = 0, R3B = 0; const RGW = 1200, RGH = 1120; // RGO：正在画别的玩家；RGK：正在出招 [动作, 进度]
 const RGM = {}, RGC = new Map(), RGX = [], RGMAX = 15e6;
 function rgGL() {
-  if (RGL || rgBad) return RGL; const c = mkC(RGW, RGH), g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); if (!g) { rgBad = 1; return null; }
+  if (RGL || rgBad) return RGL; const c = mkC(1024, 640), g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); if (!g) { rgBad = 1; return null; }
   const sh1 = (t, s) => { const q = g.createShader(t); g.shaderSource(q, s); g.compileShader(q); return q; }, p = g.createProgram(); g.attachShader(p, sh1(g.VERTEX_SHADER, 'attribute vec2 a,b;uniform vec2 r;varying vec2 v;void main(){v=b;gl_Position=vec4(a.x/r.x*2.-1.,1.-a.y/r.y*2.,0.,1.);}')); g.attachShader(p, sh1(g.FRAGMENT_SHADER, R3F)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) { rgBad = 1; return null; }
-  g.useProgram(p); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); g.viewport(0, 0, RGW, RGH); g.uniform2f(g.getUniformLocation(p, 'r'), RGW, RGH); g.clearColor(0, 0, 0, 0);
+  g.useProgram(p); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); g.viewport(0, 0, 1024, 640); g.uniform2f(g.getUniformLocation(p, 'r'), 1024, 640); g.clearColor(0, 0, 0, 0);
   const at = (n) => { const l = g.getAttribLocation(p, n), b = g.createBuffer(); g.enableVertexAttribArray(l); return () => { g.bindBuffer(g.ARRAY_BUFFER, b); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0); }; };
-  g.uniform1i(g.getUniformLocation(p, 't'), 0); g.uniform1i(g.getUniformLocation(p, 'd'), 1); RGL = { c, g, A: at('a'), B: at('b'), I: g.createBuffer(), tx: new Map(), nt: new Map(), w: g.getUniformLocation(p, 'w'), bk: g.getUniformLocation(p, 'bk'), px: g.getUniformLocation(p, 'px') }; c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); RGL = null; Object.values(RGM).forEach((m) => (m.gl = null)); }); return RGL;
+  g.uniform1i(g.getUniformLocation(p, 't'), 0); g.uniform1i(g.getUniformLocation(p, 'd'), 1); RGL = { c, g, A: at('a'), B: at('b'), I: g.createBuffer(), tx: new Map(), nt: new Map(), w: g.getUniformLocation(p, 'w'), bk: g.getUniformLocation(p, 'bk'), px: g.getUniformLocation(p, 'px'), r: g.getUniformLocation(p, 'r'), big: 0 }; c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); RGL = null; Object.values(RGM).forEach((m) => (m.gl = null)); }); return RGL;
 }
 /** 网格和每个点的权重，同一种造型（不管什么颜色）共用 */
 function rgMesh(k, R, c) {
@@ -10184,20 +10186,21 @@ function rgMesh(k, R, c) {
     for (let u = 0; u < q.length && u < 40000; u++) { const i = q[u]; near(i, (m, d) => { if (op[m] && D[z][m] < 9 && G[i] + d * st < G[m] - 0.5) { G[m] = G[i] + d * st; q.push(m); } }); }
     for (let i = 0; i < N; i++) if (op[i]) { const e = Math.hypot(P1[i * 2] - b[1], P1[i * 2 + 1] - b[2]); W1[i][z * 2] *= 1 - sst(1.25, 1.6, (G[i] - st * 2) / Math.max(st * 2, e)); }
   });
-  const C1 = R.map((b, z) => ('LFATWXN'.includes(b[0]) ? z : -1)).filter((z) => z >= 0), F1 = new Float32Array(B); for (let i = 0; i < N; i++) { const w = W1[i], a = C1.filter((z) => w[z * 2] > 0.02); if (a.length < 2) continue; a.forEach((z) => { let m = 9; a.forEach((y) => { if (y != z) m = Math.min(m, D[y][i]); }); F1[z] = 1 - sst(-0.12, 0.12, D[z][i] - m); }); a.forEach((z) => (w[z * 2] *= F1[z])); } // 两节都够得着的地方，归更近的那一节
+  const C1 = R.map((b, z) => ('LFGATWXN'.includes(b[0]) ? z : -1)).filter((z) => z >= 0), F1 = new Float32Array(B); for (let i = 0; i < N; i++) { const w = W1[i], a = C1.filter((z) => w[z * 2] > 0.02); if (a.length < 2) continue; a.forEach((z) => { let m = 9; a.forEach((y) => { if (y != z) m = Math.min(m, D[y][i]); }); F1[z] = 1 - sst(-0.12, 0.12, D[z][i] - m); }); a.forEach((z) => (w[z * 2] *= F1[z])); } // 两节都够得着的地方，归更近的那一节
   // 指尖、钳子尖这种没标到的小碎块，归到紧挨着的那一节
   { const sm = (i) => { let a = 0; for (let z = 0; z < B; z++) a = Math.max(a, W1[i][z * 2]); return a; }, cp = new Int16Array(N).fill(-1), L1 = []; for (let i = 0; i < N; i++) if (op[i] && cp[i] < 0 && sm(i) < 0.55) { const q = [i]; cp[i] = L1.length; for (let u = 0; u < q.length; u++) near(q[u], (m) => { if (op[m] && cp[m] < 0 && sm(m) < 0.55) { cp[m] = L1.length; q.push(m); } }); L1.push(q); }
     const mx = Math.max(0, ...L1.map((q) => q.length)); L1.forEach((q) => { if (q.length == mx || q.length > N * 0.05) return; const S2 = new Set(q); for (let r = 0; r < 30 && S2.size; r++) { const ad = []; S2.forEach((i) => { let c2 = 0; const v = new Float32Array(B * 2); near(i, (m) => { if (op[m] && !S2.has(m) && sm(m) >= 0.55) { c2++; for (let z = 0; z < B * 2; z++) v[z] += W1[m][z]; } }); if (c2) { for (let z = 0; z < B * 2; z++) v[z] /= c2; ad.push([i, v]); } }); if (!ad.length) break; ad.forEach(([i, v]) => { W1[i] = v; S2.delete(i); }); } }); }
   // 空白的地方跟着最近的身体走，边缘才不会拉丝
   const dn = Uint8Array.from(op); for (let r = 0; r < 4; r++) { const ad = []; for (let i = 0; i < N; i++) if (!dn[i]) { let c2 = 0; const v = new Float32Array(B * 2); near(i, (m) => { if (dn[m]) { c2++; for (let z = 0; z < B * 2; z++) v[z] += W1[m][z]; } }); if (c2) { for (let z = 0; z < B * 2; z++) v[z] /= c2; ad.push([i, v]); } } ad.forEach(([i, v]) => { W1[i] = v; dn[i] = 1; }); }
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * W0 + i; if (op[a] || op[a + 1] || op[a + W0] || op[a + W0 + 1] || dn[a] + dn[a + 1] + dn[a + W0] + dn[a + W0 + 1] > 0) id.push(a, a + 1, a + W0, a + 1, a + W0 + 1, a + W0); } // 尾巴和翅膀在身体后面，腿、头、手依次在前面
-  const LY = { T: 0, W: 0, X: 1, L: 3, N: 4, H: 5, M: 5, J: 6, F: 7, A: 7 }, ly = (i) => { let m = 0.45, r = 2; for (let z = 0; z < B; z++) if (W1[i][z * 2] > m) { m = W1[i][z * 2]; r = LY[R[z][0]]; } return r; }, tr = []; for (let i = 0; i < id.length; i += 3) tr.push([Math.max(ly(id[i]), ly(id[i + 1]), ly(id[i + 2])), i]); const LG = R.map((b) => b[0] == 'L' || b[0] == 'F'), dm = (i) => { for (let z = 0; z < B; z++) if (LG[z] && W1[i][z * 2] > 0.5) return z; return -1; }, io = [], ia = []; tr.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, i]) => { ia.push(id[i], id[i + 1], id[i + 2]); const a = dm(id[i]), b = dm(id[i + 1]), c = dm(id[i + 2]); if (!R.nc && ((a >= 0 && b >= 0 && a != b) || (b >= 0 && c >= 0 && b != c) || (a >= 0 && c >= 0 && a != c))) return; io.push(id[i], id[i + 1], id[i + 2]); }); // 两条腿之间的格子不画，不会拉丝
+  const LY = { T: 0, W: 0, X: 1, L: 3, G: 3, N: 4, H: 5, M: 5, J: 6, F: 7, A: 7 }, ly = (i) => { let m = 0.45, r = 2; for (let z = 0; z < B; z++) if (W1[i][z * 2] > m) { m = W1[i][z * 2]; r = LY[R[z][0]]; } return r; }, tr = []; for (let i = 0; i < id.length; i += 3) tr.push([Math.max(ly(id[i]), ly(id[i + 1]), ly(id[i + 2])), i]); const LG = R.map((b) => b[0] == 'L' || b[0] == 'F'), dm = (i) => { for (let z = 0; z < B; z++) if (LG[z] && W1[i][z * 2] > 0.5) return z; return -1; }, io = [], ia = []; tr.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, i]) => { ia.push(id[i], id[i + 1], id[i + 2]); const a = dm(id[i]), b = dm(id[i + 1]), c = dm(id[i + 2]); if (!R.nc && ((a >= 0 && b >= 0 && a != b) || (b >= 0 && c >= 0 && b != c) || (a >= 0 && c >= 0 && a != c))) return; io.push(id[i], id[i + 1], id[i + 2]); }); // 两条腿之间的格子不画，不会拉丝
   return (RGM[k] = { W0, op, P1, uv, W1, id: new Uint16Array(io), ia: new Uint16Array(ia), n: N, v: new Float32Array(N * 2) });
 }
 /** 画一帧动作到动作图里 */
 function rgBake(E, i, u1) {
-  const G = rgGL(); if (!G) return 0; const { g } = G, S1 = E.c, M = rgMesh(E.k, E.R, S1), u = u1 != null ? u1 : i / (E.clip == 'hit' || E.clip == 'roar' ? E.n - 1 : E.n), z = E.z, T1 = E.hd || S1, m = E.m; E.R.A = E.R.map((b) => (b[0] == 'O' || b[0] == 'V' ? null : rgAng(b, E.clip, u)));
-  const Z0 = E.R.some((b) => b[0] == 'V') || E.clip == 'idle' ? 0 : 1; if (!M.s) M.s = Uint8Array.from(M.W1, (w) => (w.some((x) => x) ? 1 : 0)); for (let q = 0; q < M.n; q++) { if (Z0 && !M.s[q]) { M.v[q * 2] = (M.P1[q * 2] + m) * z; M.v[q * 2 + 1] = (M.P1[q * 2 + 1] + m) * z; continue; } if (!M.s[q]) { const Q = E.R.find((b) => b[0] == 'V'); if (!Q) { M.v[q * 2] = (M.P1[q * 2] + m) * z; M.v[q * 2 + 1] = (M.P1[q * 2 + 1] + (S1.height - M.P1[q * 2 + 1]) * -0.007 * Math.sin(TAU * u) + m) * z; continue; } } const p = rgPos(E.R, E.clip, u, M.P1[q * 2], M.P1[q * 2 + 1], S1.height, M.W1[q]); M.v[q * 2] = (p[0] + m) * z; M.v[q * 2 + 1] = (p[1] + m) * z; } E.R.A = null;
+  const G = rgGL(); if (!G) return 0; const { g } = G, S1 = E.c, M = rgMesh(E.k, E.R, S1), u = u1 != null ? u1 : i / (E.clip == 'hit' || E.clip == 'roar' || E.clip == 'jump' ? E.n - 1 : E.n), z = E.z, T1 = E.hd || S1, m = E.m; jpSet(E.R, S1.height, E.k); E.R.A = E.R.map((b) => (b[0] == 'O' || b[0] == 'V' ? null : rgAng(b, E.clip, u)));
+  const JP = E.clip == 'jump' && !E.R.nc; E.ju = u; if (JP) E.R.A = E.R.A.map((a, i) => (E.R[i].sd != null && 'LFG'.includes(E.R[i][0]) ? [0, 0, 0, 0] : a));
+  const Z0 = !JP && E.R.some((b) => b[0] == 'V') || E.clip == 'idle' ? 0 : 1; if (!M.s) M.s = Uint8Array.from(M.W1, (w) => (w.some((x) => x) ? 1 : 0)); for (let q = 0; q < M.n; q++) { if (JP) { const p = jpLeg(E, M, q, rgPos(E.R, E.clip, u, M.P1[q * 2], M.P1[q * 2 + 1], S1.height, M.W1[q])); M.v[q * 2] = (p[0] + m) * z; M.v[q * 2 + 1] = (p[1] + m) * z; continue; } if (Z0 && !M.s[q]) { M.v[q * 2] = (M.P1[q * 2] + m) * z; M.v[q * 2 + 1] = (M.P1[q * 2 + 1] + m) * z; continue; } if (!M.s[q]) { const Q = E.R.find((b) => b[0] == 'V'); if (!Q) { M.v[q * 2] = (M.P1[q * 2] + m) * z; M.v[q * 2 + 1] = (M.P1[q * 2 + 1] + (S1.height - M.P1[q * 2 + 1]) * -0.007 * Math.sin(TAU * u) + m) * z; continue; } } const p = rgPos(E.R, E.clip, u, M.P1[q * 2], M.P1[q * 2 + 1], S1.height, M.W1[q]); M.v[q * 2] = (p[0] + m) * z; M.v[q * 2 + 1] = (p[1] + m) * z; } E.R.A = null;
   RGN++; let tx = G.tx.get(T1); if (!tx) { tx = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tx); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, T1); [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(([a, b]) => g.texParameteri(g.TEXTURE_2D, a, b)); G.tx.set(T1, tx); if (G.tx.size > 8) { const o = G.tx.keys().next().value; g.deleteTexture(G.tx.get(o)); G.tx.delete(o); } } else g.bindTexture(g.TEXTURE_2D, tx);
   g.uniform2f(G.px, E.lv ? 1 / T1.width : 0, 1 / T1.height); g.clear(g.COLOR_BUFFER_BIT); r3Draw(G, E, M, u); if (g.isContextLost()) { RGL = null; return 0; }
   if (E.mt && E.se) { E.sit = E.se.map((s) => rgSit(E, M, s)); (E.st = E.st || [])[i] = E.sit; } if (u1 != null) return 1;
@@ -10233,11 +10236,11 @@ function rgHd(id, R0, t, mv) {
 }
 /** 首领正在做什么动作：蓄力、出手、咆哮 */
 function rgBoss(m) {
-  const wd = m.cast > 0 && m.cm ? clamp(1 - m.cast / m.cm, 0, 1) : 0, k = wd ? bPose(m, m.mv) : m.pt != null ? m.pk : m.leap ? 'jump' : ''; if (!k || m.dead) return null; const b = wd ? wd * 0.38 : m.pt != null ? 0.38 + 0.62 * clamp(m.pt / POSD[k], 0, 1) : 0.3; return [k == 'roar' || k == 'breath' ? 'roar' : 'hit', b];
+  const wd = m.cast > 0 && m.cm ? clamp(1 - m.cast / m.cm, 0, 1) : 0, k = wd ? bPose(m, m.mv) : m.pt != null ? m.pk : m.leap ? 'jump' : ''; if (!k || m.dead) return null; if (!wd && (k == 'jump' || k == 'fly')) return ['jump', m.leap ? clamp(m.leap.t / m.leap.d, 0, 1) * 0.95 : clamp(m.pt / POSD[k], 0, 1)]; const b = wd ? wd * 0.38 : m.pt != null ? 0.38 + 0.62 * clamp(m.pt / POSD[k], 0, 1) : 0.3; return [k == 'roar' || k == 'breath' ? 'roar' : 'hit', b];
 }
 { const b0 = bossD; bossD = (m) => { const o = RGK, g = RGO; RGK = rgBoss(m); RGO = 0; try { b0(m); } finally { RGK = o; RGO = g; } }; }
 /** 骑着坐骑攻击时，坐骑也跟着扑咬、挥爪 */
-{ const r0 = rider; rider = (x, y, o) => { const k = RGK; RGK = o.at > 0 && o.at < 1 ? ['hit', o.at] : null; try { return r0(x, y, o); } finally { RGK = k; } }; }
+{ const r0 = rider; rider = (x, y, o) => { const k = RGK; RGK = o.jp ? ['jump', o.jp] : o.at > 0 && o.at < 1 ? ['hit', o.at] : null; try { return r0(x, y, o); } finally { RGK = k; } }; }
 /* 缩略图、横幅、量大小时只要一张静止的图，不做动作图 */
 let rgOff = 0;
 { const F1 = (f) => (...a) => { const o = rgOff; rgOff = 1; try { return f(...a); } finally { rgOff = o; } }; thumb = F1(thumb); measure = F1(measure); banner1 = F1(banner1); }
@@ -10538,7 +10541,7 @@ function r3Draw(G, E, M, u) {
   for (let i = 0; i < n; i++) { const y = M.P1[i * 2 + 1] / hs, f1 = y > 0.8 ? 1 - (y - 0.8) * 3.4 : 1, q = H[i] * D * s * f1; V1[i * 2] = M.v[i * 2] - q * 0.55 - s * D * 0.06 * f1 + 1.1 * z; V1[i * 2 + 1] = M.v[i * 2 + 1] + 1.6 * z * f1; M.v[i * 2] += q; } // 脚不动，身体转
   fcFix(E, M, V1);
   let nt = G.nt.get(E.k); if (!nt) { nt = g.createTexture(); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, nt); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, M.nc || (M.nc = r3Nor(E.c))); [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(([x, y]) => g.texParameteri(g.TEXTURE_2D, x, y)); G.nt.set(E.k, nt); } else { g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, nt); }
-  g.activeTexture(g.TEXTURE0); g.uniform1f(G.w, a); G.B(); g.bufferData(g.ARRAY_BUFFER, M.uv, g.STATIC_DRAW); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, G.I); const IX = E.clip == 'walk' ? M.id : M.ia; g.bufferData(g.ELEMENT_ARRAY_BUFFER, IX, g.STATIC_DRAW); // 站着时腿没动，两腿之间也画，不留缝
+  g.activeTexture(g.TEXTURE0); g.uniform1f(G.w, a); G.B(); g.bufferData(g.ARRAY_BUFFER, M.uv, g.STATIC_DRAW); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, G.I); const IX = E.clip == 'walk' ? M.id : E.clip == 'jump' && !E.R.nc ? jpOwn(M, E.R).I : M.ia; g.bufferData(g.ELEMENT_ARRAY_BUFFER, IX, g.STATIC_DRAW); // 站着时腿没动，两腿之间也画，不留缝
   [[V1, 1], [M.v, 0]].forEach(([v, b]) => { g.uniform1f(G.bk, b); G.A(); g.bufferData(g.ARRAY_BUFFER, v, g.DYNAMIC_DRAW); g.drawElements(g.TRIANGLES, IX.length, g.UNSIGNED_SHORT, 0); });
 }
 /* ---- 首领站在地上 ----
@@ -10757,15 +10760,17 @@ function rgSit(E, M, s) {
 }
 /** 要跟着动的点：坐的地方、头顶、胸口、尾巴尖 */
 const seOf = (id, S1) => { const R = rdOf({ m: id }), q = S1.w / S1.c.width, up = R.sp ? R.sp.up || 0 : 0, k = id[0] == 'k', H = spR(id, k ? MTK[kNo(id)] : MTA[cosI(id).s]), z = S1.v && k ? 0.78 : 1, p = (v) => [(v[0] * z - S1.x) / q, (v[1] * z - S1.y) / q]; return [[(R.x / R.z - S1.x) / q, (up - R.h / R.z - S1.y) / q], ...(H ? [p(H.hd), p(H.ch), p(H.tl)] : [])]; };
+/** 画布平时用小的，自己的坐骑要现画时才换大的 */
+function rgBig(on) { const G = RGL; if (!G || G.big == on) return; G.big = on; const w = on ? RGW : 1024, h = on ? RGH : 640; G.c.width = w; G.c.height = h; G.g.viewport(0, 0, w, h); G.g.uniform2f(G.r, w, h); RGN++; }
 /** 按屏幕清晰度现画一帧 */
 function rgLive(id, S0, t, mv) {
-  const now = performance.now(); if (rgBad || rgOff || !spOk || document.hidden || Y3A || LITE || (LVM.off > now && !LVM.force)) return null; const k = rgKey(id), R = RIG[k]; if (!R) return null; const G = rgGL(); if (!G) return null;
+  const now = performance.now(); if (rgBad || rgOff || !spOk || document.hidden || Y3A || LITE || (LVM.off > now && !LVM.force)) return null; const k = rgKey(id), R = RIG[k]; if (!R) return null; const G = rgGL(); if (!G) return null; rgBig(1);
   const S1 = SPC[id] || S0, K1 = RGK, clip = K1 ? K1[0] : mv ? 'walk' : 'idle', per = RCL[clip][1], u = K1 ? clamp(K1[1], 0, 1) : ((t / per) % 1 + 1) % 1, w = S1.c.width, h = S1.c.height, m = Math.round(Math.max(w, h) * 0.17), z = Math.max(0.5, Math.min(RLS, (RGW - 4) / (w + 2 * m), (RGH - 4) / (h + 2 * m))), key = id + clip + u.toFixed(4) + z.toFixed(3) + S1.c.width;
   if (LVM.key == key && LVM.st == RGN) return LVM.G; const hd = hdTex(id, S1), q = S1.w / w, E = { k, R, c: S1.c, hd, clip, n: 9, z, m, mt: 1, lv: 1, ok: [], nk: 0, se: seOf(id, S1) }; if (!rgBake(E, 0, u)) return null;
-  const ms = performance.now() - now; LVM.ms += (ms - LVM.ms) * 0.08; if (++LVM.n > 90 && (LVM.ms > 7 || FPS < 42)) { LVM.c = (LVM.c || 0) + 1; LVM.off = now + 6e4 * 4 ** Math.min(4, LVM.c - 1); LVM.n = 0; LVM.ms = 0; }
+  const ms = performance.now() - now; LVM.ms += (ms - LVM.ms) * 0.08; if (++LVM.n > 90 && (LVM.ms > 7 || FPS < 42)) { LVM.c = (LVM.c || 0) + 1; LVM.off = now + 6e4 * 4 ** Math.min(4, LVM.c - 1); LVM.n = 0; LVM.ms = 0; LVM.sh = 1; }
   LVM.key = key; LVM.st = RGN; return (LVM.G = { c: G.c, sx: 0, sy: 0, sw: (w + 2 * m) * z, sh: (h + 2 * m) * z, x: S1.x - m * q, y: S1.y - m * q, w: (w + 2 * m) * q, h: (h + 2 * m) * q, E, u, sit: E.sit });
 }
-{ const g0 = rgGet; rgGet = (id, k, S1, t, mv) => (RLV && rgLive(id, S1, t, mv)) || g0(id, k, S1, t, mv); }
+{ const g0 = rgGet; rgGet = (id, k, S1, t, mv) => (LVM.sh && !RLV && (LVM.sh = 0, rgBig(0)), 0) || (RLV && rgLive(id, S1, t, mv)) || g0(id, k, S1, t, mv); }
 /** 轮子：现画的时候直接转在画面上 */
 { const d0 = rgDraw; rgDraw = (id, S1, t, mv, sq = 1) => { const G = d0(id, S1, t, mv, sq); if (G && G.E.lv && G.E.clip == 'walk') G.E.R.forEach((b) => { if (b[0] != 'O') return; const [, a, d, rx, ry, s] = b, q = S1.w / S1.c.width; X.save(); X.scale(1, sq); X.translate(S1.x + a * q, S1.y + d * q); X.scale((rx / ry) * q, q); X.beginPath(); X.arc(0, 0, ry * 0.8, 0, TAU); X.clip(); X.rotate((G.u * TAU * 2) / s); X.scale(ry / rx, 1); X.drawImage(G.E.c, -a, -d); X.restore(); }); return G; }; }
 /** 人坐的地方：[左右, 上下, 倾斜]，单位和坐骑一样 */
@@ -10800,6 +10805,112 @@ function clH() {
   const now = clB(); return `<div class="c clh"><div class=mth style="margin:0"><b>颜色套装</b><span>${now[2] ? `${RAR[now[2]][0]} ${now[3]} 件` : '还没激活'}</span></div>${now[2] ? `<p class=stn>${clTx(now)}</p>` : ''}${[6, 7, 8].map((r) => {
     const n = clN(r); return `<div class="clr"><div class=r style="align-items:center;margin:0"><b class="clt q${r}">${RAR[r][0]}套装</b><span class=m style="flex:1;text-align:right">${n} / 8 件</span></div><div class=cls>${SLOTS.map(([k, nm]) => { const i = S.eq[k], ok = i && i.r >= r; return `<button class="${ok ? 'it q' + i.r : 'cln'}" onclick="${i ? (i.r > 4 && i.r < 8 ? `jjU=${i.u};openP('smith','jj')` : `selU=${i.u};openP('smith','${i.r < 5 ? 'fuse' : 'up'}')`) : "openP('bag')"}" aria-label="${nm}">${nm}</button>`; }).join('')}</div>${CLS[r].map((q) => `<div class="kv ${now[2] == r && now[3] == q[0] ? 'on' : ''}" style="${n >= q[0] ? '' : 'opacity:.62'}"><span>${n >= q[0] ? '✓ ' : ''}${q[0]} 件</span><b>${clTx([q[1], q[2]])}</b></div>`).join('')}</div>`; }).join('')}<p class=m style="margin:8px 0 0">颜色更高的装备也算数。三套取最高的一档，不叠加，但会和强化套装一起生效。</p><button class="bu wide" style="margin-top:9px" onclick="openP('smith','jj')">去升阶</button></div>`;
 }
+
+
+/* ============================ 4x68. v1.68：跳起来两脚往两边分开 ============================
+ * 动作图里多一套 jump：腾空时左边的脚往左、右边的脚往右踢开，还会晃两下，嘴巴张开、手和尾巴翘起来；落地收回。
+ * 没有腿的造型（章鱼、飞碟、黑洞……）用触手、手、鳍来分 */
+RCL.jump = [12, 0]; R3Y.jump = 0.08;
+RIG.empress.push(['G', 46, 230, 42, 274, 15, 0], ['G', 196, 230, 200, 274, 15, 0]); // 女皇只分开椅子脚
+/** 哪些关节算脚，往哪边踢：1 往左、-1 往右，离中间越远踢得越开 */
+const JPN = { champ: 'X', neko: '', balloon: '', dragon: 'X', bear: '', mb7: 'A' }; // 只认这几种关节当脚
+/** 原来的关节没对准整只脚的，腾空时用这里的 [上 x, y, 脚 x, y, 粗细] */
+const JPF = { rex: [[116, 206, 122, 270, 34], [187, 226, 188, 264, 30]], crow: [[199, 232, 200, 262, 19], [238, 228, 246, 255, 19]] }, JPK = { crab: 0.42, nian: 0.8, champ: 0.6, g_ct1: 0.6, g_ct2: 0.55, g_ct3: 0.55, g_luck: 0.6 };
+function jpSet(R, h, k) {
+  if (R.jp) return; R.jp = 1; let L = R.filter((b) => 'LFG'.includes(b[0])); if (L.length < 2) L = L.concat(R.filter((b) => (JPN[k] != null ? JPN[k] : 'TAX').includes(b[0]) && b[0] && b[4] - b[2] > 10 && b[4] > h * 0.5)); if (!L.length) return;
+  const xs = L.map((b) => b[3]), a = Math.min(...xs), b1 = Math.max(...xs), c = L.length < 2 ? a - 9 : (a + b1) / 2, w = Math.max(1, (b1 - a) / 2); L.forEach((b) => { const q = (c - b[3]) / w; b.sd = Math.abs(q) < 0.08 ? 0 : Math.sign(q) * (0.55 + 0.45 * Math.min(1, Math.abs(q))) * ('LFG'.includes(b[0]) ? 1 : 0.7) * (JPK[k] || 1); }); (JPF[k] || []).forEach((q, i) => (L[i].jb = ['L', ...q]));
+}
+const jpJ = (u) => sst(0, 0.26, u) * (1 + (u > 0.26 ? 0.17 * Math.sin((u - 0.26) * TAU * 2.4) : 0));
+/** 腾空时每个点归最近的那只脚管，整只脚一起踢出去；两只脚之间断开，不会拉出一块皮 */
+function jpOwn(M, R) {
+  if (M.jl) return M.jl; const L = R.map((b, z) => [b, z]).filter(([b]) => b.sd != null && 'LFG'.includes(b[0])), O = new Int8Array(M.n).fill(-1), w = new Float32Array(M.n);
+  for (let i = 0; i < M.n; i++) { const x = M.P1[i * 2], y = M.P1[i * 2 + 1]; let bd = 1e9; L.forEach(([b0, z]) => { const b = b0.jb || b0, len = b[4] - b[2]; if (y < b[2] - 2) return; const k = clamp((y - b[2]) / len, 0, 1.2), d = Math.abs(x - (b[1] + (b[3] - b[1]) * k)) / b[5]; if (d < 2.3 && d < bd) { bd = d; O[i] = z; w[i] = sst(-0.05, 0.42, (y - b[2]) / len) * (1 - sst(1.7, 2.3, d)); } }); }
+  const I = []; for (let i = 0; i < M.ia.length; i += 3) { const q = [M.ia[i], M.ia[i + 1], M.ia[i + 2]], o = q.filter((j) => w[j] > 0.72).map((j) => O[j]); if (o.some((v) => v != o[0])) continue; I.push(...q); } return (M.jl = { O, w, I: new Uint16Array(I) });
+}
+function jpLeg(E, M, i, p) {
+  const Q = jpOwn(M, E.R), z = Q.O[i], w = Q.w[i]; if (z < 0 || !w) return p; const b = E.R[z].jb || E.R[z], [a, , dy, kn] = jpAng(E.R[z], E.ju), t1 = a * w, c = Math.cos(t1), s = Math.sin(t1); let x = M.P1[i * 2], y = M.P1[i * 2 + 1]; const X0 = x, Y0 = y, my = (b[2] + b[4]) / 2, mx = (b[1] + b[3]) / 2, k = kn * sst(my - 4, b[4], y), kc = Math.cos(k), ks = Math.sin(k); { const ex = x - mx, ey = y - my; if (k) { x = mx + ex * kc - ey * ks; y = my + ex * ks + ey * kc; } }
+  const ex = x - b[1], ey = y - b[2]; p[0] += b[1] + ex * c - ey * s - X0; p[1] += b[2] + ex * s + ey * c + dy * w - Y0; return p;
+}
+function jpAng(b, u) {
+  const k = b[0], J = jpJ(u), vx = b[3] - b[1], len = Math.hypot(vx, b[4] - b[2]), up = vx >= 0 ? -1 : 1, s = Math.sin(u * TAU * 2.4);
+  if (b.sd != null) return [0.8 * b.sd * J, 0, -len * 0.05 * J, 'LFG'.includes(k) ? 0.34 * b.sd * J : 0];
+  if (k == 'J') return [0.24 * J, 0, 0, 0]; if (k == 'M') return [0, 0, 7 * J, 0]; if (k == 'H') return [-0.05 * J, 0, -len * 0.03 * J, 0]; if (k == 'N') return [-0.07 * J, 0, 0, 0.05 * s];
+  if (k == 'A') return [up * 0.13 * J, 0, 0, up * 0.08 * J]; if (k == 'T') return [up * 0.34 * J, 0, 0, 0]; if (k == 'W') return [up * (0.3 * J + 0.12 * s), 0, 0, 0]; if (k == 'X') return [up * 0.16 * J, 0, 0, 0]; return [0, 0, 0, 0];
+}
+{ const a0 = rgAng; rgAng = (b, clip, u, lag = 0) => (clip == 'jump' ? jpAng(b, u) : b[0] == 'G' ? [0, 0, 0, 0] : a0(b, clip, u, lag)); }
+/** 自己画自己的首领（美元、猫、招财猫、骷髅王……）：腾空时换成一张同样的图，再把下面两边掰开 */
+function mdJ(m) {
+  if (!RGK || RGK[0] != 'jump' || m.y3k || rgOff) return MD[m.k](m.t, m); const S1 = y3Gen(m.k, m.d.h || 120), k = 'g_' + m.k, w = S1.c.width, h = S1.c.height;
+  if (!RIG[k]) {
+    const [, y0, , y1] = spBox(S1), g = S1.c.getContext('2d', { willReadFrequently: true }), Y = Math.max(0, Math.round((y1 - (y1 - y0) * 0.1) * h)), H = Math.max(1, Math.round(y1 * h) - Y), d = g.getImageData(0, Y, w, H).data; let a = w, b = 0; for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 200) { a = Math.min(a, x); b = Math.max(b, x); }
+    const D = Math.max(20, b - a), T = (y1 - y0) * h, r = D * 0.27, L = a + r, R = b - r; RIG[k] = [['L', L, y1 * h - T * 0.27, L, y1 * h, r, 0], ['L', R, y1 * h - T * 0.27, R, y1 * h, r, 0]]; RIG[k].nc = 1;
+  }
+  const G = rgGet(k, k, S1, m.t, 0); if (!G) return MD[m.k](m.t, m); X.drawImage(G.c, G.sx, G.sy, G.sw, G.sh, G.x, G.y, G.w, G.h);
+}
+/** 离地多久了：0 = 站着，到 1 = 已经踢开 */
+const jpP = () => { if (P.on || P.lad || P.jw !== W) { P.jw = W; P.jt = W.t; return 0; } const q = (W.t - (P.jt || 0)) / 0.95; return q < 0.05 ? 0 : Math.min(1, q); };
+const jpO = (o) => (W.others.size > 9 || W.plats.some((p) => o.x > p.x1 - 14 && o.x < p.x2 + 14 && Math.abs(p.y - o.y) < 5) || W.lads.some((l) => Math.abs(l.x - o.x) < 14) ? 0 : 0.5);
+
+
+/* ============================ 4x69. v1.69：三头炎龙重画、人坐进坐骑里 ============================ */
+/* ---- 三头炎龙 ----
+ * 以前是一整张图硬弯，三个头叠在一起的地方会拉糊。现在翅膀、尾巴、腿、身体、三个头各是一张高清图，
+ * 每一块只整块转动，永远不会变形。坐标和 MD0.hydra 骑乘造型一样，脚下是原点 */
+const HYP = { list: null, n: 0 }, HYZ = 3, HYN = [[18, -100], [34, -100], [50, -100]];
+const HYH = [['#7c3aed', '#c4b5fd', 8, -244, -5], ['#0d9488', '#99f6e4', 118, -138, 5], ['#e11d48', '#fecdd3', 94, -196, 0]];
+const hyIn = (x, y, w, h, fn) => { const c = mkC(w * HYZ, h * HYZ), b = X; X = c.getContext('2d', { willReadFrequently: true }); try { X.scale(HYZ, HYZ); X.translate(-x, -y); fn(); } finally { X = b; } return { c: sp3d(spLit(spInk(c, c.width, c.height), 1.02), 0, 0.5), x, y, w, h }; };
+const HYW = () => { X.beginPath(); X.moveTo(0, 6); X.lineTo(34, -86); X.lineTo(122, -92); X.quadraticCurveTo(102, -58, 106, -34); X.quadraticCurveTo(82, -40, 74, -8); X.quadraticCurveTo(50, -18, 34, 18); X.closePath(); X.fillStyle = lg(-92, 20, '#fb7185', '#4c0519'); X.fill(); ink('#9f1239', 2.6); X.strokeStyle = '#4c0519'; X.lineWidth = 3; [[122, -92], [106, -34], [74, -8]].forEach((p) => { X.beginPath(); X.moveTo(34, -86); X.lineTo(p[0], p[1]); X.stroke(); }); };
+/** 一个头连着脖子；op = 张嘴 */
+function hyHead(i, op) {
+  const [c, , x, y, r] = HYH[i], j = op ? 15 : 3, bx = HYN[i][0]; X.lineCap = 'round'; X.strokeStyle = dk(c, 0.42); X.lineWidth = 35; const nk = () => { X.beginPath(); X.moveTo(bx, -100); X.quadraticCurveTo(x * 0.4 + 20, y + 44, x - 10, y + 10); X.stroke(); }; nk(); X.strokeStyle = c; X.lineWidth = 30; nk(); X.globalAlpha = 0.28; X.strokeStyle = '#ffffff'; X.lineWidth = 7; X.save(); X.translate(-6, -4); nk(); X.restore(); X.globalAlpha = 1;
+  X.translate(x, y); X.rotate((r * Math.PI) / 180); poly(X, [[-20, -18], [-42, -40], [-8, -26]], '#fef3c7'); poly(X, [[-4, -24], [-14, -50], [10, -26]], '#fef3c7');
+  if (op) { X.beginPath(); X.moveTo(-6, 6); X.lineTo(46, 6); X.lineTo(40, 12 + j); X.lineTo(0, 16); X.closePath(); X.fillStyle = '#5b0a1e'; X.fill(); el(X, 26, 12 + j * 0.6, 11, 4, '#fb7185'); }
+  X.beginPath(); X.moveTo(-8, op ? 12 : 6); X.lineTo(44, 8 + j); X.quadraticCurveTo(40, 20 + j, 18, 20 + j); X.lineTo(-10, 16); X.closePath(); X.fillStyle = dk(c, 0.7); X.fill(); ink(c, 2); if (op) for (let k = 0; k < 3; k++) poly(X, [[20 + k * 8, 10 + j], [26 + k * 8, 10 + j], [23 + k * 8, 3 + j]], '#fff');
+  X.beginPath(); X.moveTo(-26, 8); X.quadraticCurveTo(-28, -27, 4, -27); X.quadraticCurveTo(46, -23, 50, -2); X.lineTo(48, 8); X.closePath(); X.fillStyle = vol2(6, -10, 32, c); X.fill(); ink(c, 2.5); for (let k = 0; k < 4; k++) poly(X, [[16 + k * 9, 7], [23 + k * 9, 7], [20 + k * 9, 16]], '#fff');
+  el(X, 10, -11, 7, 7, '#fef08a'); el(X, 12, -11, 2.4, 6, '#111'); el(X, 9.6, -13.4, 1.6, 1.6, '#fff'); el(X, 42, -8, 1.8, 1.4, dk(c, 0.4)); X.strokeStyle = dk(c, 0.42); X.lineWidth = 4; X.beginPath(); X.moveTo(-1, -23); X.lineTo(19, -16); X.stroke();
+}
+const HYL = [
+  () => hyIn(-10, -104, 146, 134, HYW),
+  () => hyIn(-166, -88, 140, 92, () => { X.beginPath(); X.moveTo(-34, -80); X.quadraticCurveTo(-104, -66, -132, -26); X.quadraticCurveTo(-96, -20, -34, -22); X.closePath(); X.fillStyle = vol2(-76, -46, 52, '#e11d48'); X.fill(); ink('#9f1239', 2.6); poly(X, [[-130, -30], [-152, -48], [-146, -14]], '#fbbf24'); }),
+  ...[['#be123c', -34], ['#e11d48', 30]].map(([c, a]) => () => hyIn(a - 26, -60, 58, 72, () => { X.fillStyle = c; rr(X, a - 18, -52, 38, 52, 14); X.fill(); ink('#9f1239', 2.4); [-10, 2, 14].forEach((q) => poly(X, [[a + q - 5, -5], [a + q + 5, -5], [a + q + 5, 5]], '#fef3c7')); })),
+  () => hyIn(-72, -144, 142, 124, () => { X.beginPath(); X.ellipse(-2, -84, 60, 50, 0, 0, TAU); X.fillStyle = vol2(-6, -92, 60, '#f43f5e'); X.fill(); ink('#9f1239', 2.8); X.beginPath(); X.ellipse(12, -74, 34, 38, 0, 0, TAU); X.fillStyle = '#fed7aa'; X.fill(); X.strokeStyle = '#fdba74'; X.lineWidth = 2.5; [-96, -82, -68, -54].forEach((y) => { X.beginPath(); X.moveTo(-14, y); X.quadraticCurveTo(12, y + 9, 38, y); X.stroke(); }); }),
+  ...[0, 1, 2].flatMap((i) => [0, 1].map((o) => () => hyIn(...[[-56, -306, 148, 232], [4, -198, 184, 126], [16, -256, 146, 182]][i], () => hyHead(i, o)))),
+];
+/** 一帧最多做一张；全部好了返回 true */
+function hyReady() { if (HYP.n >= HYL.length) return true; const n = performance.now(); if (LVM.force || n - (HYP.at || 0) > 30) { HYP.at = n; (HYP.list = HYP.list || []).push(HYL[HYP.n]()); HYP.n++; } return HYP.n >= HYL.length; }
+/** 现在每一块转多少 */
+function hyPose(t, mv) {
+  const K = RGK, c = K ? K[0] : mv ? 'walk' : 'idle', u = K ? K[1] : 0, at = c == 'hit' ? rgHit(u) : 0, ro = c == 'roar' ? rgRoar(u) : 0, J = c == 'jump' ? jpJ(u) : 0, p = t * (mv ? 5.5 : 2.4), w = c == 'walk' ? 1 : 0, q = Math.sin(u * 60) * 0.02 * ro;
+  return { h: [0, 1, 2].map((i) => Math.sin(p + i * 2.1) * (w ? 0.05 : 0.042) + at * [0.17, 0.1, 0.24][i] - ro * [0.12, 0.2, 0.15][i] - J * [0.1, 0.14, 0.05][i] + q), op: at > 0.15 || ro > 0.3 || J > 0.5, wg: Math.sin(t * (w || J ? 9 : 3)) * (J ? 0.26 : 0.13) - ro * 0.3 - J * 0.22, tl: Math.sin(p * 0.9) * 0.1 + ro * 0.2 + J * 0.22, lg: [0, 1].map((i) => w * Math.sin(t * 11 + i * PIh) * 0.4 + J * (i ? -0.85 : 0.85)), lf: [0, 1].map((i) => w * Math.max(0, Math.cos(t * 11 + i * PIh)) * 7 + J * 5), by: Math.sin(p) * 1.4 };
+}
+function hyDraw(t, mv, sq, k = 0.78) {
+  const L = HYP.list, S = hyPose(t, mv), P1 = (k, ox, oy, a, dx = 0, dy = 0, f = 1, s = 0) => { const g = L[k]; X.save(); X.translate(ox + dx, oy + dy); if (f < 0) X.scale(-1, 1); X.rotate(a); if (!s) X.translate(-ox, -oy); X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore(); };
+  X.save(); X.scale(k, k * sq); P1(0, -14, -112, -0.3 + S.wg, 0, S.by, 1, 1); P1(0, -14, -112, -0.3 + S.wg, 0, S.by, -1, 1); P1(1, -44, -52, S.tl, 0, S.by * 0.5); P1(2, -34, -48, S.lg[0], 0, -S.lf[0]); P1(3, 30, -48, S.lg[1], 0, -S.lf[1]); 
+  [0, 1, 2].forEach((i) => P1(5 + i * 2 + (S.op ? 1 : 0), HYN[i][0], HYN[i][1], S.h[i], 0, S.by)); P1(4, 0, 0, 0, 0, S.by); X.restore();
+}
+const isHy = (id) => id == 'k09' && !Y3A && !rgOff;
+{ const d0 = rgDraw; rgDraw = (id, S1, t, mv, sq = 1) => { if (isHy(id) && hyReady()) { hyDraw(t, mv, sq); return null; } return d0(id, S1, t, mv, sq); }; }
+{ const h0 = rgHd; rgHd = (id, R0, t, mv) => { if (!R0 || !isHy(id) || HYP.n < HYL.length) return h0(id, R0, t, mv); const S = hyPose(t, mv), a = S.h[2], c = Math.cos(a), s = Math.sin(a), [bx, by] = HYN[2], x = R0.hd[0] + 2 - bx, y = R0.hd[1] - by; return { ...R0, hd: [bx + x * c - y * s, by + x * s + y * c + S.by, R0.hd[2], R0.hd[3], R0.hd[4]], hr: a, ch: [R0.ch[0], R0.ch[1] + S.by] }; }; }
+{ const s0 = rgSeat; rgSeat = (id, t, mv) => (isHy(id) && HYP.n >= HYL.length ? [0, hyPose(t, mv).by * 0.78, 0] : s0(id, t, mv)); }
+/* ---- 坐进坐骑里 ----
+ * 背上开一个圆口，人从腰往下都在里面：先画口子里的深色，再画上半身，最后画前面的边 */
+function pkCol(id) { const S1 = spGet(id); if (S1.pk) return S1.pk; try { const [x, y] = seOf(id, S1)[0], g = S1.c.getContext('2d').getImageData(clamp(Math.round(x) - 6, 0, S1.c.width - 13), clamp(Math.round(y) - 4, 0, S1.c.height - 13), 12, 12).data; let r = 0, b = 0, e = 0, n = 0; for (let i = 0; i < g.length; i += 4) if (g[i + 3] > 200) { r += g[i]; b += g[i + 1]; e += g[i + 2]; n++; } if (n) S1.pk = '#' + [r, b, e].map((v) => Math.round(v / n).toString(16).padStart(2, '0')).join(''); } catch (e) {} return S1.pk || (S1.pk = '#8a6a5a'); }
+/** 腰以上才画得到；cy = 口子的高度 */
+const pkClip = (x, cy, w, h) => { X.beginPath(); if (RGO) { X.rect(x - 120, cy - 260, 240, 260 + h * 0.7); X.clip(); return; } /* 别的玩家用方框裁，快很多 */ X.moveTo(x - 400, cy - 500); X.lineTo(x + 400, cy - 500); X.lineTo(x + 400, cy); X.lineTo(x + w, cy); X.ellipse(x, cy, w, h, 0, 0, Math.PI); X.lineTo(x - 400, cy); X.closePath(); X.clip(); };
+const pkBack = (x, cy, w, h, c) => { if (RGO) { el(X, x, cy, w + 1, h + 0.6, dk(c, 0.34)); return; } const g = X.createLinearGradient(0, cy - h, 0, cy + h); g.addColorStop(0, dk(c, 0.62)); g.addColorStop(1, dk(c, 0.22)); X.fillStyle = g; X.beginPath(); X.ellipse(x, cy, w + 1, h + 0.6, 0, 0, TAU); X.fill(); };
+const pkFront = (x, cy, w, h, c) => { if (RGO) return; X.lineCap = 'round'; [[2.2, dk(c, 0.45), 0.3], [1.1, lit(c, 0.6), 1.9]].forEach(([q, k, d]) => { X.strokeStyle = k; X.lineWidth = q; X.beginPath(); X.ellipse(x, cy + d, w + 0.4, h + 0.2, 0, 0.1, Math.PI - 0.1); X.stroke(); }); };
+/** 口子要整个开在身上：座位太靠边的话，往身体里挪到最近的、放得下的地方。每张图只算一次 */
+const PKST = { empress: [50, -12], ghost: [11, 18] };
+function pkFix(id, k, R) {
+  if (PKST[k]) return PKST[k]; const S1 = spGet(id), q = S1.w / S1.c.width, w = Math.ceil(S1.w / 2), h = Math.ceil((S1.c.height * q) / 2), c = mkC(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(S1.c, 0, 0, w, h); let d; try { d = g.getImageData(0, 0, w, h).data; } catch (e) { return (PKST[k] = [0, 0]); }
+  const x0 = R.x / R.z, y0 = -R.h / R.z + (R.sp.up || 0), on = (x, y) => { const a = Math.round((x - S1.x) / 2), b = Math.round((y - S1.y) / 2); return a >= 0 && b >= 0 && a < w && b < h && d[(b * w + a) * 4 + 3] > 215 ? 1 : 0; }, pts = [[-19, -9], [19, -9], [-15, -5], [15, -5], [0, -4], [-13, -12], [13, -12], [0, -14], [-11, 2], [11, 2], [0, 6]];
+  const H = (spR(id) || {}).hd; let B = [0, 0], m = 1e9; for (let dy = -10; dy <= 46; dy += 2) for (let dx = -34; dx <= 34; dx += 2) { let n = 0; pts.forEach((p) => { n += on(x0 + dx + p[0], y0 + dy + p[1]); }); const s = Math.hypot(dx * (dx > 0 ? 1.25 : 1), dy) + (pts.length - n) * 34 + (H ? Math.max(0, H[2] * 1.15 + 20 - Math.hypot(x0 + dx - H[0], y0 + dy - 44 - H[1])) * 1.1 : 0); if (s < m) { m = s; B = [dx, dy]; } } return (PKST[k] = B);
+}
+{ const r0 = rdOf; rdOf = (c) => { const R = r0(c); if (!R.sp || R.s || R.f.length) return R; const p = spOf(c.m); const [dx, dy] = pkFix(c.m, p[0], R); return { ...R, x: R.x + dx * R.z, h: R.h - dy * R.z }; }; }
+/* 有鞍的手绘坐骑：人已经坐在鞍里，不用再盖一层，也就没有一条竖着的接缝 */
+{ const r0 = rdOf; rdOf = (c) => { const R = r0(c); return R.s && !R.sp && R.f.length ? { ...R, f: [] } : R; }; }
+/* 图标、光边、别的玩家用的那张小图也换成新样子 */
+MR.hydra = () => { const f = LVM.force; LVM.force = 1; try { while (!hyReady()); } finally { LVM.force = f; } hyDraw(0.15, 0, 1, 1); };
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
