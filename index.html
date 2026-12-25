@@ -728,7 +728,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.69 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.70 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.67.sql
  * ==========================================================================*/
@@ -3378,10 +3378,13 @@ function rider(x, y, o) {
   const se = spOk ? rgSeat(c.m, o.t, o.mv) : [0, 0, 0], ly = (U - R.h + se[1] * R.z) * sq0, cs = Math.cos(ti0), sn = Math.sin(ti0), lx = R.x + se[0] * R.z, rx = x + f * (lx * cs - ly * sn), bk = R.sp && R.f.length > 0, hy = y - U - b0 * R.z + lx * sn + ly * cs + (!R.sp && !R.s && c.m != 'k04' ? 9 : 0), pc = R.s ? '#6b4423' : bk ? '' : pkCol(c.m), pw = R.s ? R.s * Math.min(1.25, R.z) * 0.44 : 14, ph = R.s ? 4.6 : 3.6, dn = bk ? 13 : 16, cy = hy - (R.s ? 5 : 9), A = X.globalAlpha, rot = f * (ti0 + se[2] * 0.8), pr = o.mv ? 0.965 + 0.035 * Math.abs(Math.sin(o.t * 11)) : 1 + Math.sin(o.t * 2.7) * 0.008; // 人坐的点跟着坐骑的身体走
   const RT = () => { X.save(); if (RGO && (LITE || W.others.size > 6)) return; X.translate(rx, hy); X.rotate(rot); X.scale(2 - pr, pr); X.translate(-rx, -hy); }; // 人、翅膀、鞍和武器跟坐骑一起倾斜、一起颠
   if (c.w) { RT(); X.translate(rx, hy + 13); X.scale(0.8 * f, 0.8); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); X.globalAlpha = A; } // 翅膀在坐骑后面完整展开
+  const oc = { ...o, noShadow: 1, cos: { ...c, w: null } }, pcl = R.pk ? bpCol(c.m) : 0, BP = () => { RT(); bpDraw(0, rx, cy, f, R.pz, pcl); pkClip(rx, cy + 1, 19 * R.pz, 4.6); drawChar(rx, hy + dn, { ...oc, part: 'body' }); X.restore(); RT(); bpDraw(1, rx, cy, f, R.pz, pcl); X.restore(); };
+  if (R.pk == 2) BPB = () => { BP(); RT(); drawChar(rx, hy + dn, { ...oc, part: 'arm' }); X.restore(); X.globalAlpha = A; }; // 背包背在身后，坐骑挡住一部分
   mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt);
-  RT(); if (!bk) { if (R.s || R.sp) pkBack(rx, cy, pw, ph, pc); pkClip(rx, cy, pw, ph); } // 腰以下都在坐骑里面
-  const oc = { ...o, noShadow: 1, cos: { ...c, w: null } }; drawChar(rx, hy + dn, { ...oc, part: 'body' }); X.restore();
-  if (R.sp && !R.s && !bk) { RT(); pkFront(rx, cy, pw, ph, pc); X.restore(); }
+  if (BPB) { BPB(); BPB = null; } if (R.pk) { if (R.pk == 1) { BP(); RT(); drawChar(rx, hy + dn, { ...oc, part: 'arm' }); X.restore(); } X.globalAlpha = A; return; }
+  RT(); if (!bk) { if (!R.lap && (R.s || R.sp)) pkBack(rx, cy, pw, ph, pc); pkClip(rx, cy, pw, ph); } // 腰以下都在坐骑里面
+  drawChar(rx, hy + dn, { ...oc, part: 'body' }); X.restore();
+  if (R.lap) { RT(); lapDraw(rx, cy, f, 1); X.restore(); } else if (R.sp && !R.s && !bk) { RT(); pkFront(rx, cy, pw, ph, pc); X.restore(); }
   if (R.s) { RT(); saddle(rx, hy, R.s * Math.min(1.25, R.z), f, c.m[0] == 'k' ? [lit(BX(kNo(c.m)).c, 0.25), sh(BX(kNo(c.m)).c, 0.5)] : ['#ef4444', '#7f1d1d'], o); X.restore(); }
   if (R.sp && R.f.length) { const S1 = spGet(c.m), [b2, ti, sq] = spBob(c.m, o.t, o.mv), k = R.sp.k, q = S1.c.width / SPD[spOf(c.m)[0]][0]; X.save(); X.translate(x, y - (R.sp.up || 0) * R.z - b2 * R.z); X.scale(f * R.z, R.z); X.rotate(ti); rgPart(c.m, S1, o.t, o.mv, sq, R.f, q); if (c.mt > 1 && mtCan(c.m)) { X.scale(1, sq); mtArmor(rgHd(c.m, spR(c.m), o.t, o.mv), 1.05, c.mt, o.t); } X.restore(); }
   else if (R.f.length) { X.save(); X.translate(x, y - (R.up || 0) * R.z); X.scale(f * R.z, R.z); X.beginPath(); if (R.f == 'nest') X.arc(0, -143.5, 33, 0, TAU); else R.f.forEach((q) => X.rect(...q)); X.clip(); X.scale(f / R.z, 1 / R.z); X.scale(1, 1); X.translate(-x, -(y - (R.up || 0) * R.z)); MFR = 1; try { mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt); } finally { MFR = 0; X.restore(); } }
@@ -3699,7 +3702,7 @@ function jobFx3(k, x, y, t, back, up) {
  * 1 原样 · 2 护胸 · 3 头冠和法阵 · 4 全身护甲、焰尾 · 5 光翼 · 6 背棘、光芒 · 7 双翼、长角 · 8 星轮、护体灵珠 · 9 三翼、神环、彩虹圣光 */
 const MTX = 9, mtCan = (id) => !!id && (id[0] == 'k' || (id[0] == 'm' && cosI(id).r > 1));
 const mtLv = (id) => (mtCan(id) ? Math.min(MTX, 1 + (id[0] == 'k' ? starN(kNo(id)) : cosL(id))) : 1);
-const mtZ = (id, n) => 1 + (Math.max(1, n || 1) - 1) * (id[0] == 'k' ? 0.045 : 0.1);
+let mtZ = (id, n) => 1 + (Math.max(1, n || 1) - 1) * (id[0] == 'k' ? 0.045 : 0.1);
 const MTN = ['', '初生', '护胸', '戴冠', '披甲', '展翼', '焰棘', '双翼', '星轮', '圣皇'];
 /* 每一阶的主色 [亮, 主, 暗]，护甲金属色 [亮, 主, 暗] */
 const MTC = [null, null, ['#bbf7d0', '#22c55e', '#14532d'], ['#a5f3fc', '#06b6d4', '#164e63'], ['#bfdbfe', '#3b82f6', '#1e3a8a'], ['#ddd6fe', '#8b5cf6', '#4c1d95'], ['#fbcfe8', '#ec4899', '#831843'], ['#fed7aa', '#f97316', '#7c2d12'], ['#fecaca', '#ef4444', '#7f1d1d'], ['#fff7cc', '#fbbf24', '#92400e']];
@@ -4470,6 +4473,7 @@ function mount0(id, x, y, f, t, mv, z = 1, n = 1) {
     X.globalAlpha = A * 0.15; el(X, x, y, S1.w * (S1.v ? 0.18 : 0.27) * z, 4.4 * z, '#2a1a5a'); X.globalAlpha = A;
     if (r > 1 && LITE < 2) { const C = n > 1 ? mtCol(n, 0)[1] : id[0] == 'k' ? BX(kNo(id)).c : ['', '', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'][r], G = spGlow(S1.id || id, S1, C), q = S1.w / S1.c.width; X.globalAlpha = A * (0.75 + Math.sin(t * 3) * 0.2); X.save(); X.translate(x, y - up - b * z); X.scale(f * z, z); X.rotate(tilt); X.drawImage(G.c, S1.x - G.p * q, S1.y * sq - G.p * q, (G.c.width / G.z) * q, (G.c.height / G.z) * q); X.restore(); X.globalAlpha = A; }
   }
+  if (BPB && !MFR) { const q = BPB; BPB = null; q(); }
   X.save(); X.translate(x, y - up - b * z); X.scale(f * z, z); X.rotate(tilt); rgDraw(id, S1, t, mv, sq); if (id == 'mg0' && !MFR) { emb('👑', 21, -122, 34); emb('💀', 25, -52, 26); if (LITE < 2) for (let i = 0; i < 5; i++) flm(-46 + i * 20, 2, 6, 24 + Math.sin(t * 9 + i * 2) * 7, t + i, '#8b35e0', '#ffd34d'); } X.restore();
   if (!MFR && r > 1 && LITE < 2) for (let i = 0; i < r + 2; i++) { const q = (t * 0.5 + i / (r + 2)) % 1; X.globalAlpha = A * Math.sin(q * Math.PI); star(X, x + (((i * 0.618) % 1) - 0.5) * 120 * z, y - 8 - q * 100 * z, 6, 1.8, i % 2 ? '#fff' : '#fff3a0', 4); } X.globalAlpha = A;
 }
@@ -8028,7 +8032,7 @@ const ptOff = (c, i) => { const [a, b] = mtW(c); return i == 1 ? -(b + 22) : i ?
 function othD(o, ok, t) {
   if (o.em && o.em.t > t && o.anim == 'ride' && !o.mv) o = { ...o, anim: 'idle' }; // 做动作时先下坐骑
   const c = o.cos || {}, rh = (o.anim == 'ride' || o.anim == 'climbr') && c.m ? rideH(c) : 0, pr = pvRk(ok), big = c.m || c.w || c.a || c.s || pr || o.jt, ps = (c.p || []).slice(0, 3), nt = (c.t ? 1 : 0) + (c.t2 ? 1 : 0) + (c.t3 ? 1 : 0);
-  const b = [big ? 310 : ps.length ? 200 : 130, 130 + rh + (big ? Math.max(nt * 50 + 75, 235) : nt * 50 + 30), 122], at = o.at > 0 ? Math.min(3, Math.floor(o.at * 4)) : -1; o.lite = 0; o.jp = (o.anim == 'ride' && c.m) ? jpO(o) : 0;
+  const b = [big ? Math.max(310, rh ? mtHalf(c) : 0) : ps.length ? 200 : 130, 130 + rh + (big ? Math.max(nt * 50 + 75, 235) : nt * 50 + 30), 122], at = o.at > 0 ? Math.min(3, Math.floor(o.at * 4)) : -1; o.lite = 0; o.jp = (o.anim == 'ride' && c.m) ? jpO(o) : 0;
   actD('o' + ok, o.x, o.y, b, [o.anim, o.face, o.jp ? 1 : 0, o.mv ? 1 : 0, at, o.l, o.v, o.n, o.c, o.atk, o.g, o.em && o.em.t > t ? o.em.e : ''].join(), o.rk > 6 ? 0.2 : W.others.size > 8 ? 0.12 : 0.085, () => {
     const lt = LITE; if (o.rk > 6) LITE = 2; try {
     const rd = o.anim == 'ride' && c.m, pts = () => ps.forEach((id, i) => drawPet(pSk(c, id), o.x - o.face * (rd ? ptOff(c, i) : 46 + i * 38), o.y, o.face, t + i, c.pl ? c.pl[i] : 1, c.pe && c.pe[i])); if (!rd) pts();
@@ -8041,7 +8045,7 @@ function othD(o, ok, t) {
 let SLO = 0;
 function selfD(f) {
   if (FPS < 47) SLO = 1; else if (FPS > 57) SLO = 0; if (!SLO) return f();
-  const A = X.globalAlpha; actD('self', P.x, P.y, [310, 370 + rideY(), 122], [P.face, animOf(), P.on ? 1 : 0, P.at > 0 ? 1 : 0, P.em && P.em.t > W.t ? P.em.e : ''].join(), 0.04, f); X.globalAlpha = A;
+  const A = X.globalAlpha; actD('self', P.x, P.y, [me.wear.m && P.ride ? Math.max(310, mtHalf(me.wear)) : 310, 370 + rideY(), 122], [P.face, animOf(), P.on ? 1 : 0, P.at > 0 ? 1 : 0, P.em && P.em.t > W.t ? P.em.e : ''].join(), 0.04, f); X.globalAlpha = A;
 }
 /* ---- 200 级以后：每天前 6000 只同级怪的经验是满的，之后打怪经验只有 10% ---- */
 const dxCap = () => DAYX * mobx(me.level), dxI = () => { if (!S.dx || S.dx[0] != tday()) S.dx = [tday(), 0]; return S.dx; };
@@ -10911,6 +10915,60 @@ function pkFix(id, k, R) {
 { const r0 = rdOf; rdOf = (c) => { const R = r0(c); return R.s && !R.sp && R.f.length ? { ...R, f: [] } : R; }; }
 /* 图标、光边、别的玩家用的那张小图也换成新样子 */
 MR.hydra = () => { const f = LVM.force; LVM.force = 1; try { while (!hyReady()); } finally { LVM.force = f; } hyDraw(0.15, 0, 1, 1); };
+
+
+/* ============================ 4x70. v1.70：背包座椅、女皇的腿上、龙坐骑变大 ============================ */
+/* 每张图的背包开口在哪（原图像素）；第三个数 1 = 背在身后（坐骑挡住背包的一部分），0 = 放在背上 */
+const BPK = {
+  crow: [150, 122, 0], roc: [100, 118, 0], rex: [92, 96, 0], nian: [70, 142, 0], deer: [84, 128, 0], panda: [70, 96, 0], eagle: [62, 128, 0], corgi: [70, 132, 0], fox: [84, 130, 0], angler: [86, 46, 0], lung: [262, 26, 0],
+  dragon: [56, 132, 0], lion: [44, 122, 0], neko: [34, 124, 0], tanuki: [44, 104, 0], oni: [36, 112, 0], ghost: [28, 146, 0], bunny: [30, 154, 0], prince: [30, 156, 0], witch: [44, 178, 0],
+  pizza: [34, 112, 1], crab: [150, -14, 1], burgk: [46, 36, 1], pomp: [22, 124, 1], brawl: [40, 78, 1], champ: [188, 120, 1], bear: [70, 50, 1], pumpkin: [146, 10, 1], cart: [122, -8, 1],
+  eye: [138, -10, 0], ufo: [150, -36, 0], hole: [148, -18, 0],
+};
+const BPH = { k04: [-60, 122, 1], k06: [-72, 182, 1] }, BPV = [3, 4, 5, 8, 9]; // 手绘的；车、船、火箭人本来就坐在里面
+/** 龙坐骑要很大 */
+const BIGM = { lung: 1.65, dragon: 1.4 };
+{ const z0 = mtZ; mtZ = (id, n) => { const p = spOf(id); const b = id == 'k09' ? 1.4 : (p && BIGM[p[0]]) || 1; return b > 1 ? Math.min(Math.max(1.75, z0(id, n)), z0(id, n) * b) : z0(id, n); }; }
+{ const r0 = rdOf; rdOf = (c) => {
+  const R = r0(c), p = spOk && spOf(c.m), g = Math.min(1.25, R.z) - 1;
+  if (R.sp && p) { if (p[0] == 'empress') { const k = R.sp.k * R.z; return { ...R, x: (112 - R.sp.a[0]) * k, h: (R.sp.a[1] - 186) * k - 9, s: 0, f: [], lap: 1 }; } const B = BPK[p[0]]; if (!B) return R; const k = R.sp.k * R.z; return { ...R, x: (B[0] - R.sp.a[0]) * k, h: (R.sp.a[1] - B[1]) * k + (R.sp.up || 0) * R.z - 9, s: 0, f: [], pk: 1 + B[2], pz: 1 + g}; }
+  const B = BPH[c.m]; if (B) return { ...R, x: B[0] * R.z, h: B[1] * R.z - 9, s: 0, f: [], pk: 1 + B[2], pz: 1 + g };
+  if (R.s) return { ...R, x: R.x - (c.m == 'k07' ? 18 * R.z : 0), h: R.h + 4, s: 0, f: [], pk: 1, pz: 1 + g }; return R;
+}; }
+/* ---- 背包 ---- 开口中心是原点。先画靠背，再画人，最后画包身；每种颜色只画一次 */
+const BPC = {};
+function bpGet(col) {
+  if (BPC[col]) return BPC[col]; const Z = 4, mk = (fn) => { const c = mkC(72 * Z, 92 * Z), b = X; X = c.getContext('2d'); try { X.scale(Z, Z); X.translate(36, 44); X.lineJoin = X.lineCap = 'round'; fn(); } finally { X = b; } return c; };
+  const L = '#d9925a', M = '#a85f2e', D = '#5a2d12', O = '#331808', G = '#fbbf24', st = (c, w) => { X.strokeStyle = c; X.lineWidth = w; X.stroke(); }, A = lit(col, 0.12), B = dk(col, 0.55);
+  const back = mk(() => {
+    X.beginPath(); X.arc(0, -35, 6, Math.PI, 0); st(O, 5); st(M, 2.8); // 提手
+    X.beginPath(); X.moveTo(-23, 4); X.quadraticCurveTo(-25, -34, -13, -36); X.lineTo(13, -36); X.quadraticCurveTo(25, -34, 23, 4); X.closePath(); X.fillStyle = lg(-36, 4, L, D); X.fill(); st(O, 1.8);
+    X.beginPath(); X.moveTo(-18.5, 2); X.quadraticCurveTo(-20, -30, -11, -31.5); X.lineTo(11, -31.5); X.quadraticCurveTo(20, -30, 18.5, 2); X.closePath(); X.fillStyle = lg(-32, 2, A, B); X.fill(); st(dk(col, 0.35), 1); // 软靠垫
+    X.strokeStyle = '#ffffff55'; X.lineWidth = 1; X.beginPath(); X.moveTo(-15, -20); X.quadraticCurveTo(-15, -29, -8, -29.5); X.stroke(); [[-10, -23], [10, -23], [-12, -11], [12, -11]].forEach((q) => el(X, q[0], q[1], 1.4, 1.4, G));
+    el(X, 0, 1, 23, 6.4, D); el(X, 0, 1.4, 20, 4.6, '#1e0d05');
+  });
+  const front = mk(() => {
+    [-1, 1].forEach((s) => { X.beginPath(); X.moveTo(s * 20, 12); X.quadraticCurveTo(s * 32, 12, s * 31, 24); X.quadraticCurveTo(s * 31, 35, s * 20, 34); X.closePath(); X.fillStyle = lg(12, 35, M, D); X.fill(); st(O, 1.5); X.beginPath(); X.moveTo(s * 20, 12); X.quadraticCurveTo(s * 33, 11, s * 32, 19); X.lineTo(s * 20, 20); X.closePath(); X.fillStyle = A; X.fill(); st(O, 1.2); }); // 两边小袋
+    X.beginPath(); X.moveTo(-23, 1); X.quadraticCurveTo(-27, 24, -22, 34); X.quadraticCurveTo(-19, 40, 0, 40); X.quadraticCurveTo(19, 40, 22, 34); X.quadraticCurveTo(27, 24, 23, 1); X.ellipse(0, 1, 23, 6.4, 0, 0, Math.PI); X.closePath(); X.fillStyle = lg(2, 40, L, '#7a3f1a'); X.fill(); st(O, 1.8);
+    X.save(); X.clip(); const g = X.createLinearGradient(-25, 0, 25, 0); g.addColorStop(0, '#ffffff30'); g.addColorStop(0.35, '#ffffff00'); g.addColorStop(1, '#2a100066'); X.fillStyle = g; X.fillRect(-30, 0, 60, 44); X.restore();
+    X.fillStyle = lg(16, 37, M, D); rr(X, -13, 16, 26, 20, 5); X.fill(); st(O, 1.3); X.beginPath(); X.moveTo(-14, 15); X.lineTo(14, 15); X.lineTo(14, 22); X.quadraticCurveTo(0, 32, -14, 22); X.closePath(); X.fillStyle = lg(15, 30, A, B); X.fill(); st(O, 1.3); // 前袋
+    X.fillStyle = G; rr(X, -3.6, 23, 7.2, 7, 1.6); X.fill(); st('#7c4a03', 1); X.fillStyle = '#7c4a03'; X.fillRect(-1, 25, 2, 3);
+    [-18, 18].forEach((x) => { X.fillStyle = D; X.fillRect(x - 1.8, 6, 3.6, 31); X.fillStyle = G; rr(X, x - 2.8, 12, 5.6, 4.6, 1); X.fill(); st('#7c4a03', 0.8); });
+    X.beginPath(); X.ellipse(0, 1.2, 22.4, 6.2, 0, 0.03, Math.PI - 0.03); st(O, 6.4); st(A, 4.4); X.beginPath(); X.ellipse(0, 0.4, 22, 6, 0, 0.5, Math.PI - 0.3); st('#ffffff70', 1.1); // 软边
+  });
+  return (BPC[col] = [back, front]);
+}
+const bpDraw = (i, x, cy, f, z, col) => { X.save(); X.translate(x, cy); X.scale(f * z, z); X.drawImage(bpGet(col)[i], -36, -44, 72, 92); X.restore(); };
+const bpCol = (id) => (id[0] == 'k' ? BX(kNo(id)).c : ['#5b8def', '#3fa7d6', '#34c38f', '#8b5cf6', '#f59e0b', '#ef4444', '#ec4899'][cosI(id).r] || '#ef4444');
+/** 坐在女皇腿上：一条绒毯盖住腿 */
+function lapDraw(x, cy, f, z) {
+  X.save(); X.translate(x, cy); X.scale(f * z, z); X.lineJoin = 'round'; const P = () => { X.beginPath(); X.moveTo(-15, -2); X.quadraticCurveTo(-19, 8, -14, 14); X.quadraticCurveTo(2, 17, 17, 21); X.quadraticCurveTo(27, 20, 26, 11); X.quadraticCurveTo(25, 3, 14, -1); X.quadraticCurveTo(0, 4, -15, -2); X.closePath(); };
+  P(); X.fillStyle = lg(-3, 21, '#ff8fc4', '#a81e6d'); X.fill(); X.strokeStyle = '#4a0d33'; X.lineWidth = 1.6; X.stroke(); X.strokeStyle = '#fbbf24'; X.lineWidth = 1.8; X.beginPath(); X.moveTo(-13.5, 11.5); X.quadraticCurveTo(2, 14, 17, 18.2); X.quadraticCurveTo(23.6, 17.6, 23.6, 11); X.stroke(); X.strokeStyle = '#ffffff66'; X.lineWidth = 1.2; X.beginPath(); X.moveTo(-11, 3); X.quadraticCurveTo(4, 7, 16, 4); X.stroke(); star(X, 6, 10, 3.4, 1.5, '#fff7cc'); X.restore();
+}
+
+let BPB = null; // 背在身后的背包：光边画完、身体画之前轮到它
+/** 大龙有多宽（一半），画布要留够，头和尾巴才不会被切掉 */
+const mtHalf = (c) => { const R = rdOf(mV(c)); return R.z > 1.38 ? spGet(mV(c).m).w * R.z * 0.62 + 40 : 0; };
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
