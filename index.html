@@ -630,10 +630,14 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .whb{position:relative;width:min(340px,100%);aspect-ratio:1;margin:14px auto 12px}#whw{position:absolute;inset:0;filter:drop-shadow(0 6px 10px #0005)}#whw canvas{width:100%;height:100%;display:block;will-change:transform}
 .whp{position:absolute;left:50%;top:-12px;z-index:3;width:38px;height:46px;margin-left:-19px;background:linear-gradient(#ff7a9c,#d3123f);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px #0006)}
 .whc{position:absolute;z-index:4;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px!important;padding:0;border-radius:50%!important;background:radial-gradient(circle at 40% 30%,#fff,#ffd43b 45%,#f08c00)!important;border:4px solid #fff;color:#7a2e00!important;font:900 20px/1 system-ui;box-shadow:0 3px 8px #0006!important;text-shadow:none!important}
-.it.q6{background:linear-gradient(135deg,#8fe4ff,#ffb0ea 55%,#ff7fd0)!important;border-color:#ff8fe0!important;box-shadow:0 0 9px #ff8fe0,inset 0 0 0 1.5px #fff!important}.it.q7{background:linear-gradient(145deg,#5a5278,#16111f 60%,#3a2f55)!important;border-color:#e8c46a!important;box-shadow:0 0 9px #7a5cff,inset 0 0 0 1.5px #ffe08a88!important}.it.q8{background:linear-gradient(135deg,#ffd6ec,#ff4fa8 50%,#ff9bd2)!important;border-color:#fff!important;box-shadow:0 0 13px #ff2f92,inset 0 0 0 2px #ffffffb0!important}
+.it.q6{background:linear-gradient(135deg,#8fe4ff,#ffb0ea 55%,#ff7fd0)!important;border-color:#ff8fe0!important;box-shadow:0 0 9px #ff8fe0,inset 0 0 0 1.5px #fff!important}.it.q7{background:linear-gradient(145deg,#5a5278,#16111f 60%,#3a2f55)!important;border-color:#e8c46a!important;box-shadow:0 0 9px #7a5cff,inset 0 0 0 1.5px #ffe08a88!important}.it.q8{background:linear-gradient(135deg,#ff8fa8,#ffd166 24%,#8ff0a4 46%,#7cc8ff 68%,#d59bff 90%)!important;border-color:#fff!important;box-shadow:0 0 13px #ff5fb8,inset 0 0 0 2px #ffffffc0!important}
 .p-smith.spl .stk .c>div.advr{width:auto!important}.advr{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:8px}.advr>div{width:62px}.advr>div>.it{width:62px;pointer-events:none}.advr>b{font-size:18px}.advr small{display:block;font:800 12px/1.3 system-ui;margin-top:3px}.advn{display:grid;place-items:center;font:900 26px/1 system-ui;opacity:.55;aspect-ratio:1}.advg{display:grid;place-items:center;aspect-ratio:1;font-size:36px;--q:#ff7fd0}
 .advs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.advs button{margin:0;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;font-size:22px}.advs b{font-size:14px}.advs small{font-size:12px}.advb .it{width:96px;height:96px;animation:jjp 1.4s ease-in-out infinite}@keyframes jjp{50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#whb ic-n,.advb .it{animation:none}}
+
+/* v1.67 颜色套装 */
+.clr{margin-top:11px;padding-top:10px;border-top:1.5px dashed #9fd4d8}.clt{padding:3px 11px;border-radius:9px;font-size:14px}.clt.q6{background:linear-gradient(120deg,#8fe4ff,#ffb0ea);color:#6a1e5e}.clt.q7{background:linear-gradient(120deg,#4a4266,#16111f);color:#ffe08a}.clt.q8{background:linear-gradient(120deg,#ff8fa8,#ffd166,#8ff0a4,#7cc8ff,#d59bff);color:#4a1238}
+.cls{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px 0 5px}.cls button{margin:0;padding:0;width:auto;height:34px;min-width:0;aspect-ratio:auto;border-radius:8px;font:800 12px/1 system-ui;display:grid;place-items:center}.cls .cln{background:#e3eeee!important;color:#5f8a90;border:1.5px dashed #a9cfd2;box-shadow:none!important;text-shadow:none!important}.cls .it.q6{color:#6a1e5e}.cls .it.q7{color:#ffe08a}.cls .it.q8{color:#4a1238}.clr .kv.on{background:#fff3c4;border-radius:7px}
 
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
@@ -724,9 +728,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.66 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.67 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.64.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.67.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -1314,7 +1318,7 @@ const TIER = [
   ['布艺', ['#a8a29e', '#e7e5e4']], ['青铜', ['#7a4420', '#f2c08a']], ['白银', ['#6b7686', '#ffffff']], ['黄金', ['#b87a00', '#fff3a0']],
   ['碧海', ['#0abab5', '#c9fffb']], ['粉晶', ['#ff2d87', '#ffd1e6']], ['彩虹', ['#7a5cff', '#ffe600']], ['星辰', ['#1e3a8a', '#a5f3fc']], ['龙鳞', ['#7f1d1d', '#fb923c']], ['神话', ['#a16207', '#fffbeb']],
 ];
-const RAR = [['普通', '#7f93a3', 1], ['高级', '#27b364', 1.12], ['稀有', '#3b8df0', 1.26], ['史诗', '#a457ec', 1.42], ['传说', '#f09a1a', 1.62], ['神话', '#ef2b2d', 1.9], ['蓝粉', '#e45fd0', 2.5], ['黑色', '#2b2540', 3.3], ['粉色', '#ff2f92', 4.5]]; // 后三种只能升阶得到（4x64）
+const RAR = [['普通', '#7f93a3', 1], ['高级', '#27b364', 1.12], ['稀有', '#3b8df0', 1.26], ['史诗', '#a457ec', 1.42], ['传说', '#f09a1a', 1.62], ['神话', '#ef2b2d', 1.9], ['蓝粉', '#e45fd0', 2.5], ['黑色', '#2b2540', 3.3], ['彩色', '#e8308f', 4.5]]; // 后三种只能升阶得到（4x64）
 const ETY = { sword: ['剑', 'weapon', '🗡️'], staff: ['法杖', 'weapon', '🪄'], bow: ['长弓', 'weapon', '🏹'], claw: ['星镖', 'weapon', '🌟'], gun: ['火铳', 'weapon', '🔫'], glove: ['手套', 'glove', '🧤'], neck: ['项链', 'neck', '📿'], hat: ['帽', 'hat', '🎩'], top: ['战衣', 'top', '👕'], shoe: ['靴', 'shoe', '👢'], cape: ['披风', 'cape', '🧣'], ring: ['戒指', 'ring', '💍'] };
 const SLOTS = [['weapon', '武器'], ['hat', '帽子'], ['top', '衣服'], ['shoe', '鞋子'], ['cape', '披风'], ['ring', '戒指'], ['glove', '手套'], ['neck', '项链']];
 const ety = (it) => it.b.slice(0, -1), etr = (it) => +it.b.slice(-1);
@@ -4676,10 +4680,10 @@ function calc() {
   const bv = (b) => (P.buffs[b] ? P.buffs[b].v : 0);
   const main = (j.main ? a[j.main] : Math.max(a.s, a.d, a.i, a.l)) + g.main, sec = j.sec ? a[j.sec] : 10;
   const atk = 3 + g.atk, sb = setB(setNow()), ja = JTA[jTier(me.job)], cr0 = 0.05 + g.crit / 100 + pv('crit') + bv('crit') + (jb(me.job) == 'thf' ? 0.1 : 0) + sb.c / 100 + gm.c / 100;
-  const hx = 1 + (setP(me.wear)[1] + cardB()[1] + Math.floor(petB()[1] / 100)) / 100;
+  const cq = clB(), hx = (1 + (setP(me.wear)[1] + cardB()[1] + Math.floor(petB()[1] / 100)) / 100) * (1 + cq[1] / 100); // cq：蓝粉、黑色、彩色套装
   ST = {
     a, main, atk,
-    dmg: ((main * 4 + sec) * atk) / 100 * (1 + bv('atk')) * (1 + (cosAll100() + (VB.atk(me.vip) + gLv() + cardB()[0]) * 100 + petB()[0]) / 100 / 100) * (1 + sb.a / 100) * (1 + ja / 100),
+    dmg: ((main * 4 + sec) * atk) / 100 * (1 + bv('atk')) * (1 + (cosAll100() + (VB.atk(me.vip) + gLv() + cardB()[0]) * 100 + petB()[0]) / 100 / 100) * (1 + sb.a / 100) * (1 + ja / 100) * (1 + cq[0] / 100),
     def: Math.round((4 + me.level * 0.8 + g.def) * (1 + bv('def')) * (1 + sb.h / 100)),
     hpM: Math.round((50 + j.hp * me.level + g.hp) * (1 + pv('hp')) * hx * (1 + sb.h / 100)), hx,
     mpM: Math.round((30 + j.mp * me.level) * (1 + pv('mp'))),
@@ -5963,7 +5967,7 @@ PN.smith = () => {
   const T = [['up', '强化', RD.up()], ['fuse', '合成', RD.fuse()], ['jj', '升阶', jjDot()], ['st', '石头'], ['el', '附魔'], ['set', '套装']], all = [...Object.values(S.eq).filter(Boolean), ...S.inv];
   if (tabOf('smith', 'up') == 'fuse') { fuse = fuse.filter((u) => S.inv.some((i) => i.u == u)); return { t: T, h: `<div class=c><button class="bu wide" style="position:relative" ${fuseN() ? '' : 'disabled'} onclick="fuseAll()">${fuseN() ? `一键合成（可合 ${fuseN()} 次）` : '没有可以合的'}${dotH(fuseN())}</button><p class=m style="margin:9px 0 0">3 件同品质合成 1 件高一级，会一路往上合到红色神话。比身上好的、强化过的不会动。</p></div><b>自己挑</b> <span class=m>选 3 件同品质的</span><button style="margin-top:7px" class="${fuse.length == 3 ? 'bu' : 'off'} wide" ${fuse.length == 3 ? '' : 'disabled'} onclick="doFuse()">合成（${fuse.length}/3）</button>${SPL}<div class=ig style="margin-top:10px">${S.inv.filter((i) => i.r < 5).sort((a, b) => a.r - b.r).map((i) => itB(i, `fuseT(${i.u})`, fuse.includes(i.u))).join('') || '<span class=m style="grid-column:1/-1">背包里没有可以合成的装备。</span>'}</div>` }; }
   if (!selU || !findIt(selU)) { const w = S.eq.weapon || Object.values(S.eq).find(Boolean); selU = w ? w.u : null; }
-  if (tabOf('smith', 'up') == 'jj') return { t: T, h: jjH() }; if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: setH() + afH() };
+  if (tabOf('smith', 'up') == 'jj') return { t: T, h: jjH() }; if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: clH() + setH() + afH() };
   const it = selU && findIt(selU);
   const nx = it && (it.s >= 100 ? { ...it, k: (it.k || 0) + 1, s: 0 } : { ...it, s: it.s + 1 }), full = it && it.s >= 100;
   return { t: T, h: `${it ? `<div class=c style="text-align:center"><div style="width:78px;margin:0 auto">${itB(it, '')}</div><b style="color:${RAR[it.r][1]};font-size:17px">${eName(it)}</b>${it.k ? `<div style="font-size:23px">${rkS(it.k)}</div>` : ''}<div class=pb1 style="margin:7px 0"><i style="width:${it.s}%"></i><span>+${it.s} / 100</span></div>${upMax(it) ? '<p>三个太阳，已经是最高级</p>' : `<div class=kv><span>属性倍率</span><b>×${EM(it).toFixed(2)} → <span class=u>×${EM(nx).toFixed(2)}</span></b></div>${upMatH(it)}${upBtnH(it)}<button class="off wide" style="margin-top:8px" onclick="dgS=0;openP('dg','stone')">石头不够？去石头副本</button><p class=m>失败不会掉级。+10 开始要强化石，+80 起要高一级的石头。每满 100 级用突破丹突破，成功升 1 颗星：3 星变 1 月，3 月变 1 日。换装备时强化自动跟过去。</p>`}</div>` : '<p class=m>选一件装备：</p>'}${SPL}<div class=ig>${all.map((i) => itB(i, `selU=${i.u};rp()`, selU == i.u, Object.values(S.eq).includes(i) && upCan(i))).join('')}</div>` };
@@ -10615,11 +10619,11 @@ PN.tower = () => {
 
 
 /* ============================ 4x64. v1.63：红色以上装备升阶、升阶宝石、成功率卷轴、材料转盘 ============================ */
-/* ---- 升阶 ---- 红色神话 → 蓝粉 → 黑色 → 粉色。两件同部位、同等级、同颜色的合成一件高一阶的。
+/* ---- 升阶 ---- 红色神话 → 蓝粉 → 黑色 → 彩色。两件同部位、同等级、同颜色的合成一件高一阶的。
  * [成功率, 要几颗升阶宝石]，下标是现在的颜色 5、6、7。和 SQL 的 rpg_adv 一样 */
 const JJ = { 5: [70, 1], 6: [50, 3], 7: [20, 6] }, JJP = { jg: 9999, j5: 500, j10: 1200, j20: 3000 }, JJN = { jg: '升阶宝石', j5: '升阶卷轴 +5%', j10: '升阶卷轴 +10%', j20: '升阶卷轴 +20%' }, JJS = [['', 0], ['j5', 5], ['j10', 10], ['j20', 20]];
 const jgN = () => payI().jg || 0, jzN = (i) => (payI().jz || [0, 0, 0])[i - 1] || 0, jjK = (i) => ETY[ety(i)][1] + etr(i) + '_' + i.r;
-/** 能升阶的装备：红色以上、还没到粉色 */
+/** 能升阶的装备：红色以上、还没到彩色 */
 const jjL = () => [...Object.values(S.eq).filter(Boolean), ...S.inv].filter((i) => i.r > 4 && i.r < 8), jjM = (t) => S.inv.filter((i) => i != t && jjK(i) == jjK(t)).sort((a, b) => enT(a) - enT(b) || a.q - b.q)[0], jjOk = (t) => !!jjM(t) && jgN() >= JJ[t.r][1], jjDot = () => !!S && jjL().some(jjOk);
 let jjU = null, jjS = 0;
 function jjIcon(k) {
@@ -10634,13 +10638,14 @@ const jjRw = (r) => [...(r.jg ? [['jg', r.jg, '升阶宝石', '#ff7fd0']] : []),
 async function jjGo(u) {
   const t = findIt(u), m = t && jjM(t); if (!t || !JJ[t.r]) return; const [p, n] = JJ[t.r]; if (!m) return msg('背包里还缺 1 件同部位、同等级、同颜色的装备'); if (jgN() < n) return msg(`升阶宝石不够，要 ${n} 颗`); if (jjS && !jzN(jjS)) jjS = 0; const s = jjS, ps = Math.min(100, p + JJS[s][1]);
   if (jjGo.b || !await cfm(`两件「${RAR[t.r][0]}」${eName(t)} 合成「${RAR[t.r + 1][0]}」？\n成功率 ${ps}%，用 ${n} 颗升阶宝石${s ? ' 和 1 张 ' + JJN[JJS[s][0]] : ''}。\n失败时两件装备都还在，宝石${s ? '和卷轴' : ''}会用掉。`)) return; jjGo.b = 1;
+  const c0 = clB();
   try {
     if (findIt(u) != t || !S.inv.includes(m)) return;
     // 服务器会直接改存档，所以结果要在存档队列里马上写回来，不能让自动存档插队
     const h = (api.h = (r) => { if (r.rev != null) me.rev = r.rev; if (r.ok) { if (enT(m) > enT(t)) { t.s = m.s; t.k = m.k || 0; } t.q = Math.max(t.q, m.q); t.r++; S.inv = S.inv.filter((i) => i != m); } });
     const r = await apiW('rpg_adv', { p_u: t.u, p_m: m.u, p_s: s }, 1); api.h = null; if (!r) return; if (me.guest) h(r); paySet(r.pay); if (!jzN(jjS)) jjS = 0; calc(); hud(); rp(); saveSoon(1);
     if (!r.ok) { sfx('fail'); return pop(`<div style="text-align:center"><h3>升阶失败</h3><div style="width:96px;margin:0 auto;filter:grayscale(.5)">${itB(t, '')}</div><p>这次成功率 ${ps}%。两件装备都还在，用掉了 ${n} 颗升阶宝石${s ? '和 1 张卷轴' : ''}。</p><p class=m>还有 ${f(jgN())} 颗升阶宝石</p><button class="bu wide" onclick="popX()">知道了</button></div>`); }
-    sfx('title'); pop(`<div style="text-align:center"><h3>升阶成功</h3><div class="gr advb" style="width:110px;margin:6px auto">${itB(t, '')}</div><p><b class=big style="color:${RAR[t.r][1]}">[${RAR[t.r][0]}] ${eName(t)}</b></p>${itInfo(t)}<button class="bu wide" style="margin-top:12px" onclick="popX()">太好了</button></div>`);
+    sfx('title'); pop(`<div style="text-align:center"><h3>升阶成功</h3><div class="gr advb" style="width:110px;margin:6px auto">${itB(t, '')}</div><p><b class=big style="color:${RAR[t.r][1]}">[${RAR[t.r][0]}] ${eName(t)}</b></p>${itInfo(t)}${clB()[0] > c0[0] ? `<p class=stn style="margin-top:10px">${RAR[clB()[2]][0]}套装 ${clB()[3]} 件激活<br>${clTx(clB())}</p>` : ''}<button class="bu wide" style="margin-top:12px" onclick="popX()">太好了</button></div>`);
   } finally { jjGo.b = 0; api.h = null; }
 }
 function jjH() {
@@ -10648,9 +10653,9 @@ function jjH() {
   if (t) {
     const m = jjM(t), [p, n] = JJ[t.r], hi = { ...t, r: t.r + 1, q: m ? Math.max(t.q, m.q) : t.q, ...(m && enT(m) > enT(t) ? { s: m.s, k: m.k || 0 } : {}) }, ok = m && jgN() >= n, s = jjS && jzN(jjS) ? jjS : 0;
     h += `<div class=c style="text-align:center"><div class=advr><div>${itB(t, '')}<small>${Object.values(S.eq).includes(t) ? '身上的' : '背包里'}</small></div><b>+</b><div>${m ? itB(m, '') : `<div class="it advn" style="--q:${RAR[t.r][1]}">？</div>`}<small>${m ? '背包里' : '还缺 1 件'}</small></div><b>+</b><div><div class="it advg">${icH('jg')}</div><small style="color:${jgN() >= n ? '#16a34a' : '#dc2626'}">${f(jgN())} / ${n}</small></div><b>→</b><div>${itB(hi, '')}<small style="color:${RAR[hi.r][1]}">${RAR[hi.r][0]}</small></div></div><b style="color:${RAR[t.r][1]}">[${RAR[t.r][0]}]</b> <b>${eName(t)}</b> → <b style="color:${RAR[hi.r][1]}">[${RAR[hi.r][0]}]</b><div class=pb1 style="margin:9px 0 4px"><i style="width:${Math.min(100, p + JJS[s][1])}%"></i><span>成功率 ${Math.min(100, p + JJS[s][1])}%</span></div>
-<div class=advs>${JJS.map(([k, b], i) => `<button class="${s == i ? 'on' : 'off'}" ${i && !jzN(i) ? 'disabled' : ''} onclick="jjS=${i};rp()">${i ? `${icH(k)}<b>+${b}%</b><small>有 ${jzN(i)}</small>` : '<b>不用</b><small>卷轴</small>'}</button>`).join('')}</div><button class="${ok ? 'bu' : 'off'} wide" style="margin-top:10px;position:relative" ${ok ? '' : 'disabled'} onclick="jjGo(${t.u})">${!m ? `还缺 1 件「${RAR[t.r][0]}」${eName({ ...t, s: 0, k: 0 })}` : jgN() < n ? `升阶宝石不够（要 ${n} 颗）` : '升阶'}${dotH(ok)}</button>${itInfo(hi, t)}<p class=m style="margin:8px 0 0">失败时两件装备都还在，只用掉宝石和卷轴。成功后保留两件里最高的强化。</p></div>${SPL}<b>选一件升阶</b><div class=ig style="margin-top:7px">${L.slice(0, 120).map((i) => itB(i, `jjU=${i.u};rp()`, i == t, jjOk(i))).join('')}</div>`;
+<div class=advs>${JJS.map(([k, b], i) => `<button class="${s == i ? 'on' : 'off'}" ${i && !jzN(i) ? 'disabled' : ''} onclick="jjS=${i};rp()">${i ? `${icH(k)}<b>+${b}%</b><small>有 ${jzN(i)}</small>` : '<b>不用</b><small>卷轴</small>'}</button>`).join('')}</div><button class="${ok ? 'bu' : 'off'} wide" style="margin-top:10px;position:relative" ${ok ? '' : 'disabled'} onclick="jjGo(${t.u})">${!m ? `还缺 1 件「${RAR[t.r][0]}」${eName({ ...t, s: 0, k: 0 })}` : jgN() < n ? `升阶宝石不够（要 ${n} 颗）` : '升阶'}${dotH(ok)}</button>${itInfo(hi, t)}<p class=m style="margin:8px 0 0">失败时两件装备都还在，只用掉宝石和卷轴。成功后保留两件里最高的强化。</p></div>${SPL}<button class="off wide" style="margin-bottom:9px" onclick="openP('smith','set')">颜色套装：${clB()[2] ? RAR[clB()[2]][0] + ' ' + clB()[3] + ' 件，攻击生命 +' + clB()[0] + '%' : '穿 2 件蓝粉就有加成'}</button><b>选一件升阶</b><div class=ig style="margin-top:7px">${L.slice(0, 120).map((i) => itB(i, `jjU=${i.u};rp()`, i == t, jjOk(i))).join('')}</div>`;
   } else h += `<p class=m style="text-align:center;margin:22px 0">还没有红色神话装备。在「合成」里用 3 件橙色传说可以合成 1 件，首领也会掉。</p>`;
-  return h + `<div class=c style="margin-top:10px"><b>升阶规则</b>${[5, 6, 7].map((r) => `<div class=kv><span><b style="color:${RAR[r][1]}">${RAR[r][0]}</b> → <b style="color:${RAR[r + 1][1]}">${RAR[r + 1][0]}</b></span><b>${JJ[r][0]}%　${icH('jg')}×${JJ[r][1]}</b></div>`).join('')}<p class=m>每次要 2 件同部位、同等级、同颜色的装备。武器不分种类。属性倍数：红色 ${RAR[5][2]}、蓝粉 ${RAR[6][2]}、黑色 ${RAR[7][2]}、粉色 ${RAR[8][2]}。</p></div>`;
+  return h + `<div class=c style="margin-top:10px"><b>升阶规则</b>${[5, 6, 7].map((r) => `<div class=kv><span><b style="color:${RAR[r][1]}">${RAR[r][0]}</b> → <b style="color:${RAR[r + 1][1]}">${RAR[r + 1][0]}</b></span><b>${JJ[r][0]}%　${icH('jg')}×${JJ[r][1]}</b></div>`).join('')}<p class=m>每次要 2 件同部位、同等级、同颜色的装备。武器不分种类。属性倍数：红色 ${RAR[5][2]}、蓝粉 ${RAR[6][2]}、黑色 ${RAR[7][2]}、彩色 ${RAR[8][2]}。</p></div>`;
 }
 /* ---- 商店：升阶 ---- */
 async function jjBuy(k, n) { const c = JJP[k] * n; if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c)); if (!await cfm(`花 ${f(c)} 钻石买 ${n} 个「${JJN[k]}」？`)) return; const r = await apiW('rpg_jj_buy', { p_k: k, p_n: n }); if (!r) return; paySet(r.pay); spent(c); sfx('buy'); msg(`买到 ${JJN[k]} ×${n}`); rp(); }
@@ -10783,6 +10788,20 @@ function fcFix(E, M, V1) {
 }
 
 
+/* ============================ 4x67. v1.67：蓝粉、黑色、彩色装备套装 ============================
+ * 身上同一颜色的装备穿够 2、4、6、8 件就有加成，更高颜色的也算数（彩色可以当黑色、蓝粉凑）。
+ * 三套里取最高的一档，不叠加。[件数, 攻击 %, 生命 %]，和 SQL 的 rpg_colset 一样 */
+const CLS = { 6: [[2, 10, 10], [4, 25, 25], [6, 45, 45], [8, 70, 70]], 7: [[2, 25, 25], [4, 50, 50], [6, 85, 85], [8, 130, 130]], 8: [[2, 50, 50], [4, 100, 100], [6, 160, 160], [8, 250, 250]] };
+const clN = (r) => SLOTS.filter(([k]) => S.eq[k] && S.eq[k].r >= r).length;
+/** 现在的加成：[攻击 %, 生命 %, 哪一套, 几件] */
+const clB = () => { let b = [0, 0, 0, 0]; [6, 7, 8].forEach((r) => { const n = clN(r); CLS[r].forEach(([c, a, h]) => { if (n >= c && a >= b[0]) b = [a, h, r, c]; }); }); return b; };
+const clTx = (b) => `攻击 +${b[0]}% · 生命 +${b[1]}%`;
+function clH() {
+  const now = clB(); return `<div class="c clh"><div class=mth style="margin:0"><b>颜色套装</b><span>${now[2] ? `${RAR[now[2]][0]} ${now[3]} 件` : '还没激活'}</span></div>${now[2] ? `<p class=stn>${clTx(now)}</p>` : ''}${[6, 7, 8].map((r) => {
+    const n = clN(r); return `<div class="clr"><div class=r style="align-items:center;margin:0"><b class="clt q${r}">${RAR[r][0]}套装</b><span class=m style="flex:1;text-align:right">${n} / 8 件</span></div><div class=cls>${SLOTS.map(([k, nm]) => { const i = S.eq[k], ok = i && i.r >= r; return `<button class="${ok ? 'it q' + i.r : 'cln'}" onclick="${i ? (i.r > 4 && i.r < 8 ? `jjU=${i.u};openP('smith','jj')` : `selU=${i.u};openP('smith','${i.r < 5 ? 'fuse' : 'up'}')`) : "openP('bag')"}" aria-label="${nm}">${nm}</button>`; }).join('')}</div>${CLS[r].map((q) => `<div class="kv ${now[2] == r && now[3] == q[0] ? 'on' : ''}" style="${n >= q[0] ? '' : 'opacity:.62'}"><span>${n >= q[0] ? '✓ ' : ''}${q[0]} 件</span><b>${clTx([q[1], q[2]])}</b></div>`).join('')}</div>`; }).join('')}<p class=m style="margin:8px 0 0">颜色更高的装备也算数。三套取最高的一档，不叠加，但会和强化套装一起生效。</p><button class="bu wide" style="margin-top:9px" onclick="openP('smith','jj')">去升阶</button></div>`;
+}
+
+
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
 function authUI(v = 'in') {
@@ -10793,7 +10812,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.64.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.67.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
