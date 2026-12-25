@@ -684,7 +684,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.54 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.56 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.52.sql
  * ==========================================================================*/
@@ -1266,8 +1266,8 @@ Object.assign(SKILL, {
 }
 const SKMAX = 20, skMax = (k) => (['pass', 'buff', 'heal', 'tele'].includes(SKILL[k].ty) ? 20 : 40);
 const skOf = (job) => Object.keys(SKILL).filter((k) => { const j = SKILL[k].j; return j == 'nov' ? job == 'nov' : j == job || j == jb(job) || (jb(j) == jb(job) && jTier(j) <= jTier(job)); });
-const skv = (id, lv) => SKILL[id].m[0] + SKILL[id].m[1] * (lv - 1);
-const skmp = (id) => Math.round(SKILL[id].mp * (1 + me.level / 14));
+const skv = (id, lv) => SKILL[id].ty == 'fly' ? flMul(id, lv) : SKILL[id].m[0] + SKILL[id].m[1] * (lv - 1);
+const skmp = (id) => SKILL[id].ty == 'fly' ? Math.round((ST.mpM || 100) * (SKILL[id].fn > 1 ? 0.2 : 0.1)) : Math.round(SKILL[id].mp * (1 + me.level / 14));
 
 /* ---- 装备：阶级颜色沿用通告卷的青铜 → 彩虹 ---- */
 const TIER = [
@@ -2593,6 +2593,7 @@ function icH(k) {
   return `<ic-n class=${ICC[k]}></ic-n>`;
 }
 const eqI = (it) => icH('e:' + ety(it) + ':' + etr(it));
+for (let i = 0; i < 10; i++) ICO[String.fromCharCode(0xe500 + i)] = () => flIco(i); // 飞天技能的图标
 const icRe = new RegExp('(?:' + Object.keys(ICO).filter((k) => !/^[a-z]/i.test(k)).sort((a, b) => b.length - a.length).join('|') + ')\uFE0F?', 'gu');
 const icLd = new RegExp('^' + icRe.source, 'u');
 /** 把界面文字里的表情换成立体图标；标签属性和玩家自己打的字（esc 过的）不动 */
@@ -4603,13 +4604,13 @@ function fixState(s) {
   s.inv = (s.inv || []).filter((i) => i && ETY[ety(i)] && RAR[i.r]);
   Object.keys(s.eq).forEach((k) => { if (s.eq[k] && !ETY[ety(s.eq[k])]) s.eq[k] = null; });
   s.vis = (s.vis || []).filter((k) => MAP[k]); if (!s.vis.includes('town')) s.vis.push('town');
-  s.slot = [0, 1, 2, 3].map((i) => (SKILL[s.slot[i]] ? s.slot[i] : null));
+  s.slot = [0, 1, 2, 3, 4, 5].map((i) => (SKILL[s.slot[i]] ? s.slot[i] : null));
   return s;
 }
 const apTotal = () => (me.level - 1) * 5;
 const apLeft = () => apTotal() - Object.values(S.ap).reduce((a, b) => a + b, 0);
 const spTotal = () => (me.job == 'nov' ? me.level : 3 + Math.max(0, Math.min(me.level, 30) - 10) * 2 + Math.max(0, me.level - 30) + Math.max(0, jTier(me.job) - 2) * 10);
-const spLeft = () => spTotal() - Object.entries(S.sk).reduce((a, [k, v]) => a + (me.job == 'nov' || SKILL[k].j != 'nov' ? v : 0), 0);
+const spLeft = () => spTotal() - Object.entries(S.sk).reduce((a, [k, v]) => a + (!SKILL[k] ? 0 : isFl(k) ? Math.max(0, v - 1) : me.job == 'nov' || SKILL[k].j != 'nov' ? v : 0), 0);
 
 function calc() {
   const j = JOB[me.job], a = { s: 10 + S.ap.s, d: 10 + S.ap.d, i: 10 + S.ap.i, l: 10 + S.ap.l };
@@ -5210,7 +5211,8 @@ function ai(dt) {
     if (Math.abs(dx) < R + 60) P.slow = 1;
     if (Math.abs(dx) > R) { K[dx > 0 ? 'r' : 'l'] = 1; return; }
     if (!P.at) P.face = dx > 0 ? 1 : -1;
-    const i = S.slot.findIndex((id) => { const s = SKILL[id]; return s && S.sk[id] > 0 && !['buff', 'heal', 'tele', 'pass'].includes(s.ty) && !s.back && (P.cds[id] || 0) <= W.t && S.mp > skmp(id) + ST.mpM * 0.15 && Math.abs(dx) < Math.max(s.r, (s.f || 0) + s.r * 0.6); });
+    if (flAi(m, dx)) return;
+    const i = S.slot.findIndex((id) => { const s = SKILL[id]; return s && S.sk[id] > 0 && !['buff', 'heal', 'tele', 'pass', 'fly'].includes(s.ty) && !s.back && (P.cds[id] || 0) <= W.t && S.mp > skmp(id) + ST.mpM * 0.15 && Math.abs(dx) < Math.max(s.r, (s.f || 0) + s.r * 0.6); });
     if (i >= 0) K['s' + i] = 1; else K.a = 1;
     return;
   }
@@ -5334,7 +5336,7 @@ function draw() {
     const D = myDraw();
     if (P.buffs.dup) { X.globalAlpha = 0.35; drawChar(P.x - P.face * 26, P.y, { look: { ...me.look, tc: '#4c1d95', bc: '#312e81', sk: '#a78bfa', hc: '#1e1b4b' }, face: P.face, anim: animOf(), t: P.t - 0.1, at: Math.max(0, P.at - 0.15), ...D }); X.globalAlpha = 1; }
     if (P.buffs.shield || P.buffs.def) { X.globalAlpha = 0.2 + Math.sin(t * 4) * 0.06; el(X, P.x, P.y - 34, 34, 45, P.buffs.shield ? '#60a5fa' : '#fde68a'); X.globalAlpha = 1; }
-    X.globalAlpha = P.inv > 0 && !P.dash && Math.sin(t * 34) > 0 ? 0.45 : 1;
+    X.globalAlpha = P.inv > 0 && !P.dash && !P.fly && Math.sin(t * 34) > 0 ? 0.45 : 1;
     const pts = () => P.pets && P.pets.forEach((q) => drawPet(pSk(me.wear, q.id), q.x, q.y, q.f, t + q.i, petLv(q.id), petG(q.id))), rdg = rideY() > 0; if (!rdg) pts();
     const pr = pvRk(me.id); if (pr) pvFx(P.x, P.y - rideY(), P.y, pr, t, 1);
     selfD(() => hero(P.x, P.y, { em: P.em, look: me.look, face: P.face, anim: animOf(), t: P.t, at: P.dash ? 0.5 : P.at, pk: P.pk, cb: P.atS && P.atS.cb, mv: Math.abs(P.vx) > 28, air: !P.on, ...D }));
@@ -5943,16 +5945,16 @@ PN.stat = () => { const L = apLeft(), j = JOB[me.job], g = ST.g, kv = (a, b) => 
 <div class=c><b>收益</b>${kv('打怪经验', '+' + (VB.exp(me.vip) + gLv() + cardB()[2]) + '%')}${kv('打怪金币', '+' + (VB.coin(me.vip) + cardB()[3]) + '%')}${kv('累计打怪', f(S.kills))}${kv('试炼塔最高', (S.tower || 0) + ' 层')}</div>
 <div class=c><div class=kv><b>属性点</b><b>剩 ${L}</b></div>${Object.entries(AP).map(([k, [n, d]]) => `<div class=li><div class=x><b>${n} ${ST.a[k]}</b>${j.main == k ? ' <span class=badge>主属性</span>' : ''}<br><span class=m>${d}</span></div><button ${L ? '' : 'disabled'} onclick="addAp('${k}',1)">+1</button><button class=off ${L ? '' : 'disabled'} onclick="addAp('${k}',${Math.max(1, L)})">全加</button></div>`).join('')}
 <div class=r style="margin-top:9px"><button onclick="S.autoAp=1;autoAp();calc();rp();hud();saveSoon()">自动分配</button><button class=off onclick="S.ap={s:0,d:0,i:0,l:0};S.autoAp=0;calc();rp();hud()">免费重置</button></div><p class=m>${S.autoAp === 0 ? '现在是手动加点。点「自动分配」后，升级会自动加。' : '升级时会自动加到主属性。'}</p></div>` }; };
-function addSk(k) { if (spLeft() < 1) return msg('技能点不够，升级可以得到'); if ((S.sk[k] || 0) >= skMax(k)) return; S.sk[k] = (S.sk[k] || 0) + 1; if (S.sk[k] == 1 && SKILL[k].ty != 'pass') { const i = S.slot.findIndex((q) => !q); if (i >= 0) S.slot[i] = k; } calc(); sfx('ok'); ctlUI(); rp(); hud(); saveSoon(); }
+function addSk(k) { if (spLeft() < 1) return msg('技能点不够，升级可以得到'); if ((S.sk[k] || 0) >= skMax(k)) return; S.sk[k] = (S.sk[k] || 0) + 1; if (S.sk[k] == 1 && SKILL[k].ty != 'pass') { const i = S.slot.findIndex((q, n) => !q && n < 4); if (i >= 0) S.slot[i] = k; } calc(); sfx('ok'); ctlUI(); rp(); hud(); saveSoon(); }
 function setSlot(k, i) { S.slot = S.slot.map((q) => (q == k ? null : q)); S.slot[i] = k; ctlUI(); rp(); saveSoon(); }
 const skTxt = (k, l) => { const s = SKILL[k], v = skv(k, Math.max(1, l)); return s.ty == 'tele' ? '距离 ' + f(v) : s.ty == 'buff' || s.ty == 'pass' || s.ty == 'heal' ? '+' + f(v * 100) + '%' : `伤害 ${f(v * 100)}%${s.h > 1 ? ' ×' + s.h : ''} · ${s.n1} 个目标`; };
 /* 技能页：上面是快捷键，中间是图标，下面一张详情卡 */
 let selSk = null;
-const skT = (s) => (s.ty == 'pass' ? '被动' : s.ty == 'buff' ? '增益' : s.ty == 'heal' ? '治疗' : s.ty == 'tele' ? '位移' : '攻击');
+const skT = (s) => (s.ty == 'pass' ? '被动' : s.ty == 'buff' ? '增益' : s.ty == 'heal' ? '治疗' : s.ty == 'tele' ? '位移' : s.ty == 'fly' ? '九转绝技' : '攻击');
 const skV = (k, l) => { const s = SKILL[k], v = skv(k, Math.max(1, l)); return s.ty == 'tele' ? f(v) + ' 距离' : (['buff', 'pass', 'heal'].includes(s.ty) ? '+' : '') + f(v * 100) + '%' + (s.h > 1 ? ' ×' + s.h : ''); };
-function skUp(k, n) { let m = 0; while (m < n && spLeft() > 0 && (S.sk[k] || 0) < skMax(k)) { S.sk[k] = (S.sk[k] || 0) + 1; m++; if (S.sk[k] == 1 && SKILL[k].ty != 'pass') { const i = S.slot.findIndex((q) => !q); if (i >= 0) S.slot[i] = k; } } if (!m) return msg(spLeft() < 1 ? '技能点不够，升级可以得到' : '已经满级'); calc(); sfx('claim'); ctlUI(); rp(); hud(); saveSoon(); }
+function skUp(k, n) { let m = 0; while (m < n && spLeft() > 0 && (S.sk[k] || 0) < skMax(k)) { S.sk[k] = (S.sk[k] || 0) + 1; m++; if (S.sk[k] == 1 && SKILL[k].ty != 'pass') { const i = S.slot.findIndex((q, n) => !q && n < 4); if (i >= 0) S.slot[i] = k; } } if (!m) return msg(spLeft() < 1 ? '技能点不够，升级可以得到' : '已经满级'); calc(); sfx('claim'); ctlUI(); rp(); hud(); saveSoon(); }
 /** 一键加点：先把主攻技能点高，再平均分给其他 */
-function skAuto() { const ks = skOf(me.job); let n = 0; while (spLeft() > 0) { const c = ks.filter((k) => (S.sk[k] || 0) < skMax(k)).sort((a, b) => (S.sk[a] || 0) - (a == ks[0] ? 6 : 0) - ((S.sk[b] || 0) - (b == ks[0] ? 6 : 0)))[0]; if (!c) break; S.sk[c] = (S.sk[c] || 0) + 1; n++; if (S.sk[c] == 1 && SKILL[c].ty != 'pass') { const i = S.slot.findIndex((q) => !q); if (i >= 0) S.slot[i] = c; } } if (!n) return msg('没有可以用的技能点'); calc(); sfx('lvl'); msg('✨ 加了 ' + n + ' 点'); ctlUI(); rp(); hud(); saveSoon(); }
+function skAuto() { const ks = skOf(me.job); let n = 0; while (spLeft() > 0) { const c = ks.filter((k) => (S.sk[k] || 0) < skMax(k)).sort((a, b) => (S.sk[a] || 0) - (a == ks[0] ? 6 : 0) - ((S.sk[b] || 0) - (b == ks[0] ? 6 : 0)))[0]; if (!c) break; S.sk[c] = (S.sk[c] || 0) + 1; n++; if (S.sk[c] == 1 && SKILL[c].ty != 'pass') { const i = S.slot.findIndex((q, n) => !q && n < 4); if (i >= 0) S.slot[i] = c; } } if (!n) return msg('没有可以用的技能点'); calc(); sfx('lvl'); msg('✨ 加了 ' + n + ' 点'); ctlUI(); rp(); hud(); saveSoon(); }
 PN.skill = () => {
   const L = spLeft(), ks = skOf(me.job); if (!ks.includes(selSk)) selSk = ks[0];
   const k = selSk, s = SKILL[k], l = S.sk[k] || 0, C = s.c || '#94a3b8', act = s.ty != 'pass', mx = l >= skMax(k);
@@ -5962,8 +5964,8 @@ PN.skill = () => {
 <div class=skn><div><b>${skV(k, l)}</b><span class=m>${s.ty == 'pass' || s.ty == 'buff' ? '效果' : s.ty == 'heal' ? '治疗' : s.ty == 'tele' ? '距离' : '伤害'}</span></div>${s.n1 ? `<div><b>${s.n1}</b><span class=m>目标</span></div>` : ''}${s.mp ? `<div><b>${skmp(k)}</b><span class=m>耗蓝</span></div><div><b>${s.cd}s</b><span class=m>冷却</span></div>` : ''}</div>
 <div class=bar><i style="width:${(l / skMax(k)) * 100}%;background:linear-gradient(#fff6,#fff0),${C}"></i></div><div class=kv style="border:0"><span class=m>Lv.${l} / ${skMax(k)}</span><span class=m>${mx ? '已满级' : l ? `下一级 ${skV(k, l + 1)}` : '学会后就能用'}</span></div>
 <div class=r><button class="big3" style="--k:${C}" ${L && !mx ? '' : 'disabled'} onclick="skUp('${k}',1)">${l ? '升级' : '学习'}</button><button class=off style="flex:none" ${L > 1 && !mx ? '' : 'disabled'} onclick="skUp('${k}',5)">+5</button></div>
-${act && l ? `<div class=sks><span class=m>技能栏（会自动施放）</span>${[0, 1, 2, 3].map((i) => `<button class="${S.slot[i] == k ? 'on' : ''}" onclick="setSlot('${k}',${i})" aria-label="键${i + 1}">${S.slot[i] ? SKILL[S.slot[i]].ic : ''}<i>${TOUCH ? i + 1 : 'ASDF'[i]}</i></button>`).join('')}</div>` : ''}</div>
-<button class="off wide" onclick="resetSk()">重置技能 · 💰${f(me.level * 100)}</button>${me.job == 'nov' ? '<p class=m style="text-align:center">新手技能点转职时会全部退还。</p>' : ''}` };
+${s.ty == 'fly' ? `<div class=kv style="border:0"><span class=m>自动施放，不占技能栏</span><button class="${flOn(k) ? 'on' : 'off'}" onclick="flTg('${k}')">${flOn(k) ? '自动：开' : '自动：关'}</button></div>` : act && l ? `<div class=sks><span class=m>技能栏（会自动施放）</span>${[0, 1, 2, 3].map((i) => `<button class="${S.slot[i] == k ? 'on' : ''}" onclick="setSlot('${k}',${i})" aria-label="键${i + 1}">${S.slot[i] ? SKILL[S.slot[i]].ic : ''}<i>${TOUCH ? i + 1 : 'ASDF'[i]}</i></button>`).join('')}</div>` : ''}</div>
+${flCard()}<button class="off wide" onclick="resetSk()">重置技能 · 💰${f(me.level * 100)}</button>${me.job == 'nov' ? '<p class=m style="text-align:center">新手技能点转职时会全部退还。</p>' : ''}` };
 };
 async function resetSk() { const c = me.level * 100; if (me.coins < c) return msg('金币不足'); if (!await cfm('退还全部技能点？')) return; if (me.coins < c) return; me.coins -= c; S.sk = {}; S.slot = [null, null, null, null]; P.buffs = {}; calc(); ctlUI(); rp(); hud(); saveSoon(); }
 async function setJob(j) {
@@ -5971,7 +5973,7 @@ async function setJob(j) {
   if (k == 1 && !await cfm(`确定成为「${JOB[j].n}」吗？以后想换，可以用转职卡。`)) return;
   me.job = j;
   if (o == 'nov') { S.ap = { s: 0, d: 0, i: 0, l: 0 }; S.sk = {}; S.slot = [null, null, null, null]; S.autoAp = 1; const w = { u: S.uid++, b: JOB[j].w + '1', r: 1, s: 0, q: 100 }; if (S.eq.weapon) S.inv.push(S.eq.weapon); S.eq.weapon = w; autoAp(); const f1 = skOf(j)[0]; S.sk[f1] = 1; S.slot[0] = f1; }
-  if (k > 2) [2 * k + 3, 2 * k + 4].forEach((n, z) => { const id = jb(j) + n; S.sk[id] = 1; let q = S.slot.findIndex((x) => !x); if (q < 0) q = S.slot.map((x, i) => [i, jTier(SKILL[x].j), ['buff', 'heal'].includes(SKILL[x].ty)]).filter((x) => !x[2] && x[1] < k).sort((a, b) => a[1] - b[1]).map((x) => x[0])[0]; S.slot[q == null || q < 0 ? z : q] = id; });
+  if (k > 2) [2 * k + 3, 2 * k + 4].forEach((n, z) => { const id = jb(j) + n; S.sk[id] = 1; let q = S.slot.findIndex((x, n) => !x && n < 4); if (q < 0) q = S.slot.slice(0, 4).map((x, i) => [i, jTier(SKILL[x].j), ['buff', 'heal'].includes(SKILL[x].ty)]).filter((x) => !x[2] && x[1] < k).sort((a, b) => a[1] - b[1]).map((x) => x[0])[0]; S.slot[q == null || q < 0 ? z : q] = id; });
   calc(); S.hp = ST.hpM; S.mp = ST.mpM; closeP(); ctlUI(); hud(true); fxA({ k: 'lvl', x: P.x, y: P.y, d: 1.6, f: 1 }); [0, 0.12, 0.24].forEach((q, i) => fxA({ k: 'ring', x: P.x, y: P.y - 36, r: 90 + i * 70, c: JTC[k], d: 0.8 + q, w: 9 })); for (let i = 0; i < Math.min(8, k * 2); i++) burst(P.x + R1(-60, 60), P.y - R1(10, 100), JTC[k], 16, 340); W.shake = 4 + Math.min(4, k) * 3; if (me.guest) 0; else netMeta(); banner('成为' + JOB[j].n + '！', k == 1 ? '送你一把新武器，记得去加技能点' : k == 2 ? '紫色光环，解锁 3 个新技能' : `${JCN[k]}光环，2 个新绝技，送 10 点技能点${JTA[k] ? '，攻击 +' + JTA[k] + '%' : ''}`); sfx('lvl'); saveSoon(1);
 }
 /* 转职页：2.5D 舞台 + 立体徽章 */
@@ -9750,6 +9752,227 @@ function y3Warm(m) { const kk = m.y3k ? y3K(m.y3id) : m.y3id; [1, 2].forEach((v,
 /** 骑着坐骑时，先悄悄把背面图画好，第一次爬楼梯不会顿 */
 setInterval(() => { if (mode != 'play' || !spOk || !P.ride || !mD(me.wear) || P.lad) return; const a = Y3A; Y3A = 2; try { y3Of(mD(me.wear)); } finally { Y3A = a; } }, 1500);
 
+/* ============================ 4x55. 九转绝技：每个职业 2 个，别的职业没有 ============================
+ * 九转（500 级）学会，送 1 级，不占原来的 4 个技能栏。冷却 30 秒，特效持续 8 秒和 6 秒。
+ * 五个职业的伤害、段数、冷却、范围、目标数完全一样，只有招式和样子不同 */
+const FLN = {
+  war: [['飞天斩', '跃上半空劈下火焰剑弧，裂开的地面不断冲出金剑'], ['飞天连斩', '空中连斩 7 剑后砸下光柱，八把金剑绕着敌人继续斩']],
+  mag: [['冰魄星域', '铺开冰雪法阵，冰晶和雪花把敌人困在中间'], ['焚天龙卷', '召来一根通天的红色龙卷，卷着火云追着敌人走']],
+  bow: [['流光箭阵', '天上张开光轮，光箭一轮一轮射下来'], ['神凰焚日', '唤来火凤凰，绕着烈日盘旋，落下漫天火羽']],
+  thf: [['幻影飞轮', '甩出大飞轮在敌人中间狂转，四个小飞轮绕圈切割'], ['月狱影舞', '张开月夜结界，影子分身从四面八方穿斩']],
+  pir: [['雷鸣炮台', '空投两座炮台，左右夹击，中间连着闪电'], ['幽灵战舰', '唤来发着蓝光的幽灵战舰，在天上来回开炮']],
+};
+const FLB = [3, 3, 3, 3.8, 11, 16.5, 24, 34, 48, 68]; // 每一转的基础倍数
+[2, 1].forEach((n) => Object.keys(FLN).forEach((j, ji) => { const [nm, d] = FLN[j][n - 1]; SKILL[j + 'f' + n] = { j: j + 9, n: nm, ic: String.fromCharCode(0xe500 + ji * 2 + n - 1), ty: 'fly', fn: n, m: [1, 0.045], n1: n > 1 ? 14 : 10, h: 1, r: n > 1 ? 230 : 210, cd: 30, mp: 1, c: [['#ff9a2e', '#ffb81e'], ['#5ac8ff', '#ff5a3a'], ['#4ade80', '#ff8a2a'], ['#d08bff', '#a86bff'], ['#ff9a3c', '#4ab8ff']][ji][n - 1], d: d + `，持续 ${n > 1 ? 8 : 6} 秒` }; }));
+const isFl = (k) => !!SKILL[k] && SKILL[k].ty == 'fly', flT = () => 9, flMul = (id, lv) => FLB[flT()] * (SKILL[id].fn > 1 ? 10 : 6) * (1 + SKILL[id].m[1] * (lv - 1));
+/** 转职、洗点、读档以后，自动补上九转绝技；没到九转的收回，技能点自动退还 */
+function flFix() {
+  if (!me || !S || !S.sk) return; const j = jb(me.job), T = jTier(me.job); Object.keys(S.sk).forEach((k) => { if (isFl(k) && k.slice(0, 3) != j) delete S.sk[k]; });
+  if (T >= 9 && mode == 'play') flWarm();
+  [0, 1].forEach((i) => { const id = j + 'f' + (i + 1), ok = T >= 9 && SKILL[id]; if (ok) S.sk[id] = Math.max(1, S.sk[id] || 0); else delete S.sk[id]; S.slot[4 + i] = ok && !((S.flo || 0) & (1 << i)) ? id : null; });
+}
+const flOn = (k) => S.slot.includes(k);
+function flTg(k) { const b = 1 << (SKILL[k].fn - 1); S.flo = (S.flo || 0) ^ b; flFix(); sfx('click'); msg(SKILL[k].n + (flOn(k) ? '：自动施放' : '：不会自动施放')); rp(); saveSoon(); }
+{ const c0 = calc; calc = (...a) => { flFix(); return c0(...a); }; }
+/** 自动战斗：留给首领和一群怪；等太久了就随便用 */
+function flAi(m, dx) {
+  if (P.fly || P.at > 0 || P.lad || !P.on || Math.abs(dx) > 250) return 0; const n = W.mobs.filter((q) => !q.dead && Math.abs(q.x - m.x) < 230 && Math.abs(q.y - P.y) < 150).length;
+  for (const i of [5, 4]) { const id = S.slot[i], s = SKILL[id]; if (!s || (P.cds[id] || 0) > W.t || S.mp < skmp(id) + ST.mpM * 0.1 || (!m.d.boss && n < (i == 5 ? 3 : 2) && W.t - (P.cds[id] || 0) < 12)) continue; useSkill(id); return 1; } return 0;
+}
+/* ---- 动作 ---- */
+{
+  const T7 = [...Array(7)].map((_, i) => (0.22 + i * 0.16) / 1.95), sw = (a, b) => { const o = [[0, a]]; T7.forEach((t, i) => { o.push([t - 0.03, i % 2 ? b : a], [t + 0.02, i % 2 ? a : b]); }); return [...o, [0.7, -3.1], [0.79, -3.1], [0.81, 0.3], [1, 0.3]]; };
+  const aim = (n) => ({ fa: n ? [[0, -2.2], [0.12, -1.05], [0.78, -1.05], [0.82, -0.7], [1, -0.5]] : [[0, -2.6], [0.45, -2.6], [0.54, -0.95], [1, -0.7]], wr: [[0, 1.2], [0.2, 1.75], [1, 1.75]], rot: n ? [[0, 0], ...T7.flatMap((t) => [[t - 0.02, 0.16], [t + 0.02, 0.34]]), [1, 0]] : [[0, -0.15], [0.45, -0.25], [0.54, 0.34], [1, 0]], lg: 0.5 });
+  PZ.war.fly1 = { fa: [[0, -2.4], [0.3, -3.2], [0.5, -3.2], [0.6, 0.2], [1, 0.3]], ba: [[0, -2], [0.5, -2.9], [0.6, 0], [1, 0]], wr: [[0, -0.4], [0.5, -0.9], [0.6, 1.5], [1, 1.5]], roll: [[0, 0], [0.46, 1], [1, 1]], rot: [[0, 0], [0.5, -0.2], [0.6, 0.3], [1, 0]] };
+  PZ.war.fly2 = { fa: sw(-3, 0.3), wr: sw(-0.6, 1.6).map(([t, v]) => [t, v < -2 ? -0.7 : v == 0.3 ? 1.5 : v]), roll: [[0, 0], [0.3, 1], [0.6, 2], [0.76, 3], [1, 3]], ba: [[0, 0.8], [0.7, 0.8], [0.76, -2.8], [0.81, 0], [1, 0]] };
+  PZ.thf.fly1 = { ...PZ.war.fly1, sp: [[0, 0], [0.46, 3], [1, 3]] }; delete PZ.thf.fly1.roll; PZ.thf.fly2 = { ...PZ.war.fly2, sp: [[0, 0], [0.62, 6], [1, 6]] }; delete PZ.thf.fly2.roll;
+  PZ.mag.fly1 = { fa: [[0, -2], [0.45, -3], [0.56, -1.1], [1, -1]], ba: [[0, 2], [0.45, 2.8], [0.56, -1.2], [1, -0.6]], wr: [[0, 0], [0.45, 0], [0.56, 1.4], [1, 1.2]], lg: 0.35 };
+  PZ.mag.fly2 = { fa: sw(-2.8, -1.2).map(([t, v]) => [t, v == 0.3 ? -1.1 : v]), ba: [[0, 1.9], [0.76, 2.7], [0.81, -1.2], [1, -0.6]], wr: [[0, 0], [0.76, 6.28], [0.81, 7.6], [1, 7.6]], lg: 0.35 };
+  ['bow', 'pir'].forEach((j) => { PZ[j].fly1 = aim(0); PZ[j].fly2 = aim(1); }); PZ.bow.fly2.ba = [[0, -1], ...T7.flatMap((t) => [[t - 0.03, 0.7], [t + 0.01, -0.6]]), [0.78, 0.9], [0.81, -0.7], [1, 0]]; PZ.bow.fly1.ba = [[0, -2.4], [0.48, 0.6], [0.53, -0.7], [1, 0]];
+}
+/* ---- 特效零件 ---- */
+/** 绕身一圈的月牙剑光：头宽尾细，三层颜色叠起来，外面一圈深色，亮的背景上也清楚 */
+VXF.Varc = (q, k) => {
+  const e = eo(Math.min(1, k * 1.35)), al = k < 0.5 ? 1 : 1 - (k - 0.5) / 0.5, dr = q.dir || 1, hd = q.a0 + dr * q.sw * e, len = q.sw * Math.min(1, 0.25 + e) * (k < 0.5 ? 1 : 1 - (k - 0.5) * 1.1), R = q.r, N = LITE ? 14 : 24; X.save(); X.translate(q.x, q.y); X.rotate(q.an || 0); X.scale(1, q.sy || 0.5);
+  const band = (w, r0, c, a) => { X.globalAlpha = a * al; X.fillStyle = c; X.beginPath(); for (let i = 0; i <= N; i++) { const u = i / N, z = hd - dr * len * (1 - u); X.lineTo(Math.cos(z) * R * r0, Math.sin(z) * R * r0); } for (let i = N; i >= 0; i--) { const u = i / N, z = hd - dr * len * (1 - u), r1 = R * (r0 - w * Math.pow(u, 1.5) * Math.sqrt(Math.max(0, 1 - Math.pow(u, 12)))); X.lineTo(Math.cos(z) * r1, Math.sin(z) * r1); } X.closePath(); X.fill(); };
+  band(0.6, 1.06, dk(vHex(q.c), 0.55), 0.34); band(0.5, 1.02, q.c, 0.8); band(0.34, 1, q.c2, 0.95); band(0.16, 0.985, '#ffffff', 1);
+  X.lineCap = 'round'; for (let j = 0; j < (LITE ? 1 : 3); j++) { X.globalAlpha = al * 0.75; X.strokeStyle = j ? q.c2 : '#ffffff'; X.lineWidth = 2.4 - j * 0.5; X.beginPath(); const z = hd - dr * 0.1 * j; X.ellipse(0, 0, R * (1.07 + j * 0.05), R * (1.07 + j * 0.05), 0, Math.min(z, z - dr * len * (0.8 - j * 0.15)), Math.max(z, z - dr * len * (0.8 - j * 0.15))); X.stroke(); }
+  if (q.fire) for (let i = 0; i < vQ(6); i++) { const z = hd - dr * (i * 0.26 + k * 0.4), s = R * (0.62 - i * 0.055); vd('puff', i % 2 ? q.c2 : q.c, Math.cos(z) * R * 0.95, Math.sin(z) * R * 0.95 - k * 16, s, s / (q.sy || 0.5) * 0.7, i + k * 5, al * 0.8); }
+  X.restore();
+};
+/** 白色剑芒：一根两头尖的光针，中间爆开 */
+VXF.Vneed = (q, k, a) => { const e = eo(Math.min(1, k * 2.4)), L1 = q.r * e, w = q.r * 0.13 * a + 2; X.save(); vd('glow', q.c, q.x, q.y, q.r * 0.9, q.r * 0.9, 0, a * 0.9); [0, Math.PI].forEach((o) => { vRay(q.c, q.x, q.y, q.an + o, L1, w * 2.6, a * 0.85); vRay('#ffffff', q.x, q.y, q.an + o, L1 * 0.92, w * 1.2, a); }); for (let i = 0; i < 6; i++) vRay('#ffffff', q.x, q.y, q.an + 0.5 + i * 1.05, L1 * 0.36, w * 0.7, a); X.restore(); };
+/** 从空中飞下来的东西：star 流星 arrow 箭 ball 炮弹 shur 星镖 phx 火凤凰 */
+VXF.Vcomet = (q, k) => {
+  const u = Math.min(1, k / 0.68), g = u ** 1.35, x = q.x + (q.x2 - q.x) * g, y = q.y + (q.y2 - q.y) * g, an = Math.atan2(q.y2 - q.y, q.x2 - q.x), al = k < 0.68 ? 1 : Math.max(0, 1 - (k - 0.68) / 0.32), z = q.r; X.save(); vRay(dk(vHex(q.c), 0.5), x, y, an + Math.PI, z * 5.4 * (0.3 + g * 0.7), z * 2.1, al * 0.5); vRay(q.c, x, y, an + Math.PI, z * 5 * (0.3 + g * 0.7), z * 1.7, al); vRay('#ffffff', x, y, an + Math.PI, z * 3 * g, z * 0.6, al * 0.9); if (k < 0.68) {
+    for (let i = 1; i < 4; i++) vd('puff', i % 2 ? q.c2 : q.c, x - Math.cos(an) * z * i * 0.9, y - Math.sin(an) * z * i * 0.9, z * (1.7 - i * 0.25), z * (1.7 - i * 0.25), i + k * 9, 0.75); X.globalAlpha = 1; X.translate(x, y); X.rotate(an);
+    if (q.h == 'star') { X.rotate(k * 14); star(X, 0, 0, z * 1.2, z * 0.52, dk(vHex(q.c), 0.6)); star(X, 0, 0, z, z * 0.45, '#ffe27a'); star(X, 0, 0, z * 0.55, z * 0.26, '#ffffff'); }
+    else if (q.h == 'arrow') { X.fillStyle = '#14532d'; X.fillRect(-z * 2.4, -z * 0.2, z * 2.9, z * 0.4); X.fillStyle = '#ffd34d'; X.fillRect(-z * 2.3, -z * 0.1, z * 2.8, z * 0.2); poly(X, [[z * 1.7, 0], [z * 0.1, -z * 0.78], [z * 0.5, 0], [z * 0.1, z * 0.78]], '#14532d'); poly(X, [[z * 1.45, 0], [z * 0.28, -z * 0.54], [z * 0.56, 0], [z * 0.28, z * 0.54]], '#fff6c8'); [-1, 1].forEach((s) => poly(X, [[-z * 1.6, 0], [-z * 2.2, s * z * 0.5], [-z * 2.8, s * z * 0.5], [-z * 2.4, 0]], q.c2)); }
+    else if (q.h == 'ball') { el(X, 0, 0, z * 0.95, z * 0.95, '#0f1a2e'); el(X, 0, 0, z * 0.82, z * 0.82, '#3b4a63'); X.rotate(-an); el(X, -z * 0.3, -z * 0.34, z * 0.26, z * 0.2, '#dbe7f7'); }
+    else if (q.h == 'shur') { X.rotate(k * 40); star(X, 0, 0, z * 1.2, z * 0.4, '#2b0f45', 4); star(X, 0, 0, z, z * 0.32, '#ffe9a0', 4); el(X, 0, 0, z * 0.2, z * 0.2, '#2b0f45'); }
+    else if (q.h == 'phx') { if (Math.cos(an) < 0) X.scale(1, -1); const fl = Math.sin(k * 34) * 0.4; [-1, 1].forEach((s) => { X.save(); X.scale(1, s); X.rotate(-1.75 + fl); [0, 0.3, 0.6].forEach((r, i) => phx(X, 0, 0, r, z * (2.6 - i * 0.45), z * 0.5, i ? '#ff8a2a' : '#ffd34d', '#ff4a1a', 0)); X.restore(); }); for (let i = 0; i < 3; i++) phx(X, -z * 0.3, 0, Math.PI - 0.35 + i * 0.35, z * 3, z * 0.4, '#ffb52e', '#ff4a1a', 1); emb('xphx', z * 0.5, 0, z * 1.8); }
+  } X.restore();
+};
+/** 往外甩的金色弯光 */
+VXF.Vwisp = (q, k, a) => { const e = eo(k); for (let i = 0; i < vQ(7); i++) { const z = (i / 7) * TAU + rnd(q.s, i), d = q.r * (0.35 + e * (0.7 + rnd(q.s, i + 9) * 0.5)); vd('cres', i % 2 ? q.c : q.c2, q.x + Math.cos(z) * d, q.y + Math.sin(z) * d * 0.7, q.r * 0.46, q.r * 0.7, z + 0.6 + k * 1.4, a); } };
+/* ---- 编排 ---- */
+const FL7 = [...Array(7)].map((_, i) => 0.22 + i * 0.16), FLD = [0, 0.98, 1.95], FLS = [0, [[0.44, 0.35], [0.57, 0.65]], [...FL7.map((t) => [t, 0.085]), [1.4, 0], [1.55, 0.405]]];
+const FLA = [[-0.25, 0.42, 1], [0.25, 0.5, -1], [-0.95, 0.86, 1], [0.55, 0.52, -1], [-0.1, 0.36, 1], [1.05, 0.82, -1], [-0.45, 0.6, 1]];
+const flNew = (j, n, x, y, f1, tx, ty, T) => ({ j, n, t: 0, i: 0, x0: x, y0: y, x, h: 0, face: f1, tx, ty, T });
+/** 离地高度 */
+const flH = (F) => { const t = F.t, war = F.j == 'war', E2 = (a, b) => { const u = clamp((t - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }; if (!war) return (F.n > 1 ? 46 : 26) * E2(0, 0.3) * (1 - E2(FLD[F.n] - 0.35, FLD[F.n])) + Math.sin(t * 5) * 2; if (F.n == 1) return war ? 150 * E2(0, 0.3) * (1 - clamp((t - 0.44) / 0.12, 0, 1) ** 2) : 140 * E2(0, 0.3) * (1 - E2(0.64, 0.96)); return (100 * E2(0, 0.2) + 28 * E2(0.25, 1.15) + 66 * E2(1.18, 1.4) + Math.sin(t * 12) * 4 * E2(0.1, 0.3) * (1 - E2(1.2, 1.4))) * (war ? 1 - clamp((t - 1.42) / 0.13, 0, 1) ** 2 : 1 - E2(1.6, 1.93)); };
+function flBeat(F) {
+  const i = F.i, last = i == FLS[F.n].length - 1, pre = F.n > 1 && i == 7, j = F.j, [c, c2] = VPAL[j], ac = JTC[F.T], f1 = F.face, x = F.x, y = F.y0 - F.h - 40, tx = F.tx, ty = F.ty, y0 = F.y0, bl = (dx, dy, r, d, dl = 0, o = {}) => vFx('blast', { x: tx + dx, y: ty + dy, r, c, c2, d, dl, ...o }), arc = (o) => vFx('arc', { x, y, c, c2, sw: 5.3, a0: -2.4, dir: 1, d: 0.34, ...o });
+  const fin = (r) => { W.shake = Math.max(W.shake, F.n > 1 ? 12 : 8); vFx('pillar', { x: tx, y: y0, r, h: 560, c, c2, d: 0.7 }); bl(0, 0, r * 1.7, 0.6, 0, { up: 1 }); vFx('wisp', { x: tx, y: y0 - 60, r: r * 2.6, c: ac, c2, d: 0.55 }); fxA({ k: 'ring', x: tx, y: y0 - 6, r: r * 2.6, c: ac, d: 0.5, w: 9 }); };
+  if (j != 'war') { if (!i) { vFx('seal', { x, y: y0 - 4, r: 74, c, c2, d: FLD[F.n], bk: 1, flat: 1 }); vFx('seal', { x: x + f1 * 34, y, r: 40, c, c2, d: 0.7 }); } return; }
+  if (F.n == 1) { if (!last) { arc({ x: x + f1 * 40, y: y + 50, r: 165, an: f1 * 0.35, sy: 0.72, a0: f1 > 0 ? -2.2 : -0.94, dir: f1, sw: 4, d: 0.42, fire: 1 }); vFx('need', { x: tx, y: ty, r: 150, an: -1.2 * f1, c: c2, d: 0.35 }); bl(0, 0, 60, 0.4, 0.05); } else fin(58); return; }
+  if (pre) { arc({ x: x + f1 * 34, y: y + 60, r: 185, an: f1 * 0.2, sy: 0.85, a0: f1 > 0 ? -2.2 : -0.94, dir: f1, sw: 3.8, d: 0.4, fire: 1 }); fxA({ k: 'Sgodsword', x: tx - f1 * 60, y: y0, f: f1, r: 220, c: c2, T: 2, d: 0.55, s: 1 }); return; }
+  if (last) { W.dim = null; fin(78); [-120, 120].forEach((d, n) => vFx('pillar', { x: tx + d, y: y0, r: 32, h: 420, c, c2, d: 0.5, dl: 0.07 + n * 0.05 })); return; }
+  const [an, sy, dr] = FLA[i]; arc({ x: x + f1 * 16, y: y + 8, r: 104 + i * 5, an: an * f1, sy, dir: dr * f1, a0: dr * f1 > 0 ? -2.6 : -0.54, fire: i % 2 }); vFx('need', { x: tx, y: ty, r: 88 + i * 6, an: [-1.35, -0.25, -1.5, 0.3, -0.5, -1.4, 0][i] * f1, c: i % 2 ? '#c9a8ff' : c2, d: 0.26, dl: 0.03 }); if (i % 2) bl(f1 * 8, 0, 58, 0.36, 0.04);
+}
+/** 出招 */
+{ const u0 = useSkill; useSkill = (id, demo) => {
+  if (!isFl(id)) return u0(id); const s = SKILL[id], lv = S.sk[id] || 0; if ((!lv && !demo) || P.dead || P.fly || P.at > 0 || P.dash || P.lad || (!demo && (P.cds[id] || 0) > W.t)) return; const mp = demo ? 0 : skmp(id); if (S.mp < mp) { if (S.auto) drink(1, 1); if (S.mp < mp) return msg('魔力不足'); }
+  S.mp -= mp; if (!demo) P.cds[id] = W.t + s.cd; const q = !demo && W.mobs.filter((m) => !m.dead && Math.abs(m.x - P.x) < 330 && Math.abs(m.y - P.y) < (m.d.boss ? 330 : 150)).sort((a, b) => (b.d.boss ? 1 : 0) - (a.d.boss ? 1 : 0) || Math.abs(a.x - P.x) - Math.abs(b.x - P.x))[0], f1 = q ? (q.x >= P.x ? 1 : -1) : P.face, pl = P.on; P.face = f1;
+  const F = (P.fly = flNew(jb(me.job), s.fn, P.x, P.y, f1, q ? q.x : clamp(P.x + f1 * (demo ? 170 : 120), 30, W.w - 30), q ? q.y - (q.d.boss ? q.fy + q.d.h * 0.4 : 26 + (q.d.fly || 0)) : P.y - 30, flT())); Object.assign(F, { id, m: q, pl, map: W.id, mul: flMul(id, lv), a: pl ? pl.x1 + 10 : 24, b: pl ? pl.x2 - 10 : W.w - 24, me: 1 });
+  F.f = fdNew(F.j, F.n, F.tx, q ? q.y : P.y, F.T, { me: 1, m: q || null, mul: F.mul, demo });
+  P.on = null; P.pk = 'fly' + s.fn; P.atS = null; P.atD = 99; P.at = 0.001; if (s.fn > 1) W.dim = { t: 0, d: 2, a: 0.34 }; fxA({ k: 'say', t0: s.n, x: P.x, y: P.y - 92, d: 0.9, c: s.c }); vFx('ring0', { x: P.x, y: P.y, r: 60, c: s.c, d: 0.3 }); burst(P.x, P.y - 6, '#ffffff', 8, 160); sfx('jump'); hud();
+}; }
+/** 战士冲到敌人面前；其他职业原地施法 */
+function flX(F) { if (F.j != 'war') return F.x0; const d = F.tx - F.x0, u = clamp(F.t / (F.n == 1 ? 0.42 : 0.24), 0, 1), e = u * u * (3 - 2 * u); let x = F.x0 + clamp((Math.abs(d) < 62 ? F.x0 : F.tx - F.face * 62) - F.x0, -270, 270) * e; if (F.n > 1 && F.t > 0.2 && F.t < 1.3) x += Math.sin(F.t * 19) * 16; return F.me ? clamp(x, F.a, F.b) : x; }
+function flyStep(dt) {
+  const F = P.fly; if (P.dead || F.map != W.id) { P.fly = null; P.at = 0; return; } F.t += dt; if (F.f) F.tx = F.f.cx;
+  F.px = P.x; F.x = flX(F); F.h = Math.max(0, flH(F)); P.x = F.x; P.y = F.y0 - F.h; P.vx = P.vy = 0; P.inv = Math.max(P.inv, 0.3); P.at = clamp(F.t / FLD[F.n], 0.002, 0.985); P.face = F.face;
+  while (F.i < FLS[F.n].length && F.t >= FLS[F.n][F.i][0]) { flBeat(F); F.i++; } // 这里只画动作的特效，伤害由场地统一结算
+  if (F.t >= FLD[F.n]) { P.fly = null; P.at = 0; P.y = F.y0; P.on = F.pl && P.x >= F.pl.x1 - 6 && P.x <= F.pl.x2 + 6 ? F.pl : null; P.stun = 0; }
+}
+{ const s0 = stepP; stepP = (dt) => { if (!P.fly) return s0(dt); P.t += dt; for (const b in P.buffs) { P.buffs[b].t -= dt; if (P.buffs[b].t <= 0) { delete P.buffs[b]; calc(); } } flyStep(dt); }; }
+/* ============================ 九转绝技的场地：放出来以后自己持续 6 秒或 8 秒，会慢慢追着敌人走 ============================
+ * F = { j 职业, n 1/2, t 时间, cx, cy 脚下中心, T 转数, me 是不是我放的 }。五个职业共用同一张伤害时间表，所以输出完全一样 */
+const FDD = [0, 6, 8], FDH = [0, [[0.44, 0.12], [0.57, 0.2], ...[...Array(9)].map((_, i) => [1.1 + i * 0.5, 0.05]), [5.7, 0.23]], [...[...Array(7)].map((_, i) => [0.22 + i * 0.16, 0.04]), [1.55, 0.12], ...[...Array(11)].map((_, i) => [2.1 + i * 0.5, 0.036]), [7.8, 0.204]]];
+const fGl = (...q) => { vd(...q); X.globalCompositeOperation = 'source-over'; }; // 发光以后马上换回普通画法，不然后面的图会被漂白
+const FTX = {}; /** 先画好、之后只是贴图的零件 */
+const ftx = (k, w, h, f) => { if (FTX[k]) return FTX[k]; const c = mkC(w * 2, h * 2), b = X; X = c.getContext('2d'); X.scale(2, 2); try { f(); } finally { X = b; } return (FTX[k] = c); };
+const ftD = (c, x, y, w, h, r = 0, a = 1, sx = 1) => { X.save(); X.globalAlpha = clamp(a, 0, 1); X.translate(x, y); if (r) X.rotate(r); if (sx < 0) X.scale(-1, 1); X.drawImage(c, -w / 2, -h / 2, w, h); X.restore(); };
+/** 金色光剑，剑尖朝下 */
+const fSword = () => ftx('sword', 40, 150, () => { const g = X.createLinearGradient(8, 0, 32, 0); [[0, '#ff8a1e'], [0.3, '#ffd84d'], [0.5, '#ffffff'], [0.7, '#ffd84d'], [1, '#d85a0a']].forEach((q) => g.addColorStop(...q)); poly(X, [[8, 38], [32, 38], [29, 124], [20, 149], [11, 124]], '#7a2a08'); poly(X, [[10, 38], [30, 38], [27, 122], [20, 145], [13, 122]], g); X.fillStyle = '#ffffffbb'; X.fillRect(19, 42, 2, 84); poly(X, [[0, 30], [20, 25], [40, 30], [35, 41], [20, 37], [5, 41]], '#7a2a08'); poly(X, [[3, 31], [20, 27.5], [37, 31], [33, 38], [20, 34.5], [7, 38]], '#ffd34d'); X.fillStyle = '#8a3410'; X.fillRect(16.5, 7, 7, 20); el(X, 20, 7, 6, 6, '#7a2a08'); el(X, 20, 7, 4.2, 4.2, '#ff5a3a'); el(X, 20, 32, 4, 4, '#ff5a3a'); });
+/** 四角大飞轮 */
+const fWheel = () => ftx('wheel', 150, 150, () => { X.translate(75, 75); for (let i = 0; i < 4; i++) { X.rotate(TAU / 4); poly(X, [[-15, -13], [-6, -46], [16, -73], [15, -34], [13, -11]], '#1c0838'); const g = X.createLinearGradient(-10, -60, 14, -10); g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, '#e0a8ff'); g.addColorStop(1, '#7a2ad8'); poly(X, [[-12, -14], [-4, -44], [13, -67], [12, -34], [10, -12]], g); poly(X, [[-12, -14], [-4, -44], [13, -67], [2, -38], [-2, -13]], '#ffffff77'); } el(X, 0, 0, 23, 23, '#1c0838'); el(X, 0, 0, 19, 19, '#a53cff'); el(X, 0, 0, 13, 13, '#ffd34d'); el(X, 0, 0, 7.5, 7.5, '#1c0838'); el(X, -7, -9, 5, 3, '#ffffffaa'); });
+/** 影子分身 */
+const fShade = () => ftx('shade', 90, 80, () => { const g = X.createLinearGradient(0, 0, 90, 0); g.addColorStop(0, '#a53cff00'); g.addColorStop(0.45, '#4a148c'); g.addColorStop(1, '#1c0838'); X.fillStyle = g; X.beginPath(); X.moveTo(0, 62); X.quadraticCurveTo(26, 30, 50, 24); X.quadraticCurveTo(54, 6, 68, 8); X.quadraticCurveTo(82, 11, 78, 26); X.quadraticCurveTo(82, 44, 72, 52); X.quadraticCurveTo(60, 74, 44, 66); X.quadraticCurveTo(26, 70, 0, 62); X.fill(); el(X, 71, 20, 6, 2.6, '#ff6ad8'); el(X, 73, 20, 2.6, 1.6, '#ffffff'); poly(X, [[66, 42], [90, 30], [89, 34], [68, 48]], '#f3dcff'); });
+/** 海盗炮台 */
+const fTur = () => ftx('tur', 100, 90, () => { el(X, 50, 82, 40, 7, '#0a2f6655'); poly(X, [[20, 80], [28, 50], [72, 50], [80, 80]], '#3a1c0a'); poly(X, [[24, 77], [31, 53], [69, 53], [76, 77]], '#a0602c'); X.fillStyle = '#6e3c16'; X.fillRect(27, 62, 46, 3); X.fillRect(25, 71, 50, 3); el(X, 32, 77, 11, 11, '#2a1408'); el(X, 32, 77, 8, 8, '#ffc22e'); el(X, 32, 77, 3, 3, '#2a1408'); el(X, 68, 77, 11, 11, '#2a1408'); el(X, 68, 77, 8, 8, '#ffc22e'); el(X, 68, 77, 3, 3, '#2a1408'); });
+const fBar = () => ftx('bar1', 90, 50, () => { const g = X.createLinearGradient(0, 6, 0, 44); g.addColorStop(0, '#8fd8ff'); g.addColorStop(0.3, '#3a7ac8'); g.addColorStop(1, '#0e2a5a'); X.fillStyle = '#071a3a'; rr(X, 4, 6, 78, 38, 15); X.fill(); X.fillStyle = g; rr(X, 7, 9, 72, 32, 13); X.fill(); [22, 48, 70].forEach((x) => { X.fillStyle = '#071a3a'; X.fillRect(x - 1.5, 6, 11, 38); X.fillStyle = '#ffc22e'; X.fillRect(x, 8, 8, 34); }); el(X, 82, 25, 7, 14, '#040c1c'); el(X, 14, 15, 6, 3, '#ffffffaa'); });
+/** 幽灵战舰，船头朝右 */
+const fShip = () => ftx('ship', 260, 230, () => {
+  const sail = (x, y, w, h) => { const g = X.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#eafcff'); g.addColorStop(0.6, '#8fd6f0'); g.addColorStop(1, '#3f86b8'); X.fillStyle = '#0a2f55'; X.beginPath(); X.moveTo(x - 3, y - 3); X.quadraticCurveTo(x + w * 1.25, y + h * 0.3, x + w + 3, y + h + 3); X.lineTo(x + w * 0.8, y + h - 5); X.lineTo(x + w * 0.62, y + h + 5); X.lineTo(x + w * 0.4, y + h - 5); X.lineTo(x + w * 0.2, y + h + 5); X.lineTo(x - 3, y + h - 2); X.closePath(); X.fill(); X.fillStyle = g; X.beginPath(); X.moveTo(x, y); X.quadraticCurveTo(x + w * 1.18, y + h * 0.32, x + w, y + h - 1); X.lineTo(x + w * 0.8, y + h - 9); X.lineTo(x + w * 0.62, y + h); X.lineTo(x + w * 0.4, y + h - 9); X.lineTo(x + w * 0.2, y + h); X.lineTo(x, y + h - 6); X.closePath(); X.fill(); };
+  [[78, 20], [138, 6], [196, 34]].forEach(([x, y]) => { X.fillStyle = '#0a1f3a'; X.fillRect(x - 3.5, y, 7, 146 - y); }); sail(82, 32, 44, 48); sail(82, 88, 48, 44); sail(142, 18, 48, 54); sail(142, 80, 52, 50); sail(200, 44, 34, 44); star(X, 164, 48, 14, 6, '#0a2f55'); star(X, 164, 48, 10, 4.4, '#ffe27a'); poly(X, [[138, 6], [112, 0], [118, 8], [110, 15], [138, 16]], '#4ff0ff');
+  X.fillStyle = '#04142a'; X.beginPath(); X.moveTo(14, 112); X.lineTo(48, 118); X.lineTo(52, 140); X.lineTo(214, 142); X.quadraticCurveTo(238, 136, 258, 116); X.quadraticCurveTo(250, 176, 204, 206); X.lineTo(70, 206); X.quadraticCurveTo(24, 188, 14, 112); X.fill(); const g = X.createLinearGradient(0, 120, 0, 206); g.addColorStop(0, '#3fa0c8'); g.addColorStop(0.45, '#1c5a8a'); g.addColorStop(1, '#0a2448'); X.fillStyle = g; X.beginPath(); X.moveTo(20, 118); X.lineTo(44, 122); X.lineTo(48, 145); X.lineTo(214, 147); X.quadraticCurveTo(236, 142, 250, 126); X.quadraticCurveTo(242, 172, 202, 201); X.lineTo(72, 201); X.quadraticCurveTo(30, 184, 20, 118); X.fill();
+  X.strokeStyle = '#0a2448'; X.lineWidth = 2; [160, 176, 190].forEach((y) => { X.beginPath(); X.moveTo(36, y - 4); X.quadraticCurveTo(140, y + 8, 236, y - 14); X.stroke(); }); X.strokeStyle = '#7ff4ff'; X.lineWidth = 3; X.beginPath(); X.moveTo(48, 146); X.lineTo(214, 148); X.quadraticCurveTo(236, 142, 252, 124); X.stroke(); [82, 118, 154, 190].forEach((x) => { X.fillStyle = '#04142a'; rr(X, x - 10, 158, 20, 18, 4); X.fill(); X.fillStyle = '#4ff0ff'; rr(X, x - 7, 161, 14, 12, 3); X.fill(); el(X, x, 167, 4.6, 4.6, '#04142a'); }); el(X, 30, 134, 5, 5, '#ffe27a');
+});
+/** 火凤凰：头朝右，翅膀会扇 */
+function fPhx(x, y, z, an, t, a) {
+  X.save(); X.globalAlpha = a; X.translate(x, y); X.scale(Math.cos(an) < 0 ? -1 : 1, 1); X.rotate(Math.sin(an) * 0.45); const fl = Math.sin(t * 7) * 0.5; fGl('glow', '#ff8a2a', 0, 0, z * 7, z * 5, 0, a * 0.9); X.globalAlpha = a;
+  for (let i = -2; i < 3; i++) phx(X, -z * 0.5, z * 0.1, Math.PI - i * 0.2 + Math.sin(t * 5 + i) * 0.08, z * (3.7 - Math.abs(i) * 0.35), z * 0.52, i % 2 ? '#ffd34d' : '#ff9a2a', '#ff3a1a', 1);
+  [[-0.55, 0.82], [0, 1]].forEach(([o, s], w) => { X.save(); X.translate(-z * 0.1 + o * z * 0.4, -z * 0.15); X.scale(s, s); X.rotate(-0.55 - fl + w * 0.12); for (let i = 5; i >= 0; i--) phx(X, 0, 0, -1.95 + i * 0.25, z * (3.5 - i * 0.36), z * 0.52, ['#ff5a1e', '#ff7a1e', '#ff9a2a', '#ffb52e', '#ffd34d', '#fff0a8'][i], '#ff3a1a', 0); X.restore(); });
+  const g = X.createRadialGradient(-z * 0.1, -z * 0.2, z * 0.1, 0, 0, z); g.addColorStop(0, '#fff6c8'); g.addColorStop(0.5, '#ffb52e'); g.addColorStop(1, '#ff4a1a'); X.fillStyle = g; X.beginPath(); X.moveTo(-z * 0.8, z * 0.1); X.quadraticCurveTo(-z * 0.2, -z * 0.75, z * 0.55, -z * 0.62); X.quadraticCurveTo(z * 0.95, -z * 0.95, z * 1.2, -z * 0.62); X.lineTo(z * 1.62, -z * 0.5); X.lineTo(z * 1.18, -z * 0.36); X.quadraticCurveTo(z * 0.75, z * 0.55, -z * 0.2, z * 0.55); X.closePath(); X.fill(); X.strokeStyle = '#a8240a'; X.lineWidth = 2; X.stroke(); poly(X, [[z * 1.14, -z * 0.62], [z * 1.7, -z * 0.48], [z * 1.14, -z * 0.38]], '#ffe27a'); [-0.5, -0.15, 0.2].forEach((r) => phx(X, z * 0.95, -z * 0.8, -2 + r, z * 0.85, z * 0.2, '#ffe27a', '#ff5a1e', 0)); el(X, z * 1.02, -z * 0.6, z * 0.1, z * 0.1, '#4a0a00'); el(X, z * 1.05, -z * 0.63, z * 0.04, z * 0.04, '#ffffff'); X.restore();
+}
+const fEl = (x, y, rx, ry, a, b, c, w, al) => { X.globalAlpha = al; X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.ellipse(x, y, rx, ry, 0, a, b); X.stroke(); };
+/* ---- 每个场地长什么样。fr = 0 画在怪物后面，1 画在前面；t 时间，a 透明度，u 出现进度 ---- */
+const FLDW = {
+  /** 飞天斩：裂开的地上一排金剑轮流破土而出 */
+  war1(F, t, a, u, fr) { if (t < 0.57) return; const x = F.cx, y = F.cy; if (!fr) { X.save(); X.translate(x, y); X.scale(1, 0.24); fGl('glow', '#ff5a1e', 0, 0, 460, 460, 0, a); fGl('ring', '#ffb81e', 0, 0, 380, 380, t, a * 0.7); X.restore(); X.globalAlpha = a; X.strokeStyle = '#ff7a1a'; X.lineWidth = 5; X.lineJoin = 'round'; for (const [w, c] of [[8, '#7a1f06'], [4, '#ffb81e'], [1.6, '#fffbe0']]) { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); for (let i = -8; i <= 8; i++) X.lineTo(x + i * 24, y - 1 + (i % 2 ? 4 : -3)); X.stroke(); } }
+    for (let i = 0; i < 7; i++) { if ((i % 2 ? 1 : 0) != fr) continue; const p = (t * 1.35 + i * 0.29) % 2, k = p < 0.25 ? eo(p / 0.25) : p < 1.1 ? 1 : Math.max(0, 1 - (p - 1.1) * 3), X0 = x + (i - 3) * 58; if (k <= 0) continue; X.save(); X.beginPath(); X.rect(X0 - 60, y - 220, 120, 222); X.clip(); ftD(fSword(), X0, y + 20 - k * 88, 40, 150, Math.PI + (i - 3) * 0.07, a); X.restore(); fGl('puff', '#ff8a1e', X0, y - 8, 70 * k, 44 * k, i + t, a * 0.7); X.globalAlpha = a; flm(X0, y, 12, 40 * k + 8, t + i, '#ff5a1f', '#ffe08a'); } },
+  /** 飞天连斩：八把金剑绕着敌人转，中间一圈圈剑光 */
+  war2(F, t, a, u, fr) { if (t < 1.55) return; const x = F.cx, y = F.cy - 92, s = eo(Math.min(1, (t - 1.55) / 0.5)), end = clamp((t - 7.3) / 0.45, 0, 1), R = 168 * s * (1 - end * 0.85); if (!fr) { X.save(); X.translate(x, F.cy); X.scale(1, 0.26); fGl('seal', '#ffb81e', 0, 0, 430 * s, 430 * s, t * 0.9, a * 0.9); fGl('glow', '#ff5a1e', 0, 0, 420, 420, 0, a * 0.8); X.restore(); } else if (LITE < 2) { const k = (t * 1.9) % 1; VXF.Varc({ x, y: y + 8, r: 118 + 18 * k, an: Math.floor(t * 1.9) * 1.1, sy: 0.55, a0: 0, sw: 5.2, dir: Math.floor(t * 1.9) % 2 ? 1 : -1, c: '#ff7a1a', c2: '#ffd84d' }, k); }
+    for (let i = 0; i < 8; i++) { const z = t * 2.5 + i * TAU / 8, q = Math.sin(z); if ((q > 0 ? 1 : 0) != fr) continue; const X0 = x + Math.cos(z) * R, Y0 = y + q * R * 0.26 + Math.sin(t * 5 + i) * 5 - end * 40, m = 0.78 + q * 0.2; vRay('#ff8a1e', X0, Y0, Math.PI - (q > 0 ? 0 : Math.PI), 60 * m, 26, a * 0.55); fGl('glow', '#ffb81e', X0, Y0, 84 * m, 130 * m, 0, a * 0.6); ftD(fSword(), X0, Y0, 40 * m, 146 * m, Math.cos(z) * 0.12, a * (0.75 + q * 0.25)); } },
+  /** 冰魄星域：地上冰阵，四周冰晶，头顶大雪花 */
+  mag1(F, t, a, u, fr) { const x = F.cx, y = F.cy; if (!fr) { X.save(); X.translate(x, y); X.scale(1, 0.26); fGl('glow', '#4ac2ff', 0, 0, 520, 520, 0, a); fGl('seal', '#7fdcff', 0, 0, 440 * u, 440 * u, t * 0.7, a); fGl('seal', '#c8a8ff', 0, 0, 250 * u, 250 * u, -t * 1.2, a * 0.8); X.restore(); for (let i = 0; i < 4; i++) { const w = 60 + (i % 2) * 34; X.globalAlpha = a * (0.22 + 0.12 * Math.sin(t * 2 + i * 1.7)); X.drawImage(vt('bar', ['#4ac2ff', '#a98bff', '#5af0d8', '#7fdcff'][i]), x - 200 + i * 104 + Math.sin(t + i) * 16, y - 330, w, 330); } }
+    for (let i = 0; i < 10; i++) { const z = i * TAU / 10 + 0.2, q = Math.sin(z); if ((q > 0 ? 1 : 0) != fr) continue; const g = eo(clamp(t * 2.2 - i * 0.09, 0, 1)) * (1 + 0.08 * Math.sin(t * 3 + i * 2)), H = (74 + (i % 3) * 26) * g, w = 30 + (i % 2) * 8, X0 = x + Math.cos(z) * 196, Y0 = y + q * 44; X.save(); X.globalAlpha = a * 0.94; X.translate(X0, Y0 + 4); X.rotate(Math.cos(z) * 0.32); X.drawImage(vt('shard', i % 3 ? '#4ac2ff' : '#a98bff'), -w / 2, -H, w, H); X.drawImage(vt('shard', '#8fe4ff'), -w * 0.85, -H * 0.55, w * 0.6, H * 0.55); X.restore(); }
+    if (fr) { const Y0 = y - 236 + Math.sin(t * 2) * 6; fGl('glow', '#7fdcff', x, Y0, 230, 230, 0, a); X.globalAlpha = a; flake(x, Y0, 62 * u, '#1c6fb8', 11, t * 0.9); flake(x, Y0, 60 * u, '#e6fbff', 5.5, t * 0.9); flake(x, Y0, 34 * u, '#a98bff', 4, -t * 1.5); for (let i = 0; i < vQ(16); i++) { const k = (t * 0.42 + rnd(3, i)) % 1; X.globalAlpha = a * Math.sin(k * Math.PI); flake(x + (rnd(7, i) - 0.5) * 430 + Math.sin(t * 2 + i) * 14, y - 300 + k * 296, 5 + rnd(9, i) * 5, '#ffffff', 1.8, t + i); } } },
+  /** 焚天龙卷：两头宽中间细的红色龙卷，里面一圈圈光丝，四周飞着火云 */
+  mag2(F, t, a, u, fr) {
+    const x = F.cx, y = F.cy, H = 450 * (0.3 + u * 0.7), W1 = (v) => 104 * u * (0.62 + 1.15 * (1.75 * v - 0.88) ** 2 + Math.max(0, 0.16 - v) * 2.4), sx = (v) => Math.sin(t * 1.7) * 20 * v + Math.sin(t * 3.1 + v * 4) * 7 * v; X.lineCap = 'round';
+    if (!fr) { X.save(); X.translate(x, y); X.scale(1, 0.26); fGl('glow', '#ff1e1e', 0, 0, 620 * u, 620 * u, 0, a); fGl('glow', '#ff3a1a', 0, 0, 420 * u, 420 * u, 0, a); fGl('arc', '#ff5a3a', 0, 0, 440 * u, 440 * u, t * 4, a); fGl('seal', '#ff4a3a', 0, 0, 400 * u, 400 * u, -t * 1.4, a * 0.8); X.restore(); X.globalAlpha = a * 0.4; X.drawImage(vt('bar', '#7a0a12'), x - 190 * u, y - H, 380 * u, H); }
+    else { // 半透明的外壳
+      X.globalAlpha = a * 0.56 * (0.94 + Math.sin(t * 9) * 0.06); const g = X.createLinearGradient(x - 120, 0, x + 120, 0); [[0, '#e01a1aee'], [0.2, '#ff3a30bb'], [0.5, '#ff6a5a88'], [0.8, '#f02a24bb'], [1, '#a80a14ee']].forEach((q) => g.addColorStop(...q)); X.fillStyle = g; X.beginPath(); for (let i = 0; i <= 12; i++) { const v = i / 12; X.lineTo(x + sx(v) - W1(v), y - v * H); } for (let i = 12; i >= 0; i--) { const v = i / 12; X.lineTo(x + sx(v) + W1(v), y - v * H); } X.closePath(); X.fill(); for (const s of [-1, 1]) { X.globalAlpha = a * 0.8; X.strokeStyle = '#ffd0c0'; X.lineWidth = 2.4; X.beginPath(); for (let i = 0; i <= 12; i++) { const v = i / 12; X.lineTo(x + sx(v) + s * W1(v), y - v * H); } X.stroke(); }
+      X.globalAlpha = a * 0.5; X.drawImage(vt('bar', '#ffb0a0'), x - 34, y - H, 68, H); }
+    const n = LITE ? 13 : 28; for (let i = 0; i < n; i++) { const v = (i / n + t * 0.16) % 1, w = W1(v), z = t * (7 + (i % 3)) + i * 2.1, ed = Math.min(1, v * 8, (1 - v) * 6) * a, X0 = x + sx(v), Y0 = y - v * H, c = ['#ffffff', '#ffc8b8', '#ff8a7a', '#ff5a4a'][i % 4]; z % TAU < 3.3 == !!fr && fEl(X0, Y0, w * 1.02, w * 0.24, fr ? 0.1 + (z % 1) : Math.PI + (z % 1), (fr ? 0.1 : Math.PI) + (z % 1) + 2.2, c, i % 4 ? 3.6 : 2.2, ed * (fr ? 0.95 : 0.6)); if (fr && i % 2) fEl(X0, Y0 - 6, w * 0.7, w * 0.16, z % 3, (z % 3) + 1.6, '#ffe6dc', 1.8, ed * 0.8); }
+    for (let i = 0; i < 7; i++) { const z = t * 2.1 + i * TAU / 7, q = Math.sin(z); if ((q > 0 ? 1 : 0) != fr) continue; const v = 0.12 + ((i * 0.37) % 1) * 0.78, X0 = x + Math.cos(z) * (178 + (i % 3) * 22) * u, Y0 = y - v * H + q * 22, s = 78 + (i % 3) * 22 + q * 10; fGl('glow', '#ff7a1a', X0, Y0, s * 1.6, s * 1.6, 0, a * 0.8); fGl('puff', '#ff7a1a', X0 - Math.cos(z + 1.57) * 26, Y0 + 5, s, s * 0.9, t * 3 + i, a * 0.9); fGl('puff', '#ffc22e', X0, Y0, s * 0.72, s * 0.72, -t * 4 + i, a); }
+    if (fr) { for (let i = 0; i < 6; i++) { X.globalAlpha = a; flm(x + (i - 2.5) * 40 * u, y + 2, 17, 44 + Math.sin(t * 9 + i * 2) * 12, t + i, '#ff4a1a', '#ffd34d'); } for (let i = 0; i < vQ(10); i++) { const k = (t * 0.7 + rnd(5, i)) % 1, z = t * 5 + i; fGl('glow', '#ffb52e', x + Math.cos(z) * W1(k) * 1.2, y - k * H, 16, 16, 0, a * (1 - k)); } }
+  },
+  /** 流光箭阵：空中一个绿色光轮，光箭围成一圈轮流射下来 */
+  bow1(F, t, a, u, fr) { const x = F.cx, y = F.cy - 262 + Math.sin(t * 2) * 5; if (!fr) { X.save(); X.translate(x, F.cy); X.scale(1, 0.25); fGl('ring', '#4ade80', 0, 0, 420 * u, 420 * u, t, a * 0.8); fGl('glow', '#2fdc7a', 0, 0, 440, 440, 0, a * 0.8); X.restore(); X.save(); X.translate(x, y); X.scale(1, 0.42); fGl('seal', '#2fdc7a', 0, 0, 350 * u, 350 * u, t * 0.8, a); fGl('seal', '#ffe08a', 0, 0, 190 * u, 190 * u, -t * 1.5, a); X.restore(); return; }
+    fGl('glow', '#eaffb0', x, y, 190, 120, 0, a * 0.8); for (let i = 0; i < 12; i++) { const z = t * 0.8 + i * TAU / 12, q = Math.sin(z), k = (t * 2 + i * 0.618) % 1, X0 = x + Math.cos(z) * 158 * u, Y0 = y + q * 62 * u, an = Math.atan2(F.cy - 40 - Y0, x + Math.cos(z) * 60 - X0), s = 17 + q * 3; X.save(); X.globalAlpha = a * Math.min(1, k * 3); X.translate(X0, Y0); X.rotate(an); X.translate(-(1 - Math.min(1, k * 2)) * 20, 0); X.drawImage(vt('ray', '#4ade80'), -46, -11, 80, 22); X.fillStyle = '#0c4a24'; X.fillRect(-s * 1.7, -2.6, s * 2.3, 5.2); X.fillStyle = '#ffe27a'; X.fillRect(-s * 1.6, -1.3, s * 2.2, 2.6); poly(X, [[s * 1.5, 0], [s * 0.3, -s * 0.5], [s * 0.6, 0], [s * 0.3, s * 0.5]], '#0c4a24'); poly(X, [[s * 1.25, 0], [s * 0.46, -s * 0.33], [s * 0.66, 0], [s * 0.46, s * 0.33]], '#f4fff0'); [-1, 1].forEach((k2) => poly(X, [[-s * 1.1, 0], [-s * 1.6, k2 * s * 0.4], [-s * 2.1, k2 * s * 0.4], [-s * 1.7, 0]], '#4ade80')); X.restore(); } },
+  /** 神凰焚日：火凤凰绕着 8 字飞，烈日当空，地上一片火 */
+  bow2(F, t, a, u, fr) { const x = F.cx, y = F.cy, P1 = (q) => [x + Math.sin(q * 1.7) * 205, y - 176 + Math.sin(q * 3.4) * 58]; if (!fr) { const Y0 = y - 318; fGl('glow', '#ff9a2a', x, Y0, 330, 330, 0, a); X.save(); X.globalAlpha = a; X.translate(x, Y0); X.scale(u, u); X.rotate(t * 0.5); for (let i = 0; i < 12; i++) { X.rotate(TAU / 12); poly(X, [[-8, -42], [8, -42], [0, -(74 + (i % 2) * 18 + Math.sin(t * 6 + i) * 5)]], i % 2 ? '#ffe27a' : '#ff9a2a'); } el(X, 0, 0, 44, 44, '#ff8a1e'); el(X, 0, 0, 38, 38, '#ffd34d'); el(X, 0, 0, 27, 27, '#fffbe0'); X.restore(); X.save(); X.translate(x, y); X.scale(1, 0.24); fGl('glow', '#ff4a1a', 0, 0, 560, 560, 0, a); X.restore(); for (let i = 0; i < 6; i++) { X.globalAlpha = a; flm(x - 190 + i * 76, y, 22, 54 + Math.sin(t * 8 + i * 1.9) * 14, t + i, '#ff4a1a', '#ffc22e'); } return; }
+    for (let i = vQ(9); i > 0; i--) { const [X0, Y0] = P1(t - i * 0.055); fGl('puff', i % 2 ? '#ff7a1a' : '#ffc22e', X0, Y0 + i * 1.5, 84 - i * 6, 84 - i * 6, i + t * 2, a * (0.8 - i * 0.07)); } const [X0, Y0] = P1(t), [X1, Y1] = P1(t + 0.04); fPhx(X0, Y0, 34 * (0.4 + u * 0.6), Math.atan2(Y1 - Y0, X1 - X0), t, a); for (let i = 0; i < vQ(8); i++) { const k = (t * 0.6 + rnd(2, i)) % 1; X.save(); X.globalAlpha = a * (1 - k); X.translate(x + (rnd(4, i) - 0.5) * 420 + Math.sin(t * 3 + i) * 16, y - 210 + k * 200); X.rotate(Math.sin(t * 3 + i) * 0.8 + 1.5); phx(X, 0, 0, 0, 30, 6, '#ffd34d', '#ff5a1e', 0); X.restore(); } for (let i = 0; i < 5; i++) { X.globalAlpha = a; flm(x - 150 + i * 76, y + 3, 15, 36 + Math.sin(t * 9 + i * 2.3) * 9, t + i, '#ff5a1f', '#ffe08a'); } },
+  /** 幻影飞轮：一个大飞轮在中间转，四个小飞轮绕圈 */
+  thf1(F, t, a, u, fr) { const x = F.cx, y = F.cy - 74; if (!fr) { X.save(); X.translate(x, F.cy); X.scale(1, 0.26); fGl('glow', '#7a2ad8', 0, 0, 480, 480, 0, a); fGl('arc', '#d08bff', 0, 0, 410 * u, 410 * u, t * 9, a); fGl('arc', '#ff6ad8', 0, 0, 290 * u, 290 * u, -t * 11, a * 0.8); X.restore(); } else { const s = 158 * u, by = y + Math.sin(t * 6) * 12; fGl('glow', '#a53cff', x, by, s * 1.7, s * 1.7, 0, a); [0.5, 0.28].forEach((o, i) => ftD(fWheel(), x, by, s, s, t * 19 - 0.3 * (i + 1), a * o)); ftD(fWheel(), x, by, s, s, t * 19, a); fEl(x, by, s * 0.62, s * 0.62, t * 12, t * 12 + 2, '#ffffff', 3, a * 0.8); fEl(x, by, s * 0.7, s * 0.7, t * 12 + 3, t * 12 + 4.6, '#ff8ae0', 3, a * 0.8); }
+    for (let i = 0; i < 4; i++) { const z = t * 4.6 + i * TAU / 4, q = Math.sin(z); if ((q > 0 ? 1 : 0) != fr) continue; const X0 = x + Math.cos(z) * 186 * u, Y0 = y + 12 + q * 46; fEl(x, y + 12, 186 * u, 46, z - 0.75, z, i % 2 ? '#ff8ae0' : '#c98bff', 5, a * 0.65); fGl('glow', '#c060ff', X0, Y0, 84, 84, 0, a * 0.8); ftD(fWheel(), X0, Y0, 62 + q * 10, 62 + q * 10, -t * 24, a); } },
+  /** 月狱影舞：黑夜结界加一弯大月亮，影子从四面八方穿过去 */
+  thf2(F, t, a, u, fr) { const x = F.cx, y = F.cy; if (!fr) { X.save(); X.beginPath(); X.rect(x - 330, y - 420, 660, 422); X.clip(); const g = X.createRadialGradient(x, y, 40, x, y, 310 * u + 1); g.addColorStop(0, '#2a0f55dd'); g.addColorStop(0.72, '#150832cc'); g.addColorStop(0.95, '#7a2ad888'); g.addColorStop(1, '#a53cff00'); X.globalAlpha = a; X.fillStyle = g; X.beginPath(); X.ellipse(x, y, 312 * u, 384 * u, 0, 0, TAU); X.fill(); for (let i = 0; i < 14; i++) { X.globalAlpha = a * (0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i * 1.3))); star(X, x + (rnd(1, i) - 0.5) * 480, y - 60 - rnd(2, i) * 270, 5, 1.6, '#fff', 4); } X.restore(); const Y0 = y - 250; fGl('glow', '#ffe9a0', x, Y0, 340, 340, 0, a); X.save(); X.globalAlpha = a; X.translate(x, Y0); X.rotate(-0.35 + Math.sin(t) * 0.05); X.scale(u, u); const m = X.createLinearGradient(-70, -70, 40, 70); m.addColorStop(0, '#ffffff'); m.addColorStop(0.5, '#ffe9a0'); m.addColorStop(1, '#e8a83a'); X.fillStyle = m; X.beginPath(); X.arc(0, 0, 78, 0.75, TAU - 0.75); X.arc(30, 0, 58, TAU - 1.16, 1.16, true); X.closePath(); X.fill(); X.restore(); X.save(); X.translate(x, y); X.scale(1, 0.25); fGl('seal', '#a53cff', 0, 0, 470 * u, 470 * u, t, a); X.restore(); return; }
+    for (let i = 0; i < 4; i++) { const p = t * 1.75 + i * 0.25, k = p % 1, s = Math.floor(p) * 7 + i, d = s % 2 ? 1 : -1, an = (rnd(s, 3) - 0.5) * 0.9, L1 = 240, q = (eo(k) * 2 - 1) * L1, X0 = x + d * q * Math.cos(an), Y0 = y - 84 + q * Math.sin(an) * 0.8, al = a * Math.sin(k * Math.PI); vRay('#c060ff', X0, Y0, (d > 0 ? Math.PI : 0) + (d > 0 ? an : -an), 210, 40, al * 0.8); vRay('#ffffff', X0, Y0, (d > 0 ? Math.PI : 0) + (d > 0 ? an : -an), 170, 9, al); ftD(fShade(), X0, Y0, 96, 84, d > 0 ? an : -an, al, d); if (k > 0.35 && k < 0.8) VXF.Vneed({ x, y: y - 80, r: 92, an: an + d * 0.9, c: i % 2 ? '#ff8ae0' : '#c98bff' }, (k - 0.35) / 0.45, 1 - (k - 0.35) / 0.45); } },
+  /** 雷鸣炮台：两座海盗炮台对着中间开火，中间连着闪电 */
+  pir1(F, t, a, u, fr) { const x = F.cx, y = F.cy; if (!fr) { X.save(); X.translate(x, y); X.scale(1, 0.25); fGl('seal', '#2aa0ff', 0, 0, 440 * u, 440 * u, t * 0.9, a * 0.9); fGl('glow', '#1f8fff', 0, 0, 460, 460, 0, a * 0.8); X.restore(); return; }
+    const dr = eo(clamp(t / 0.35, 0, 1)), bz = t > 0.35 && t < 0.6 ? Math.sin((t - 0.35) * 12.5) * 14 : 0; [-1, 1].forEach((s, n) => { const X0 = x + s * 172, Y0 = y - 44 - (1 - dr) * 330 - bz, k = (t * 2 + n * 0.5) % 1, rc = k < 0.25 ? (1 - k / 0.25) * 13 : 0, up = -0.42 + Math.sin(t * 2 + n) * 0.06; fGl('glow', '#2aa0ff', X0, Y0, 170, 130, 0, a * 0.6); X.save(); X.globalAlpha = a; X.translate(X0, Y0 - 12); X.scale(-s, 1); X.rotate(up); X.drawImage(fBar(), -26 - rc, -25, 90, 50); if (k < 0.2) { star(X, 70, 0, 40 * (1 - k * 4), 13, '#ff9a2a', 8); star(X, 70, 0, 24 * (1 - k * 4), 8, '#fffbe0', 8); } X.restore(); ftD(fTur(), X0, Y0, 100, 90, 0, a); }); if (LITE < 2 && t > 0.5) { const k = (t * 3) % 1; VXF.Vzap({ x: x - 128, y: y - 84, x2: x + 128, y2: y - 84, s: Math.floor(t * 3) % 7, c: '#4ab8ff' }, k, a * (1 - k * 0.6)); } },
+  /** 幽灵战舰：一艘发着蓝光的大船从云里开出来，来回开炮 */
+  pir2(F, t, a, u, fr) { const x = F.cx, y = F.cy, X0 = x + Math.sin(t * 0.8 - 0.9) * 130, d = Math.cos(t * 0.8 - 0.9) > 0 ? 1 : -1, Y0 = y - 262 - (1 - u) * 90 + Math.sin(t * 2.2) * 8; if (!fr) { X.save(); X.translate(x, y); X.scale(1, 0.25); fGl('glow', '#1f8fff', 0, 0, 560, 560, 0, a); fGl('arc', '#4ff0ff', 0, 0, 440, 440, t * 2.4, a * 0.8); X.restore(); for (let i = 0; i < 7; i++) { const z = (i - 3) * 52; fGl('puff', i % 2 ? '#3a6ab8' : '#5aa8d8', X0 + z + Math.sin(t + i) * 12, Y0 + 88 + (i % 2) * 12, 130, 84, t * 0.6 + i, a * 0.85); } fGl('glow', '#4ff0ff', X0, Y0, 400, 320, 0, a); ftD(fShip(), X0, Y0, 276, 244, Math.sin(t * 1.7) * 0.05, a, d); return; }
+    for (let i = 0; i < 6; i++) fGl('puff', i % 2 ? '#8fe8ff' : '#4aa8e0', X0 + (i - 2.5) * 50 + Math.sin(t * 1.4 + i * 2) * 14, Y0 + 104 + (i % 2) * 8, 92, 52, -t + i, a * 0.72); for (let i = 0; i < 4; i++) { const k = (t * 2 + i * 0.25) % 1; if (k < 0.22) { const q = X0 + d * (-54 + i * 38), z = 1 - k * 4.2; star(X, q, Y0 + 58, 26 * z, 9 * z, '#4ff0ff', 8); star(X, q, Y0 + 58, 15 * z, 5 * z, '#ffffff', 8); } } for (let i = 0; i < 4; i++) { const k = (t * 0.8 + i * 0.25) % 1, q = x - 170 + i * 112; fGl('puff', '#7fdcff', q, y - 8 - k * 40, 90 * (0.4 + k), 60 * (0.4 + k), i, a * (1 - k)); } },
+};
+/** 场地每打一下时飞过去的东西 */
+function fdBeat(F, i, last, L) {
+  const j = F.j, n = F.n, x = F.cx, y = F.cy, [c, c2] = j == 'mag' ? (n > 1 ? ['#ff4a2a', '#ffc22e'] : ['#4ac2ff', '#e6fbff']) : j == 'bow' && n > 1 ? ['#ff641e', '#ffd34d'] : j == 'pir' ? (n > 1 ? ['#2aa0ff', '#c8f4ff'] : ['#ff741e', '#7fdcff']) : VPAL[j], tg = (L && L[i % Math.max(1, L.length)]) || null, tx = tg ? tg.x : x + (rnd(i, 4) - 0.5) * 240, ty = tg ? tg.y - (tg.d.boss ? tg.fy + tg.d.h * 0.35 : 24) : y - 26, com = (h, a, b, r, d = 0.24, dl = 0, o = {}) => vFx('comet', { h, x: a, y: b, x2: tx, y2: ty, r, c, c2, d, dl, ...o }), bl = (r, dl = 0, o = {}) => vFx('blast', { x: tx, y: ty, r, c, c2, d: 0.42, dl, ...o });
+  if (last) { W.shake = Math.max(W.shake, n > 1 ? 13 : 9); const R = n > 1 ? 86 : 64; vFx('pillar', { x, y, r: R, h: 560, c, c2, d: 0.8 }); vFx('blast', { x, y: y - 40, r: R * 1.9, c, c2, d: 0.7, up: 1 }); vFx('wisp', { x, y: y - 70, r: R * 2.6, c: JTC[F.T], c2, d: 0.6 }); fxA({ k: 'ring', x, y: y - 6, r: R * 3, c: JTC[F.T], d: 0.55, w: 10 }); if (j == 'mag' && n < 2) vFx('ice', { x, y, r: 190, c, c2, d: 0.8 }); if (j == 'mag' && n > 1) for (const s of [-1, 1]) vFx('vort', { x: x + s * 90, y, r: 90, c, c2, f: s, d: 0.7 }); if (j == 'thf' || j == 'war') fxA({ k: 'Sxslash', x: x - 82, y: y - 30, f: 1, r: 190, c: c2, T: 2, d: 0.55, s: 1 }); return; }
+  if (j == 'war') { if (n > 1 && i > 7) { vFx('need', { x: tx, y: ty, r: 104, an: i * 1.3, c: c2, d: 0.28 }); bl(54); } else if (n < 2 && i > 1) bl(56, 0, { up: 1 }); return; }
+  if (j == 'mag') { if (n > 1) { if (i > 6 || i % 2) { com('fire', tx + (i % 2 ? 170 : -170), y - 340, 24, 0.26); bl(64, 0.16, { up: 1 }); } } else { com('star', tx - 60, y - 300, 15, 0.24, 0, { c: '#7fdcff' }); vFx('ice', { x: tx, y, r: 66, c, c2, d: 0.5, dl: 0.14 }); } return; }
+  if (j == 'bow') { if (n > 1) { [0, 1].forEach((q) => com('fire', x + (q ? 120 : -120), y - 250, 17, 0.24, q * 0.06, { c: '#ff7a1a', c2: '#ffd34d' })); bl(60, 0.14, { up: 1 }); } else { [-1, 0, 1].forEach((q) => com('arrow', x + q * 110, y - 250, 16, 0.2, Math.abs(q) * 0.04)); bl(48, 0.13); } return; }
+  if (j == 'thf') { vFx('slash', { x: tx, y: ty, r: n > 1 ? 104 : 78, c: i % 2 ? '#ff6ad8' : c, c2, n: n > 1 ? 2 : 1, an: [i * 1.1, i * 1.1 + 1.2], d: 0.36 }); bl(44); return; }
+  if (n > 1) { com('ball', x + (i % 2 ? 70 : -70), y - 200, 18, 0.24); bl(66, 0.16, { up: 1 }); } else { const s = i % 2 ? 1 : -1; com('ball', x + s * 118, y - 92, 15, 0.2, 0, { c: '#ff9a2a', c2: '#ffe08a' }); bl(56, 0.13, { up: 1 }); }
+}
+function fdNew(j, n, x, y, T, o) { const F = { j, n, t: 0, i: 0, cx: x, cy: y, T, map: W.id, ...o }; (W.fld = W.fld || []).push(F); return F; }
+function fdStep(dt) {
+  const L = W.fld; if (!L || !L.length) return;
+  for (let z = L.length; z--; ) {
+    const F = L[z]; if (F.map != W.id || (F.me && P.dead)) { L.splice(z, 1); continue; } F.t += dt; const HT = FDH[F.n], s = SKILL[F.j + 'f' + F.n];
+    if (!F.demo) { // 追最近的敌人，首领优先
+      if (!F.m || F.m.dead || !W.mobs.includes(F.m)) { const q = W.mobs.filter((m) => !m.dead && Math.abs(m.x - F.cx) < 560 && Math.abs(m.y - F.cy) < 420).sort((a, b) => (b.d.boss ? 1 : 0) - (a.d.boss ? 1 : 0) || Math.abs(a.x - F.cx) + Math.abs(a.y - F.cy) * 3 - Math.abs(b.x - F.cx) - Math.abs(b.y - F.cy) * 3)[0]; F.m = q || null; }
+      if (F.m) { F.cx += clamp(F.m.x - F.cx, -260 * dt, 260 * dt); F.cy += clamp(F.m.y - F.cy, -420 * dt, 420 * dt); }
+    }
+    const near2 = () => W.mobs.filter((m) => !m.dead && Math.abs(m.x - F.cx) < s.r + m.d.w && Math.abs(m.y - F.cy) < (m.d.boss ? 330 : 150)).sort((a, b) => Math.abs(a.x - F.cx) - Math.abs(b.x - F.cx)).slice(0, s.n1);
+    if (F.me && !F.demo) for (const m of W.mobs) if (!m.dead && !m.d.boss && Math.abs(m.x - F.cx) < s.r && Math.abs(m.y - F.cy) < 150) m.x += (F.cx - m.x) * Math.min(1, dt * 0.9); // 把小怪慢慢吸过来
+    while (F.i < HT.length && F.t >= HT[F.i][0]) { const M = near2(), last = F.i == HT.length - 1; fdBeat(F, F.i, last, M); if (F.me) { if (last || F.i % 2 == 0) sfx(last ? 'aoe' : { war: 'slash', mag: F.n > 1 ? 'rain' : 'zap', bow: 'cast', thf: 'slash', pir: 'cast' }[F.j]); if (!F.demo) (F.q = F.q || []).push([F.t + (last ? 0 : 0.14), HT[F.i][1], last]); } F.i++; }
+    while (F.q && F.q.length && F.t >= F.q[0][0]) { const [, p, last] = F.q.shift(); near2().forEach((m, n) => hit(m, F.mul * p, s.c, last ? 80 : 2, n > 1 || !last)); }
+    if (F.t > FDD[F.n] + 0.25) L.splice(z, 1);
+  }
+}
+function fdDraw(fr) { const L = W.fld; if (!L || !L.length) return; for (const F of L) { if (F.map != W.id || Math.abs(F.cx - W.cx - VW / 2) > VW / 2 + 380) continue; const D = FDD[F.n], u = eo(clamp(F.t / 0.5, 0, 1)), a = Math.min(1, F.t * 5) * clamp((D + 0.1 - F.t) / 0.35, 0, 1); if (a <= 0) continue; X.save(); if (!fr) fGl('glow', '#120a24', F.cx, F.cy - 170, 1040, 900, 0, a * 0.62); FLDW[F.j + F.n](F, F.t, a, u, fr); X.restore(); X.globalAlpha = 1; } }
+{ const v0 = vBack; vBack = (t) => { v0(t); fdDraw(0); }; const h0 = drawHaz; drawHaz = (t) => { fdDraw(1); h0(t); }; const s0 = step; step = (dt) => { s0(dt); fdStep(dt); }; }
+/** 九转以后先悄悄把发光贴图画好，第一次放不会顿 */
+let flW = ''; function flWarm() { const j = jb(me.job); if (flW == j || !FLN[j]) return; flW = j; [1, 2].forEach((n) => [0, 1].forEach((fr) => setTimeout(() => { if (mode != 'play') { flW = ''; return; } const c = mkC(8, 8), b = X; X = c.getContext('2d'); try { FLDW[j + n]({ cx: 0, cy: 0, t: 2, n, j }, 2, 1, 1, fr); ['blast', 'pillar', 'slash', 'wisp', 'ice', 'vort'].forEach((k) => VXF['V' + k] && VXF['V' + k]({ x: 0, y: 0, r: 20, s: 1, c: SKILL[j + 'f' + n].c, c2: '#ffd34d', n: 2, h: 100 }, 0.3, 0.7)); } finally { X = b; } }, 1500 + n * 500 + fr * 250))); }
+/* ---- 技能页：没到九转也能看介绍，在村里可以预览 ---- */
+function flDemo(id) { if (!MAP[W.id].town) return msg('回到星屿村才能预览'); if (!P.on || P.fly || (W.fld && W.fld.length)) return msg('等上一个放完再看'); if (P.ride) { P.ride = 0; rideBtn(); } closeP(1); P.go = null; P.at = 0; useSkill(id, 1); }
+const flCard = () => { if (me.job == 'nov') return ''; const j = jb(me.job), ok = jTier(me.job) >= 9; return `<div class=c><div class=r><b class=big>九转绝技</b><span class=m style="margin-left:auto">${ok ? '已学会' : 'Lv.500 九转后学会'}</span></div>${[2, 1].map((n) => { const k = j + 'f' + n, s = SKILL[k]; return `<div class=li><div class=bi>${s.ic}</div><div class=x><b>${s.n}</b><br><span class=m>${s.d}，冷却 30 秒</span></div><button class=on onclick="flDemo('${k}')">预览</button></div>`; }).join('')}</div>`; };
+/* ---- 别的玩家放九转绝技：只看特效，不算伤害 ---- */
+function flShow(o, n) { if (LITE > 1 || (W.flg && W.flg.length > 2)) return; const j = o.job || 'nov'; if (!FLN[j]) return; const f1 = o.face, q = W.mobs.filter((m) => !m.dead && Math.abs(m.x - o.x) < 330 && Math.abs(m.y - o.ty) < 330).sort((a, b) => Math.abs(a.x - o.x) - Math.abs(b.x - o.x))[0], F = flNew(j, n, o.x, Math.min(GY, o.ty), f1, q ? q.x : o.x + f1 * 110, o.ty - 34, 9); (W.flg = W.flg || []).push(F); fdNew(j, n, F.tx, Math.min(GY, o.ty), F.T, { m: q || null }); }
+{ const s0 = step; step = (dt) => { s0(dt); const L = W.flg; if (!L || !L.length) return; const dm = W.dim, sk = W.shake; for (let i = L.length; i--; ) { const F = L[i]; F.t += dt; F.x = flX(F); F.h = Math.max(0, flH(F)); while (F.i < FLS[F.n].length && F.t >= FLS[F.n][F.i][0]) { flBeat(F); F.i++; } if (F.t > FLD[F.n]) L.splice(i, 1); } W.dim = dm; W.shake = sk; }; }
+/* ---- 图标：职业颜色的剑光 + 自己的招牌 ---- */
+function flIco(n) {
+  const g = icG, j = ['war', 'mag', 'bow', 'thf', 'pir'][n >> 1], two = n & 1, C = { war: ['#ff7a1a', '#ffd84d', '#7a1f06'], mag: ['#8a5cff', '#7fe0ff', '#2a1266'], bow: ['#22c55e', '#eaff9a', '#0c4a24'], thf: ['#a53cff', '#ff8ae0', '#2f0b57'], pir: ['#1f8fff', '#bff0ff', '#0a2f66'] }[j], X2 = n == 3 ? ['#ff4a2a', '#ffb08a', '#6a0a12'] : n == 2 ? ['#2aa0ff', '#d8f6ff', '#0a3a7a'] : n == 5 ? ['#ff641e', '#ffe08a', '#7a1f06'] : null, arc = (a, r, w, dir) => { [[w + 5, (X2 || C)[2]], [w, (X2 || C)[0]], [w * 0.55, (X2 || C)[1]], [w * 0.22, '#ffffff']].forEach(([q, c]) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i <= 20; i++) { const z = a + dir * i * 0.17; g.lineTo(32 + Math.cos(z) * (r + (q - w) / 2), 32 + Math.sin(z) * (r + (q - w) / 2)); } for (let i = 20; i >= 0; i--) { const z = a + dir * i * 0.17, k = q * Math.sin((i / 20) ** 1.4 * 3.0); g.lineTo(32 + Math.cos(z) * (r - k + (q - w) / 2), 32 + Math.sin(z) * (r - k + (q - w) / 2)); } g.closePath(); g.fill(); }); };
+  arc(2.2, 27, 11, 1); if (two) arc(-0.9, 27, 9, 1); g.save(); g.translate(32, 33); const P1 = (p, c) => { g.fillStyle = c; g.strokeStyle = C[2]; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); p.forEach((q) => g.lineTo(...q)); g.closePath(); g.stroke(); g.fill(); };
+  const ln = (p, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); p.forEach((q) => g.lineTo(...q)); g.stroke(); }, ci = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+  if (j == 'war') { g.rotate(0.7); P1([[0, -21], [6, -13], [5, 8], [-5, 8], [-6, -13]], '#fff6d8'); P1([[-11, 8], [11, 8], [11, 12], [-11, 12]], '#ffc22e'); P1([[-2.6, 12], [2.6, 12], [2.6, 20], [-2.6, 20]], '#a8481c'); }
+  else if (j == 'mag' && !two) { for (const [w, c] of [[7, C[2]], [3.6, '#e6fbff']]) for (let i = 0; i < 3; i++) { g.save(); g.rotate(i * 1.047); ln([[0, -19], [0, 19]], w, c); for (const s of [-1, 1]) { ln([[-6, s * 16], [0, s * 10], [6, s * 16]], w * 0.8, c); } g.restore(); } }
+  else if (j == 'mag') { P1([[-19, -20], [19, -20], [8, -2], [11, 14], [16, 20], [-16, 20], [-11, 14], [-8, -2]], '#ff4a3a'); [[-15, 16, -15], [-10, 10, -6], [-8, 8, 3], [-11, 12, 12]].forEach(([a, b, y]) => ln([[a, y], [0, y + 4], [b, y]], 3.4, '#ffd8c8')); }
+  else if (j == 'bow' && !two) { [-1, 0, 1].forEach((k) => { g.save(); g.translate(k * 12, k ? 3 : -2); g.rotate(k * 0.3); P1([[-1.6, -16], [1.6, -16], [1.6, 8], [-1.6, 8]], '#ffd34d'); P1([[0, 19], [6, 6], [0, 9], [-6, 6]], '#f4fff0'); g.restore(); }); }
+  else if (j == 'bow') { P1([[0, -8], [-9, -18], [-23, -17], [-19, -6], [-21, 3], [-11, 5], [-5, 9], [-7, 21], [0, 14], [7, 21], [5, 9], [11, 5], [21, 3], [19, -6], [23, -17], [9, -18]], '#ff7a1e'); P1([[0, -20], [6, -11], [4, 8], [0, 13], [-4, 8], [-6, -11]], '#ffd34d'); ci(-2.4, -11, 1.5, C[2]); ci(2.4, -11, 1.5, C[2]); }
+  else if (j == 'thf' && !two) { star(g, 0, 0, 21, 7, C[2], 4); star(g, 0, 0, 18, 5.6, '#ffe9a0', 4); ci(0, 0, 3.6, C[2]); }
+  else if (j == 'thf') { ci(0, 0, 20, C[2]); g.fillStyle = '#ffe9a0'; g.beginPath(); g.arc(0, 0, 17, 0.7, TAU - 0.7); g.arc(8, 0, 11.6, TAU - 1.25, 1.25, true); g.closePath(); g.fill(); ln([[-14, 15], [16, -14]], 5, C[2]); ln([[-14, 15], [16, -14]], 2.4, '#ffffff'); }
+  else if (!two) { P1([[-15, 18], [-9, 6], [9, 6], [15, 18]], '#a0602c'); g.save(); g.rotate(-0.55); P1([[-12, -9], [18, -7], [18, 6], [-12, 7]], '#3a7ac8'); g.restore(); star(g, 16, -14, 10, 4, '#ffd34d', 7); star(g, 16, -14, 5, 2, '#ffffff', 6); ci(-8, 18, 4.4, '#ffc22e'); ci(8, 18, 4.4, '#ffc22e'); }
+  else { P1([[-21, 6], [21, 6], [14, 18], [-14, 18]], '#1c5a8a'); P1([[-1.6, -20], [1.6, -20], [1.6, 6], [-1.6, 6]], '#8a5a34'); P1([[3, -17], [17, -4], [3, 2]], '#dff8ff'); P1([[-3, -15], [-16, -3], [-3, 2]], '#8fd6f0'); [-9, 0, 9].forEach((x) => ci(x, 11, 2.4, '#4ff0ff')); }
+  g.restore();
+}
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -9950,7 +10173,7 @@ function netJoin(id) {
     ks.forEach((k) => { const m = st[k][st[k].length - 1]; if (m) addO(k, m); });
     lastP = ''; botSync();
   })
-    .on('broadcast', { event: 'p' }, ({ payload: q }) => { const o = q && W.others.get(q.i); if (!o || ![q.x, q.y].every(Number.isFinite)) return; o.tx = clamp(q.x, 0, W.w); o.ty = clamp(q.y, 0, GY); o.face = q.f < 0 ? -1 : 1; o.anim = ACT[q.a] || 'idle'; o.mv = o.anim == 'walk' || (o.anim == 'ride' && !!q.m); o.cb = 0; if (q.k && !o.at) o.at = 0.001; })
+    .on('broadcast', { event: 'p' }, ({ payload: q }) => { const o = q && W.others.get(q.i); if (!o || ![q.x, q.y].every(Number.isFinite)) return; o.tx = clamp(q.x, 0, W.w); o.ty = clamp(q.y, 0, GY); o.face = q.f < 0 ? -1 : 1; o.anim = ACT[q.a] || 'idle'; o.mv = o.anim == 'walk' || (o.anim == 'ride' && !!q.m); o.cb = 0; if ((q.l == 1 || q.l == 2) && !o.fl) flShow(o, q.l); o.fl = q.l || 0; o.pk = o.fl ? 'fly1' : null; if (q.k && !o.at) o.at = 0.001; })
     .on('broadcast', { event: 'e' }, ({ payload: q }) => iaRecv(q))
     .subscribe((s) => { if (s == 'SUBSCRIBED' && ch == CHN) { netOk = 1; ch.track(meta()); } });
 }
@@ -9967,7 +10190,7 @@ const netSend = (ev, d) => { if (CHN && netOk && realN()) CHN.send({ type: 'broa
 /** 位置：只有附近有别人、而且自己动了才发送，每秒最多 5 次，省流量 */
 function netTick(ts) {
   if (!CHN || !netOk || !realN() || ts - lastPT < 200) return;
-  const q = { i: me.id, x: Math.round(P.x), y: Math.round(P.y), f: P.face, a: ACT.indexOf(animOf()), k: P.at > 0 ? 1 : 0, m: Math.abs(P.vx) > 28 ? 1 : 0 }, s = JSON.stringify(q);
+  const q = { i: me.id, x: Math.round(P.x), y: Math.round(P.y), f: P.face, a: ACT.indexOf(animOf()), k: P.at > 0 ? 1 : 0, m: Math.abs(P.vx) > 28 ? 1 : 0, l: P.fly && !(P.fly.f && P.fly.f.demo) ? P.fly.n : 0 }, s = JSON.stringify(q);
   if (s == lastP) return;
   lastP = s; lastPT = ts; CHN.send({ type: 'broadcast', event: 'p', payload: q });
 }
