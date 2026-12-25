@@ -684,9 +684,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.57 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.58 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.57.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.58.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -6134,7 +6134,7 @@ PN.set = () => ({ h: `<div class=c><b>声音</b><div class=r style="margin:8px 0
 <div class=c><b>战斗</b><div class=r style="margin-top:8px"><button class="${S.auto ? 'on' : 'off'}" onclick="S.auto=S.auto?0:1;rp();saveSoon()">自动喝药：${S.auto ? '开' : '关'}</button></div><p class=m>生命低于 35% 时自动喝一瓶，魔力不够放技能时也会喝。</p></div>
 <div class=c><b>掉落</b>${pickH()}</div>
 <div class=c><b>角色</b><div class=r style="margin-top:8px"><button onclick="lookUI(0)">修改捏脸</button><button class=off onclick="save(1).then(o=>o&&msg('已存档'))">立即存档</button></div></div>
-${me.guest ? '<div class=c><b>试玩</b><div class=r style="margin-top:8px"><button onclick="logout()">回到登录页</button><button class=off onclick="gWipe()">清除试玩进度</button></div></div>' : `<div class=c><b>账号：${E(me.username)}</b><div class=r style="margin:8px 0"><button onclick="mkCode()">生成恢复码</button><button class=off onclick="logout()">退出登录</button></div><p class=m>恢复码用来找回密码，重新生成后旧的会作废。</p></div>${wpH()}${admBH() + admH()}`}
+${me.guest ? '<div class=c><b>试玩</b><div class=r style="margin-top:8px"><button onclick="logout()">回到登录页</button><button class=off onclick="gWipe()">清除试玩进度</button></div></div>' : `<div class=c><b>账号：${E(me.username)}</b><div class=r style="margin:8px 0"><button onclick="mkCode()">生成恢复码</button><button class=off onclick="logout()">退出登录</button></div><p class=m>恢复码用来找回密码，重新生成后旧的会作废。</p></div>${wpH()}${admAH() + admBH() + admH()}`}
 ${TOUCH ? '' : '<div class=c><b>按键</b><p class=m>方向键 移动 / 爬梯 / 进门　空格 跳（↓+空格 跳下平台）　X 攻击　A S D F 技能　1 2 喝药　R 坐骑　T 自动战斗　I 背包　Q 任务　K 技能　C 属性　G 外观　M 地图　回车 聊天</p></div>'}<p class=m style="text-align:center">星屿里有一部分居民由系统控制，会和大家一起升级、聊天、打竞技场。</p>` });
 /** 点任何按钮都有声音 */
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button, summary, .it'); if (b && !b.closest('#ctl')) sfx('tap'); }, true);
@@ -10002,6 +10002,40 @@ const admBH = () => (me.adm ? `<div class="c adm"><b>👑 管理员：重置排�
 function admBoard(k) { const n = ABK.find((q) => q[0] == k)[1]; pop(`<h3 style="margin:0 0 8px;color:#c81e1e">重置：${n}</h3><p class=m>所有玩家${k == 'like' ? '的点赞数' : k == 'arena' ? '本周的竞技场积分' : k == 'week' ? '本周的经验记录' : k == 'spend' ? '本周和累计的消费记录（消费礼包的进度也会重新开始）' : '在这四张榜上的分数'}会马上清零，<b>不能恢复</b>。确定要做，请输入「重置排行榜」五个字。</p><input id=abw placeholder="重置排行榜" autocomplete=off><button class="wide admb" onclick="admBoardDo('${k}')">确定重置</button><button class="off wide" onclick="popX()">取消</button>`); }
 async function admBoardDo(k) { if (admB) return; const w = $('abw').value.trim(); if (w != '重置排行榜') return msg('请输入「重置排行榜」五个字'); admB = 1; try { const r = await sb.rpc('rpg_admin_board', { p_kind: k, p_word: w }); if (r.error || r.data != 'ok') { sfx('err'); return msg(r.error ? er2(r.error) : r.data); } BRD = {}; popX(); sfx('claim'); msg('✅ 已重置：' + ABK.find((q) => q[0] == k)[1]); if (pnl) rp(); } catch (e) { msg(er2(e)); } finally { admB = 0; } }
 
+/* ============================ 4x58. 管理员：调等级和美元 ============================
+ * 只有管理员看得到。真正的检查在数据库里（SQL：rpg_admin_adj），别人就算找到这段代码也用不了 */
+const admAH = () => (me.adm ? `<div class="c adm"><b>👑 管理员：调等级和美元</b><p class=m>只有你看得到。可以调自己，也可以调别的玩家。</p><button class="bu wide" onclick="admAdj()">打开</button></div>` : '');
+let adI = null, adB = 0;
+const adH = () => (adI ? `<div class=c style="margin:0 0 10px"><div class=kv><span>${E(adI.n)}${adI.me ? '（你自己）' : ''}</span><b>Lv.${adI.lv} ${JOB[adI.job] ? JOB[adI.job].n : ''}</b></div><div class=kv style="border:0"><span>美元</span><b>${$m(adI.usd)}</b></div></div>` : '');
+function admAdj() {
+  adI = { n: me.username, lv: me.level, job: me.job, usd: usdN(), me: true };
+  pop(`<h3 style="margin:0 0 8px">👑 调等级和美元</h3><span class=m>玩家名字</span><div class=r style="margin:4px 0 10px"><input id=adn value="${E(me.username)}" autocomplete=off style="flex:1;min-width:0"><button style="flex:none" onclick="adGo('see')">查看</button></div><div id=adx>${adH()}</div><span class=m>等级（1 到 ${f(MAXLV)}）</span><div class=r style="margin:4px 0 10px"><input id=adl type=number inputmode=numeric min=1 max=${MAXLV} placeholder="例如 500" style="flex:1;min-width:0"><button class=bu style="flex:none" onclick="adGo('lv')">改等级</button></div><span class=m>美元（单位：$）</span><input id=adu type=number inputmode=decimal min=0 step=0.01 placeholder="例如 1000" style="margin:4px 0 8px"><div class=r><button class=bu onclick="adGo('add')">加</button><button onclick="adGo('sub')">减</button><button class=off onclick="adGo('set')">改成</button></div><button class="off wide" style="margin-top:12px" onclick="popX()">关闭</button>`);
+}
+async function adGo(k) {
+  if (adB) return; const n = $('adn').value.trim(); if (!n) return msg('请输入玩家名字');
+  const s = k == 'see' ? '0' : $(k == 'lv' ? 'adl' : 'adu').value.trim(), v = k == 'lv' ? +s : Math.round(+s * 100);
+  if (s === '' || !Number.isFinite(v) || v < 0) return msg(k == 'lv' ? '请输入等级' : '请输入美元数量');
+  if (k == 'lv' && (v < 1 || v > MAXLV || v % 1)) return msg('等级要在 1 到 ' + f(MAXLV) + ' 之间');
+  adB = 1;
+  try {
+    if (k != 'see') {
+      const t = k == 'lv' ? `等级改成 Lv.${v}` : k == 'add' ? `加 ${$m(v)}` : k == 'sub' ? `减 ${$m(v)}` : `美元改成 ${$m(v)}`;
+      if (!await cfm(`「${n}」${t}？` + (k == 'lv' ? '\n经验从 0 开始。如果是调低，属性点和技能点会退回重新加，转职和装备会按新等级调整。' : ''))) return;
+    }
+    const r = await api('rpg_admin_adj', { p_name: n, p_k: k, p_v: v }, n == me.username ? 1 : 0); if (!r) return;
+    adI = r; if (r.me) { me.pay.usd = r.usd; hud(); }
+    if (k == 'lv' && r.me && r.lv != r.lv0) await adRe();
+    if ($('adx')) $('adx').innerHTML = adH();
+    if (k != 'see') { sfx('claim'); msg(k == 'lv' ? `✅ ${r.n}：Lv.${r.lv0} → Lv.${r.lv}` : `✅ ${r.n}：${$m(r.usd0)} → ${$m(r.usd)}`); }
+  } finally { adB = 0; }
+}
+/** 自己的等级改了：扔掉本机的旧进度，从数据库重新载入 */
+async function adRe() {
+  bad = 1; LS.s('rpg_bk_' + me.id, null); const r = await sb.rpc('rpg_ensure', { p_name: me.username });
+  if (r.error || !r.data) return location.reload();
+  popX(); closeP(1); netLeave(); enter(r.data, false); ctlUI();
+}
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -10013,7 +10047,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.57.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.58.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -10053,7 +10087,7 @@ function enter(d, isNew) {
   if (!me.guest) { const b = LS.g('rpg_bk_' + me.id, null); if (b && b.rev === d.rev && b.lv >= d.level && b.st) { me.level = b.lv; me.exp = b.exp; me.coins = b.coins; me.job = b.job; me.state = b.st; me.map = b.map; } }
   if (!JOB[me.job]) me.job = 'nov';
   S = fixState(me.state);
-  qFix(); if (me.exp >= need(me.level)) { while (me.level < MAXLV && me.exp >= need(me.level)) { me.exp -= need(me.level); me.level++; } if (S.autoAp !== 0) autoAp(); } // 升级经验调低后，多出来的经验直接变成等级
+  qFix(); if (me.exp >= need(me.level)) { while (me.level < MAXLV && me.exp >= need(me.level)) { me.exp -= need(me.level); me.level++; } } if (S.autoAp !== 0 && apLeft() > 0) { autoAp(); setTimeout(() => saveSoon(1), 1200); } // 升级经验调低后，多出来的经验直接变成等级
   P.buffs = {}; P.cds = {}; P.dead = 0; P.at = 0; P.ride = me.wear.m && S.ride !== 0 ? 1 : 0; P.pets = null; P.lastHit = -9; P.em = P.say = null; clearI();
   if (isNew) { S.hp = 9999; S.mp = 9999; }
   mode = 'play'; bad = 0; $('app').style.display = 'none'; $('app').innerHTML = '';
