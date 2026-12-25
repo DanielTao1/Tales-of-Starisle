@@ -623,6 +623,18 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .bsk small{display:block;font:800 12px/1.25 system-ui;margin-top:2px;white-space:nowrap;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 4px #000}.bsk .sn i{border-color:#ffd43b;box-shadow:0 0 10px #ffb31a}.bsk .go i{border-color:#ff4b3a;box-shadow:0 0 14px #ff3b2a}.bsk .go i b{font-size:13px}.rg .bsk i{outline:2px solid #ff3b2a90}
 .bsr{display:flex;align-items:center;gap:8px;background:#1a0f2ecc;border:1.5px solid #ffd76a99;border-radius:14px;padding:2px 10px;font:800 13px/1 system-ui}.bsr em{font-style:normal;color:#ffe08a}.bsr>span{display:flex;align-items:center;gap:2px}.bsr img,.bsr ic-n{width:22px;height:22px;object-fit:contain}
 
+/* v1.63 升阶、转盘 */
+.ql{gap:2px}.ql button{width:clamp(33px,calc((100vw - 158px)/6),43px)}.ql .qx{width:24px}
+#whb{position:absolute;right:64px;top:5px;margin:0;width:50px;height:52px;background:none;border:0;box-shadow:none!important;padding:0;overflow:visible}#whb.no{right:10px}#whb ic-n{width:40px;height:40px;filter:drop-shadow(0 0 5px #ff8fd8);animation:whi 9s linear infinite}@keyframes whi{0%,86%{transform:rotate(0)}100%{transform:rotate(1turn)}}#whb small{display:block;margin-top:-2px;font:800 12px/1.25 system-ui;color:#fff;text-shadow:0 0 2px #0f5661,0 1px 1px #0f5661,1px 0 1px #0f5661,-1px 0 1px #0f5661;white-space:nowrap}#whb .dot{right:0;top:-3px;width:16px;height:16px;border-radius:6px}#whb .dot::before{font-size:12px;line-height:16px}#hx.hid #whb{display:none!important}
+@media (orientation:landscape) and (max-height:520px){#whb{top:calc(6px - var(--tp))}}
+.whb{position:relative;width:min(340px,100%);aspect-ratio:1;margin:14px auto 12px}#whw{position:absolute;inset:0;filter:drop-shadow(0 6px 10px #0005)}#whw canvas{width:100%;height:100%;display:block;will-change:transform}
+.whp{position:absolute;left:50%;top:-12px;z-index:3;width:38px;height:46px;margin-left:-19px;background:linear-gradient(#ff7a9c,#d3123f);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px #0006)}
+.whc{position:absolute;z-index:4;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px!important;padding:0;border-radius:50%!important;background:radial-gradient(circle at 40% 30%,#fff,#ffd43b 45%,#f08c00)!important;border:4px solid #fff;color:#7a2e00!important;font:900 20px/1 system-ui;box-shadow:0 3px 8px #0006!important;text-shadow:none!important}
+.it.q6{background:linear-gradient(135deg,#8fe4ff,#ffb0ea 55%,#ff7fd0)!important;border-color:#ff8fe0!important;box-shadow:0 0 9px #ff8fe0,inset 0 0 0 1.5px #fff!important}.it.q7{background:linear-gradient(145deg,#5a5278,#16111f 60%,#3a2f55)!important;border-color:#e8c46a!important;box-shadow:0 0 9px #7a5cff,inset 0 0 0 1.5px #ffe08a88!important}.it.q8{background:linear-gradient(135deg,#ffd6ec,#ff4fa8 50%,#ff9bd2)!important;border-color:#fff!important;box-shadow:0 0 13px #ff2f92,inset 0 0 0 2px #ffffffb0!important}
+.p-smith.spl .stk .c>div.advr{width:auto!important}.advr{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:8px}.advr>div{width:62px}.advr>div>.it{width:62px;pointer-events:none}.advr>b{font-size:18px}.advr small{display:block;font:800 12px/1.3 system-ui;margin-top:3px}.advn{display:grid;place-items:center;font:900 26px/1 system-ui;opacity:.55;aspect-ratio:1}.advg{display:grid;place-items:center;aspect-ratio:1;font-size:36px;--q:#ff7fd0}
+.advs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.advs button{margin:0;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;font-size:22px}.advs b{font-size:14px}.advs small{font-size:12px}.advb .it{width:96px;height:96px;animation:jjp 1.4s ease-in-out infinite}@keyframes jjp{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#whb ic-n,.advb .it{animation:none}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -712,9 +724,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.62 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.63 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.61.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.63.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -1302,7 +1314,7 @@ const TIER = [
   ['布艺', ['#a8a29e', '#e7e5e4']], ['青铜', ['#7a4420', '#f2c08a']], ['白银', ['#6b7686', '#ffffff']], ['黄金', ['#b87a00', '#fff3a0']],
   ['碧海', ['#0abab5', '#c9fffb']], ['粉晶', ['#ff2d87', '#ffd1e6']], ['彩虹', ['#7a5cff', '#ffe600']], ['星辰', ['#1e3a8a', '#a5f3fc']], ['龙鳞', ['#7f1d1d', '#fb923c']], ['神话', ['#a16207', '#fffbeb']],
 ];
-const RAR = [['普通', '#7f93a3', 1], ['高级', '#27b364', 1.12], ['稀有', '#3b8df0', 1.26], ['史诗', '#a457ec', 1.42], ['传说', '#f09a1a', 1.62], ['神话', '#ef2b2d', 1.9]];
+const RAR = [['普通', '#7f93a3', 1], ['高级', '#27b364', 1.12], ['稀有', '#3b8df0', 1.26], ['史诗', '#a457ec', 1.42], ['传说', '#f09a1a', 1.62], ['神话', '#ef2b2d', 1.9], ['蓝粉', '#e45fd0', 2.5], ['黑色', '#2b2540', 3.3], ['粉色', '#ff2f92', 4.5]]; // 后三种只能升阶得到（4x64）
 const ETY = { sword: ['剑', 'weapon', '🗡️'], staff: ['法杖', 'weapon', '🪄'], bow: ['长弓', 'weapon', '🏹'], claw: ['星镖', 'weapon', '🌟'], gun: ['火铳', 'weapon', '🔫'], glove: ['手套', 'glove', '🧤'], neck: ['项链', 'neck', '📿'], hat: ['帽', 'hat', '🎩'], top: ['战衣', 'top', '👕'], shoe: ['靴', 'shoe', '👢'], cape: ['披风', 'cape', '🧣'], ring: ['戒指', 'ring', '💍'] };
 const SLOTS = [['weapon', '武器'], ['hat', '帽子'], ['top', '衣服'], ['shoe', '鞋子'], ['cape', '披风'], ['ring', '戒指'], ['glove', '手套'], ['neck', '项链']];
 const ety = (it) => it.b.slice(0, -1), etr = (it) => +it.b.slice(-1);
@@ -4690,7 +4702,7 @@ const powR = () => Math.round(ST.dmg * (1 + ST.crit * (ST.cd - 1)) * 3 + ST.hpM 
 const emos = (e) => (typeof Intl != 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter().segment(e)].map((x) => x.segment) : Array.from(e).filter((c) => c != '\uFE0F' && c.trim()));
 function build(id) {
   const m = MAP[id], r = rng(hash(id) + 11);
-  W.pw = me && S ? pwO() : 0; W.df = m.ch != null ? (S && S.df) || 0 : 0; Object.assign(W, { id, w: m.w, plats: [{ x1: 0, x2: m.w, y: GY, g: 1 }], lads: [], props: [], ports: [], mobs: [], shots: [], pools: [], drops: [], fx: [], nums: [], zones: [], warn: [], es: [], beam: [], todo: [], pull: null, spawnT: 0, boss: null, bt: 0, bout: 0, bh: 0, bk: 0, br: null, bg: null, bossT: 0 });
+  W.pw = me && S ? pwO() : 0; W.df = m.ch != null ? (S && S.df) || 0 : 0; Object.assign(W, { id, w: m.w, plats: [{ x1: 0, x2: m.w, y: GY, g: 1 }], lads: [], props: [], ports: [], mobs: [], shots: [], pools: [], drops: [], fx: [], nums: [], zones: [], warn: [], es: [], beam: [], todo: [], pull: null, pv: null, spawnT: 0, boss: null, bt: 0, bout: 0, bh: 0, bk: 0, br: null, bg: null, bossT: 0 });
   W.others.clear();
   if (m.bossMob || (m.tower && !m.wt)) W.plats.push({ x1: 150, x2: 400, y: GY - TIERH }, { x1: 900, x2: 1150, y: GY - TIERH }, { x1: 480, x2: 820, y: GY - TIERH * 2 });
   else if (m.town) { }
@@ -4728,7 +4740,7 @@ function mob(k, x, pl, mul = 1, lv = 0) {
   const hp = d.boss && d.ch != null ? bHp(d.lv) : Math.round(mobHp(d.lv) * (d.hpx || 1) * mul * dzM(d.lv, W.pw || 1, M.tower ? 0.12 : 0)); if (d.boss && d.ch != null) { W.bt = BLIM; W.bout = 0; W.bh = bHard(d.lv, pwO()) * lerpT(BATX, d.lv) * (d.lv > 1500 ? mobAtk(d.lv > 1600 ? 270 : 245) / mobAtk(d.lv) : 1); }
   const o = { mul, k, d, x, y: pl.y, pl, hp, hm: hp, vx: 0, face: Math.random() < 0.5 ? -1 : 1, t: Math.random() * 9, aggro: 0, hurt: 0, dead: 0, think: 0, kb: 0, born: W.t, sp: 3, fy: d.fly || 0 };
   W.mobs.push(o);
-  if (d.boss) W.boss = o;
+  if (d.boss) W.boss = o; if (d.boss && d.ch != null) pvSet(o, bNeed(d.lv));
   return o;
 }
 function spawn() {
@@ -4774,8 +4786,8 @@ function hit(m, mult, c, kb = 90, quiet) {
   let v = ST.dmg * mult * R1(0.88, 1.12) * (crit ? ST.cd : 1) * (df > 0 ? Math.max(0.25, 1 - df * 0.035) : 1);
   const ea = elA(), em = elMul(ea, m.d.el); v *= em * elRes(ea < 0 ? 0 : elCnt(ea)) * (wlOn() >= 0 ? 1.3 : 1) * (m.vul > 0 ? 1.15 : 1) * (P.st && P.st.e == 4 ? 0.75 : 1);
   if (m.d.def) v *= 100 / (100 + m.d.def);
-  v = Math.max(1, Math.round(v));
-  dealM(m, v); if (m.dead) { num(m.x, m.y - 70, v, crit ? 'crit' : 'hit', crit); hitNum(m, m.y - (m.d.boss ? m.d.h * 0.72 : 62), v, crit, c, quiet); return; }
+  v = Math.max(1, Math.round(v)); const pv1 = pvIs(m); if (pv1) v = pvS(m, v);
+  pvOn = pv1; try { dealM(m, v); } finally { pvOn = 0; } if (m.dead) { num(m.x, m.y - 70, v, crit ? 'crit' : 'hit', crit); hitNum(m, m.y - (m.d.boss ? m.d.h * 0.72 : 62), v, crit, c, quiet); return; }
   m.hurt = 0.22; m.aggro = 8;
   if (!m.d.boss) m.kb = (m.x >= P.x ? 1 : -1) * kb;
   num(m.x, m.y - (m.d.boss ? m.d.h * 0.8 + m.fy : 58) - Math.random() * 16, v, crit ? 'crit' : 'hit', crit); hitNum(m, m.y - (m.d.boss ? m.d.h * 0.72 + m.fy : 62), v, crit, c, quiet);
@@ -4843,10 +4855,11 @@ function autoAp() {
 }
 
 function hurt(v, dir, e, st) {
-  if (P.inv > 0 || P.dead) return; if (W.boss && !W.boss.wb && W.bh) v *= W.bh;
+  if (P.inv > 0 || P.dead) return; const pvm = clamp(v / Math.max(1, W.pv ? mobAtk(W.pv.m.d.lv) : 1), 0.8, 1.4); if (W.boss && !W.boss.wb && W.bh) v *= W.bh;
   if (e != null) v *= 1 - 0.06 * elGuard(e);
   v = Math.max(1, Math.round((v * R1(0.88, 1.12) * 100) / (100 + ST.def)));
   if (ST.shield) { const a = Math.min(S.mp, Math.round(v * ST.shield)); S.mp -= a; v -= a; }
+  if (W.pv && !W.pv.m.dead) { v = Math.max(v, Math.round(ST.hpM * pvH() * pvm)); } // 首领战：挨一下至少掉这么多
   S.hp -= v; P.inv = 1.15; P.lastHit = W.t;
   num(P.x, P.y - 84, v, 'hurt');
   sfx('hurt'); W.shake = Math.max(W.shake, 4);
@@ -4903,7 +4916,7 @@ function useSkill(id) {
   sfx({ melee: 'slash', dash: 'dash', aoe: 'aoe', rain: 'rain', chain: 'zap', tele: 'tele', heal: 'heal', buff: 'buff' }[s.ty] || 'cast');
   fxA({ k: 'say', t0: s.n, x: P.x, y: P.y - 92, d: 0.8, c: s.c });
   if (s.ty == 'buff') { P.buffs[s.b] = { v, t: s.dur, id }; calc(); fxA({ k: 'ring', x: P.x, y: P.y - 34, r: 66, c: s.c, d: 0.55 }); burst(P.x, P.y - 34, s.c, 14); hud(); return; }
-  if (s.ty == 'heal') { const h = Math.round(ST.hpM * v); S.hp = Math.min(ST.hpM, S.hp + h); num(P.x, P.y - 80, '+' + h, 'heal'); fxA({ k: 'ring', x: P.x, y: P.y - 34, r: 74, c: s.c, d: 0.6 }); hud(); return; }
+  if (s.ty == 'heal') { const h = Math.round(ST.hpM * v * (W.pv ? 0.4 : 1)); S.hp = Math.min(ST.hpM, S.hp + h); num(P.x, P.y - 80, '+' + h, 'heal'); fxA({ k: 'ring', x: P.x, y: P.y - 34, r: 74, c: s.c, d: 0.6 }); hud(); return; }
   if (s.ty == 'tele') return tele(v, s.c);
   if (s.ty == 'dash') { P.dash = { x: P.x, d: v && s.r, mul: v, hit: new Set(), s: { ...s, id } }; P.pk = 'dash'; P.inv = Math.max(P.inv, 0.45); P.at = 0.001; P.atD = 0.35; P.atS = null; return; }
   P.atD = (s.ty == 'melee' ? 0.38 : 0.42) / ST.as; P.at = 0.001; P.pk = pkOf(s); P.atS = { ...s, id, mul: v, done: 0 };
@@ -4943,11 +4956,11 @@ const multi = (m, a) => { for (let i = 0; i < a.h; i++) i ? setTimeout(() => W.m
 
 function drink(i, auto) {
   const id = S.pot[i], u = USE[id];
-  if (P.dead || !u || W.t < (P.potT || 0)) return;
+  if (P.dead || !u || W.t < (P.potT || 0) || (!i && W.pv && !W.pv.m.dead && W.t < W.pv.ph)) return;
   if (!S.use[id]) { if (auto) { const alt = (i ? ['mp4', 'mp3', 'mp2', 'mp1'] : ['hp4', 'hp3', 'hp2', 'hp1']).find((k) => S.use[k] > 0); if (alt) { S.pot[i] = alt; return drink(i, 1); } return; } return msg(u.n + '用完了，去村里找小满买'); }
-  S.use[id]--; P.potT = W.t + 0.5; ptUI();
+  S.use[id]--; P.potT = W.t + 0.5; if (!i && W.pv) W.pv.ph = W.t + PVHP; ptUI();
   const pct = [0.12, 0.16, 0.2, 0.25][+id.slice(-1) - 1] || 0.12; // 高等级时按比例恢复，药水不会没用
-  if (u.hp) { const v = Math.round(Math.max(u.hp, ST.hpM * pct) * (P.st && P.st.e == 5 ? 0.5 : 1)); S.hp = Math.min(ST.hpM, S.hp + v); num(P.x, P.y - 78, '+' + v, 'heal'); }
+  if (u.hp) { const v = Math.round(Math.max(u.hp, ST.hpM * pct) * (P.st && P.st.e == 5 ? (W.pv ? 0.8 : 0.5) : 1)); S.hp = Math.min(ST.hpM, S.hp + v); num(P.x, P.y - 78, '+' + v, 'heal'); }
   if (u.mp) { const v = Math.round(Math.max(u.mp, ST.mpM * pct)); S.mp = Math.min(ST.mpM, S.mp + v); num(P.x, P.y - 78, '+' + v, 'mp'); }
   sfx('drink'); hud();
 }
@@ -5518,7 +5531,7 @@ function elProc(m, v, e) {
     if (e == 0) { m.burn = { t: 3, n: 0.6, v: v * 0.14 }; burst(m.x, y, E1.c, 9, 200); }
     else if (e == 1) { m.slow = 2.6; burst(m.x, y, '#dff4ff', 9, 150); fxA({ k: 'ring', x: m.x, y, r: 36, c: E1.c, d: 0.35 }); }
     else if (e == 2) { let x = m.x, y1 = y; W.mobs.filter((q) => q != m && !q.dead && Math.abs(q.x - m.x) < 230 && Math.abs(q.y - m.y) < 130).slice(0, 2).forEach((q) => { const y2 = q.y - 26; fxA({ k: 'bolt', x, y: y1, x2: q.x, y2, c: E1.c, d: 0.3 }); dealM(q, Math.round(v * 0.45), 'hit'); x = q.x; y1 = y2; }); if (m.d.boss) { fxA({ k: 'bolt', x: m.x, y: y - 260, x2: m.x, y2: y, c: E1.c, d: 0.3 }); dealM(m, Math.round(v * 0.3), 'hit'); } }
-    else if (e == 3) { if (W.t > (P.elH || 0)) { P.elH = W.t + 1; const h = Math.round(ST.hpM * 0.02); S.hp = Math.min(ST.hpM, S.hp + h); num(P.x, P.y - 80, '+' + h, 'heal'); } burst(m.x, y, E1.c, 8, 160); }
+    else if (e == 3) { if (W.t > (P.elH || 0)) { P.elH = W.t + 1; const h = Math.round(ST.hpM * (W.pv ? 0.003 : 0.02)); S.hp = Math.min(ST.hpM, S.hp + h); num(P.x, P.y - 80, '+' + h, 'heal'); } burst(m.x, y, E1.c, 8, 160); }
     else if (e == 4) { fxA({ k: 'pillar', x: m.x, y: m.y, r: 34, c: '#fff3b0', d: 0.35 }); dealM(m, Math.round(v * 0.5), 'crit'); }
     else { m.vul = 4; fxA({ k: 'ring', x: m.x, y, r: 44, c: E1.c, d: 0.4, w: 6 }); }
   } finally { elLock = 0; }
@@ -5549,7 +5562,7 @@ function bossEl(m, rage) {
   if (e == 0) { for (let i = 0; i < (rage ? 5 : 3); i++) { const x = P.x + (i - (rage ? 2 : 1)) * 150 + R1(-20, 20); W1(x, 0.95 + i * 0.08); setTimeout(() => W.boss == m && W.pools.push({ x: clamp(x, 50, W.w - 50), y, r: 56, t: 3.4, e, lv }), 950 + i * 80); } }
   else if (e == 1) { for (let i = 0; i < (rage ? 14 : 9); i++) W.es.push({ t: -i * 0.09 - 0.35, r: 15, c, e: '❄️', lv, el: e, x: clamp(P.x + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 74, 30, W.w - 30), y: GY - 540, vx: 0, vy: 430 }); setTimeout(() => W.boss == m && W.pools.push({ x: P.x, y, r: 82, t: 3, e, lv }), 900); }
   else if (e == 2) { for (let i = 0; i < (rage ? 9 : 6); i++) W.warn.push({ x: clamp(P.x + (i % 3 - 1) * 105 + R1(-30, 30), 40, W.w - 40), y, r: 40, d: 0.7 + i * 0.22, t: 0, c, lv, el: e }); }
-  else if (e == 3) { W1(P.x, 0.8, 84); W1(P.x + 190, 1.1, 60); W1(P.x - 190, 1.1, 60); if (!m.wb) { const h = Math.round(m.hm * (rage ? 0.03 : 0.02)); m.hp = Math.min(m.hm, m.hp + h); num(m.x, m.y - d.h, '+' + kf(h), 'heal'); burst(m.x, m.y - 90, c, 16, 200); } }
+  else if (e == 3) { W1(P.x, 0.8, 84); W1(P.x + 190, 1.1, 60); W1(P.x - 190, 1.1, 60); if (!m.wb) { const h = Math.round(m.hm * (rage ? 0.03 : 0.02) * (pvIs(m) ? 0.3 : 1)); m.hp = Math.min(m.hm, m.hp + h); num(m.x, m.y - d.h, '+' + kf(h), 'heal'); burst(m.x, m.y - 90, c, 16, 200); } }
   else if (e == 4) { const s = P.x > m.x ? 1 : -1; for (let i = 1; i < 8; i++) { W1(m.x + s * i * 105, 0.55 + i * 0.13, 50, GY); if (rage) W1(m.x - s * i * 105, 0.55 + i * 0.13, 50, GY); } }
   else for (let i = 0; i < (rage ? 6 : 4); i++) W.es.push({ t: -i * 0.28, r: 14, c, e: '🌙', lv, el: e, hm: 1, x: hx, y: hy - 20 + i * 14, vx: m.face * 120, vy: -120 + i * 50 });
 }
@@ -5787,7 +5800,7 @@ const E = (s) => esc(s);
 function clearI() { Object.keys(I).forEach((k) => (I[k] = 0)); document.querySelectorAll('.cb.dn').forEach((b) => b.classList.remove('dn', 'on')); }
 
 /* ---- 面板 ---- */
-const PNN = { wl: '⚔️ 无级别武器', onl: '⏰ 在线奖励', sbw: '🌌 星域世界首领', pwup: '⚔️ 提升战斗力', bag: '🎒 装备', quest: '📜 任务', skill: '✨ 技能', stat: '📊 属性', cos: '👗 外观', map: '🗺️ 地图', more: '☰ 更多', emo: '🤗 互动', draw: '🎁 外观召唤', shop: '🛒 小满杂货店', smith: '🔨 强化与合成', job: '🌈 转职', gem: '💎 宝石', brl: '⚡ 麻痹手环', spa: '🍵 云雾温泉', villa: '🏠 星屿豪宅', home: '🏠 我的小屋', tv: '📺 电视', pic: '🖼️ 照片', ck: '📅 每日签到', board: '🏆 排行榜', chat: '💬 聊天', skin: '🎨 皮肤与名字', set: '⚙️ 设置', tower: '🗼 试炼塔', vip: '👑 VIP', pay: '💎 充值中心', friend: '👥 好友', gw: '💀 公会战', wt: '👥 世界组队', team: '⚔️ 组队', pet: '🐾 宠物养成', guild: '🛡️ 公会', trade: '🤝 交易', who: '👤 玩家', offer: '🤝 当面交易', event: '🎄 圣诞活动', battle: '⚔️ 战斗', dg: '⚔️ 每日副本', daily: '📋 任务中心', arena: '⚔️ 竞技场', wb: '🦴 世界首领' };
+const PNN = { wheel: '🎡 材料转盘', wl: '⚔️ 无级别武器', onl: '⏰ 在线奖励', sbw: '🌌 星域世界首领', pwup: '⚔️ 提升战斗力', bag: '🎒 装备', quest: '📜 任务', skill: '✨ 技能', stat: '📊 属性', cos: '👗 外观', map: '🗺️ 地图', more: '☰ 更多', emo: '🤗 互动', draw: '🎁 外观召唤', shop: '🛒 小满杂货店', smith: '🔨 强化与合成', job: '🌈 转职', gem: '💎 宝石', brl: '⚡ 麻痹手环', spa: '🍵 云雾温泉', villa: '🏠 星屿豪宅', home: '🏠 我的小屋', tv: '📺 电视', pic: '🖼️ 照片', ck: '📅 每日签到', board: '🏆 排行榜', chat: '💬 聊天', skin: '🎨 皮肤与名字', set: '⚙️ 设置', tower: '🗼 试炼塔', vip: '👑 VIP', pay: '💎 充值中心', friend: '👥 好友', gw: '💀 公会战', wt: '👥 世界组队', team: '⚔️ 组队', pet: '🐾 宠物养成', guild: '🛡️ 公会', trade: '🤝 交易', who: '👤 玩家', offer: '🤝 当面交易', event: '🎄 圣诞活动', battle: '⚔️ 战斗', dg: '⚔️ 每日副本', daily: '📋 任务中心', arena: '⚔️ 竞技场', wb: '🦴 世界首领' };
 const PN = {};
 /** 后台数据回来时的刷新：保留正在输入的内容和光标 */
 function rpA() {
@@ -5856,7 +5869,7 @@ function talk(id) {
 }
 
 /* ---- 背包 ---- */
-const itB = (it, fn, on, dt) => `<button class="it ${on ? 'on' : ''}" style="--q:${RAR[it.r][1]}" onclick="${fn}" title="${E(eName(it))}">${eqI(it)}<u>${eLv(it)}</u>${it.s ? `<i>+${it.s}</i>` : ''}${it.k ? `<em class=rk>${rkS(it.k)}</em>` : ''}<s class=ele style="--e:${EL[elOf(it)].c}">${EL[elOf(it)].ic}</s>${dotH(dt)}</button>`;
+const itB = (it, fn, on, dt) => `<button class="it ${it.r > 5 ? 'q' + it.r : ''} ${on ? 'on' : ''}" style="--q:${RAR[it.r][1]}" onclick="${fn}" title="${E(eName(it))}">${eqI(it)}<u>${eLv(it)}</u>${it.s ? `<i>+${it.s}</i>` : ''}${it.k ? `<em class=rk>${rkS(it.k)}</em>` : ''}<s class=ele style="--e:${EL[elOf(it)].c}">${EL[elOf(it)].ic}</s>${dotH(dt)}</button>`;
 const canW = (it) => me.level >= eLv(it) && (ETY[ety(it)][1] != 'weapon' || JOB[me.job].w == ety(it));
 function itInfo(it, cmp) {
   const eh = `<div class=kv><span>元素</span><b>${elBd(elOf(it))}</b></div>`;
@@ -5867,7 +5880,7 @@ const findIt = (u) => S.inv.find((i) => i.u == u) || Object.values(S.eq).find((i
 function wearIt(u) { const i = S.inv.findIndex((q) => q.u == u), it = S.inv[i]; if (!it) return; if (!canW(it)) return msg(me.level < eLv(it) ? '等级不够，需要 Lv.' + eLv(it) : JOB[me.job].n + '不能用这种武器'); const s = ETY[ety(it)][1], o = S.eq[s]; if (enBind(it, s, o)) msg('强化等级已经转到新装备上'); S.eq[s] = it; S.inv.splice(i, 1); if (o) S.inv.push(o); calc(); sfx('wear'); hud(); selU = null; rp(); saveSoon(); }
 function takeOff(s) { if (S.inv.length >= bagMax()) return bagPop(); S.inv.push(S.eq[s]); S.eq[s] = null; calc(); selU = null; rp(); hud(); saveSoon(); }
 function wearBest() { let n = 0; SLOTS.forEach(([s]) => { const L = S.inv.filter((i) => ETY[ety(i)][1] == s), hi = [S.eq[s], ...L].filter(Boolean).sort((a, b) => enT(b) - enT(a))[0], c = L.filter(canW).sort((a, b) => ePow(withE(b, hi)) - ePow(withE(a, hi)))[0]; if (c && betterIt(c)) { const o = S.eq[s]; enBind(c, s, o); S.eq[s] = c; S.inv = S.inv.filter((i) => i != c); if (o) S.inv.push(o); n++; } }); calc(); sfx(n ? 'wear' : 'ok'); msg(n ? '换上了 ' + n + ' 件更好的装备' : '身上的已经是最好的'); rp(); hud(); saveSoon(); }
-async function sellIt(u) { const it = S.inv.find((i) => i.u == u); if (!it || (enT(it) > 9 && !await cfm('这件强化到了 ' + eName(it) + '，确定卖掉吗？')) || !S.inv.includes(it)) return; if (eqOf(it)) enSwap(eqOf(it), it); S.inv = S.inv.filter((i) => i != it); me.coins += eSell(it); sfx('coin'); msg('卖出，+' + f(eSell(it)) + ' 金币'); selU = null; rp(); hud(); saveSoon(); }
+async function sellIt(u) { const it = S.inv.find((i) => i.u == u); if (!it || ((enT(it) > 9 || it.r > 4) && !await cfm((it.r > 4 ? '这件是「' + RAR[it.r][0] + '」品质的 ' : '这件强化到了 ') + eName(it) + '，确定卖掉吗？')) || !S.inv.includes(it)) return; if (eqOf(it)) enSwap(eqOf(it), it); S.inv = S.inv.filter((i) => i != it); me.coins += eSell(it); sfx('coin'); msg('卖出，+' + f(eSell(it)) + ' 金币'); selU = null; rp(); hud(); saveSoon(); }
 async function sellLow(r) { const L = S.inv.filter((i) => i.r <= r && !enT(i) && !betterIt(i)); if (!L.length) return msg('没有可以卖的（比身上好的会留下）'); const c = L.reduce((a, i) => a + eSell(i), 0); if (!await cfm(`卖掉 ${L.length} 件「${RAR[r][0]}」及以下的装备，得到 ${f(c)} 金币？\n强化过的、比身上更好的不会卖。`)) return; if (L.some((i) => !S.inv.includes(i))) return; S.inv = S.inv.filter((i) => !L.includes(i)); me.coins += c; sfx('sell'); rp(); hud(); saveSoon(); }
 /* 背包扩容：50 钻石 +10 格，没有上限 */
 let bagN = 200;
@@ -5880,7 +5893,7 @@ PN.bag = () => {
   if (t == 'use') return { t: T, h: Object.keys(USE).map((k) => { const u = USE[k], i = u.hp ? 0 : 1; return `<div class=li><div class=bi>${u.ic}</div><div class=x><b>${u.n} ×${S.use[k] || 0}</b><br><span class=m>${u.hp ? '恢复生命 ' + u.hp : u.mp ? '恢复魔力 ' + u.mp : k == 'home' ? '立刻回到星屿村' : k == 'bpill' ? '每满 100 级突破一次要用' : k == 'ebox' ? '开出 1 件随机品质的装备' : '强化装备用的材料'}</span></div>${u.hp || u.mp ? `<button class="${S.pot[i] == k ? 'on' : 'off'}" onclick="S.pot[${i}]='${k}';ctlUI();rp()">${S.pot[i] == k ? '自动喝这个' : '改喝这个'}</button>` : k == 'home' ? '<button onclick="useHome()">使用</button>' : k == 'ebox' ? (boxN() ? `<button onclick="boxOpen(${Math.min(40, boxN())})">打开</button>` : '') : SZK.includes(k) ? `<button class=off onclick="openP('smith','st')">合成</button>` : ''}</div>`; }).join('') };
   if (t == 'get') return { t: T, h: CHAP.map((c, i) => { const a = CHL[i], q = Math.min(9, i), b = BOSS[i]; return `<div class=c><b>第 ${i + 1} 章 ${c[0]}</b>${['a', 'b', 'c'].map((k) => `<div class=kv><span>${MAP[a + k].n}</span><span class=m>${mobsOf(a + k).map((m) => MOB[m].n).join('、')}</span></div>`).join('')}<div class=kv><span>普通怪掉落</span><span class=m>金币 · 药水 · 强化石 7% · ${TIER[q][0]}装备 4.5%</span></div><div class=kv><span>👑 ${b.n}</span><span class=m>💎每日首杀 ${10 + 5 * i} · 必掉碎片 · 3 件稀有以上装备</span></div><div class=kv><span>🧩 本章挂机</span><span class=m>每只小怪 ${fdPct()}% 掉 1 个「${b.n}」碎片</span></div></div>`; }).join('') + `<p class=m>普通怪掉落装备的品质：普通 55% · 高级 27% · 稀有 12% · 史诗 4.7% · 传说 1.2% · 神话 0.1%，3 件传说也能合成 1 件神话。<br>首领每次有 3%（噩梦 8%）掉 1 件神话装备。<br>首领：打倒后 1 小时复活。每次必掉碎片：VIP0 掉 1 个，VIP 每高一级多 1 个；每天首杀再多 4 个。钻石每天前 10 次有。</p>` };
   return { t: T, f: () => { cancelAnimationFrame(cosRAF); wcDraw(); }, h: `${eqStage()}${it ? '' : `<button class="wide wlb" onclick="openP('wl')">⚔️ 无级别武器 <small>攻击 +99,999</small>${dotH(wlDot())}</button>`}${it ? '' : `<div class=r style="margin:0"><button class="${RD.eq() ? 'bu' : ''}" style="position:relative" onclick="wearBest()">一键换装${dotH(RD.eq())}</button><button class=off onclick="sellLow(0)">卖普通</button><button class=off onclick="sellLow(1)">卖高级以下</button></div>`}
-${it ? `<div class="c eqi" style="border-color:${RAR[it.r][1]}"><b style="color:${RAR[it.r][1]}">[${RAR[it.r][0]}] ${eName(it)}</b> <span class=m>需要 Lv.${eLv(it)}</span>${itInfo(it, wn ? null : S.eq[ETY[ety(it)][1]])}<div class=r style="margin-top:9px;flex-wrap:wrap">${wn ? `<button class=off onclick="takeOff('${wn[0]}')">卸下</button>` : `<button onclick="wearIt(${it.u})">穿上</button><button class=off onclick="sellIt(${it.u})">卖 ${f(eSell(it))}</button>`}<button class=bu onclick="openSmith(${it.u})">强化</button><button class=off onclick="selU=null;rp()">关闭</button></div></div>` : ''}
+${it ? `<div class="c eqi" style="border-color:${RAR[it.r][1]}"><b style="color:${RAR[it.r][1]}">[${RAR[it.r][0]}] ${eName(it)}</b> <span class=m>需要 Lv.${eLv(it)}</span>${itInfo(it, wn ? null : S.eq[ETY[ety(it)][1]])}<div class=r style="margin-top:9px;flex-wrap:wrap">${wn ? `<button class=off onclick="takeOff('${wn[0]}')">卸下</button>` : `<button onclick="wearIt(${it.u})">穿上</button><button class=off onclick="sellIt(${it.u})">卖 ${f(eSell(it))}</button>`}<button class=bu onclick="openSmith(${it.u})">强化</button>${it.r > 4 && it.r < 8 ? `<button class=b1 style="position:relative" onclick="jjU=${it.u};openP('smith','jj')">升阶${dotH(jjOk(it))}</button>` : ''}<button class=off onclick="selU=null;rp()">关闭</button></div></div>` : ''}
 ${SPL}<div class=r style="margin-bottom:8px;align-items:center"><b style="flex:1">背包 ${f(S.inv.length)} / ${f(bagMax())}</b><button class=bu style="flex:none" onclick="bagPop()">💎 扩容</button></div><div class=ig>${S.inv.slice().sort((a, b) => b.r - a.r || etr(b) - etr(a)).slice(0, bagN).map((i) => itB(i, `selU=${i.u};rp()`, selU == i.u, betterIt(i))).join('') || '<span class=m style="grid-column:1/-1">还是空的。打怪有机会掉装备。</span>'}</div>${S.inv.length > bagN ? `<button class="off wide" style="margin-top:9px" onclick="bagN+=200;rp()">再显示 ${Math.min(200, S.inv.length - bagN)} 件</button>` : ''}<div class=c style="margin-top:10px">${pickH()}</div>` };
 };
 /* ---- 礼包：自动到账 / 输入礼包码 → 背包 → 开包动画 ---- */
@@ -5941,10 +5954,10 @@ function doFuse() {
   sfx('drop'); pop(`<div style="text-align:center"><h3>🎉 合成成功</h3><div class=gr style="width:90px;margin:0 auto">${itB(n, '')}</div><p><b style="color:${RAR[n.r][1]}">[${RAR[n.r][0]}] ${eName(n)}</b></p>${itInfo(n, S.eq[ETY[ety(n)][1]])}<button class=wide style="margin-top:12px" onclick="popX()">收下</button></div>`); rp(); saveSoon();
 }
 PN.smith = () => {
-  const T = [['up', '强化', RD.up()], ['fuse', '合成', RD.fuse()], ['st', '石头'], ['el', '附魔'], ['set', '套装']], all = [...Object.values(S.eq).filter(Boolean), ...S.inv];
+  const T = [['up', '强化', RD.up()], ['fuse', '合成', RD.fuse()], ['jj', '升阶', jjDot()], ['st', '石头'], ['el', '附魔'], ['set', '套装']], all = [...Object.values(S.eq).filter(Boolean), ...S.inv];
   if (tabOf('smith', 'up') == 'fuse') { fuse = fuse.filter((u) => S.inv.some((i) => i.u == u)); return { t: T, h: `<div class=c><button class="bu wide" style="position:relative" ${fuseN() ? '' : 'disabled'} onclick="fuseAll()">${fuseN() ? `一键合成（可合 ${fuseN()} 次）` : '没有可以合的'}${dotH(fuseN())}</button><p class=m style="margin:9px 0 0">3 件同品质合成 1 件高一级，会一路往上合到红色神话。比身上好的、强化过的不会动。</p></div><b>自己挑</b> <span class=m>选 3 件同品质的</span><button style="margin-top:7px" class="${fuse.length == 3 ? 'bu' : 'off'} wide" ${fuse.length == 3 ? '' : 'disabled'} onclick="doFuse()">合成（${fuse.length}/3）</button>${SPL}<div class=ig style="margin-top:10px">${S.inv.filter((i) => i.r < 5).sort((a, b) => a.r - b.r).map((i) => itB(i, `fuseT(${i.u})`, fuse.includes(i.u))).join('') || '<span class=m style="grid-column:1/-1">背包里没有可以合成的装备。</span>'}</div>` }; }
   if (!selU || !findIt(selU)) { const w = S.eq.weapon || Object.values(S.eq).find(Boolean); selU = w ? w.u : null; }
-  if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: setH() + afH() };
+  if (tabOf('smith', 'up') == 'jj') return { t: T, h: jjH() }; if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: setH() + afH() };
   const it = selU && findIt(selU);
   const nx = it && (it.s >= 100 ? { ...it, k: (it.k || 0) + 1, s: 0 } : { ...it, s: it.s + 1 }), full = it && it.s >= 100;
   return { t: T, h: `${it ? `<div class=c style="text-align:center"><div style="width:78px;margin:0 auto">${itB(it, '')}</div><b style="color:${RAR[it.r][1]};font-size:17px">${eName(it)}</b>${it.k ? `<div style="font-size:23px">${rkS(it.k)}</div>` : ''}<div class=pb1 style="margin:7px 0"><i style="width:${it.s}%"></i><span>+${it.s} / 100</span></div>${upMax(it) ? '<p>三个太阳，已经是最高级</p>' : `<div class=kv><span>属性倍率</span><b>×${EM(it).toFixed(2)} → <span class=u>×${EM(nx).toFixed(2)}</span></b></div>${upMatH(it)}${upBtnH(it)}<button class="off wide" style="margin-top:8px" onclick="dgS=0;openP('dg','stone')">石头不够？去石头副本</button><p class=m>失败不会掉级。+10 开始要强化石，+80 起要高一级的石头。每满 100 级用突破丹突破，成功升 1 颗星：3 星变 1 月，3 月变 1 日。换装备时强化自动跟过去。</p>`}</div>` : '<p class=m>选一件装备：</p>'}${SPL}<div class=ig>${all.map((i) => itB(i, `selU=${i.u};rp()`, selU == i.u, Object.values(S.eq).includes(i) && upCan(i))).join('')}</div>` };
@@ -6232,7 +6245,7 @@ ${mine ? '<p class=m>这是别人看到的你。</p>' : `<div class="r whb" styl
   if (!mine) top += emWho(w.id);
   if (t == 'v') return { t: T, f: run, h: top + `<div class=c><b>${vn(cv10(w.vip))} 的福利</b>${vipList(cv10(w.vip))}</div><button class=wide onclick="openP('vip')">看我的 VIP</button>` };
   if (t == 'c') return { t: T, f: run, h: top + `<div class=ig>${w.cos.slice().sort((a, b) => cosI(b).r - cosI(a).r).map((id) => `<div class=it style="--q:${COSR[cosI(id).r][1]}" title="${cosI(id).n}"><img src="${thumb(id)}" alt="${cosI(id).n}"></div>`).join('') || '<span class=m style="grid-column:1/-1">还没有外观</span>'}</div>` };
-  return { t: T, f: run, h: top + `<div class=c><b>装备</b><div class=ig style="grid-template-columns:repeat(4,1fr);margin-top:8px">${SLOTS.map(([s, n]) => { const i = w.eq[s]; return i ? `<div><div class=it style="--q:${RAR[i.r][1]}">${eqI(i)}${i.s ? `<i>+${+i.s}</i>` : ''}${i.k ? `<em class=rk>${rkS(i.k)}</em>` : ''}</div><div style="font-size:11px;text-align:center;color:${RAR[i.r][1]}">${eName(i)}</div></div>` : `<div class=it style="font-size:12px;opacity:.6">${n}</div>`; }).join('')}</div></div><div class=c><b>穿戴外观</b>${wearIds(w.wear).map((id) => `<div class=kv><span>${COS[id[0]].ic} ${cosI(id).n}</span><b style="color:${COSR[cosI(id).r][1]}">${COSR[cosI(id).r][0]}</b></div>`).join('') || '<p class=m>没有穿外观</p>'}</div>${mine ? '' : `<button class="off wide" onclick="block1()">${w.blocked ? '解除拉黑' : '拉黑这个玩家'}</button>`}` };
+  return { t: T, f: run, h: top + `<div class=c><b>装备</b><div class=ig style="grid-template-columns:repeat(4,1fr);margin-top:8px">${SLOTS.map(([s, n]) => { const i = w.eq[s]; return i ? `<div><div class="it ${i.r > 5 ? 'q' + i.r : ''}" style="--q:${RAR[i.r][1]}">${eqI(i)}${i.s ? `<i>+${+i.s}</i>` : ''}${i.k ? `<em class=rk>${rkS(i.k)}</em>` : ''}</div><div style="font-size:11px;text-align:center;color:${RAR[i.r][1]}">${eName(i)}</div></div>` : `<div class=it style="font-size:12px;opacity:.6">${n}</div>`; }).join('')}</div></div><div class=c><b>穿戴外观</b>${wearIds(w.wear).map((id) => `<div class=kv><span>${COS[id[0]].ic} ${cosI(id).n}</span><b style="color:${COSR[cosI(id).r][1]}">${COSR[cosI(id).r][0]}</b></div>`).join('') || '<p class=m>没有穿外观</p>'}</div>${mine ? '' : `<button class="off wide" onclick="block1()">${w.blocked ? '解除拉黑' : '拉黑这个玩家'}</button>`}` };
 };
 
 /* ---- 聊天：世界 / 公会 / 私聊 ---- */
@@ -6434,8 +6447,8 @@ function hud(full) {
   if (mode != 'play') return;
   if (full || !$('b1')) {
     $('hud').innerHTML = icz(`<div class=hd><button class=av onclick="openP('stat')" aria-label="角色属性"><span id=av></span><b id=avr></b></button><div class=hr><div class=cur><button onclick="openP('shop','ex')">💰<b id=c1></b><u>+</u></button><button onclick="openP('pay','up')">💎<b id=c2></b><u>+</u></button><button onclick="openP('dg','usd')" aria-label="美元">${icH('usd')}<b id=c3></b><u>+</u></button></div><div class=hn2><span id=hn></span><span class=ex><i id=b3></i><small id=x3></small></span></div><div class=hn3><button class=pw onclick="openP('stat')">⚔️<b id=pwv></b></button><div class=hb2><div class=gb><i id=b1></i><span id=x1></span></div><div class="gb mp"><i id=b2></i><span id=x2></span></div></div></div></div></div>
-<div id=dgt style="display:none"><div class=dgtw id=dgtW>⏳<b id=dgtT></b></div><div class=x><b id=dgtA></b><span id=dgtB></span></div><button onclick="dgQuit()">退出</button></div><div id=hx><div id=tmb></div><div class=ql id=ql></div><div class=sg id=sg></div><button id=hds onclick="hdT('s')"></button><button id=evb style="display:none" onclick="openP('event')" aria-label="活动"></button><div id=bf></div></div>`);
-    hudTick.b = null; evBtn.s = null;
+<div id=dgt style="display:none"><div class=dgtw id=dgtW>⏳<b id=dgtT></b></div><div class=x><b id=dgtA></b><span id=dgtB></span></div><button onclick="dgQuit()">退出</button></div><div id=hx><div id=tmb></div><div class=ql id=ql></div><div class=sg id=sg></div><button id=hds onclick="hdT('s')"></button><button id=whb onclick="openP('wheel')" aria-label="材料转盘"></button><button id=evb style="display:none" onclick="openP('event')" aria-label="活动"></button><div id=bf></div></div>`);
+    hudTick.b = null; evBtn.s = null; whBtn.s = null;
   }
   $('av').innerHTML = charImg(me.look, { h: me.wear.h, f: me.wear.f, c: me.wear.c, e: me.wear.e }); { const e = $('avr'); if (e && e.dataset.v != me.vip) { e.dataset.v = me.vip; e.innerHTML = vRing(me.vip) || '<s class=vrt style="--b:#64748b">V0</s>'; } }
   $('c1').textContent = kf(me.coins); $('c2').textContent = kf(me.diamonds); $('c3').textContent = usdT(); $('pwv').textContent = kf(pwr());
@@ -6522,7 +6535,7 @@ const artI = (L) => () => L.forEach(([i, x, y, s]) => drawEmo(i, x, y, s));
 async function fight(i) {
   if (lockRoom()) return;
   const df = mDf(), lv = dLv(bL(i), df), j = bI(i), rq = bRq(i, df); if (me.level < rq - 5) return msg('Lv.' + (rq - 5) + ' 才能挑战 ' + BOSS[i].n); const cd = bossLeft(j); if (cd) return bsAsk(j);
-  { const n = bNeed(lv), p = pwr(); if (p < n * 0.6 && !await cfm(`${BOSS[i].n} 推荐战斗力 ${f(n)}，你现在 ${f(p)}。\n战斗力不够时首领打得更痛，3 分钟内很难打完。还是要去吗？`)) return; if (lockRoom() || P.dead || bossLeft(j)) return; }
+  { const n = bNeed(lv), p = pwr(); if (p < n && !await cfm(`${BOSS[i].n} 推荐战斗力 ${f(n)}，你现在 ${f(p)}（${Math.floor((p / n) * 100)}%）。\n首领战按战斗力比拼：${p < n * 0.9 ? '差太多了，几乎打不赢' : '差一点点，有机会但不一定赢'}。还是要去吗？`)) return; if (lockRoom() || P.dead || bossLeft(j)) return; }
   if (AQ) stopAQ(); closeP(); S.df = df; goMap(CHL[i] + 'boss');
 }
 PN.battle = () => {
@@ -8221,7 +8234,7 @@ function ulFx(k) {
 /** 往里收、再爆开的光圈 */
 VXF.Vring0 = (q, k, a) => { const z = q.r * 2.2 * (1 - eo(k)) + 30; X.save(); X.translate(q.x, q.y); vd('ring', q.c, 0, 0, z, z, k * 3, Math.min(1, k * 4) * 0.9); for (let i = 0; i < vQ(9); i++) { const an = i * 0.7 + q.s, d = q.r * (1 - k) * 1.1; vRay(q.c2, Math.cos(an) * d, Math.sin(an) * d, an, 90 * a + 20, 10, 0.9); } X.restore(); };
 function ulStep() {
-  if (ulQ.length) { for (let i = ulQ.length; i--; ) { const q = ulQ[i]; if (q.w !== W.id) { ulQ.splice(i, 1); continue; } if (W.t < q.t) continue; ulQ.splice(i, 1); const m = q.m; if (m.dead || !W.mobs.includes(m) || !live0()) continue; const hd = ulHard(m), v = Math.max(1, Math.round(ST.dmg * ULX * R1(0.92, 1.08) * (m.d.def ? 100 / (100 + m.d.def) : 1))), n = hd ? Math.max(1, Math.min(v, Math.ceil(m.hm * (m.d.boss ? 0.25 : 0.5)))) : Math.max(v * 3, Math.ceil(m.hp) + 1), y = m.y - (m.d.boss ? m.d.h * 0.72 + m.fy : 62); W.shake = Math.max(W.shake, 13); [0.36, 0.3, 0.34].forEach((u) => { num(m.x, y, Math.max(1, Math.round(n * u)), 'crit', 1); hitNum(m, y, n * u, true, ulK() ? ulK().c[0] : '#ffb11e', 1); }); ulKill = 1; try { dealM(m, n); } finally { ulKill = 0; } } }
+  if (ulQ.length) { for (let i = ulQ.length; i--; ) { const q = ulQ[i]; if (q.w !== W.id) { ulQ.splice(i, 1); continue; } if (W.t < q.t) continue; ulQ.splice(i, 1); const m = q.m; if (m.dead || !W.mobs.includes(m) || !live0()) continue; const hd = ulHard(m), v = Math.max(1, Math.round(ST.dmg * ULX * R1(0.92, 1.08) * (m.d.def ? 100 / (100 + m.d.def) : 1))), n = pvIs(m) ? pvS(m, v) : hd ? Math.max(1, Math.min(v, Math.ceil(m.hm * (m.d.boss ? 0.25 : 0.5)))) : Math.max(v * 3, Math.ceil(m.hp) + 1), y = m.y - (m.d.boss ? m.d.h * 0.72 + m.fy : 62); W.shake = Math.max(W.shake, 13); [0.36, 0.3, 0.34].forEach((u) => { num(m.x, y, Math.max(1, Math.round(n * u)), 'crit', 1); hitNum(m, y, n * u, true, ulK() ? ulK().c[0] : '#ffb11e', 1); }); ulKill = 1; pvOn = 1; try { dealM(m, n); } finally { ulKill = 0; pvOn = 0; } } }
   if (AUTO && S.ua !== 0 && mode == 'play' && (ulT -= 0.025) <= 0) { ulT = 0.5; if (ulK() && ulCd() <= 0 && !P.dead && !P.lad && P.on) { const n = W.mobs.filter((m) => !m.dead && W.t - m.born > 0.5 && Math.abs(m.x - P.x) < VW * 0.6).length; if (W.boss && !W.boss.dead ? W.t - W.boss.born > 2 : n > 3) ulGo(1); } }
 }
 { const s0 = step; step = (dt) => { s0(dt); if (mode == 'play') ulStep(); }; }
@@ -8317,7 +8330,7 @@ async function swGo(i) {
   const p = pwr(); if (p < SWP[i] * 0.6) return msg(`战斗力至少要 ${f(SWP[i] * 0.6)}`); if (p < SWP[i] * 0.85 && !await cfm(`推荐战斗力 ${f(SWP[i])}，你现在 ${f(p)}，会比较难打。输了不扣次数，要去吗？`)) return; if (lockRoom() || P.dead) return;
   roomB = 1; let r; try { r = await apiW('rpg_sw_start', { p_b: i }, 1); } finally { roomB = 0; } if (!r || mode != 'play' || P.dead || inRoom()) return; if (AQ) stopAQ(); closeP(); P.buffs = {}; calc(); S.hp = ST.hpM; S.mp = ST.mpM; goMap('sw' + i);
 }
-function swInit() { const i = MAP[W.id].sw, lv = (i + 2) * 10; W.tw = { sw: i, f: 1, t: BLIM, gap: 0, s: 0 }; const m = mob('sw' + i, 960, W.plats[0]); m.d.lv = lv; m.hp = m.hm = bHp(lv); W.bh = bHard(lv, pwO()) * lerpT(BATX, lv); m.born = W.t + 0.5; m.face = -1; }
+function swInit() { const i = MAP[W.id].sw, lv = (i + 2) * 10; W.tw = { sw: i, f: 1, t: BLIM, gap: 0, s: 0 }; const m = mob('sw' + i, 960, W.plats[0]); m.d.lv = lv; m.hp = m.hm = bHp(lv); W.bh = bHard(lv, pwO()) * lerpT(BATX, lv); m.born = W.t + 0.5; m.face = -1; pvSet(m, SWP[i]); }
 function stepSw(dt) {
   const T = W.tw, i = T.sw; if (T.end || P.dead) return; T.s += dt;
   if (T.gap) { if ((T.gap -= dt) <= 0) { T.end = 1; swEnd(T); } return; }
@@ -10283,7 +10296,7 @@ function stPay(t, q) {
 }
 /** 奖励里的高级石头：stx = {级: 数量}，bp = 突破丹 */
 const stGet = (r) => { Object.entries(r.stx || {}).forEach(([t, n]) => stAdd(+t, n)); if (r.bp) S.use.bpill = (S.use.bpill || 0) + r.bp; if (r.box) S.use.ebox = (S.use.ebox || 0) + r.box; };
-const stLv = (r, t) => { if (r && r.stone && t > 1) { r.stx = { [t]: r.stone }; r.stone = 0; } return r; }, stRw = (r) => [...Object.entries(r.stx || {}).map(([t, n]) => [stIc(+t), n, SZN[t - 1], stCol(+t)]), ...(r.bp ? [['bpill', r.bp, '突破丹', '#ff7a45']] : []), ...(r.px ? [['🐾', r.px, '宠物经验', '#fb923c']] : []), ...(r.box ? [['ebox', r.box, '装备盒', '#fbbf24']] : [])];
+const stLv = (r, t) => { if (r && r.stone && t > 1) { r.stx = { [t]: r.stone }; r.stone = 0; } return r; }, stRw = (r) => [...jjRw(r), ...Object.entries(r.stx || {}).map(([t, n]) => [stIc(+t), n, SZN[t - 1], stCol(+t)]), ...(r.bp ? [['bpill', r.bp, '突破丹', '#ff7a45']] : []), ...(r.px ? [['🐾', r.px, '宠物经验', '#fb923c']] : []), ...(r.box ? [['ebox', r.box, '装备盒', '#fbbf24']] : [])];
 /** 石头副本第 l 难度掉几级石头；首领第 ch 只掉几级石头 */
 const stDg = (l) => Math.min(7, 1 + Math.floor(l / 5)), stBs = (ch) => Math.min(7, 1 + Math.floor(ch / 3)), bpDg = (l) => 1 + Math.floor(l / 10);
 ['stone', 'st2', 'st3', 'st4', 'st5', 'st6', 'st7'].forEach((k, i) => { if (i) { ICO[k] = () => stDraw(i); USE[k] = { n: SZN[i], ic: icH(k) }; } else USE[k].n = '一级石头'; });
@@ -10593,6 +10606,110 @@ PN.tower = () => {
 ['usd', 'luck', 'ct1', 'ct2', 'ct3', 'skk'].forEach((k) => { const o = MD[k]; if (!o) return; MD[k] = (t, m) => (m && m.d && !rgOff && !Y3A ? g3('bs' + k + (m.cast > 0 || m.pt != null ? 'c' : m.vx ? 'w' : ''), t, [-190, -300, 380, 330], (q) => o(q, m)) : o(t, m)); });
 
 
+/* ============================ 4x64. v1.63：红色以上装备升阶、升阶宝石、成功率卷轴、材料转盘 ============================ */
+/* ---- 升阶 ---- 红色神话 → 蓝粉 → 黑色 → 粉色。两件同部位、同等级、同颜色的合成一件高一阶的。
+ * [成功率, 要几颗升阶宝石]，下标是现在的颜色 5、6、7。和 SQL 的 rpg_adv 一样 */
+const JJ = { 5: [70, 1], 6: [50, 3], 7: [20, 6] }, JJP = { jg: 9999, j5: 500, j10: 1200, j20: 3000 }, JJN = { jg: '升阶宝石', j5: '升阶卷轴 +5%', j10: '升阶卷轴 +10%', j20: '升阶卷轴 +20%' }, JJS = [['', 0], ['j5', 5], ['j10', 10], ['j20', 20]];
+const jgN = () => payI().jg || 0, jzN = (i) => (payI().jz || [0, 0, 0])[i - 1] || 0, jjK = (i) => ETY[ety(i)][1] + etr(i) + '_' + i.r;
+/** 能升阶的装备：红色以上、还没到粉色 */
+const jjL = () => [...Object.values(S.eq).filter(Boolean), ...S.inv].filter((i) => i.r > 4 && i.r < 8), jjM = (t) => S.inv.filter((i) => i != t && jjK(i) == jjK(t)).sort((a, b) => enT(a) - enT(b) || a.q - b.q)[0], jjOk = (t) => !!jjM(t) && jgN() >= JJ[t.r][1], jjDot = () => !!S && jjL().some(jjOk);
+let jjU = null, jjS = 0;
+function jjIcon(k) {
+  const g = icG, G = (y0, y1, ...c) => { const q = g.createLinearGradient(10, y0, 54, y1); c.forEach((x, i) => q.addColorStop(i / (c.length - 1), x)); return q; }, P1 = (p, f1, s) => { g.beginPath(); p.forEach((a, i) => (i ? g.lineTo(a[0], a[1]) : g.moveTo(a[0], a[1]))); g.closePath(); g.fillStyle = f1; g.fill(); if (s) { g.strokeStyle = s; g.lineWidth = 2.4; g.lineJoin = 'round'; g.stroke(); } };
+  if (k == 'jg') { P1([[32, 3], [52, 16], [57, 38], [32, 61], [7, 38], [12, 16]], G(4, 60, '#7fe3ff', '#ff7fd0', '#8b4dff'), '#4a1470'); P1([[32, 3], [44, 22], [32, 30], [20, 22]], '#ffffffb8'); P1([[12, 16], [20, 22], [7, 38]], '#ffffff70'); P1([[20, 22], [32, 30], [32, 61], [7, 38]], '#ffffff30'); P1([[44, 22], [52, 16], [57, 38]], '#ffffff40'); P1([[32, 30], [44, 22], [57, 38], [32, 61]], '#3b0a6a45'); g.fillStyle = '#fff'; [[46, 10, 6], [14, 48, 4]].forEach(([x, y, r]) => { g.beginPath(); for (let j = 0; j < 8; j++) { const a = (j * Math.PI) / 4, q = j % 2 ? r * 0.25 : r; g.lineTo(x + Math.sin(a) * q, y - Math.cos(a) * q); } g.fill(); }); return; }
+  if (k == 'wheel') { const C = ['#ff5f8f', '#ffd43b', '#4cc9f0', '#8b5cf6', '#34d399', '#ff9f43', '#f472b6', '#60a5fa']; g.fillStyle = '#7a3d05'; g.beginPath(); g.arc(32, 34, 28, 0, TAU); g.fill(); g.fillStyle = G(6, 62, '#fff3b0', '#f0a516'); g.beginPath(); g.arc(32, 34, 26.5, 0, TAU); g.fill(); C.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.moveTo(32, 34); g.arc(32, 34, 22, (i * TAU) / 8, ((i + 1) * TAU) / 8); g.fill(); g.strokeStyle = '#ffffffb0'; g.lineWidth = 1.2; g.stroke(); }); g.fillStyle = '#fff'; g.beginPath(); g.arc(32, 34, 8, 0, TAU); g.fill(); g.fillStyle = '#ff3b7a'; g.beginPath(); g.arc(32, 34, 5, 0, TAU); g.fill(); P1([[24, 2], [40, 2], [32, 17]], '#ff2f5b', '#7a0a26'); return; }
+  const c = { j5: ['#c8f7d4', '#22a558', '#0d5a2c'], j10: ['#cfe3ff', '#3b82f6', '#16357a'], j20: ['#ffd9f3', '#e0349a', '#6d0f4a'] }[k]; g.fillStyle = G(12, 54, '#fffaf0', '#f3dcae'); g.fillRect(12, 12, 40, 42); g.strokeStyle = '#8a5a22'; g.lineWidth = 2; g.strokeRect(12, 12, 40, 42); [8, 52].forEach((y) => { g.fillStyle = G(y, y + 8, c[0], c[1], c[2]); rr(g, 6, y - 2, 52, 10, 5); g.fill(); g.strokeStyle = c[2]; g.lineWidth = 1.6; g.stroke(); }); g.fillStyle = c[1]; g.strokeStyle = '#fff'; g.lineWidth = 4; g.font = '900 20px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText('+' + k.slice(1), 32, 34); g.fillText('+' + k.slice(1), 32, 34);
+}
+['jg', 'j5', 'j10', 'j20', 'wheel'].forEach((k) => (ICO[k] = () => jjIcon(k)));
+const jjRw = (r) => [...(r.jg ? [['jg', r.jg, '升阶宝石', '#ff7fd0']] : []), ...(r.jz || []).map((n, i) => ['j' + [5, 10, 20][i], n, '成功率 +' + [5, 10, 20][i] + '%', ['#22a558', '#3b82f6', '#e0349a'][i]]).filter((x) => x[1])];
+/** 升阶 */
+async function jjGo(u) {
+  const t = findIt(u), m = t && jjM(t); if (!t || !JJ[t.r]) return; const [p, n] = JJ[t.r]; if (!m) return msg('背包里还缺 1 件同部位、同等级、同颜色的装备'); if (jgN() < n) return msg(`升阶宝石不够，要 ${n} 颗`); if (jjS && !jzN(jjS)) jjS = 0; const s = jjS, ps = Math.min(100, p + JJS[s][1]);
+  if (jjGo.b || !await cfm(`两件「${RAR[t.r][0]}」${eName(t)} 合成「${RAR[t.r + 1][0]}」？\n成功率 ${ps}%，用 ${n} 颗升阶宝石${s ? ' 和 1 张 ' + JJN[JJS[s][0]] : ''}。\n失败时两件装备都还在，宝石${s ? '和卷轴' : ''}会用掉。`)) return; jjGo.b = 1;
+  try {
+    if (findIt(u) != t || !S.inv.includes(m)) return;
+    // 服务器会直接改存档，所以结果要在存档队列里马上写回来，不能让自动存档插队
+    const h = (api.h = (r) => { if (r.rev != null) me.rev = r.rev; if (r.ok) { if (enT(m) > enT(t)) { t.s = m.s; t.k = m.k || 0; } t.q = Math.max(t.q, m.q); t.r++; S.inv = S.inv.filter((i) => i != m); } });
+    const r = await apiW('rpg_adv', { p_u: t.u, p_m: m.u, p_s: s }, 1); api.h = null; if (!r) return; if (me.guest) h(r); paySet(r.pay); if (!jzN(jjS)) jjS = 0; calc(); hud(); rp(); saveSoon(1);
+    if (!r.ok) { sfx('fail'); return pop(`<div style="text-align:center"><h3>升阶失败</h3><div style="width:96px;margin:0 auto;filter:grayscale(.5)">${itB(t, '')}</div><p>这次成功率 ${ps}%。两件装备都还在，用掉了 ${n} 颗升阶宝石${s ? '和 1 张卷轴' : ''}。</p><p class=m>还有 ${f(jgN())} 颗升阶宝石</p><button class="bu wide" onclick="popX()">知道了</button></div>`); }
+    sfx('title'); pop(`<div style="text-align:center"><h3>升阶成功</h3><div class="gr advb" style="width:110px;margin:6px auto">${itB(t, '')}</div><p><b class=big style="color:${RAR[t.r][1]}">[${RAR[t.r][0]}] ${eName(t)}</b></p>${itInfo(t)}<button class="bu wide" style="margin-top:12px" onclick="popX()">太好了</button></div>`);
+  } finally { jjGo.b = 0; api.h = null; }
+}
+function jjH() {
+  const L = jjL().sort((a, b) => jjOk(b) - jjOk(a) || !!jjM(b) - !!jjM(a) || b.r - a.r || etr(b) - etr(a)), t = L.find((i) => i.u == jjU) || L[0]; let h = `<div class="li advt"><div class=bi>${icH('jg')}</div><div class=x><b>升阶宝石 ×${f(jgN())}</b><br><span class=m>转盘或商店</span></div><button onclick="openP('wheel')">转盘</button><button class=bu onclick="openP('shop','jj')">商店</button></div>`;
+  if (t) {
+    const m = jjM(t), [p, n] = JJ[t.r], hi = { ...t, r: t.r + 1, q: m ? Math.max(t.q, m.q) : t.q, ...(m && enT(m) > enT(t) ? { s: m.s, k: m.k || 0 } : {}) }, ok = m && jgN() >= n, s = jjS && jzN(jjS) ? jjS : 0;
+    h += `<div class=c style="text-align:center"><div class=advr><div>${itB(t, '')}<small>${Object.values(S.eq).includes(t) ? '身上的' : '背包里'}</small></div><b>+</b><div>${m ? itB(m, '') : `<div class="it advn" style="--q:${RAR[t.r][1]}">？</div>`}<small>${m ? '背包里' : '还缺 1 件'}</small></div><b>+</b><div><div class="it advg">${icH('jg')}</div><small style="color:${jgN() >= n ? '#16a34a' : '#dc2626'}">${f(jgN())} / ${n}</small></div><b>→</b><div>${itB(hi, '')}<small style="color:${RAR[hi.r][1]}">${RAR[hi.r][0]}</small></div></div><b style="color:${RAR[t.r][1]}">[${RAR[t.r][0]}]</b> <b>${eName(t)}</b> → <b style="color:${RAR[hi.r][1]}">[${RAR[hi.r][0]}]</b><div class=pb1 style="margin:9px 0 4px"><i style="width:${Math.min(100, p + JJS[s][1])}%"></i><span>成功率 ${Math.min(100, p + JJS[s][1])}%</span></div>
+<div class=advs>${JJS.map(([k, b], i) => `<button class="${s == i ? 'on' : 'off'}" ${i && !jzN(i) ? 'disabled' : ''} onclick="jjS=${i};rp()">${i ? `${icH(k)}<b>+${b}%</b><small>有 ${jzN(i)}</small>` : '<b>不用</b><small>卷轴</small>'}</button>`).join('')}</div><button class="${ok ? 'bu' : 'off'} wide" style="margin-top:10px;position:relative" ${ok ? '' : 'disabled'} onclick="jjGo(${t.u})">${!m ? `还缺 1 件「${RAR[t.r][0]}」${eName({ ...t, s: 0, k: 0 })}` : jgN() < n ? `升阶宝石不够（要 ${n} 颗）` : '升阶'}${dotH(ok)}</button>${itInfo(hi, t)}<p class=m style="margin:8px 0 0">失败时两件装备都还在，只用掉宝石和卷轴。成功后保留两件里最高的强化。</p></div>${SPL}<b>选一件升阶</b><div class=ig style="margin-top:7px">${L.slice(0, 120).map((i) => itB(i, `jjU=${i.u};rp()`, i == t, jjOk(i))).join('')}</div>`;
+  } else h += `<p class=m style="text-align:center;margin:22px 0">还没有红色神话装备。在「合成」里用 3 件橙色传说可以合成 1 件，首领也会掉。</p>`;
+  return h + `<div class=c style="margin-top:10px"><b>升阶规则</b>${[5, 6, 7].map((r) => `<div class=kv><span><b style="color:${RAR[r][1]}">${RAR[r][0]}</b> → <b style="color:${RAR[r + 1][1]}">${RAR[r + 1][0]}</b></span><b>${JJ[r][0]}%　${icH('jg')}×${JJ[r][1]}</b></div>`).join('')}<p class=m>每次要 2 件同部位、同等级、同颜色的装备。武器不分种类。属性倍数：红色 ${RAR[5][2]}、蓝粉 ${RAR[6][2]}、黑色 ${RAR[7][2]}、粉色 ${RAR[8][2]}。</p></div>`;
+}
+/* ---- 商店：升阶 ---- */
+async function jjBuy(k, n) { const c = JJP[k] * n; if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c)); if (!await cfm(`花 ${f(c)} 钻石买 ${n} 个「${JJN[k]}」？`)) return; const r = await apiW('rpg_jj_buy', { p_k: k, p_n: n }); if (!r) return; paySet(r.pay); spent(c); sfx('buy'); msg(`买到 ${JJN[k]} ×${n}`); rp(); }
+const jjSh = () => `<div class=kv style="margin-bottom:6px"><span>你有</span><b>💎${f(me.diamonds)}</b></div>` + Object.keys(JJP).map((k, i) => `<div class=li><div class=bi>${icH(k)}</div><div class=x><b>${JJN[k]}</b> <span class=m>有 ${i ? jzN(i) : f(jgN())}</span><br><span class=m>${i ? '一次只能用 1 张' : '红色以上装备升阶用'}</span><br><b style="white-space:nowrap">💎${f(JJP[k])}</b></div><button class="${me.diamonds >= JJP[k] ? 'bu' : 'off'}" onclick="jjBuy('${k}',1)">买 1</button>${i ? `<button class=off onclick="jjBuy('${k}',5)">买 5</button>` : ''}</div>`).join('') + `<button class="b1 wide" style="margin-top:10px" onclick="openP('wheel')">去材料转盘，有机会抽到升阶宝石</button>`;
+{ const s0 = PN.shop; PN.shop = () => { const r = tabOf('shop', 'use') == 'jj' ? { t: s0().t, h: jjSh() } : s0(); r.t.splice(1, 0, ['jj', '升阶']); return r; }; }
+/* ---- 材料转盘 ---- [图标, 数量, 名字, 万分之几]，顺序和 SQL 的 rpg_wheel 一样 */
+const WHL = [['jg', 1, '升阶宝石', 50], ['j20', 1, '成功率 +20%', 50], ['j10', 1, '成功率 +10%', 150], ['j5', 1, '成功率 +5%', 400], ['bpill', 3, '突破丹', 600], ['pg1', 1, '宠物装备', 1000], ['st3', 10, '三级石头', 800], ['st2', 20, '二级石头', 1400], ['🪨', 50, '一级石头', 1800], ['pfood', 20, '宠物粮', 1800], ['ebox', 1, '装备盒', 1200], ['scr', 1, '副本卷轴', 750]], WHOz4 = [0, 8, 5, 3, 9, 6, 1, 7, 10, 2, 11, 4], WHC = ['#ff5f9e', '#fff1cf', '#5cc8ff', '#fff1cf', '#9b7bff', '#fff1cf', '#ff9f43', '#fff1cf', '#3fd39a', '#fff1cf', '#ffd043', '#fff1cf'], WHMX = 999, WHD = { 1: 30, 10: 270, 100: 2600 };
+const whI = () => (me && me.guest ? GJJ('wh') : payI().wh) || { p: 0, u: 0, on: 0, tk: 0 }, whF = () => (me && (me.guest || (me.pay && me.pay.wh)) ? Math.max(0, 1 + whI().on + whI().tk - whI().u) : 0);
+let whA = 0, whS = 0, whCv = null;
+function whDraw() {
+  const box = $('whw'); if (!box) return; if (!whCv) {
+    const n = 600, c = (whCv = mkC(n, n)), g = c.getContext('2d'), b = X; g.translate(n / 2, n / 2); const R = 268; let q = g.createLinearGradient(0, -300, 0, 300); q.addColorStop(0, '#fff3b0'); q.addColorStop(0.5, '#f5ab1a'); q.addColorStop(1, '#a85a06'); g.fillStyle = '#6b3403'; g.beginPath(); g.arc(0, 0, 299, 0, TAU); g.fill(); g.fillStyle = q; g.beginPath(); g.arc(0, 0, 294, 0, TAU); g.fill(); g.fillStyle = '#8a4a08'; g.beginPath(); g.arc(0, 0, R + 4, 0, TAU); g.fill();
+    WHOz4.forEach((k, i) => { const a = (i * TAU) / 12 - Math.PI / 2, d = TAU / 24, col = k ? WHC[i] : '#ff4fa3'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R, a - d, a + d); g.closePath(); const G = g.createRadialGradient(0, 0, 40, 0, 0, R); if (!k) { G.addColorStop(0, '#fff'); G.addColorStop(0.5, '#ff9bdc'); G.addColorStop(1, '#8b4dff'); } else { G.addColorStop(0, lit(col, 0.75)); G.addColorStop(1, col); } g.fillStyle = G; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(); });
+    X = g; WHOz4.forEach((k, i) => { g.save(); g.rotate((i * TAU) / 12); const [ic, m, nm1] = WHL[k]; try { drawEmo(ic, 0, -196, k ? 62 : 78); } catch (e) {} g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#5a2a08'; g.fillStyle = '#fff'; g.font = '900 24px system-ui'; g.strokeText('×' + m, 0, -140); g.fillText('×' + m, 0, -140); g.font = '900 20px system-ui'; g.strokeText(nm1.replace('成功率 ', ''), 0, -248); g.fillText(nm1.replace('成功率 ', ''), 0, -248); g.restore(); }); X = b;
+    for (let i = 0; i < 24; i++) { const a = (i * TAU) / 24 + TAU / 48; g.fillStyle = i % 2 ? '#fff' : '#ffef9a'; g.shadowColor = '#fff3a0'; g.shadowBlur = 10; g.beginPath(); g.arc(Math.cos(a) * 283, Math.sin(a) * 283, 6.5, 0, TAU); g.fill(); } g.shadowBlur = 0;
+  } whCv.style.transform = `rotate(${whA}rad)`; if (whCv.parentNode != box) box.appendChild(whCv);
+}
+/** 转到第 k 种奖励：先快后慢，停在格子中间附近 */
+const whSpin = (k, ms) => new Promise((ok) => { const a0 = whA % TAU, to = TAU * Math.ceil(ms / 700) + ((TAU - (WHOz4.indexOf(k) * TAU) / 12) % TAU) + (Math.random() - 0.5) * 0.32, t0 = performance.now(); let last = -1; const st = () => { const u = Math.min(1, (performance.now() - t0) / ms), e = 1 - (1 - u) ** 3.4; whA = a0 + (to - a0) * e; if (whCv) whCv.style.transform = `rotate(${whA}rad)`; const n = Math.floor((whA + TAU / 24) / (TAU / 12)); if (n != last) { last = n; if (pnl == 'wheel') sfx('tap'); } if (u < 1) requestAnimationFrame(st); else { whA = to % TAU; ok(); } }; st(); });
+async function whGo(n, free) {
+  if (whS) return; const c = free ? 0 : WHD[n]; if (free && whF() < n) return msg('今天的免费次数用完了'); if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c)); if (n == 100 && !whGo.ok && !await cfm('花 2,600 钻石转 100 次？\n这次确认后就不再问。')) return; if (n == 100) whGo.ok = 1; if (whS) return; whS = 1;
+  try {
+    const r = await apiW('rpg_wheel', { p_n: n, p_free: !!free }, 1); if (!r) return; if (c) spent(c); const rare = [...r.c.keys()].filter((i) => r.c[i]).sort((a, b) => WHL[a][3] - WHL[b][3])[0]; if (pnl == 'wheel') await whSpin(rare, n > 1 ? 2600 : 3400); const w = r.rw; if (r.pet) w.pet = r.pet; takeR(w); if (r.c[0]) sfx('title');
+    rewGo(r.c[0] ? `大奖！升阶宝石 ×${r.c[0]}` : n > 1 ? `转了 ${n} 次` : '转盘奖励', [...jjRw(w), ...rwL({ ...w, jg: 0, jz: null }), ...(r.gear || []).slice(0, 12).map(([s, q]) => [PGI[s], 1, PGR[q] + PGN[s], PGC[q][1]])]);
+  } finally { whS = 0; rp(); hud(); }
+}
+PN.wheel = () => {
+  const w = whI(), fr = whF(), L = WHMX - w.p, row = (n, n1, a, b, go) => `<div class="li"><div class=x><b>${n}</b><br><span class=m>${n1}</span></div><b style="color:${a >= b ? '#16a34a' : '#64748b'};flex:none">${a} / ${b}</b>${go ? `<button class=off onclick="${go}">去完成</button>` : ''}</div>`;
+  return { f: whDraw, h: `<div class=whb><div class=whp></div><div id=whw></div><button class=whc onclick="whGo(1,${fr ? 1 : 0})" aria-label="转一次">${fr ? '免费' : '转'}</button></div>
+<div class=c style="text-align:center"><b>再转 <em style="color:#db2777;font-style:normal">${f(L)}</em> 次内必出升阶宝石</b><div class=pb1 style="margin-top:6px"><i style="width:${(w.p / WHMX) * 100}%"></i><span>${f(w.p)} / ${WHMX}</span></div></div>
+${fr ? `<button class="bu wide" style="position:relative;margin-bottom:9px" ${whS ? 'disabled' : ''} onclick="whGo(${fr},1)">免费转 ${fr} 次${dotH(1)}</button>` : ''}<div class=r>${[1, 10, 100].map((n) => `<button class="${me.diamonds >= WHD[n] ? ['b1', 'b2', 'b3'][String(n).length - 1] : 'off'}" style="flex:1" ${whS ? 'disabled' : ''} onclick="whGo(${n})">${n} 次<br><small>💎${f(WHD[n])}</small></button>`).join('')}</div>
+<div class="li advt" style="margin-top:10px"><div class=bi>${icH('jg')}</div><div class=x><b>升阶宝石 ×${f(jgN())}</b><br><span class=m>红色以上装备升阶用</span></div><button onclick="openP('smith','jj')">去升阶</button></div>
+<div class=c><b>今天的免费次数</b> <span class=m>当天有效，今天用了 ${w.u} 次</span>${row('每天登录', '每天 1 次', 1, 1)}${row('领取在线奖励', '满 30 分钟、1 小时、2 小时各 1 次', w.on, 3, "openP('onl')")}${row('领取每日任务', '每领 1 个任务 1 次，最多 6 次', w.tk, 6, "openP('daily')")}</div>
+<div class=c><b>概率公开</b>${WHL.map(([i, n, t, p]) => `<div class=kv><span>${icH(i)} ${t} ×${n}</span><b>${p / 100}%</b></div>`).join('')}<p class=m>${WHMX} 次内一定会出升阶宝石，抽到后重新计算。转盘长期开放。</p></div>` };
+};
+/** 右上角入口，在圣诞活动旁边 */
+function whBtn() { const e = $('whb'); if (!e || !me) return; const n = whF(), s = (evOn() ? 1 : 0) + '|' + n; if (whBtn.s == s && e.firstChild) return; whBtn.s = s; e.classList.toggle('no', !evOn()); e.innerHTML = icH('wheel') + `<small>转盘</small>` + (n ? '<em class=dot></em>' : ''); }
+{ const h0 = hud; hud = (...a) => { const r = h0(...a); try { whBtn(); } catch (e) {} return r; }; }
+/* ---- 试玩模式 ---- */
+function GJJ(fn, a, no) {
+  const q = JSON.parse(JSON.stringify(payI())), D = tday(), o = (me.gwh = me.gwh || { d: D, p: 0, u: 0 }); if (o.d != D) { o.d = D; o.u = 0; } q.jg = q.jg || 0; q.jz = q.jz || [0, 0, 0]; const wh = () => ({ p: o.p, u: o.u, on: onI().got.filter((x) => x > 1 && x < 5).length, tk: Math.min(6, tkD('d')) }), out = (x, d = 0) => ({ ...x, pay: { ...q, wh: wh(), vip_exp: me.vip_exp, diamonds: me.diamonds + d } });
+  if (fn == 'wh') return wh(); if (fn == 'rpg_jj_buy') { const c = JJP[a.p_k] * a.p_n; if (me.diamonds < c) return no('钻石不足'); if (a.p_k == 'jg') q.jg += a.p_n; else q.jz[['j5', 'j10', 'j20'].indexOf(a.p_k)] += a.p_n; return out({}, -c); }
+  if (fn == 'rpg_adv') { const t = findIt(a.p_u), [p, n] = JJ[t.r]; if (q.jg < n) return no('升阶宝石不够'); q.jg -= n; if (a.p_s) q.jz[a.p_s - 1]--; return out({ ok: Math.random() * 100 < p + JJS[a.p_s][1] }); }
+  const n = a.p_n, c = a.p_free ? 0 : WHD[n]; if (a.p_free && 1 + wh().on + wh().tk - o.u < n) return no('今天的免费次数用完了'); if (me.diamonds < c) return no('钻石不足'); if (a.p_free) o.u += n; const C = Array(12).fill(0); for (let i = 0; i < n; i++) { let k = 0, x = Math.random() * 10000; if (++o.p < WHMX) { while (k < 11 && x >= WHL[k][3]) x -= WHL[k++][3]; } if (!k) o.p = 0; C[k]++; }
+  const gear = [], pet = JSON.parse(JSON.stringify(petD())); for (let i = 0; i < C[5]; i++) { const s = Math.floor(Math.random() * 4), r = gRoll(clamp(Math.floor(me.level / 10), 1, 30)); gear.push([s, r]); pet.pg.push({ i: gPid(pet), s, r, p: null }); } q.jg += C[0]; q.jz = q.jz.map((v, i) => v + C[3 - i]); q.scr = (q.scr || 0) + C[11]; pet.pf += C[9] * 20;
+  const o1 = out({}, -c); return { c: C, gear, pet, rw: { jg: C[0], jz: [C[3], C[2], C[1]], bp: C[4] * 3, stx: { ...(C[6] ? { 3: C[6] * 10 } : {}), ...(C[7] ? { 2: C[7] * 20 } : {}) }, stone: C[8] * 50, pf: C[9] * 20, box: C[10], scr: C[11], pay: o1.pay } };
+}
+
+
+/* ============================ 4x65. v1.63：首领战按战斗力比拼，和竞技场一样 ============================
+ * 只看「你的战斗力 ÷ 推荐战斗力」。比推荐低，首领更耐打、打人更痛；到了推荐值大约一半机会赢，再高就稳赢。
+ * 技能、宠物、必杀叠得再多，扣血速度也不会超过战斗力该有的速度 */
+const PVTz5 = 128, PVE = 2.6, PVD = 0.034, PVHP = 7;
+/** 刚站上场时算一次：T = 正常打要几秒，d = 挨一下掉多少血（占最大生命）。每次有一点运气 */
+function pvSet(m, nd) { const r = pwr() / Math.max(1, nd), l = R1(0.9, 1.12); W.pv = { m, nd, r, T: (PVTz5 * l) / Math.pow(r, PVE), d: PVD * Math.min(6, Math.pow(1 / r, 2.6)) * R1(0.82, 1.12), dn: 0, t0: 0, q: 0, qt: 0, h: 0, ph: 0 }; }
+const pvIs = (m) => !!(W.pv && W.pv.m === m && !m.dead);
+/** 把一下伤害换算成首领真正掉的血：按这几秒的出手总量分摊，不会一下打掉一大截 */
+function pvS(m, v) {
+  const p = W.pv; if (!(v > 0)) return v; if (!p.t0) { p.t0 = W.t - 0.5; p.qt = W.t; p.q = v * 4; }
+  const dt = Math.max(0, W.t - p.qt), k = Math.exp(-dt / 3); p.qt = W.t; p.q = p.q * k + v; const rate = m.hm / p.T, tk = Math.min(rate * (W.t - p.t0) - p.dn, rate * 5); if (rate * (W.t - p.t0) - p.dn > rate * 5) p.dn = rate * (W.t - p.t0) - rate * 5;
+  const n = Math.max(1, Math.round(v * clamp((tk * 1.5) / Math.max(1, p.q), 0.0005, 1))); p.dn += n; return n;
+}
+/** 挨一下掉多少：隔得久的那下重一点，挨得密的轻一点，近战和远程才公平 */
+function pvH() { const p = W.pv, t = W.t - (p.ht || p.m.born); p.ht = W.t; p.h++; return p.d * (0.5 + 0.5 * clamp(t / 1.35, 0.6, 1.8)); }
+let pvOn = 0; { const d0 = dealM; dealM = (m, v, k) => d0(m, !pvOn && pvIs(m) && !(W.tm && W.tm.rx) ? pvS(m, v) : v, k); }
+
+
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
 function authUI(v = 'in') {
@@ -10603,7 +10720,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.61.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.63.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -10694,6 +10811,7 @@ async function api(fn, args, sync) {
       if (sync && !(await saveNow())) { msg('先存档才能领取，请稍后再试'); return null; }
       const r = await sb.rpc(fn, args || {});
       if (r.error) { apiE = er2(r.error); sfx('err'); msg(apiE); return null; }
+      if (fn == 'rpg_adv' && api.h && r.data) api.h(r.data);
       return r.data === null ? undefined : r.data;
     });
   } catch (e) { sfx('err'); msg(er2(e)); return null; } finally { apiB = 0; }
@@ -10732,6 +10850,7 @@ function GUEST(fn, a) {
   const no = (t) => { sfx('err'); msg(t); return null; }, pay = (n) => (me.diamonds >= n ? ((me.diamonds -= n), 1) : 0);
   switch (fn) {
     case 'rpg_set_look': return clook(a.p_look);
+    case 'rpg_adv': case 'rpg_wheel': case 'rpg_jj_buy': return GJJ(fn, a, no);
     case 'rpg_rename': { const c = me.ren ? 500 : 0; if (!pay(c)) return no('钻石不足'); return { username: a.p_name, login: null, ren: (me.ren || 0) + 1, diamonds: me.diamonds }; }
     case 'rpg_on_claim': return GON(fn, a, no);
     case 'rpg_wl_get': { const i = a.p_i, p = JSON.parse(JSON.stringify(payI())); if (!wlOk(i)) return no('还没达到条件'); let v = 0, d = 0; if (i == 1) d = 999999; if (i == 2) { p.usd -= utax(999900); p.usd_in += 999900; v = 999901; } return { wl: [...(me.wl || []), i], pay: { ...p, vip_exp: me.vip_exp + v, diamonds: me.diamonds - d } }; }
