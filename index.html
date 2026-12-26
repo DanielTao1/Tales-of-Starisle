@@ -728,7 +728,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.75 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.76 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.75.sql
  * ==========================================================================*/
@@ -4718,7 +4718,7 @@ const powR = () => Math.round(ST.dmg * (1 + ST.crit * (ST.cd - 1)) * 3 + ST.hpM 
 const emos = (e) => (typeof Intl != 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter().segment(e)].map((x) => x.segment) : Array.from(e).filter((c) => c != '\uFE0F' && c.trim()));
 function build(id) {
   const m = MAP[id], r = rng(hash(id) + 11);
-  W.pw = me && S ? pwO() : 0; W.df = m.ch != null ? (S && S.df) || 0 : 0; Object.assign(W, { id, w: m.w, plats: [{ x1: 0, x2: m.w, y: GY, g: 1 }], lads: [], props: [], ports: [], mobs: [], shots: [], pools: [], drops: [], fx: [], nums: [], zones: [], warn: [], es: [], beam: [], todo: [], pull: null, pv: null, spawnT: 0, boss: null, bt: 0, bout: 0, bh: 0, bk: 0, br: null, bg: null, bossT: 0 });
+  W.pw = me && S ? pwO() : 0; W.df = m.ch != null ? (S && S.df) || 0 : 0; Object.assign(W, { id, w: m.w, plats: [{ x1: 0, x2: m.w, y: GY, g: 1 }], lads: [], props: [], ports: [], mobs: [], shots: [], pools: [], drops: [], fx: [], nums: [], zones: [], warn: [], es: [], beam: [], todo: [], pull: null, pv: null, gp: 0, spawnT: 0, boss: null, bt: 0, bout: 0, bh: 0, bk: 0, br: null, bg: null, bossT: 0 });
   W.others.clear();
   if (m.bossMob || (m.tower && !m.wt)) W.plats.push({ x1: 150, x2: 400, y: GY - TIERH }, { x1: 900, x2: 1150, y: GY - TIERH }, { x1: 480, x2: 820, y: GY - TIERH * 2 });
   else if (m.town) { }
@@ -4802,7 +4802,7 @@ function hit(m, mult, c, kb = 90, quiet) {
   let v = ST.dmg * mult * R1(0.88, 1.12) * (crit ? ST.cd : 1) * (df > 0 ? Math.max(0.25, 1 - df * 0.035) : 1);
   const ea = elA(), em = elMul(ea, m.d.el); v *= em * elRes(ea < 0 ? 0 : elCnt(ea)) * (wlOn() >= 0 ? 1.3 : 1) * (m.vul > 0 ? 1.15 : 1) * (P.st && P.st.e == 4 ? 0.75 : 1);
   v *= dfK(m);
-  v = Math.max(1, Math.round(v)); dealM(m, v); if (m.dead) { num(m.x, m.y - 70, v, crit ? 'crit' : 'hit', crit); hitNum(m, m.y - (m.d.boss ? m.d.h * 0.72 : 62), v, crit, c, quiet); return; }
+  v = gtF(m, Math.max(1, Math.round(v))); dealM(m, v); if (m.dead) { num(m.x, m.y - 70, v, crit ? 'crit' : 'hit', crit); hitNum(m, m.y - (m.d.boss ? m.d.h * 0.72 : 62), v, crit, c, quiet); return; }
   m.hurt = 0.22; m.aggro = 8;
   if (!m.d.boss) m.kb = (m.x >= P.x ? 1 : -1) * kb;
   num(m.x, m.y - (m.d.boss ? m.d.h * 0.8 + m.fy : 58) - Math.random() * 16, v, crit ? 'crit' : 'hit', crit); hitNum(m, m.y - (m.d.boss ? m.d.h * 0.72 + m.fy : 62), v, crit, c, quiet);
@@ -4874,7 +4874,7 @@ function hurt(v, dir, e, st) {
   if (e != null) v *= 1 - 0.06 * elGuard(e);
   v = Math.max(1, Math.round((v * R1(0.88, 1.12) * 100) / (100 + ST.def)));
   if (ST.shield) { const a = Math.min(S.mp, Math.round(v * ST.shield)); S.mp -= a; v -= a; }
-  if (W.boss && W.boss.wb) v = Math.min(v, Math.ceil(ST.hpM * 0.12)); // 世界首领：再强也不会一下打死，谁都能参加
+  v = gtH(v); if (W.boss && W.boss.wb) v = Math.min(v, Math.ceil(ST.hpM * 0.12)); // 世界首领：再强也不会一下打死，谁都能参加
   S.hp -= v; P.inv = 1.15; P.lastHit = W.t;
   num(P.x, P.y - 84, v, 'hurt');
   sfx('hurt'); W.shake = Math.max(W.shake, 4);
@@ -8250,7 +8250,7 @@ function ulFx(k) {
 /** 往里收、再爆开的光圈 */
 VXF.Vring0 = (q, k, a) => { const z = q.r * 2.2 * (1 - eo(k)) + 30; X.save(); X.translate(q.x, q.y); vd('ring', q.c, 0, 0, z, z, k * 3, Math.min(1, k * 4) * 0.9); for (let i = 0; i < vQ(9); i++) { const an = i * 0.7 + q.s, d = q.r * (1 - k) * 1.1; vRay(q.c2, Math.cos(an) * d, Math.sin(an) * d, an, 90 * a + 20, 10, 0.9); } X.restore(); };
 function ulStep() {
-  if (ulQ.length) { for (let i = ulQ.length; i--; ) { const q = ulQ[i]; if (q.w !== W.id) { ulQ.splice(i, 1); continue; } if (W.t < q.t) continue; ulQ.splice(i, 1); const m = q.m; if (m.dead || !W.mobs.includes(m) || !live0()) continue; const hd = ulHard(m), v = Math.max(1, Math.round(ST.dmg * ULX * R1(0.92, 1.08) * dfK(m))), n = hd ? v : 0 ? Math.max(1, Math.min(v, Math.ceil(m.hm * (m.d.boss ? 0.25 : 0.5)))) : Math.max(v * 3, Math.ceil(m.hp) + 1), y = m.y - (m.d.boss ? m.d.h * 0.72 + m.fy : 62); W.shake = Math.max(W.shake, 13); [0.36, 0.3, 0.34].forEach((u) => { num(m.x, y, Math.max(1, Math.round(n * u)), 'crit', 1); hitNum(m, y, n * u, true, ulK() ? ulK().c[0] : '#ffb11e', 1); }); ulKill = 1; try { dealM(m, n); } finally { ulKill = 0; } } }
+  if (ulQ.length) { for (let i = ulQ.length; i--; ) { const q = ulQ[i]; if (q.w !== W.id) { ulQ.splice(i, 1); continue; } if (W.t < q.t) continue; ulQ.splice(i, 1); const m = q.m; if (m.dead || !W.mobs.includes(m) || !live0()) continue; const hd = ulHard(m), v = Math.max(1, Math.round(ST.dmg * ULX * R1(0.92, 1.08) * dfK(m))), n = hd ? gtF(m, v) : 0 ? Math.max(1, Math.min(v, Math.ceil(m.hm * (m.d.boss ? 0.25 : 0.5)))) : Math.max(v * 3, Math.ceil(m.hp) + 1), y = m.y - (m.d.boss ? m.d.h * 0.72 + m.fy : 62); W.shake = Math.max(W.shake, 13); [0.36, 0.3, 0.34].forEach((u) => { num(m.x, y, Math.max(1, Math.round(n * u)), 'crit', 1); hitNum(m, y, n * u, true, ulK() ? ulK().c[0] : '#ffb11e', 1); }); ulKill = 1; try { dealM(m, n); } finally { ulKill = 0; } } }
   if (AUTO && S.ua !== 0 && mode == 'play' && (ulT -= 0.025) <= 0) { ulT = 0.5; if (ulK() && ulCd() <= 0 && !P.dead && !P.lad && P.on) { const n = W.mobs.filter((m) => !m.dead && W.t - m.born > 0.5 && Math.abs(m.x - P.x) < VW * 0.6).length; if (W.boss && !W.boss.dead ? W.t - W.boss.born > 2 : n > 3) ulGo(1); } }
 }
 { const s0 = step; step = (dt) => { s0(dt); if (mode == 'play') ulStep(); }; }
@@ -11254,6 +11254,21 @@ function wbUp(m) {
   let n = 0; while (m.hp <= 0 && n++ < 60) { m.hm *= 2; m.hp += m.hm; W.tw.n++; } wbLv(m); if (W.t < (wbUp.t || 0) && W.t > (wbUp.t || 0) - 3) return; wbUp.t = W.t + 1.6;
   W.shake = 12; sfx('boom'); for (let i = 0; i < 6; i++) burst(m.x + R1(-70, 70), m.y - R1(20, 180), '#fde047', 14, 320); banner('世界首领升到 Lv.' + W.tw.n, '血翻倍，继续打');
 }
+
+
+/* ============================ 4x76. v1.76：战斗力达标就打得过 ============================
+ * 战斗力不包含技能等级，所以技能没点高的人，数字够了伤害也不够。每日副本（单人、组队）、章节和星域首领：
+ *   战斗力 ≥ 要求时，自己每一下至少打掉「按时间该掉的血」，保证限时内打完；真实伤害更高就按真实伤害
+ *   挨一下最多掉 2% ÷（战斗力 ÷ 要求）的血。战斗力不够的人没有保底。世界首领、公会战、试炼塔和野外不受影响 */
+const gtOf = (m) => { const T = W.tw, n = m && m.nd; if (!n || m.wb) return 0; const dg = !!(T && T.dg), pv = !!(W.pv && W.pv.m == m); if (!dg && !pv) return 0; if (!W.gp) W.gp = pwr(); const r = W.gp / n; return r >= (dg ? 0.97 : 1) ? Math.max(1, r) : 0; };
+/** 正好达标时，这只怪最多打几秒；战斗力越高越快 */
+const gtT = (m) => { const T = W.tw; if (!T || !T.dg) return 125; const k = T.dg.k; return m.d.boss ? (k == 'usd' ? 50 : k == 'cat' ? 28 : 30) : m.el ? 14 : 1.1; };
+function gtF(m, v) {
+  const r = gtOf(m); if (!r) return v; if (m.g0 == null) m.g0 = W.t; const k = Math.min(1, (W.t - m.g0 + 0.8) / (gtT(m) / Math.sqrt(r))), nd = m.hm * k - (m.hm - m.hp);
+  return nd > v ? Math.max(1, Math.round(v + Math.min(nd - v, m.hm * (m.d.boss ? 0.05 : 0.6)))) : v;
+}
+/** 达标的人挨一下最多掉多少 */
+function gtH(v) { const m = W.boss && !W.boss.dead ? W.boss : W.mobs.find((q) => !q.dead), r = gtOf(m); return r ? Math.min(v, Math.max(1, Math.ceil((ST.hpM * 0.02) / r))) : v; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
