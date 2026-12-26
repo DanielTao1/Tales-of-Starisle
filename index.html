@@ -654,7 +654,6 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 #dsk i{position:absolute;inset:0;display:grid;place-items:center;font:900 16px/1 system-ui;color:#fff;text-shadow:0 0 3px #000,0 1px 3px #000;pointer-events:none}
 #dsk .wt span{filter:grayscale(.7) brightness(.55)}#dsk .emp i{place-items:end center;padding-bottom:6px;font-size:12px}#dsk .emp span{margin-top:-10px}#dsk .dn,#flb:active{filter:brightness(1.35)}
 #flb{--k:#fff27a;margin-left:2px!important}#flb svg{width:26px;height:26px;margin-top:-7px}#flb b{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:800 12px/1 system-ui;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;pointer-events:none}
-.hd-c.dskr .qw{display:flex!important}.hd-c.dskr .qw>:not(#dsk){display:none!important}.hd-c.dskr .crw{bottom:58px}
 
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
@@ -745,9 +744,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.88 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.90 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.87.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.90.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -4887,7 +4886,7 @@ function gainExp(n, m) {
     if (S.autoAp !== 0) autoAp();
     calc(); S.hp = ST.hpM; S.mp = ST.mpM;
     fxA({ k: 'lvl', x: P.x, y: P.y, d: 1.6, f: 1 });
-    banner('升级！Lv.' + me.level, me.level == 10 ? '回星屿村找云止转职吧' : me.level == 50 ? '🔓 麻痹手环和宝石副本解锁了' : me.level == 30 ? '可以二次转职了，去「角色 → 转职」' : JLV.indexOf(me.level) > 2 ? '可以' + '一二三四五六七八九'[JLV.indexOf(me.level) - 1] + '次转职了，去「角色 → 转职」' : '技能点 +' + (me.level <= 30 ? 2 : 1));
+    banner('升级！Lv.' + me.level, me.level == 10 ? '回星屿村找云止转职吧' : me.level == 40 ? '🔓 宝石副本解锁了' : me.level == 50 ? '🔓 麻痹手环和时间球副本解锁了' : me.level == 30 ? '可以二次转职了，去「角色 → 转职」' : JLV.indexOf(me.level) > 2 ? '可以' + '一二三四五六七八九'[JLV.indexOf(me.level) - 1] + '次转职了，去「角色 → 转职」' : '技能点 +' + (me.level <= 30 ? 2 : 1));
     sfx('lvl'); saveSoon(1);
   }
   hud();
@@ -6888,7 +6887,7 @@ async function ldWb() { const r = await apiW('rpg_wb_info', {}); if (!r || !me) 
 async function wbGo() {
   if (lockRoom()) return;
   if (me.level < 15) return msg('Lv.15 才能挑战世界首领'); if (!wbOpen()) return msg('每天美东 9:30 开放，还有 ' + hms(wbLeft()));
-  roomB = 1; let r; try { await saveNow(); r = await apiW('rpg_wb_start', {}, 1); } finally { roomB = 0; } if (!r || mode != 'play' || P.dead || inRoom()) return; if (AQ) stopAQ(); closeP(); P.buffs = {}; calc(); S.hp = ST.hpM; S.mp = ST.mpM; wbGo.r = r; goMap('wb');
+  roomB = 1; let r; try { await save(); r = await apiW('rpg_wb_start', {}, 1); } finally { roomB = 0; } if (!r || mode != 'play' || P.dead || inRoom()) return; if (AQ) stopAQ(); closeP(); P.buffs = {}; calc(); S.hp = ST.hpM; S.mp = ST.mpM; wbGo.r = r; goMap('wb');
 }
 function wbInit() {
   const r = wbGo.r || { hp: 1e7, hpm: 1e7, n: 1 }; W.tw = { wb: 1, f: 1, t: 60, gap: 0, s: 0, dmg: 0, n: r.n }; const m = mob('dog', 860, W.plats[0]); m.wb = 1; m.hp = +r.hp; m.hm = +r.hpm; m.d.lv = r.n; wbLv(m); m.born = W.t + 0.6; banner('Lv.' + r.n + ' ' + WB.n, '60 秒，等级越高首领越强');
@@ -7297,7 +7296,7 @@ async function tkGet(p, k) { const r = await apiW('rpg_task_claim', { p_p: p, p_
 async function tkAllGet(p) { for (const [k, , , s, w] of tkV(p)) if (tkN(p, s) >= w && !dtGot(k)) await tkGet(p, k); if (tkA(p)) await tkGet(p, 'all'); }
 PN.daily = () => {
   dgFresh(); const p = tabOf('daily', ['d', 'w', 'm'].find(tkDot) || 'd'), n = tkD(p), nv = tkV(p).length, A = TSA[p], ag = dtGot(p + '_all9'), can = tkDot(p);
-  const f1 = () => { if (!me.dg || Date.now() - (PN.daily.at0 || 0) > 9000) { PN.daily.at0 = Date.now(); saveNow().then(() => ldDg()); } };
+  const f1 = () => { if (!me.dg || Date.now() - (PN.daily.at0 || 0) > 9000) { PN.daily.at0 = Date.now(); save().then(() => ldDg()); } };
   return { t: Object.entries(TSN).map(([q, x]) => [q, x + '任务', tkDot(q)]), f: f1, h: dxH() + `<div class=pty><b>${TSN[p]}任务已领 <em>${n}</em> / ${nv}</b><div class=pb1><i style="width:${(n / nv) * 100}%"></i><span>${nv < 9 ? 'Lv.20 开放全部任务和大奖' : '全部领完才有美元大奖'}</span></div><div class=tka>${pzL(A).join('')}<button class="${tkA(p) ? 'bu' : 'off'}" style="position:relative" ${tkA(p) ? '' : 'disabled'} onclick="tkGet('${p}','all')">${ag ? '已领取' : tkA(p) ? '领取大奖' : nv < 9 ? 'Lv.20 开放' : `还差 ${9 - n} 个`}${dotH(tkA(p))}</button></div></div>${can ? `<button class="bu wide" style="margin-bottom:9px" onclick="tkAllGet('${p}')">一键领取</button>` : ''}<div class=c>${tkV(p).map(([k, i, t, s, w, d, go]) => { const v = Math.min(w, tkN(p, s)), g = dtGot(k); return `<div class=li><div class=bi>${icH(hasI(i) ? i : '⭐')}</div><div class=x><b>${t}</b><div class=pb1 style="margin:4px 0 0"><i style="width:${(v / w) * 100}%"></i><span>${f(v)} / ${f(w)} · 💎${d}</span></div></div>${g ? '<span class=m>已领取</span>' : v >= w ? `<button class=bu style="position:relative" onclick="tkGet('${p}','${k}')">领取${dotH(1)}</button>` : `<button onclick="${go}">前往</button>`}</div>`; }).join('')}</div><p class=m style="text-align:center">${{ d: '每天纽约时间 0 点', w: '每周一纽约时间 0 点', m: '每月 1 号纽约时间 0 点' }[p]}刷新</p>` };
 };
 setInterval(() => { if (mode == 'play' && me && me.dg && !document.hidden && !inRoom() && !apiB && !GO) ldDg(); }, 90000);
@@ -7306,7 +7305,7 @@ setInterval(() => { if (mode == 'play' && me && me.dg && !document.hidden && !in
 const twU = (x) => (x <= 50 ? 3 : x <= 100 ? 6 : x <= 200 ? 9 : x <= 300 ? 15 : x <= 400 ? 25 : x <= 500 ? 40 : 60), twM = () => Math.floor((S.tower || 0) / 10) * 10, twCan = () => { let s = 0; for (let i = (me.tw_got || 0) + 10; i <= twM(); i += 10) s += twU(i); return s; };
 const TWV = 3; // 一键扫荡：VIP3 开启
 let twFrom = 0; function twGoF(n) { twFrom = n; twGo(); }
-async function twGet() { if (!me.guest && !(await saveNow())) return msg('先存档才能领取，请稍后再试'); const r = await apiW('rpg_tower_claim', {}, 1); if (!r) return; me.tw_got = r.got; rewGo('试炼塔第 ' + r.got + ' 层', rwL(r), () => { takeR(r); rp(); }); }
+async function twGet() { if (!me.guest && !(await save())) return msg('先存档才能领取，请稍后再试'); const r = await apiW('rpg_tower_claim', {}, 1); if (!r) return; me.tw_got = r.got; rewGo('试炼塔第 ' + r.got + ' 层', rwL(r), () => { takeR(r); rp(); }); }
 
 /* ---- 30 天礼包：至尊（$29.99）、豪华（$19.99）、免费三排，各买各的。档位 2 / 1 / 0 ---- */
 const chB1 = (l) => bI(chOf(l));
@@ -7724,8 +7723,8 @@ const krR = ([, c, d, u, a, b, g, v]) => ({ usd: u, dia: d, coin: c, s1: a, s2: 
 /** 本机先加上去，打开页面时再和数据库对一次 */
 function krLoc(t) { if (me && me.kr) me.kr[t]++; }
 async function krLd() { const id = me.id; const r = me.guest ? await api('rpg_kr_info', {}) : (await sb.rpc('rpg_kr_info', {})).data; if (r && me && me.id == id) { me.kr = r; if (pnl == 'pay' && tabOf('pay', '') == 'kr') rp(); hud(); } }
-async function krF() { if (krF.b) return; if (krF.at && Date.now() - krF.at < 15000) return; krF.b = 1; try { await saveNow(); await krLd(); krF.at = Date.now(); } finally { krF.b = 0; } }
-async function krGet(t) { if (!me.guest) await saveNow(); const r = await apiW('rpg_kr_claim', { p_t: t }, 1); if (!r) { krF.at = 0; return krF(); } rewGo(`击杀奖励 ${r.c} 档`, rwL(r), () => { me.kr = r.kr; takeR(r); rp(); }); }
+async function krF() { if (krF.b) return; if (krF.at && Date.now() - krF.at < 15000) return; krF.b = 1; try { await save(); await krLd(); krF.at = Date.now(); } finally { krF.b = 0; } }
+async function krGet(t) { if (!me.guest) await save(); const r = await apiW('rpg_kr_claim', { p_t: t }, 1); if (!r) { krF.at = 0; return krF(); } rewGo(`击杀奖励 ${r.c} 档`, rwL(r), () => { me.kr = r.kr; takeR(r); rp(); }); }
 const krH = () => { if (!me.kr) return '<p class=m>加载中…</p>'; return [['m', '打倒小怪', '⚔️', '只'], ['b', '打倒首领', '👑', '只']].map(([t, n, ic, u]) => { const v = krN(t), L = KRW[t], k = krCan(t), nx = L.find((x) => v < x[0]); return `<div class="c krc"><div class=r style="align-items:center"><span class=kri>${icH(ic)}</span><div style="flex:1"><b class=big>${n}</b><br><span class=m>一共 ${f(v)} ${u}${nx ? `，下一档 ${f(nx[0])}` : '，全部达到'}</span></div>${k ? `<button class=bu style="flex:none;position:relative" onclick="krGet('${t}')">领取 ${k} 档${dotH(1)}</button>` : ''}</div>${nx ? `<div class=pb1 style="margin-top:8px"><i style="width:${Math.min(100, (v / nx[0]) * 100)}%"></i><span>${f(v)} / ${f(nx[0])}</span></div>` : ''}</div>` + L.map((x, i) => ({ x, i, g: krGot(t, i) })).sort((a, b) => a.g - b.g).slice(0, 7).map(({ x, i, g }) => `<div class="cbr ${v >= x[0] && !g ? 'ok' : ''} ${g ? 'cgt' : ''}"><div class=cbt><b>${n} ${f(x[0])} ${u}</b><span>${g ? '已领取' : v >= x[0] ? '可以领取' : '还差 ' + f(x[0] - v)}</span></div><div class=pyi style="justify-content:flex-start">${rwL(krR(x)).map(([a, b, c]) => tile([a, b, c])).join('')}</div></div>`).join(''); }).join('') + '<p class=m style="text-align:center">以前打倒的也算。小怪在存档时计数，首领只算首领房里的。</p>'; };
 function GKR(fn, a, no) {
   const K = (me.kr = me.kr || { m: Math.min(2e6, S.kills || 0), b: 0, got: [] }), out = () => JSON.parse(JSON.stringify(K)); if (fn == 'rpg_kr_info') return out(); const T = {}; let n = 0;
@@ -8988,7 +8987,7 @@ const ctCrown = (y, a, b) => { ctP(`M-25 ${y}L-31 ${y - 27}L-13 ${y - 14}L0 ${y 
 const ctPaw = (x, y, C, c, s = 1) => { X.save(); X.translate(x, y); X.scale(s, s); ctP('M-19 0C-23 -16 -12 -23 0 -23C12 -23 23 -16 19 0Q0 5 -19 0Z', c, 4); ctL('M-7 -1L-7 -10M7 -1L7 -10', CTK, 2.6); X.restore(); };
 /** 橘白大王：面对你坐着，两只白手撑在前面 */
 MD.ct1 = (t, m) => {
-  const C = CTC[0], cast = m && m.cast, br = Math.sin(t * 2.4) * 1.8, wk = m && Math.abs(m.vx) > 5 ? Math.sin(t * 9) : 0;
+  const C = CTC[0], cast = m && m.cast, br = Math.sin(t * 2.4) * 1.8, wk = m && Math.abs(m.vx) > 5 ? Math.sin(t * 9) : m && m.d && !cast ? Math.sin(t * 3.3) * 0.42 : 0;
   X.save(); X.translate(-46, -34); ctTail(C, t, 0.5, 1); X.restore();
   ctP(`M-20 ${-120 + br}C-66 ${-108 + br} -84 -50 -70 -8Q-30 6 0 2Q40 6 66 -8C78 -56 62 -108 20 ${-120 + br}Z`, ctV(-10, -60, 84, C)); X.save(); X.beginPath(); X.rect(-90, -130, 180, 140); X.clip(); ctP(`M-26 ${-116 + br}Q-46 -60 -38 -2Q0 6 40 -2Q48 -60 28 ${-116 + br}Q0 -96 -26 ${-116 + br}Z`, C.wh, 0); ctL('M-72 -62Q-62 -58 -54 -62M-76 -42Q-64 -38 -55 -43M-73 -24Q-64 -20 -56 -24M66 -58Q58 -54 52 -58M69 -38Q60 -34 53 -39', C.dk, 5.4); X.restore();
   [-1, 1].forEach((s) => ctPaw(s * 52, 2, C, C.fur, 1.12));
@@ -8998,7 +8997,7 @@ MD.ct1 = (t, m) => {
 };
 /** 虎斑：侧着身体、头转过来看你，走路时四条腿会动 */
 const ctTab = (i) => (t, m) => {
-  const C = CTC[i], cast = m && m.cast, br = Math.sin(t * 2.4 + i) * 1.8, wk = m && Math.abs(m.vx) > 5 ? Math.sin(t * 10) : 0, leg = (x, a, far) => { X.save(); X.translate(x, -46); X.rotate(a); ctP('M-16 -18Q0 -30 16 -18Q19 12 14 36Q0 42 -14 36Q-19 12 -16 -18Z', far ? mixc(C.fur, '#2a1a14', 0.34) : C.fur, 0); ctL('M-17 0Q-18 16 -14 36M17 0Q18 16 14 36', CTK, 4.2); ctL('M-14 2Q0 8 14 2M-14 14Q0 20 14 14M-13 26Q0 31 13 26', C.dk, 4.4); ctPaw(2, 46, C, far ? mixc(C.lt, '#2a1a14', 0.3) : C.lt, 0.94); X.restore(); };
+  const C = CTC[i], cast = m && m.cast, br = Math.sin(t * 2.4 + i) * 1.8, wk = m && Math.abs(m.vx) > 5 ? Math.sin(t * 10) : m && m.d && !cast ? Math.sin(t * 3.3) * 0.42 : 0, leg = (x, a, far) => { X.save(); X.translate(x, -46); X.rotate(a); ctP('M-16 -18Q0 -30 16 -18Q19 12 14 36Q0 42 -14 36Q-19 12 -16 -18Z', far ? mixc(C.fur, '#2a1a14', 0.34) : C.fur, 0); ctL('M-17 0Q-18 16 -14 36M17 0Q18 16 14 36', CTK, 4.2); ctL('M-14 2Q0 8 14 2M-14 14Q0 20 14 14M-13 26Q0 31 13 26', C.dk, 4.4); ctPaw(2, 46, C, far ? mixc(C.lt, '#2a1a14', 0.3) : C.lt, 0.94); X.restore(); };
   X.save(); X.translate(-84, -62 + br); ctTail(C, t, 0.35 + i * 0.1); X.restore();
   leg(-48, -wk * 0.34, 1); leg(48, wk * 0.34, 1);
   const B = `M-92 -62C-98 -112 -52 ${-132 + br} -4 ${-126 + br}C40 ${-124 + br} 76 -108 76 -70C76 -34 48 -22 -8 -22C-62 -20 -88 -30 -92 -62Z`, P = ctP(B, ctV(-14, -78, 96, C), 0); X.save(); X.clip(P); el(X, -4, -24, 66, 14, C.wh);
@@ -10178,7 +10177,7 @@ RIG.mq5 = RIG.mc3;
 const RCL = { idle: [14, 2.3], walk: [10, TAU / 11], hit: [12, 0], roar: [10, 0] }, sst = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgHit = (u) => (u < 0.38 ? -eo(u / 0.38) : u < 0.55 ? -1 + 2 * eo((u - 0.38) / 0.17) : 1 - sst(0.62, 1, u)), rgRoar = (u) => (u < 0.38 ? sst(0, 0.38, u) : 1 - sst(0.78, 1, u));
 /** 这一刻，一个关节转多少：[角度, 横移, 竖移, 膝盖] */
-function rgAng(b, clip, u, lag = 0) {
+let rgAng = function (b, clip, u, lag = 0) {
   const k = b[0], vx = b[3] - b[1], vy = b[4] - b[2], len = Math.hypot(vx, vy), o = b[6] || 0, g = b[7] || 1, ph = TAU * u, s = Math.sin(ph + o - lag), up = vx >= 0 ? -1 : 1, fw = vx * 0.35 - vy > 0 ? 1 : -1, w = clip == 'walk', at = clip == 'hit' ? rgHit(u) : 0, ro = clip == 'roar' ? rgRoar(u) : 0, sh1 = ro ? Math.sin(u * 60) * 0.02 * ro : 0;
   if (k == 'L') { if (w) { const l = Math.max(0, Math.cos(ph + o)); return [0.34 * s * g, 0, -l * len * 0.12, 0.6 * l * g]; } return [at * 0.05, 0, 0, at < 0 ? -at * 0.12 : 0]; }
   if (k == 'F') { if (w) { const l = Math.max(0, Math.cos(ph + o)); return [0.34 * s * g, 0, -l * len * 0.12, 0.6 * l * g]; } return at < 0 ? [at * 0.75 * g, 0, at * len * 0.16, -at * 0.5] : [at * 0.06, 0, 0, 0]; }
@@ -10190,7 +10189,7 @@ function rgAng(b, clip, u, lag = 0) {
   if (k == 'T') return [w ? 0.24 * s * g : at ? -up * at * 0.38 : ro ? up * 0.32 * ro + sh1 : 0.17 * s * g, 0, 0, 0];
   if (k == 'W') return [w ? 0.24 * s * g : at ? up * -at * 0.36 : ro ? up * 0.38 * ro + sh1 * 2 : 0.13 * s * g, 0, 0, 0];
   return [w ? 0.12 * s * g : at ? up * at * 0.13 * g : ro ? up * 0.1 * ro * g + sh1 : 0.065 * s * g, 0, 0, 0];
-}
+};
 /** 一个点受这个关节影响多少（0–1），和它在这一节上的位置（0 关节，1 末端） */
 function rgW(b, x, y) {
   if (b[8]) { // 有肘的手臂：沿着肩、肘、手走；b[9] 是手里的东西
@@ -10212,7 +10211,7 @@ function rgPos(R, clip, u, x, y, H, wt) {
     let xx = X0, yy = Y0; if (kn && S1 > 0.3) { const pw = b[8] && b[8].length > 1, ek = pw ? b[10] || (b[10] = Math.hypot(b[8][0][0] - b[1], b[8][0][1] - b[2]) / (Math.hypot(b[8][0][0] - b[1], b[8][0][1] - b[2]) + Math.hypot(b[8][1][0] - b[8][0][0], b[8][1][1] - b[8][0][1]))) : 0.5, kx = pw ? b[8][0][0] : (b[1] + b[3]) / 2, ky = pw ? b[8][0][1] : (b[2] + b[4]) / 2, t = kn * sst(ek - 0.18, ek + 0.2, S1), c = Math.cos(t), s = Math.sin(t), ex = xx - kx, ey = yy - ky; xx = kx + ex * c - ey * s; yy = ky + ex * s + ey * c; }
     const t = a * q, c = Math.cos(t), s = Math.sin(t), ex = xx - b[1], ey = yy - b[2]; xx = b[1] + ex * c - ey * s + dx; yy = b[2] + ex * s + ey * c + dy; X0 += (xx - X0) * w; Y0 += (yy - Y0) * w;
   }
-  if (clip == 'idle') Y0 += (H - y) * -0.007 * Math.sin(ph); RGB1[0] = X0; RGB1[1] = Y0; return RGB1;
+  if (clip == 'idle') Y0 += (H - y) * -0.014 * Math.sin(ph); RGB1[0] = X0; RGB1[1] = Y0; return RGB1;
 }
 /* ---- 用显卡弯图：只在做动作图时用一下 ---- */
 let RGL = null, rgBad = 0, rgBud = 0, rgAt = 0, rgMt = 0, rgPx = 0, RGO = 0, RGK = null, RGN = 0, R3B = 0; const RGW = 1200, RGH = 1120; // RGO：正在画别的玩家；RGK：正在出招 [动作, 进度]
@@ -10251,7 +10250,7 @@ function rgMesh(k, R, c) {
 function rgBake(E, i, u1) {
   const G = rgGL(); if (!G) return 0; const { g } = G, S1 = E.c, M = rgMesh(E.k, E.R, S1), u = u1 != null ? u1 : i / (E.clip == 'hit' || E.clip == 'roar' || E.clip == 'jump' ? E.n - 1 : E.n), z = E.z, T1 = E.hd || S1, m = E.m; jpSet(E.R, S1.height, E.k); E.R.A = E.R.map((b) => (b[0] == 'O' || b[0] == 'V' ? null : rgAng(b, E.clip, u)));
   const JP = E.clip == 'jump' && !E.R.nc; E.ju = u; if (JP) E.R.A = E.R.A.map((a, i) => (E.R[i].sd != null && 'LFG'.includes(E.R[i][0]) ? [0, 0, 0, 0] : a));
-  const Z0 = !JP && E.R.some((b) => b[0] == 'V') || E.clip == 'idle' ? 0 : 1; if (!M.s) M.s = Uint8Array.from(M.W1, (w) => (w.some((x) => x) ? 1 : 0)); for (let q = 0; q < M.n; q++) { if (JP) { const p = jpLeg(E, M, q, rgPos(E.R, E.clip, u, M.P1[q * 2], M.P1[q * 2 + 1], S1.height, M.W1[q])); M.v[q * 2] = (p[0] + m) * z; M.v[q * 2 + 1] = (p[1] + m) * z; continue; } if (Z0 && !M.s[q]) { M.v[q * 2] = (M.P1[q * 2] + m) * z; M.v[q * 2 + 1] = (M.P1[q * 2 + 1] + m) * z; continue; } if (!M.s[q]) { const Q = E.R.find((b) => b[0] == 'V'); if (!Q) { M.v[q * 2] = (M.P1[q * 2] + m) * z; M.v[q * 2 + 1] = (M.P1[q * 2 + 1] + (S1.height - M.P1[q * 2 + 1]) * -0.007 * Math.sin(TAU * u) + m) * z; continue; } } const p = rgPos(E.R, E.clip, u, M.P1[q * 2], M.P1[q * 2 + 1], S1.height, M.W1[q]); M.v[q * 2] = (p[0] + m) * z; M.v[q * 2 + 1] = (p[1] + m) * z; } E.R.A = null;
+  const Z0 = !JP && E.R.some((b) => b[0] == 'V') || E.clip == 'idle' ? 0 : 1; if (!M.s) M.s = Uint8Array.from(M.W1, (w) => (w.some((x) => x) ? 1 : 0)); for (let q = 0; q < M.n; q++) { if (JP) { const p = jpLeg(E, M, q, rgPos(E.R, E.clip, u, M.P1[q * 2], M.P1[q * 2 + 1], S1.height, M.W1[q])); M.v[q * 2] = (p[0] + m) * z; M.v[q * 2 + 1] = (p[1] + m) * z; continue; } if (Z0 && !M.s[q]) { M.v[q * 2] = (M.P1[q * 2] + m) * z; M.v[q * 2 + 1] = (M.P1[q * 2 + 1] + m) * z; continue; } if (!M.s[q]) { const Q = E.R.find((b) => b[0] == 'V'); if (!Q) { M.v[q * 2] = (M.P1[q * 2] + m) * z; M.v[q * 2 + 1] = (M.P1[q * 2 + 1] + (S1.height - M.P1[q * 2 + 1]) * -0.014 * Math.sin(TAU * u) + m) * z; continue; } } const p = rgPos(E.R, E.clip, u, M.P1[q * 2], M.P1[q * 2 + 1], S1.height, M.W1[q]); M.v[q * 2] = (p[0] + m) * z; M.v[q * 2 + 1] = (p[1] + m) * z; } E.R.A = null;
   RGN++; let tx = G.tx.get(T1); if (!tx) { tx = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tx); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, T1); [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(([a, b]) => g.texParameteri(g.TEXTURE_2D, a, b)); G.tx.set(T1, tx); if (G.tx.size > 8) { const o = G.tx.keys().next().value; g.deleteTexture(G.tx.get(o)); G.tx.delete(o); } } else g.bindTexture(g.TEXTURE_2D, tx);
   g.uniform2f(G.px, E.lv ? 1 / T1.width : 0, 1 / T1.height); g.clear(g.COLOR_BUFFER_BIT); r3Draw(G, E, M, u); if (g.isContextLost()) { RGL = null; return 0; }
   if (E.mt && E.se) { E.sit = E.se.map((s) => rgSit(E, M, s)); (E.st = E.st || [])[i] = E.sit; } if (u1 != null) return 1;
@@ -10590,7 +10589,7 @@ const r3Yaw = (E, u) => { const k = R3Y[E.clip] * (E.k[0] == '~' ? 1.15 : E.mt ?
 function r3Draw(G, E, M, u) {
   const { g } = G, z = E.z, H = r3Mesh(M, E.R, E.c), a = r3Yaw(E, u), D = Math.max(E.c.width, E.c.height) * 0.27 * z, s = Math.sin(a), n = M.n, V1 = M.v2 || (M.v2 = new Float32Array(n * 2)), hs = E.c.height;
   for (let i = 0; i < n; i++) { const y = M.P1[i * 2 + 1] / hs, f1 = y > 0.8 ? 1 - (y - 0.8) * 3.4 : 1, q = H[i] * D * s * f1; V1[i * 2] = M.v[i * 2] - q * 0.55 - s * D * 0.06 * f1 + 1.1 * z; V1[i * 2 + 1] = M.v[i * 2 + 1] + 1.6 * z * f1; M.v[i * 2] += q; } // 脚不动，身体转
-  fcFix(E, M, V1);
+  fcFix(E, M, V1); if (G.cpu) return G.cpu(E, M, E.clip == 'walk' ? M.id : E.clip == 'jump' && !E.R.nc ? jpOwn(M, E.R).I : M.ia);
   let nt = G.nt.get(E.k); if (!nt) { nt = g.createTexture(); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, nt); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, M.nc || (M.nc = r3Nor(E.c))); [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(([x, y]) => g.texParameteri(g.TEXTURE_2D, x, y)); G.nt.set(E.k, nt); } else { g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, nt); }
   g.activeTexture(g.TEXTURE0); g.uniform1f(G.w, a); G.B(); g.bufferData(g.ARRAY_BUFFER, M.uv, g.STATIC_DRAW); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, G.I); const IX = E.clip == 'walk' ? M.id : E.clip == 'jump' && !E.R.nc ? jpOwn(M, E.R).I : M.ia; g.bufferData(g.ELEMENT_ARRAY_BUFFER, IX, g.STATIC_DRAW); // 站着时腿没动，两腿之间也画，不留缝
   [[V1, 1], [M.v, 0]].forEach(([v, b]) => { g.uniform1f(G.bk, b); G.A(); g.bufferData(g.ARRAY_BUFFER, v, g.DYNAMIC_DRAW); g.drawElements(g.TRIANGLES, IX.length, g.UNSIGNED_SHORT, 0); });
@@ -10653,8 +10652,8 @@ const twNx = () => Math.min(TWX, (S.tower || 0) + 1), twJn = () => (me.tw_jd == 
 async function twJump() {
   if (me.level < 10) return msg('Lv.10 开放'); if ((me.vip || 0) < TWV) { if (!W.tw) openP('vip'); return msg('VIP3 开启一键扫荡'); } const T = W.tw; if (T && W.id != 'tower') return void lockRoom(); const n = twFit(), old = S.tower || 0; if (n <= old && !twSk(n).k) return msg('战斗力够打的层今天都扫荡过了，先提升战斗力'); if (twJump.b) return; twJump.b = 1;
   try {
-    if (!me.guest && !(await saveNow())) return msg('先存档才能扫荡，请稍后再试'); const r = await apiW('rpg_tower_jump', { p_f: n }, 1); if (!r || mode != 'play') return; me.tw_jd = tday(); me.tw_jn = Math.max(twJn(), r.jn || 0); S.tower = Math.max(old, r.f); me.coins += r.coin; S.use.stone = (S.use.stone || 0) + r.stone;
-    { const q = QUEST[S.q.id - 1]; if (q && S.q.on && q.mob == '@tower') S.q.n = Math.max(S.q.n, S.tower); } let u = null; if (me.guest || (await saveNow())) { if (twCan()) { u = await apiW('rpg_tower_claim', {}, 1); if (u) { me.tw_got = u.got; takeR(u); } } } if (S.tower > 4 && !me.bosses.includes('tower')) bossReward('tower');
+    if (!me.guest && !(await save())) return msg('先存档才能扫荡，请稍后再试'); const r = await apiW('rpg_tower_jump', { p_f: n }, 1); if (!r || mode != 'play') return; me.tw_jd = tday(); me.tw_jn = Math.max(twJn(), r.jn || 0); S.tower = Math.max(old, r.f); me.coins += r.coin; S.use.stone = (S.use.stone || 0) + r.stone;
+    { const q = QUEST[S.q.id - 1]; if (q && S.q.on && q.mob == '@tower') S.q.n = Math.max(S.q.n, S.tower); } let u = null; if (me.guest || (await save())) { if (twCan()) { u = await apiW('rpg_tower_claim', {}, 1); if (u) { me.tw_got = u.got; takeR(u); } } } if (S.tower > 4 && !me.bosses.includes('tower')) bossReward('tower');
     if (T && W.tw === T) { T.end = 1; goMap('town'); } hud(); saveSoon(1); if (pnl != 'tower') openP('tower'); else rp(); sfx('title'); rewGo(`扫荡到第 ${S.tower} 层`, rwL({ usd: u ? u.usd : 0, coin: r.coin, stone: r.stone }));
   } finally { twJump.b = 0; }
 }
@@ -10935,7 +10934,7 @@ const HYL = [
 /** 一帧最多做一张；全部好了返回 true */
 function hyReady() { if (HYP.n >= HYL.length) return true; const n = performance.now(); if (LVM.force || n - (HYP.at || 0) > 30) { HYP.at = n; (HYP.list = HYP.list || []).push(HYL[HYP.n]()); HYP.n++; } return HYP.n >= HYL.length; }
 /** 现在每一块转多少 */
-function hyPose(t, mv) {
+let hyPose = function (t, mv) {
   const K = RGK, c = K ? K[0] : mv ? 'walk' : 'idle', u = K ? K[1] : 0, at = c == 'hit' ? rgHit(u) : 0, ro = c == 'roar' ? rgRoar(u) : 0, J = c == 'jump' ? jpJ(u) : 0, p = t * (mv ? 5.5 : 2.4), w = c == 'walk' ? 1 : 0, q = Math.sin(u * 60) * 0.02 * ro;
   return { h: [0, 1, 2].map((i) => Math.sin(p + i * 2.1) * (w ? 0.05 : 0.042) + at * [0.17, 0.1, 0.24][i] - ro * [0.12, 0.2, 0.15][i] - J * [0.1, 0.14, 0.05][i] + q), op: at > 0.15 || ro > 0.3 || J > 0.5, wg: Math.sin(t * (w || J ? 9 : 3)) * (J ? 0.26 : 0.13) - ro * 0.3 - J * 0.22, tl: Math.sin(p * 0.9) * 0.1 + ro * 0.2 + J * 0.22, lg: [0, 1].map((i) => w * Math.sin(t * 11 + i * PIh) * 0.4 + J * (i ? -0.85 : 0.85)), lf: [0, 1].map((i) => w * Math.max(0, Math.cos(t * 11 + i * PIh)) * 7 + J * 5), by: Math.sin(p) * 1.4 };
 }
@@ -11760,7 +11759,7 @@ selfP = () => {
 };
 { const d0 = draw; draw = () => { X = cvM; try { d0(); } catch (e) { erN('画面', e); X = cvM; for (let i = 0; i < 80; i++) X.restore(); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; } }; }
 /* 显卡：拿不到或者丢了，先用静止的图，10 秒后再试；连续 4 次不行就一直用静止的图 */
-{ const g0 = rgGL, b0 = rgBake; let no = 0, at = 0; const bad = (e) => { erN('坐骑动作', e); RGL = null; no++; at = performance.now(); if (no > 3) rgBad = 1; };
+{ const g0 = rgGL, b0 = rgBake; let no = 0, at = 0; const bad = (e) => { erN('坐骑动作', e); RGL = null; no++; at = performance.now(); if (no > 1) rgBad = 1; };
   rgGL = () => { if (RGL) return RGL; if (rgBad || (no && performance.now() - at < 10000)) return null; try { const r = g0(); if (r && r.g.isContextLost()) { bad('显卡被回收'); return null; } return r; } catch (e) { bad(e); return null; } };
   rgBake = (E, i, u) => { try { const r = b0(E, i, u); if (r && u == null && E.cv.getContext('2d').canvas != E.cv) { E.ok[i] = 0; E.nk--; return 0; } return r; } catch (e) { bad(e); return 0; } }; }
 /* ---- 图片总量：iPhone 有上限，超过就清掉最久没用的 ---- */
@@ -11788,7 +11787,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.88 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.90 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -11867,8 +11866,8 @@ const y3Clr = (k) => { [...Y3C.keys()].forEach((q) => q.startsWith('g_' + k) && 
   const tk = (m, i) => { if (!o.tm) return m; m.tk = T.f * 100 + i; if (W.tm && W.tm.q[m.tk]) { m.hp = Math.max(1, m.hp - m.hm * W.tm.q[m.tk]); delete W.tm.q[m.tk]; } return m; };
   T.f++; const G = W.plats[0], hi = W.plats.slice(1);
   for (let i = 0; i < 15; i++) { const p = i % 3 == 2 && hi.length ? hi[(i / 3 | 0) % hi.length] : G, x = p.g ? 270 + ((i * 0.618 + T.f * 0.31) % 1) * (p.x2 - 330) : p.x1 + 40 + ((i * 0.618) % 1) * Math.max(10, p.x2 - p.x1 - 80), m = mob(L[(T.f + i) % L.length], x, p, 0.8 * 1.6 * tz * lerpT(DGH, o.l), lv); m.born = W.t + 0.35 + i * 0.05; tk(m, i); }
-  if (T.f == 3) { const id = 'fz_' + o.k, H = L.slice(0, 2); if (H.join() != FZH.join()) { FZH = H; y3Clr(id); } const m = mob(id, 860, G); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.18 * lerpT(DGU, o.l) * tz * 0.62); m.born = W.t + 0.6; tk(m, 50); W.boss = m; W.bh = lerpT(BATX, lv) * 0.8 * Math.max(0.6, Math.min(2, Math.pow(nd / Math.max(1, pwO()), 0.8))); W.shake = 8; sfx('bossup'); }
-  if (T.f > 1) banner(T.f == 3 ? fzN[o.k] + '出现！' : '第 ' + T.f + ' 关', T.f == 3 ? L.slice(0, 3).map((k) => MOB[k].n).join(' + ') + ' 合体' : '15 只' + DGK[o.k].n + '怪物');
+  if (T.f == 3) { const id = 'fz_' + o.k, H = DGF(o).slice(0, 2); if (H.join() != FZH.join()) { FZH = H; y3Clr(id); } const m = mob(id, 860, G); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.18 * lerpT(DGU, o.l) * tz * 0.62); m.born = W.t + 0.6; tk(m, 50); W.boss = m; W.bh = lerpT(BATX, lv) * 0.8 * Math.max(0.6, Math.min(2, Math.pow(nd / Math.max(1, pwO()), 0.8))); W.shake = 8; sfx('bossup'); }
+  if (T.f > 1) banner(T.f == 3 ? fzN[o.k] + '出现！' : '第 ' + T.f + ' 关', T.f == 3 ? (o.k == 'exp' ? L.slice(0, 3).map((k) => MOB[k].n).join(' + ') + ' 合体' : DGK[o.k].n + '守关首领') : '15 只' + DGK[o.k].n + '怪物');
 }; }
 
 /* ============================ 美元首领、猫首领：每个难度一套装备 ============================
@@ -12103,6 +12102,121 @@ document.addEventListener('keydown', (e) => { if ((e.key == 'Shift' || e.key == 
 { const p0 = PN.dg; PN.dg = (...a) => { const r = p0(...a); if (tabOf('dg', 'luck') == 'ball') r.h = r.h.replace('Lv.10–200', 'Lv.50–230').replace('Lv.225–550', 'Lv.250–600').replace('Lv.600–1300', 'Lv.650–1300'); return r; }; }
 
 
+/* ============================ 4x92. v1.89：存档不再误报「账号在别的地方登录了」 ============================
+ * 每个页面有自己的编号，跟着存档一起存（state.pg = 编号:第几次）。版本号对不上时先看服务器上那份是谁存的：
+ * 是自己存的（只是回复在路上丢了）就接着玩；真的是别的设备才弹窗 */
+const PGID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36), svS = []; let svN = 0;
+const svJ = (v) => (v && typeof v == 'object' ? (Array.isArray(v) ? '[' + v.map(svJ).join() + ']' : '{' + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => k + ':' + svJ(v[k])).join() + '}') : JSON.stringify(v ?? null));
+const svRpc = (fn, a, s = 20) => Promise.race([sb.rpc(fn, a), new Promise((ok) => setTimeout(() => ok({ error: { message: 'Failed to fetch' } }), s * 1000))]);
+{ const e0 = enter; enter = (d, n) => { if (!d.guest) { LS.s('rpg_act', PGID); LS.s('rpg_pgs', [...new Set([PGID, ...(LS.g('rpg_pgs', null) || [])])].slice(0, 20)); svS.length = 0; } return e0(d, n); }; }
+/** 版本号对不上：1 = 是自己存的，已经接上；0 = 没网，等会再试；2 = 需要重新载入；-1 = 真的是别的设备 */
+async function svFix(id) {
+  const r = await svRpc('rpg_me', {}); if (!me || me.id != id || r.error || !r.data) return 0; const d = r.data, [pg, n] = String((d.state || {}).pg || '').split(':');
+  if (d.level > me.level) return -1;
+  if (pg == PGID) { const s = svS.find((x) => x.n == n); if (!s || svJ(s.st) != svJ(d.state)) return 2; me.coins = Math.max(0, me.coins + d.coins - s.coins); s.coins = d.coins; }
+  else if (!pg || LS.g('rpg_act', '') != PGID || !(LS.g('rpg_pgs', null) || []).includes(pg) || svN > 1 && svS.some((x) => x.ok)) return -1;
+  me.rev = d.rev; me.diamonds = d.diamonds; if (d.pay) paySet(d.pay); hud(); return 1;
+}
+saveNow = async function (again) {
+  if (!me || mode != 'play') return false; if (me.guest) { gSave(); dirtyT = 0; return true; } if (bad) return false;
+  const s = snap(), id = me.id; s.st = JSON.parse(JSON.stringify({ ...s.st, pg: PGID + ':' + ++svN })); const L = { n: svN, coins: s.coins, st: s.st, ok: 0 }; svS.push(L); if (svS.length > 6) svS.shift();
+  const r = await svRpc('rpg_save', { p_rev: me.rev, p_level: s.lv, p_exp: s.exp, p_coins: s.coins, p_job: s.job, p_map: s.map, p_state: s.st }); if (!me || me.id != id) return false;
+  if (r.error) {
+    if (/REV_CONFLICT/.test(r.error.message)) {
+      const k = again === 1 ? -1 : await svFix(id); if (!me || me.id != id) return false; if (k == 1) return saveNow(1); if (!k) return false; bad = 1; LS.s('rpg_bk_' + id, null); if (k == 2) { location.reload(); return false; }
+      openRaw(`<div class=sheet><h3>账号在别的地方登录了</h3><p>另一台设备或另一个页面存过档，这里先停下，避免互相覆盖。</p><p class=m>如果只有你一个人玩，请把其他还开着这个游戏的页面关掉，只留一个。</p><button class="bu wide" onclick="location.reload()">载入最新进度</button></div>`, 1);
+    } else if (Date.now() - (saveNow.m || 0) > 30000) { saveNow.m = Date.now(); msg('存档没成功：' + er2(r.error) + '（会自动重试）'); }
+    return false;
+  }
+  L.ok = 1; me.rev = r.data.rev; dirtyT = 0; bk(); return true;
+};
+
+
+/* ============================ 4x93. v1.90：坐骑和同造型的首领，站着时头、手、脚、身体、尾巴、翅膀都会动 ============================
+ * 以前站着只有很小的呼吸动作，脚完全不动。现在和世界首领神犬一样，每一节都看得出来在动；走路、攻击、跳跃的动作不变 */
+RCL.idle = [16, 1.9];
+const idG = (g) => Math.min(1.3, Math.max(0.75, g));
+{ const a0 = rgAng; rgAng = (b, clip, u, lag = 0) => {
+  if (clip != 'idle' || b[0] == 'G') return a0(b, clip, u, lag); const k = b[0], o = b[6] || 0, g = idG(b[7] || 1), ph = TAU * u, len = Math.hypot(b[3] - b[1], b[4] - b[2]), s = Math.sin(ph + o - lag);
+  if (k == 'L' || k == 'F') { const l = Math.max(0, Math.cos(ph + o)); return [0.15 * s * g, 0, -l * len * 0.07, 0.24 * l * g]; }
+  if (k == 'A') return [0.13 * s * g, 0, 0, 0.13 * Math.sin(ph + o + 0.6) * g]; if (k == 'H') return [0.055 * s * g, 0, Math.sin(ph + o + 1) * len * 0.03, 0]; if (k == 'N') return [0.1 * s * g, 0, 0, 0.09 * Math.sin(ph + o - 1) * g];
+  if (k == 'J') return [0.075 * (1 + s) * g, 0, 0, 0]; if (k == 'M') return [0, 0, (1.8 + s * 1.8) * g, 0]; if (k == 'T') return [0.27 * s * g, 0, 0, 0]; if (k == 'W') return [0.23 * s * g, 0, 0, 0]; return [0.12 * s * g, 0, 0, 0];
+}; }
+/* 夜鸦、巨鹏、霸王龙：每块是单独一张图的那几只 */
+{ const p0 = nbPose; nbPose = (t, mv) => { const S = p0(t, mv); if (RGK || mv) return S; const L = (o) => Math.sin(t * 3.3 + o) * 0.15; return { ...S, i: Math.sin(t * 3.3) * 2.4, by: Math.sin(t * 3.3) * 2, l: L }; }; }
+/* 三头炎龙 */
+{ const p0 = hyPose; hyPose = (t, mv) => { const S = p0(t, mv); if (RGK || mv) return S; const p = t * 3.3; return { ...S, h: [0, 1, 2].map((i) => Math.sin(p + i * 2.1) * 0.075), wg: Math.sin(p) * 0.2, tl: Math.sin(p * 0.9) * 0.2, lg: [0, 1].map((i) => Math.sin(p + i * PIh) * 0.15), lf: [0, 1].map((i) => Math.max(0, Math.cos(p + i * PIh)) * 3), by: Math.sin(p) * 2 }; }; }
+/* ---- 手机拿不到显卡画布时，以前坐骑只剩一张不动的图。现在改用普通方法把动作图算出来，照样会动 ---- */
+let RGC1 = null, rgCt = 0; const RCS = new Map();
+function rgSoft(E, M, IX) {
+  const S1 = E.c; let P1 = RCS.get(S1); if (!P1) { P1 = S1.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, S1.width, S1.height).data; if (RCS.size > 3) RCS.delete(RCS.keys().next().value); RCS.set(S1, P1); }
+  const w = E.fw, h = E.fh, o = new ImageData(w, h), D = o.data, V = M.v, U = M.uv, sw = S1.width, sh1 = S1.height;
+  for (let n = 0; n < IX.length; n += 3) {
+    const a = IX[n] * 2, b = IX[n + 1] * 2, c = IX[n + 2] * 2, x0 = V[a], y0 = V[a + 1], x1 = V[b] - x0, y1 = V[b + 1] - y0, x2 = V[c] - x0, y2 = V[c + 1] - y0, d = x1 * y2 - x2 * y1; if (Math.abs(d) < 0.01) continue;
+    const ua = U[a] * sw, va = U[a + 1] * sh1, u1 = U[b] * sw - ua, v1 = U[b + 1] * sh1 - va, u2 = U[c] * sw - ua, v2 = U[c + 1] * sh1 - va, X1 = Math.max(0, Math.floor(Math.min(0, x1, x2) + x0)), X2 = Math.min(w - 1, Math.ceil(Math.max(0, x1, x2) + x0)), Y1 = Math.max(0, Math.floor(Math.min(0, y1, y2) + y0)), Y2 = Math.min(h - 1, Math.ceil(Math.max(0, y1, y2) + y0));
+    for (let y = Y1; y <= Y2; y++) for (let x = X1; x <= X2; x++) {
+      const px = x + 0.5 - x0, py = y + 0.5 - y0, p = (px * y2 - x2 * py) / d, q = (x1 * py - px * y1) / d; if (p < -0.002 || q < -0.002 || p + q > 1.002) continue;
+      const u = Math.max(0, Math.min(sw - 1.01, ua + p * u1 + q * u2 - 0.5)), v = Math.max(0, Math.min(sh1 - 1.01, va + p * v1 + q * v2 - 0.5)), iu = u | 0, iv = v | 0, fu = u - iu, fv = v - iv, i = (iv * sw + iu) * 4, j = i + sw * 4, k0 = (1 - fu) * (1 - fv) * P1[i + 3], k1 = fu * (1 - fv) * P1[i + 7], k2 = (1 - fu) * fv * P1[j + 3], k3 = fu * fv * P1[j + 7], A = k0 + k1 + k2 + k3; if (A < 2) continue;
+      const m = (y * w + x) * 4, f0 = A / 255, r = D[m + 3] * (1 - f0), T = A + r; for (let z = 0; z < 3; z++) D[m + z] = (P1[i + z] * k0 + P1[i + 4 + z] * k1 + P1[j + z] * k2 + P1[j + 4 + z] * k3 + D[m + z] * r) / T; D[m + 3] = T;
+    }
+  }
+  const g = RGC1.c.getContext('2d'); g.clearRect(0, 0, w, h); g.putImageData(o, 0, 0);
+}
+const rgSoftG = () => RGC1 || (RGC1 = { c: mkC(1024, 640), g: new Proxy({}, { get: () => () => 0 }), A() {}, B() {}, tx: new Map(), nt: new Map(), big: 0, cpu: rgSoft });
+{ let on = 0; const g0 = rgGL, t0 = rgGet; rgGL = () => (on ? rgSoftG() : g0()); rgGet = (id, k, S1, t, mv) => {
+  if (!rgBad || rgOff || RGO || on) return t0(id, k, S1, t, mv); const l = RLV, n = performance.now(); RLV = 0; rgBad = 0; on = 1; if (n - rgCt < 60) { rgAt = 1e15; rgBud = 0; } else { rgAt = 0; rgCt = n; }
+  try { return t0(id, k, S1, t, mv); } finally { RLV = l; rgBad = 1; on = 0; rgAt = 0; }
+}; }
+
+
+/* ============================ 4x94. v1.90：每个副本自己的小怪 ============================
+ * 金币、钻石、石头、碎片、宠物粮、宠物装备副本各 3 种新小怪，宝石和时间球再加 1 种，都和副本名字对得上。首领不变。
+ * 每只画成 4 张动作图存起来，之后只贴图，一屏 15 只也不卡 */
+const KXO = '#2b1420', kxB = (d, a, b, y0, y1, w = 3) => BS(d, lg(y0, y1, a, b), KXO, w);
+/** 眼睛嘴巴：白眼珠、黑瞳、眉毛 */
+const kxF = (x, y, g, r, c = '#2a1030', mo = 1) => { [-1, 1].forEach((s) => { el(X, x + s * g, y, r * 1.22, r * 1.34, KXO); el(X, x + s * g, y, r, r * 1.12, '#fff'); el(X, x + s * g + r * 0.28, y + r * 0.12, r * 0.56, r * 0.74, c); el(X, x + s * g + r * 0.08, y - r * 0.3, r * 0.24, r * 0.26, '#fff'); BLN(`M${x + s * g * 0.5} ${y - r * 1.25}L${x + s * (g + r)} ${y - r * 1.9}`, KXO, 2.4); }); if (mo) { BS(`M${x - r * 1.3} ${y + r * 1.9}Q${x} ${y + r * 1.6} ${x + r * 1.3} ${y + r * 1.9}Q${x} ${y + r * 4} ${x - r * 1.3} ${y + r * 1.9}Z`, '#7a1428', KXO, 1.8); poly(X, [[x - r * 0.9, y + r * 1.8], [x - r * 0.2, y + r * 1.75], [x - r * 0.55, y + r * 2.5]], '#fff'); poly(X, [[x + r * 0.9, y + r * 1.8], [x + r * 0.2, y + r * 1.75], [x + r * 0.55, y + r * 2.5]], '#fff'); } };
+const kxL = (s, g, a, b, w = 7) => [-1, 1].forEach((d) => { const u = Math.max(0, d * s) * 4; BS(`M${d * g - w * 0.6} -14L${d * g - w * 0.7} ${-3 - u}Q${d * g - w} ${1 - u} ${d * g} ${1 - u}L${d * g + w * 0.9} ${1 - u}Q${d * g + w * 1.5} ${-4 - u} ${d * g + w * 0.6} ${-6 - u}L${d * g + w * 0.6} -14Z`, lg(-14, 1, a, b), KXO, 2.4); });
+const kxA = (x, y, r, c, L = 13) => { X.save(); X.translate(x, y); X.rotate(r); BLN(`M0 0L0 ${L}`, KXO, 8.4); BLN(`M0 0L0 ${L}`, c, 4.8); el(X, 0, L + 1, 6, 6, KXO); el(X, 0, L + 1, 4.4, 4.4, c); X.restore(); };
+const kxW = (x, y, s, a, c0, c1) => { X.save(); X.translate(x, y); X.scale(s, 1); X.rotate(a); kxB('M0 3Q8 -20 33 -21Q28 -14 30 -9Q24 -8 25 -1Q18 -1 17 5Q9 2 0 8Z', c0, c1, -21, 8, 2.6); BLN('M4 0Q14 -13 26 -16M7 2Q15 -5 22 -6', '#ffffffaa', 1.8); X.restore(); };
+const kxH = (x, y, a, b) => BLN(`M${x} ${y}L${x + a} ${y + b}`, '#ffffffcc', 3);
+const KXD = {
+  /* 金币矿洞 */
+  cnm: ['金币怪', { w: 24, mv: 66, c: '#ffd34d', el: 4 }, (s) => { kxL(s, 9, '#e09a1a', '#8a5200'); kxA(-22, -28, 0.6 + s * 0.4, '#ffc93c'); el(X, 0, -30, 24.500, 25, KXO); el(X, 0, -30, 22, 22.500, lg(-52, -8, '#ffe98a', '#d98a0b')); el(X, 0, -30, 17.500, 18, '#b86f0a'); el(X, 0, -30, 16, 16.500, lg(-46, -14, '#ffd84d', '#ffb21f')); for (let i = 0; i < 14; i++) { const a = (i * TAU) / 14; BLN(`M${Math.cos(a) * 20} ${-30 + Math.sin(a) * 20.500}L${Math.cos(a) * 22} ${-30 + Math.sin(a) * 22.500}`, '#a35f06', 1.8); } kxF(3, -34, 6.500, 4.600, '#7a3a00'); star(X, 0, -57, 7, 3, KXO, 5); star(X, 0, -57, 5, 2.2, '#fff3b0', 5); kxH(-13, -43, 6, -5); kxA(22, -28, -0.6 - s * 0.4, '#ffc93c'); }],
+  cnb: ['钱袋怪', { w: 26, mv: 54, c: '#c98a4a', el: 3 }, (s) => { kxL(s, 10, '#9a5f2a', '#5e3410'); kxB('M-9 -48C-34 -38 -30 -6 -18 -5L18 -5C30 -6 34 -38 9 -48Z', '#e0a566', '#8a5220', -48, -5); kxB('M-13 -59Q-5 -53 0 -60Q5 -53 13 -59L8 -47L-8 -47Z', '#f0bd80', '#a8692c', -60, -47, 2.6); BLN('M-11 -47Q0 -42 11 -47', '#ffd34d', 4.500); [[-7, -60], [3, -63], [9, -59]].forEach(([x, y]) => { el(X, x, y, 5.500, 5.500, KXO); el(X, x, y, 4, 4, '#ffd34d'); }); kxF(3, -29, 6.800, 4.700, '#5e2a00'); kxB('M-24 -21L-12 -21L-12 -9L-24 -9Z', '#ffd98a', '#e0982e', -21, -9, 2); BLN('M-26 -30Q-22 -40 -14 -43', '#ffffff88', 3); [-1, 1].forEach((d) => kxA(d * 25, -27, d * (-0.5 - s * 0.35), '#c98a4a', 11)); }],
+  cnp: ['飞天元宝', { w: 26, mv: 90, fly: 34, c: '#ffb52e', el: 2 }, (s) => { [-1, 1].forEach((d) => kxW(d * 17, -28, d, -0.25 + s * 0.45, '#fff6d0', '#f0b030')); kxB('M-31 -36Q-24 -25 -14 -27L14 -27Q24 -25 31 -36Q31 -8 0 -7Q-31 -8 -31 -36Z', '#ffe27a', '#d27f06', -36, -7); kxB('M-15 -27Q-13 -43 0 -43Q13 -43 15 -27Q0 -21 -15 -27Z', '#fff0a8', '#f5ab1c', -43, -23); kxH(-9, -36, 7, -3); kxF(2, -21, 6.200, 3.800, '#7a3a00'); }],
+  /* 钻石副本 */
+  dmm: ['钻石怪', { w: 25, mv: 66, c: '#5fd8ff', el: 1 }, (s) => { kxL(s, 8, '#4a9fe0', '#1c4f98'); kxB('M-27 -36L-15 -53L15 -53L27 -36L0 -4Z', '#e8fcff', '#2f9fe8', -53, -4, 3.200); poly(X, [[-24, -36], [-14, -51], [-7, -36]], '#fff'); poly(X, [[-7, -36], [0, -51], [7, -36]], '#c6f3ff'); poly(X, [[24, -36], [14, -51], [7, -36]], '#8fe0ff'); poly(X, [[-24, -34], [-8, -34], [0, -7]], '#a5e8ff'); poly(X, [[8, -34], [24, -34], [0, -7]], '#4ab6f0'); kxF(2, -33, 6.200, 4.500, '#1b3f8f'); star(X, 17, -53, 7, 2, '#fff', 4); [-1, 1].forEach((d) => kxA(d * 23, -30, d * (-0.7 - s * 0.4), '#8fe0ff', 11)); }],
+  dmf: ['钻翼精灵', { w: 23, mv: 94, fly: 36, c: '#9fe6ff', el: 5 }, (s) => { [-1, 1].forEach((d) => { kxW(d * 10, -26, d, -0.35 + s * 0.5, '#ffffff', '#6fc8f5'); X.save(); X.translate(d * 9, -20); X.scale(d, 1); X.rotate(0.5 + s * 0.3); kxB('M0 0Q10 -7 21 -2Q14 7 0 5Z', '#dff8ff', '#5ab0ea', -7, 7, 2.2); X.restore(); }); kxB('M0 -50L15 -30L0 -5L-15 -30Z', '#f2feff', '#3a9be0', -50, -5); poly(X, [[0, -47], [12, -30], [0, -26]], '#a5e8ff'); poly(X, [[0, -47], [-12, -30], [0, -26]], '#ffffff'); kxF(1, -28, 5, 3.800, '#1b3f8f'); BLN('M-4 -48Q-10 -60 -15 -57M4 -48Q10 -60 15 -57', KXO, 2.400); [-15, 15].forEach((x) => el(X, x, -57, 3.400, 3.400, '#ff8fd0')); }],
+  dmg: ['钻刺猬', { w: 28, mv: 58, c: '#7fb8ff', el: 1 }, (s) => { kxL(s, 12, '#d9b48a', '#8a6238', 6); [[-25, -18, -1.300], [-23, -30, -0.950], [-14, -39, -0.600], [-2, -43, -0.200], [9, -40, 0.150]].forEach(([x, y, r], i) => fzGem(x, y + 4, 7.500, 22 + (i % 2) * 5, i % 2 ? '#9fe6ff' : '#4db8ff', r + s * 0.04)); kxB('M-27 -8Q-31 -39 0 -40Q17 -39 22 -23L35 -14Q35 -8 27 -7L-20 -6Q-26 -6 -27 -8Z', '#ffe6c2', '#c08e58', -40, -6); kxB('M-28 -11Q-30 -41 -2 -41Q8 -41 5 -28Q0 -12 -14 -9Z', '#6fb8f5', '#2560b0', -41, -9, 2.600); el(X, 34, -14, 4.200, 3.800, KXO); kxF(15, -24, 5.200, 3.800, '#1b2f6f', 0); BLN('M20 -11Q25 -8 29 -11', KXO, 2); }],
+  /* 石头副本 */
+  stm: ['石头怪', { w: 26, mv: 58, c: '#b8a68a', el: 3 }, (s) => { kxL(s, 10, '#8a765c', '#4e3f2e'); kxB('M-25 -14L-27 -33L-13 -50L9 -52L25 -38L27 -16L17 -5L-16 -5Z', '#e2d3b8', '#7a654c', -52, -5); poly(X, [[-24, -33], [-12, -47], [8, -49], [-3, -38]], '#f4ead6'); BLN('M12 -50L6 -41L13 -36M-25 -20L-16 -17L-18 -8', '#5a4733', 2.600); kxB('M-18 -47Q-8 -58 6 -54Q14 -52 10 -47Q-2 -44 -18 -47Z', '#9ad45a', '#4f8a22', -57, -45, 2.400); BLN('M2 -54Q3 -62 9 -64', '#3a6a18', 2.600); el(X, 11, -65, 4.500, 3, '#8fd04a'); kxF(3, -30, 7, 4.800, '#3a2410'); [-1, 1].forEach((d) => kxA(d * 26, -26, d * (-0.4 - s * 0.35), '#a8937a', 11)); }],
+  stg: ['磐石傀儡', { w: 29, mv: 44, c: '#8a98a8', el: 3 }, (s) => { [-1, 1].forEach((d) => kxB(`M${d * 10 - 7} -16H${d * 10 + 7}L${d * 10 + 9} ${1 - Math.max(0, d * s) * 4}H${d * 10 - 9}Z`, '#9aa8b8', '#4f5a68', -16, 1, 2.600)); kxB('M-20 -42H20L23 -15H-23Z', '#c2ccd8', '#66727f', -42, -15); kxB('M-13 -61H13L15 -41H-15Z', '#dbe3ec', '#7f8c9a', -61, -41); [-1, 1].forEach((d) => { X.save(); X.translate(d * 26, -40); X.rotate(d * (-0.12 - s * 0.24)); kxB('M-8 -6H8L7 12H-7Z', '#b4c0cd', '#6b7785', -6, 12, 2.600); kxB('M-10 13H10L11 31H-11Z', '#c9d3de', '#5b6673', 13, 31, 2.600); X.restore(); }); nbGl(0, -28, 14, '#ff9a1f', 0.7); kxB('M0 -37L8 -28L0 -19L-8 -28Z', '#ffd34d', '#ff7a12', -37, -19, 2.200); [-6, 6].forEach((x) => { el(X, x, -51, 4.600, 3.800, KXO); el(X, x + 0.500, -51, 2.800, 2.600, '#ffb52e'); }); BLN('M-12 -57L-2 -54M12 -57L2 -54', KXO, 2.600); BLN('M-18 -22L-11 -25L-13 -33M17 -38L12 -33', '#4b5663', 2); }],
+  sth: ['铁锤怪', { w: 25, mv: 72, c: '#d0763a', el: 4 }, (s) => { kxL(s, 6, '#7a4a22', '#4a2a10', 6); X.save(); X.translate(0, -8); X.rotate(s * 0.1); kxB('M-5 0L-5 -26H5L5 0Q0 4 -5 0Z', '#e0a062', '#8a5220', -26, 2, 2.600); BLN('M-4 -8L4 -11M-4 -15L4 -18', '#5e3410', 2); kxB('M-27 -50Q-27 -54 -22 -54L22 -54Q27 -54 27 -50L27 -26Q27 -22 22 -22L-22 -22Q-27 -22 -27 -26Z', '#eef3f8', '#7d8b9b', -54, -22); BS('M-27 -47H-19V-29H-27ZM19 -47H27V-29H19Z', '#ff8a3c', KXO, 2.200); kxH(-14, -49, 16, 0); kxF(1, -40, 7, 4.600, '#7a2a00'); X.restore(); }],
+  /* 碎片秘境 */
+  frm: ['拼图怪', { w: 25, mv: 68, c: '#a56bff', el: 5 }, (s) => { kxL(s, 9, '#7a45d0', '#3f1a88'); X.save(); X.translate(0, -30); X.rotate(s * 0.05); X.scale(0.72, 0.72); BS(FZPZ, lg(-42, 30, '#d2b2ff', '#7a3be0'), KXO, 4.200); BLN('M-26 -8L-26 -24L-12 -24', '#ffffffbb', 4.500); X.restore(); kxF(1, -31, 6.800, 4.700, '#4a148c'); [-1, 1].forEach((d) => kxA(d * 24, -20, d * (-0.6 - s * 0.35), '#b98cff', 10)); }],
+  frp: ['飞舞碎片', { w: 23, mv: 94, fly: 34, c: '#ff8fc8', el: 5 }, (s) => { [['#ffd34d', -26, -38, 0.300], ['#58e08a', 25, -14, 0.260]].forEach(([c, x, y, z], i) => { X.save(); X.translate(x, y + s * (i ? 4 : -4)); X.rotate(0.5 + i + s * 0.35); X.scale(z, z); BS(FZPZ, c, KXO, 7); X.restore(); }); X.save(); X.translate(0, -27); X.rotate(0.25 + s * 0.16); X.scale(0.6, 0.6); BS(FZPZ, lg(-42, 30, '#ffb8e0', '#e0409a'), KXO, 5); BLN('M-26 -8L-26 -24L-12 -24', '#ffffffbb', 5); X.restore(); kxF(0, -28, 6, 4.200, '#8a1a5a'); }],
+  frb: ['碎片宝匣', { w: 27, mv: 52, c: '#5cc8ff', el: 4 }, (s) => { const o = 5 + (s + 1) * 4; kxL(s, 11, '#5a3a9a', '#2f1a60', 6); [['#ff6fb5', -10, 0.200], ['#ffd34d', 11, 0.220]].forEach(([c, x, z], i) => { X.save(); X.translate(x, -38 - o - (i ? 3 : 0)); X.rotate(i ? 0.4 : -0.3); X.scale(z, z); BS(FZPZ, c, KXO, 9); X.restore(); }); kxB('M-25 -31H25L23 -6H-23Z', '#8a6cf0', '#43229a', -31, -6); BS(`M-25 -31L-23 ${-36 - o * 0.3}L23 ${-36 - o * 0.3}L25 -31Z`, '#5b0f2a', KXO, 2); X.save(); X.translate(-25, -31); X.rotate(-0.1 - (s + 1) * 0.07); kxB('M0 0Q0 -19 12 -19H39Q51 -19 51 0Z', '#b49cff', '#6038c8', -19, 0); BS('M21 -19H30V0H21Z', '#ffd34d', KXO, 2); X.restore(); for (let i = 0; i < 5; i++) poly(X, [[-20 + i * 9, -31], [-12 + i * 9, -31], [-16 + i * 9, -24]], '#fff'); kxF(2, -19, 7, 4.300, '#2a0f6a', 0); }],
+  /* 宠物乐园 */
+  pfm: ['骨头饼怪', { w: 25, mv: 74, c: '#f0c890', el: 3 }, (s) => { kxL(s, 7, '#d09a5a', '#8a5a26', 6); X.save(); X.translate(0, -26); X.rotate(-0.3 + s * 0.12); kxB('M-16 -9Q-26 -23 -31 -15Q-37 -13 -30 -1Q-37 12 -30 14Q-25 22 -16 9L16 9Q25 22 30 14Q37 12 30 -1Q37 -13 31 -15Q26 -23 16 -9Z', '#ffeccb', '#d99a55', -20, 18); [[-22, -9], [-23, 9], [23, -9], [22, 9], [10, 6]].forEach(([x, y]) => el(X, x, y, 1.800, 1.800, '#a86a30')); X.restore(); kxF(1, -28, 6.200, 4.500, "#6a3410"); }],
+  pfc: ['罐头怪', { w: 24, mv: 56, c: '#ff944d', el: 0 }, (s) => { kxL(s, 9, '#8a98a8', '#4a5663', 6); [-1, 1].forEach((d) => kxA(d * 21, -24, d * (-0.6 - s * 0.35), '#c2ccd8', 10)); kxB('M-21 -44V-10Q0 -2 21 -10V-44Z', '#f2f6fa', '#8a98a8', -44, -5); BS('M-21 -38Q0 -31 21 -38V-14Q0 -7 -21 -14Z', '#ff8a3c', KXO, 2.200); el(X, 0, -45, 21.500, 7.500, KXO); el(X, 0, -45, 19, 5.600, '#7a3a14'); [[-11, -47], [-3, -49], [6, -48], [12, -45], [-6, -44], [3, -44]].forEach(([x, y], i) => { el(X, x, y, 5.400, 4.200, KXO); el(X, x, y, 4.200, 3.200, i % 2 ? '#e89a4a' : '#c4742c'); }); X.save(); X.translate(-19, -47); X.rotate(-1.9 - s * 0.12); el(X, 14, 0, 14, 5, KXO); el(X, 14, 0, 12, 3.200, '#dbe3ec'); X.restore(); kxF(2, -26, 6.600, 4.500, '#6a2a00'); }],
+  pff: ['飞天鸡腿', { w: 25, mv: 92, fly: 34, c: '#e08a3c', el: 2 }, (s) => { [-1, 1].forEach((d) => kxW(d * 13, -32, d, -0.3 + s * 0.48, '#ffffff', '#ffd9b0')); kxB('M-5 -16L-6 -5Q-13 -3 -9 3Q-5 7 0 2Q5 7 9 3Q13 -3 6 -5L5 -16Z', '#fff8ea', '#e0c8a0', -16, 6, 2.600); kxB('M0 -54C22 -54 27 -30 10 -14Q0 -8 -10 -14C-27 -30 -22 -54 0 -54Z', '#ffb566', '#a8501a', -54, -10); BLN('M-13 -42Q-8 -49 0 -49', '#ffffffaa', 3.400); kxF(1, -34, 6.200, 4.500, '#5e2a00'); }],
+  /* 宠物装备洞 */
+  pga: ['铃铛项圈怪', { w: 25, mv: 66, c: '#ff6f7f', el: 0 }, (s) => { kxL(s, 9, '#b0303f', '#6a1020', 6); el(X, 0, -40, 26, 15, KXO); el(X, 0, -40, 23.500, 12.500, lg(-53, -28, '#ff8a96', '#c02a3c')); el(X, 0, -42, 16.500, 7, KXO); el(X, 0, -42, 14.500, 5.200, '#5a1220'); [-19, -10, 10, 19].forEach((x) => { const y = -40 + Math.sqrt(Math.max(0, 1 - (x / 21) ** 2)) * 10; poly(X, [[x - 4, y - 1], [x, y + 8], [x + 4, y - 1]], KXO); poly(X, [[x - 2.200, y], [x, y + 5.500], [x + 2.200, y]], '#fff3b0'); }); X.save(); X.translate(0, -34); X.rotate(s * 0.12); kxB('M-17 24Q-18 0 0 -2Q18 0 17 24Q0 31 -17 24Z', '#ffe98a', '#d98a0b', -2, 28); BLN('M-16 20Q0 27 16 20', '#8a5200', 2.400); kxF(1, 8, 6, 4.200, '#7a3a00'); X.restore(); }],
+  pgh: ['头盔怪', { w: 26, mv: 56, c: '#b07bff', el: 4 }, (s) => { kxL(s, 10, '#7a45d0', '#3f1a88'); X.save(); X.translate(0, -50); X.rotate(-0.1 + s * 0.14); kxB('M-3 4Q-26 -4 -27 -20Q-12 -26 4 -14Q9 -6 6 4Z', '#ff8fb8', '#d0306a', -24, 4, 2.600); X.restore(); kxB('M-24 -8Q-28 -51 0 -52Q28 -51 24 -8L13 -5L9 -15H-7L-11 -5Z', '#dcc4ff', '#6a32c8', -52, -5); BS('M-20 -33Q0 -38 22 -33L20 -18Q2 -22 -18 -18Z', '#1c0a3a', KXO, 2.400); [-6, 9].forEach((x) => { nbGl(x, -27, 9, '#ffd34d', 0.8); el(X, x, -27, 4, 3.600, '#ffe27a'); el(X, x + 1, -27, 1.700, 2.300, '#7a3a00'); }); BLN('M0 -52L1 -36', '#ffd34d', 4.600); BLN('M-17 -38Q-15 -45 -8 -48', '#ffffffbb', 3); [-20, 20].forEach((x) => { el(X, x, -14, 3, 3, KXO); el(X, x, -14, 1.800, 1.800, '#ffd34d'); }); }],
+  pgw: ['飞翼护甲', { w: 26, mv: 88, fly: 34, c: '#8fd0ff', el: 1 }, (s) => { [-1, 1].forEach((d) => kxW(d * 15, -32, d, -0.3 + s * 0.46, '#fff0b0', '#e0a020')); kxB('M-18 -47L-8 -51Q0 -45 8 -51L18 -47L22 -36L17 -30L15 -8Q0 0 -15 -8L-17 -30L-22 -36Z', '#d6ecff', '#3f7fd0', -51, -4); BS('M-15 -14Q0 -7 15 -14L15 -8Q0 0 -15 -8Z', '#ffc93c', KXO, 2.200); BLN('M-13 -44Q0 -36 13 -44', '#ffffffcc', 3); kxF(1, -31, 6.200, 4.500, '#1b3f8f'); }],
+  /* 宝石、时间球：再加一种 */
+  gemx: ['宝石蜗牛', { w: 28, mv: 46, c: '#c08bff', el: 3 }, (s) => { kxB(`M-27 -1Q-31 -14 -14 -14L10 -14Q14 -32 25 -33Q36 -31 32 -16Q29 0 14 0Z`, '#ffe0f2', '#e07fb8', -33, 0); BLN(`M22 -31L${18 + s * 2} -43M29 -31L${32 + s * 2} -43`, KXO, 3.200); [18, 32].forEach((x) => { el(X, x + s * 2, -44, 4.400, 4.600, KXO); el(X, x + s * 2, -44, 3.200, 3.400, '#fff'); el(X, x + s * 2 + 0.900, -44, 1.700, 2.200, '#4a148c'); }); BLN('M23 -15Q28 -11 32 -16', KXO, 2.200); el(X, -7, -23, 20, 18, KXO); el(X, -7, -23, 17.500, 15.500, lg(-38, -8, '#d8b2ff', '#7a35d8')); BLN('M-7 -23Q-1 -28 -5 -32Q-16 -33 -17 -22Q-15 -11 -3 -12', '#4a1a98', 2.600); [[-19, -34, 5.500, 15, '#5cc8ff', -0.800], [-8, -38, 7, 20, '#ff5cc8', -0.100], [4, -34, 5.500, 15, '#ffd34d', 0.600]].forEach((q) => fzGem(...q)); }],
+  balh: ['沙漏怪', { w: 23, mv: 62, c: '#ffcf5c', el: 5 }, (s) => { kxL(s, 8, '#8a6cf0', '#3b1587', 6); X.save(); X.translate(0, -30); X.rotate(s * 0.08); BS('M-15 -21H15Q15 -6 4 0Q15 6 15 21H-15Q-15 6 -4 0Q-15 -6 -15 -21Z', '#dff4ffee', KXO, 2.800); BS('M-11 -12H11Q8 -4 0 0Q-8 -4 -11 -12Z', '#ffc93c', '', 0); BS('M-13 19Q-10 9 0 8Q10 9 13 19Z', '#ffb21f', '', 0); BLN('M0 0L0 10', '#ffc93c', 2.400); [-1, 1].forEach((d) => kxB(`M-20 ${d * 24 - 4}H20V${d * 24 + 4}H-20Z`, '#b58bff', '#5b1fb0', d * 24 - 4, d * 24 + 4, 2.600)); kxF(1, -10, 6, 4.200, '#4a148c', 0); BLN('M-4 4Q1 8 6 4', KXO, 2.200); X.restore(); [-1, 1].forEach((d) => kxA(d * 17, -30, d * (-0.7 - s * 0.4), '#b58bff', 10)); }],
+};
+Object.entries(KXD).forEach(([k, [n, d, dr]]) => { MOB[k] = { n, ...d }; MD[k] = (t) => g3('dm' + k, t, [-52, -76, 104, 84], (q) => { X.lineJoin = X.lineCap = 'round'; dr(Math.sin(((q - 0.04) / 0.39 - 0.5) * Math.PI)); }); });
+/** 融合首领还是原来的样子：记下它原来用哪两个头 */
+const DGF = (o) => DGM0[o.k] || CHAP[chOf(o.l * 10)][3][1], DGM0 = { ...DGM };
+Object.assign(DGM, { coin: ['cnm', 'cnb', 'cnp'], dia: ['dmm', 'dmf', 'dmg'], stone: ['stm', 'stg', 'sth'], frag: ['frm', 'frp', 'frb'], pfood: ['pfm', 'pfc', 'pff'], pgear: ['pga', 'pgh', 'pgw'], gem: ['gemm', 'gemb', 'gemg', 'gemx'], ball: ['balm', 'balz', 'balh'] });
+/* 宝石副本：第 1 关 40 级、第 3 关 60 级、第 4 关 80 级，其他不变。和 SQL 的 rpg_dg_lv、rpg_dg_min 一样 */
+const DGGL = { 1: 40, 3: 60, 4: 80 };
+{ const o0 = dgO; dgO = (l, k) => (k == 'gem' && DGGL[l]) || o0(l, k); }
+
+
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
 function authUI(v = 'in') {
@@ -12113,7 +12227,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.87.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.90.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -12168,7 +12282,7 @@ function enter(d, isNew) {
 
 /* ---- 存档 ---- */
 let QU = Promise.resolve(), dirtyT = 0, bad = 0;
-const queue = (fn) => (QU = QU.then(fn, fn));
+const queue = (fn) => { const p = QU.then(() => fn(), () => fn()), w = () => new Promise((r) => setTimeout(r, 0)); QU = p.then(w, w); return p; };
 const snap = () => ({ lv: me.level, exp: me.exp, coins: Math.floor(me.coins), job: me.job, map: me.map, st: { ...S, hp: Math.round(S.hp), mp: Math.round(S.mp) } });
 const saveSoon = (now) => { if (mode != 'play') return; dirtyT = dirtyT || Date.now(); if (now) save(); };
 const gSave = () => { if (me && me.guest) LS.s('rpg_guest', { ...me, state: snap().st, coins: Math.floor(me.coins) }); };
@@ -12204,6 +12318,7 @@ async function api(fn, args, sync) {
       if (sync && !(await saveNow())) { msg('先存档才能领取，请稍后再试'); return null; }
       const r = await sb.rpc(fn, args || {});
       if (r.error) { apiE = er2(r.error); sfx('err'); msg(apiE); return null; }
+      if (r.data && r.data.rev > me.rev) me.rev = r.data.rev;
       if (fn == 'rpg_adv' && api.h && r.data) api.h(r.data);
       return r.data === null ? undefined : r.data;
     });
