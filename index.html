@@ -728,7 +728,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.76 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.77 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.75.sql
  * ==========================================================================*/
@@ -4971,9 +4971,9 @@ const multi = (m, a) => { for (let i = 0; i < a.h; i++) i ? setTimeout(() => W.m
 
 function drink(i, auto) {
   const id = S.pot[i], u = USE[id];
-  if (P.dead || !u || W.t < (P.potT || 0) || (!i && W.pv && !W.pv.m.dead && W.t < W.pv.ph)) return;
+  if (P.dead || !u || W.t < (P.potT || 0) || (!i && W.pv && !W.pv.m.dead && W.t < (auto || W.pv.m.wb ? W.pv.ph : W.pv.pm || 0))) return;
   if (!S.use[id]) { if (auto) { const alt = (i ? ['mp4', 'mp3', 'mp2', 'mp1'] : ['hp4', 'hp3', 'hp2', 'hp1']).find((k) => S.use[k] > 0); if (alt) { S.pot[i] = alt; return drink(i, 1); } return; } return msg(u.n + '用完了，去村里找小满买'); }
-  S.use[id]--; P.potT = W.t + 0.5; if (!i && W.pv) W.pv.ph = W.t + PVHP; ptUI();
+  S.use[id]--; P.potT = W.t + 0.5; if (!i && W.pv) { W.pv.ph = W.t + PVHP; W.pv.pm = W.t + 4; } ptUI();
   const pct = [0.12, 0.16, 0.2, 0.25][+id.slice(-1) - 1] || 0.12; // 高等级时按比例恢复，药水不会没用
   if (u.hp) { const v = Math.round(Math.max(u.hp, ST.hpM * pct) * (P.st && P.st.e == 5 ? (W.pv ? 0.8 : 0.5) : 1)); S.hp = Math.min(ST.hpM, S.hp + v); num(P.x, P.y - 78, '+' + v, 'heal'); }
   if (u.mp) { const v = Math.round(Math.max(u.mp, ST.mpM * pct)); S.mp = Math.min(ST.mpM, S.mp + v); num(P.x, P.y - 78, '+' + v, 'mp'); }
@@ -5969,10 +5969,10 @@ function doFuse() {
   sfx('drop'); pop(`<div style="text-align:center"><h3>🎉 合成成功</h3><div class=gr style="width:90px;margin:0 auto">${itB(n, '')}</div><p><b style="color:${RAR[n.r][1]}">[${RAR[n.r][0]}] ${eName(n)}</b></p>${itInfo(n, S.eq[ETY[ety(n)][1]])}<button class=wide style="margin-top:12px" onclick="popX()">收下</button></div>`); rp(); saveSoon();
 }
 PN.smith = () => {
-  const T = [['up', '强化', RD.up()], ['fuse', '合成', RD.fuse()], ['jj', '升阶', jjDot()], ['st', '石头'], ['el', '附魔'], ['set', '套装']], all = [...Object.values(S.eq).filter(Boolean), ...S.inv];
+  const T = [['up', '强化', RD.up()], ['fuse', '合成', RD.fuse()], ['jj', '升阶', jjDot()], ['st', '石头'], ['el', '附魔'], ['set', '套装'], ['setb', '套装加成']], all = [...Object.values(S.eq).filter(Boolean), ...S.inv];
   if (tabOf('smith', 'up') == 'fuse') { fuse = fuse.filter((u) => S.inv.some((i) => i.u == u)); return { t: T, h: `<div class=c><button class="bu wide" style="position:relative" ${fuseN() ? '' : 'disabled'} onclick="fuseAll()">${fuseN() ? `一键合成（可合 ${fuseN()} 次）` : '没有可以合的'}${dotH(fuseN())}</button><p class=m style="margin:9px 0 0">3 件同品质合成 1 件高一级，会一路往上合到红色神话。比身上好的、强化过的不会动。</p></div><b>自己挑</b> <span class=m>选 3 件同品质的</span><button style="margin-top:7px" class="${fuse.length == 3 ? 'bu' : 'off'} wide" ${fuse.length == 3 ? '' : 'disabled'} onclick="doFuse()">合成（${fuse.length}/3）</button>${SPL}<div class=ig style="margin-top:10px">${S.inv.filter((i) => i.r < 5).sort((a, b) => a.r - b.r).map((i) => itB(i, `fuseT(${i.u})`, fuse.includes(i.u))).join('') || '<span class=m style="grid-column:1/-1">背包里没有可以合成的装备。</span>'}</div>` }; }
   if (!selU || !findIt(selU)) { const w = S.eq.weapon || Object.values(S.eq).find(Boolean); selU = w ? w.u : null; }
-  if (tabOf('smith', 'up') == 'jj') return { t: T, h: jjH() }; if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: clH() + setH() + afH() };
+  if (tabOf('smith', 'up') == 'jj') return { t: T, h: jjH() }; if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: clH() + afH() }; if (tabOf('smith', 'up') == 'setb') return { t: T, h: setH() };
   const it = selU && findIt(selU);
   const nx = it && (it.s >= 100 ? { ...it, k: (it.k || 0) + 1, s: 0 } : { ...it, s: it.s + 1 }), full = it && it.s >= 100;
   return { t: T, h: `${it ? `<div class=c style="text-align:center"><div style="width:78px;margin:0 auto">${itB(it, '')}</div><b style="color:${RAR[it.r][1]};font-size:17px">${eName(it)}</b>${it.k ? `<div style="font-size:23px">${rkS(it.k)}</div>` : ''}<div class=pb1 style="margin:7px 0"><i style="width:${it.s}%"></i><span>+${it.s} / 100</span></div>${upMax(it) ? '<p>三个太阳，已经是最高级</p>' : `<div class=kv><span>属性倍率</span><b>×${EM(it).toFixed(2)} → <span class=u>×${EM(nx).toFixed(2)}</span></b></div>${upMatH(it)}${upBtnH(it)}<button class="off wide" style="margin-top:8px" onclick="dgS=0;openP('dg','stone')">石头不够？去石头副本</button><p class=m>失败不会掉级。+10 开始要强化石，+80 起要高一级的石头。每满 100 级用突破丹突破，成功升 1 颗星：3 星变 1 月，3 月变 1 日。换装备时强化自动跟过去。</p>`}</div>` : '<p class=m>选一件装备：</p>'}${SPL}<div class=ig>${all.map((i) => itB(i, `selU=${i.u};rp()`, selU == i.u, Object.values(S.eq).includes(i) && upCan(i))).join('')}</div>` };
@@ -7955,11 +7955,11 @@ function ptUI(all) {
   if (mode != 'play' || !S) return; [0, 1].forEach((i) => { const e = $('pt' + i); if (!e) return; const id = S.pot[i], u = USE[id], n = S.use[id] || 0, h = `${u.ic}<b>${n > 9999 ? kf(n) : n}</b>`; if (!all && e.dataset.h == h) return; e.dataset.h = h; e.innerHTML = icz(h); e.className = 'ptb p' + i + (n ? '' : ' no'); e.setAttribute('aria-label', (i ? '蓝药 ' : '红药 ') + u.n + ' 还有 ' + n + ' 个，按住可以更换'); });
 }
 setInterval(ptUI, 700);
-function ptkTap(i) {
+let ptkTap = (i) => {
   if (P.dead) return; if (!(S.use[S.pot[i]] > 0)) return ptkPick(i); if (i ? S.mp >= ST.mpM : S.hp >= ST.hpM) return msg(i ? '魔力是满的' : '生命是满的'); drink(i); ptUI();
   if (!LS.g('r_ptip', 0)) { LS.s('r_ptip', 1); msg('按住药水按钮，可以换别的药水'); }
 }
-function ptkPick(i) {
+let ptkPick = (i) => {
   const L = (i ? ['mp4', 'mp3', 'mp2', 'mp1'] : ['hp4', 'hp3', 'hp2', 'hp1']); sfx('open');
   pop(`<h3 style="margin:0 0 8px;text-align:center">${i ? '选蓝药' : '选红药'}</h3>${L.map((k) => { const u = USE[k], n = S.use[k] || 0, on = S.pot[i] == k; return `<div class=li><div class=bi>${u.ic}</div><div class=x><b>${u.n} ×${f(n)}</b><br><span class=m>${i ? '恢复魔力' : '恢复生命'} ${f(Math.round(Math.max(i ? u.mp : u.hp, (i ? ST.mpM : ST.hpM) * [0.12, 0.16, 0.2, 0.25][+k.slice(-1) - 1])))}</span></div><button class="${on ? 'off' : 'bu'}" ${on ? 'disabled' : ''} onclick="ptkSet(${i},'${k}')">${on ? '已装备' : '装备'}</button></div>`; }).join('')}<div class=r style="margin-top:10px"><button onclick="popX();openP('shop')">去商店买</button><button class=off onclick="popX()">关闭</button></div>`);
 }
@@ -11269,6 +11269,25 @@ function gtF(m, v) {
 }
 /** 达标的人挨一下最多掉多少 */
 function gtH(v) { const m = W.boss && !W.boss.dead ? W.boss : W.mobs.find((q) => !q.dead), r = gtOf(m); return r ? Math.min(v, Math.max(1, Math.ceil((ST.hpM * 0.02) / r))) : v; }
+
+
+/* ============================ 4x77. v1.77：药水按钮 ============================
+ * 点一下就喝；手上这种没了，自动换成背包里最好的；全都没了就打开小窗，直接用金币买。首领战有冷却，按钮上会倒数 */
+const ptkL = (i) => (i ? ['mp4', 'mp3', 'mp2', 'mp1'] : ['hp4', 'hp3', 'hp2', 'hp1']), ptkBest = (i) => ptkL(i).find((k) => S.use[k] > 0);
+/** 首领战里红药还要等几秒 */
+const ptkCd = (i) => { const p = W && W.pv; return i || !p || p.m.dead ? 0 : Math.max(0, (p.m.wb ? p.ph : p.pm || 0) - W.t); };
+ptkTap = (i) => {
+  if (P.dead) return; if (!(S.use[S.pot[i]] > 0)) { const k = ptkBest(i); if (!k) return ptkPick(i); S.pot[i] = k; ptUI(1); saveSoon(); }
+  if (i ? S.mp >= ST.mpM : S.hp >= ST.hpM) return msg(i ? '魔力是满的' : '生命是满的'); const c = ptkCd(i); if (c > 0) return msg('首领战喝药要等 ' + Math.ceil(c) + ' 秒');
+  const n = S.use[S.pot[i]]; drink(i); ptUI(); if (S.use[S.pot[i]] < n && !LS.g('r_ptip', 0)) { LS.s('r_ptip', 1); msg('按住药水按钮，可以换别的药水'); }
+};
+ptkPick = (i) => {
+  sfx('open'); pop(`<h3 style="margin:0 0 4px;text-align:center">${i ? '选蓝药' : '选红药'}</h3><p class=m style="text-align:center;margin:0 0 8px">我有 💰${kf(me.coins)}</p>${ptkL(i).map((k) => { const u = USE[k], n = S.use[k] || 0, on = S.pot[i] == k && n > 0, c = u.p * 100; return `<div class=li><div class=bi>${u.ic}</div><div class=x><b>${u.n} ×${f(n)}</b><br><span class=m>${i ? '恢复魔力' : '恢复生命'} ${f(Math.round(Math.max(i ? u.mp : u.hp, (i ? ST.mpM : ST.hpM) * [0.12, 0.16, 0.2, 0.25][+k.slice(-1) - 1])))}</span></div>${n ? `<button class="${on ? 'off' : 'bu'}" style="flex:none" ${on ? 'disabled' : ''} onclick="ptkSet(${i},'${k}')">${on ? '已装备' : '装备'}</button>` : ''}<button class="${me.coins >= c ? 'b1' : 'off'}" style="flex:none" ${me.coins >= c ? '' : 'disabled'} onclick="ptkBuy(${i},'${k}')">买 100<br><small>💰${kf(c)}</small></button></div>`; }).join('')}<div class=r style="margin-top:10px"><button class=off onclick="popX()">关闭</button></div>`);
+};
+/** 买 100 瓶并直接换上 */
+function ptkBuy(i, k) { const c = USE[k].p * 100; if (me.coins < c) return msg('金币不足'); me.coins -= c; S.use[k] = (S.use[k] || 0) + 100; S.pot[i] = k; popX(); ptUI(1); sfx('buy'); hud(); msg('买了 100 个' + USE[k].n + '，已经换上'); saveSoon(1); }
+/** 冷却时按钮上显示倒数 */
+setInterval(() => { const e = $('pt0'); if (!e || mode != 'play' || !W) return; const c = Math.ceil(ptkCd(0)); if (e.dataset.c == String(c)) return; e.dataset.c = c; e.style.opacity = c ? 0.55 : ''; const b = e.querySelector('b'), n = S.use[S.pot[0]] || 0; if (b) b.textContent = c ? c + '秒' : n > 9999 ? kf(n) : n; if (!c) ptUI(1); }, 200);
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
