@@ -744,9 +744,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.93 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.94 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.93.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.94.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -6872,8 +6872,8 @@ let mapDf = null; const mDf = () => (mapDf == null ? dfBest() : mapDf), setMDf =
 /* 美东时间：今天过了几秒 */
 const nySec = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':'); return +p[0] * 3600 + +p[1] * 60 + +p[2]; };
 const hms = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s) % 60].map((x) => String(x).padStart(2, '0')).join(':');
-/* 世界首领、温泉、世界组队、公会战都是每天美东 9:00 到 18:00。和 SQL 的 rpg_open 一样 */
-const OPT = '9:00–18:00', opA = 32400, opZ = 64800, opOn = () => { const s = nySec(); return s >= opA && s < opZ; }, opL = () => { const s = nySec(); return s < opA ? opA - s : s < opZ ? opZ - s : 86400 + opA - s; }, opNo = () => !opOn() && (msg(`每天美东 ${OPT} 开放，还有 ${hms(opL())}`), true);
+/* 世界首领、温泉、世界组队、公会战都是每天美东 9:00 到第二天早上 6:00。和 SQL 的 rpg_open 一样 */
+const OPT = '9:00–次日 6:00', opA = 32400, opZ = 21600, opOn = () => { const s = nySec(); return s >= opA || s < opZ; }, opL = () => { const s = nySec(); return s < opZ ? opZ - s : s < opA ? opA - s : 86400 + opZ - s; }, opNo = () => !opOn() && (msg(`每天美东 ${OPT} 开放，还有 ${hms(opL())}`), true);
 const wbOpen = opOn, wbLeft = opL, WBMAX = 5;
 let WBI = null;
 /* 多买的挑战：SVIP1 起 1 次、SVIP6 起 2 次、SSVIP1 3 次，价钱依次是 WBB。和 SQL 的 rpg_wb_bmax、rpg_wb_buy 一样 */
@@ -7361,14 +7361,14 @@ function GPLUS(fn, a, no) {
 }
 
 
-/* ============================ 4w. 公会战：每周日美东 9:00–18:00 ============================ */
+/* ============================ 4w. 公会战：每周日美东 9:00–周一 6:00 ============================ */
 Object.assign(MOBEL, { skl: 5, skg: 4, gwh: 0, skk: 5 }); ESK.skk = '亡者审判';
 BSK.skk = [['亡灵箭雨', (m, g) => { for (let i = 0; i < (g ? 16 : 11); i++) Be(m, { x: P.x + (i - (g ? 8 : 5)) * 66 + R1(-14, 14), y: GY - 540, vx: R1(-20, 20), vy: 420, t: -0.5 - i * 0.06, r: 15, e: '💀', c: '#b06bff', spin: 4 }); }],
   ['王权镰斩', (m, g) => { const go = () => { m.face = P.x > m.x ? 1 : -1; Bb(m, { x: m.x, y: GY - 34, a: m.face > 0 ? 0 : Math.PI, len: 620, w: 30, d: 0.75 }); }; go(); if (g) later(m, 0.9, go); }],
   ['黄金地狱', (m, g) => { for (let i = 0; i < (g ? 6 : 4); i++) Bw(m, P.x + (i - 2) * 120, 0.8 + i * 0.12, 60); W.shake = 6; }]];
 let GW = null; const GWMAX = 5, GWP = [[9999, 999], [6666, 666], [3333, 333], [1000, 100], [500, 50]], gwPz = (r) => GWP[r == 1 ? 0 : r == 2 ? 1 : r == 3 ? 2 : r <= 10 ? 3 : 4];
-const nyDow = () => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date()));
-const gwOpen = () => (GW && GW.force) || (nyDow() == 0 && opOn()), gwLeft = () => { const d = nyDow(), s = nySec(); return d == 0 && s < opZ ? opL() : (7 - d) * 86400 + opA - s; }, dhms = (s) => (s >= 86400 ? Math.floor(s / 86400) + ' 天 ' : '') + hms(s % 86400);
+const nyDow = () => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date(Date.now() - 216e5))); /* 早上 6 点关门前还算前一天 */
+const gwOpen = () => (GW && GW.force) || (nyDow() == 0 && opOn()), gwLeft = () => { const d = nyDow(); return d == 0 ? opL() : (7 - d) * 86400 + opA - opZ - ((nySec() - opZ + 86400) % 86400); }, dhms = (s) => (s >= 86400 ? Math.floor(s / 86400) + ' 天 ' : '') + hms(s % 86400);
 const gwDot = () => !!(me && !me.guest && GW && ((gwOpen() && me.guild && me.level >= 15 && GW.used < GWMAX) || GW.lr));
 async function ldGw() { if (me.guest) return; const r = await apiW('rpg_gw_info', {}); if (!r || !me) return; GW = { ...r, at: Date.now() }; if (['gw', 'battle'].includes(pnl)) rp(); hud(); }
 async function gwGo() {
@@ -7407,10 +7407,10 @@ PN.gw = () => {
   const md = (i) => (i < 3 ? '🥇🥈🥉'.match(/./gu)[i] : i + 1);
   if (t == 'top') return { t: T, h: g.top.map((x, i) => `<div class=li><b style="width:32px;text-align:center;flex:none;font-size:24px">${md(i)}</b><div class=bi>🛡️</div><div class=x><b>${E(x.n)}</b>${x.id == g.g ? ' <span class=badge>我的</span>' : ''}<br><span class=m>${x.c} 人参战</span></div><b>${f(+x.p)}</b></div>`).join('') || '<p class=m style="text-align:center;margin-top:30px">这周还没有公会出战。</p>' };
   if (t == 'mem') return { t: T, h: g.mem.map((x, i) => `<div class=li onclick="who('${x.id}')" style="cursor:pointer"><b style="width:28px;text-align:center;flex:none">${md(i)}</b><div style="flex:none;margin:0 5px">${avF(clook(x.k), cv10(x.v), 40)}</div><div class=x>${nmV(x.n, ncol(x.c), cv10(x.v))}<br><span class=m>出战 ${x.u} / 5</span></div><b>${f(+x.p)}</b></div>`).join('') || '<p class=m style="text-align:center;margin-top:30px">本会这周还没有人出战。</p>' };
-  if (t == 'gift') return { t: T, f: () => { cancelAnimationFrame(gwcDraw.r); gwcDraw(); }, h: gwSetH() + `<div class=c><b>名次奖励</b> <span class=m>每位参战成员都有，周一领</span>${[['第 1 名', 0, ' + 套装'], ['第 2 名', 1, ''], ['第 3 名', 2, ''], ['第 4–10 名', 3, ''], ['其他', 4, '']].map(([n, i, s]) => `<div class=kv><span>${n}</span><b>💎${f(GWP[i][0])} · ${icH('usd')}$${GWP[i][1]}${s}</b></div>`).join('')}</div><div class=c><b>规则</b><p class=m>每周日美东 9:00–周一凌晨 1:00，每人 5 次，每次 90 秒。伤害换成积分，算到公会头上。捡皇冠加积分，每顶 +1%，最多 30%。每次出战另外给 💎30、$1、金币，公会经验 +15。代表一个公会出战后，这周不能换公会。</p></div>` };
+  if (t == 'gift') return { t: T, f: () => { cancelAnimationFrame(gwcDraw.r); gwcDraw(); }, h: gwSetH() + `<div class=c><b>名次奖励</b> <span class=m>每位参战成员都有，周一领</span>${[['第 1 名', 0, ' + 套装'], ['第 2 名', 1, ''], ['第 3 名', 2, ''], ['第 4–10 名', 3, ''], ['其他', 4, '']].map(([n, i, s]) => `<div class=kv><span>${n}</span><b>💎${f(GWP[i][0])} · ${icH('usd')}$${GWP[i][1]}${s}</b></div>`).join('')}</div><div class=c><b>规则</b><p class=m>每周日美东 9:00–周一 6:00，每人 5 次，每次 90 秒。伤害换成积分，算到公会头上。捡皇冠加积分，每顶 +1%，最多 30%。每次出战另外给 💎30、$1、金币，公会经验 +15。代表一个公会出战后，这周不能换公会。</p></div>` };
   const op = gwOpen(), hv = !!me.guild;
   return { t: T, f: gwTick, h: `<div class=dgh><img src="${banner1('gw', '公会战', '亡者王座 · 第一名拿骷髅王套装', 'gk', ['#ffe08a', '#5b1ca8'], () => { X.translate(4, 0); X.scale(-0.46, 0.46); MD.skk(1.2, null); })}" alt="公会战"><span>${hv ? E(me.guild.name) : '还没有公会'}</span></div>
-<div class="tmr ${op ? 'on' : ''}">⏳<div><small>${op ? '开放中，离结束还有' : '每周日美东 9:00–18:00，离开放还有'}</small><b data-gwt>${dhms(gwLeft())}</b></div></div>
+<div class="tmr ${op ? 'on' : ''}">⏳<div><small>${op ? '开放中，离结束还有' : '每周日美东 9:00–周一 6:00，离开放还有'}</small><b data-gwt>${dhms(gwLeft())}</b></div></div>
 <div class=arh><div><small>我的积分</small><b>${kf(+g.pts)}</b></div><div><small>公会名次</small><b>${g.rank ? '第 ' + g.rank : '—'}</b></div><div><small>剩余次数</small><b>${GWMAX - g.used} / ${GWMAX}</b></div></div>
 ${g.lr ? `<button class="bu wide" style="position:relative;margin-bottom:8px" onclick="gwClaim()">领取上周第 ${g.lr} 名奖励${dotH(1)}</button>` : ''}
 <button class="b1 wide" ${hv && (!op || g.used >= GWMAX || me.level < 15) ? 'disabled' : ''} onclick="gwGo()">${!hv ? '先加入公会' : me.level < 15 ? 'Lv.15 开放' : !op ? '还没到时间' : g.used >= GWMAX ? '这周打完了' : '出战（90 秒）'}</button>
@@ -7480,7 +7480,7 @@ const cbH = () => {
   return `<img class=pyb src="${banner1('pcb', '充值返现', '累计充值到了，免费领', 'cny', ['#fde047', '#b91c1c'], artI([['🎁', -6, -46, 92], ['usd', 58, -30, 42], ['💎', -62, -24, 36]]))}" alt="充值返现"><div class=c><div class=kv><span>累计充值</span><b>${$m(inn)}</b></div><div class=pb1 style="margin:8px 0"><i style="width:${nx ? Math.min(100, (inn / nx.c) * 100) : 100}%"></i><span>${nx ? '下一档 ' + $m(nx.c) + '，还差 ' + $m(nx.c - inn) : '全部达到'}</span></div>${n ? `<button class="bu wide" style="position:relative" onclick="cbAll()">一键领取 ${n} 档${dotH(1)}</button>` : ''}<p class=m style="margin:8px 0 0">充钻石、礼包、基金、月卡用掉的美元都算，不含税。领取不用再花钱。累计 $99.99 送第 1 只首领的碎片，再往后每一档换下一只，一共 20 只。</p></div>` + [...rows.filter((r) => !r.g), ...rows.filter((r) => r.g)].map((r) => `<div class="cbr ${r.ok ? 'ok' : ''} ${r.g ? 'cgt' : ''}"><div class=cbt><b>${r.i ? '累计 ' + $m(r.c) : '首充 ' + $m(r.c)}</b>${r.g ? '<span>已领取</span>' : r.ok ? `<button class=bu style="position:relative" onclick="cbGet(${r.i})">免费领取${dotH(1)}</button>` : `<span>还差 ${$m(r.c - inn)}</span>`}</div><div class=pyi style="justify-content:flex-start">${r.L.map((x) => tile(x)).join('')}</div></div>`).join('');
 };
 
-/* ============================ 4d. 世界组队：每天美东 9:00–18:00，人越多经验越多 ============================ */
+/* ============================ 4d. 世界组队：每天美东 9:00–次日 6:00，人越多经验越多 ============================ */
 MAP.wt = { n: '星界裂隙', sk: 'cny', em: '✨🌟🔮', w: 2300, l: null, mobs: [], tower: 1, wt: 1, net: 1, L: 10, lv: '世界组队', c: ['#7c5cbf', '#2b1b3d', '#fde047'] };
 let WT = null; const wtBon = (n) => Math.min(30, Math.max(0, n - 1)), wtCapV = (v) => 30 * (1 + Math.min(10, v)) + 15 * Math.max(0, v - 10), hm = (m) => (m >= 60 ? Math.floor(m / 60) + ' 小时' + (m % 60 ? ' ' + (m % 60) + ' 分' : '') : m + ' 分钟'), WTG = [{ dia: 20 }, { dia: 30, scr: 1 }, { dia: 50, scb: 1 }], wtG = (i) => WT && WT.used >= 600 * i && !WT.got.includes(i), wtDot = () => !!(me && !me.guest && WT && [1, 2, 3].some(wtG));
 async function ldWt() { if (me.guest) return; const r = await apiW('rpg_wt_info', {}); if (!r || !me) return; WT = { ...r, at: Date.now() }; if (['wt', 'battle'].includes(pnl)) rp(); }
@@ -7506,7 +7506,7 @@ async function wtBuy(n) { if (me.diamonds < 100 * n) return msg('钻石不够');
 async function wtGet(i) { const r = await apiW('rpg_wt_claim', { p_i: i }); if (!r) return; WT.got.push(i); rewGo('裂隙任务', rwL(r), () => { takeR(r); rp(); }); }
 /** 经验倍率：世界组队更多，副本里没有经验 */
 const DGXP = 0.35, xMul = (m) => { const T = W.tw; if (!T) return 1; if (T.wt) return 1.5 * (1 + wtBon(T.n) / 100) * (m.xm || 1); return T.dg ? 0 : DGXP; };
-const wtB1 = () => banner1('wt', '世界组队', '9:00–18:00 · 人越多经验越多', 'cny', ['#a5f3fc', '#4c1d95'], artI([['👥', -6, -48, 92], ['🌟', 60, -30, 42], ['⚔️', -62, -26, 38]].filter((x) => hasI(x[0]))));
+const wtB1 = () => banner1('wt', '世界组队', '9:00–次日 6:00 · 人越多经验越多', 'cny', ['#a5f3fc', '#4c1d95'], artI([['👥', -6, -48, 92], ['🌟', 60, -30, 42], ['⚔️', -62, -26, 38]].filter((x) => hasI(x[0]))));
 const wtB = () => bn(wtB1(), me.level < 60 ? 'Lv.60 开放' : !opOn() ? hms(opL()) + ' 后开' : WT ? (WT.left ? `剩 ${hm(Math.ceil(WT.left / 60))} · ${WT.n} 人在线` : '今天时间用完') : '开放中', opOn() ? '#6d28d9' : '#475569', "openP('wt')", { off: me.level < 60, d: wtDot(), n: '世界组队' });
 PN.wt = () => {
   if (me.guest) return needAcc('世界组队'); if (!WT || Date.now() - WT.at > 15000) { if (WT) WT.at = Date.now(); ldWt(); } const T = [['go', '裂隙', wtDot()], ['who', '在线' + (WT ? ' ' + WT.n : '')], ['vip', '时间表']], t = tabOf('wt', 'go'), g = WT; if (!g) return { t: T, h: '<p class=m>加载中…</p>' };
@@ -8696,7 +8696,7 @@ function GGEM(fn, a, no) {
   return G;
 }
 
-/* ============================ 4v. 云雾温泉：多人活动，每天美东 9:00–18:00 ============================
+/* ============================ 4v. 云雾温泉：多人活动，每天美东 9:00–次日 6:00 ============================
  * 每天 30 分钟，只有泡在水里才算时间，每秒 100 金币（1 分钟 6,000）。瀑布后面藏着秘境，宝箱每天开一次。
  * 时间和奖励都由服务器结算，数值和 SQL 的 rpg_spa_* 一样 */
 const SPSEC = 1800, SPAGD = 100, SPAPC = [300, 600, 1000, 1500], SPBX = { dia: 888, stone: 1000 }, SPTK = 100, spMax = (v) => (v > 18 ? 4 : v > 14 ? 3 : v > 9 ? 2 : v > 5 ? 1 : 0);
@@ -11796,7 +11796,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.93 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.94 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -12459,7 +12459,7 @@ SPM.k22 = ['bcat']; {
 BPD.bcat = { c: '#e5383b', b(A) { bP('M-30 2Q-38 -48 0 -54Q38 -48 30 2Z', lg(-54, 2, lit(A, 0.25), dk(A, 0.5)), 1.9); bMir(() => { bP('M14 -48L24 -66L31 -42Z', lg(-66, -42, '#6b5742', '#2a1f1a'), 1.6); }); bP('M-20 0Q-26 -36 0 -41Q26 -36 20 0Z', lg(-41, 0, '#fff6e6', '#e2c9a6'), 1.4); BHO('#4a1210'); }, f(A) { BBD('L27 34Q0 46 -27 34L-23 1', lg(2, 42, lit(A, 0.2), dk(A, 0.55)), '#4a0f10'); BLN('M-25 13Q0 23 25 13', '#ffd34d', 3); el(X, 0, 25, 10, 10, '#5a2a00'); el(X, 0, 25, 8.4, 8.4, '#ffd34d'); txt('B', 0, 29.4, 12, '#7a3a00', '#fff3b0', 900); BRM('#fff3e0', '#4a0f10', 3.6); } };
 
 /* ============================ 4x98. v1.93：组队世界首领「大B猫」 ============================
- * 必须 4 人组队（真人、机器人都算），每天美东 9:00–18:00 开放，每天 3 次。Lv.n 的强度和血量是世界首领神犬的 3 倍。
+ * 必须 4 人组队（真人、机器人都算），每天美东 9:00–次日 6:00 开放，每天 3 次。Lv.n 的强度和血量是世界首领神犬的 3 倍。
  * 打赢 Lv.n 给 n 个大B猫碎片，100 个合成首领伙伴 k22。数值和 SQL 的 rpg_dg_need、rpg_dg_pay 'bcat' 一样 */
 const BCN = (l) => 3 * wbNeed(l), BCH = (l) => 150000 * Math.pow(2, l - 1), BCX = 4, BCG = 100;
 /* 不放进普通副本的列表：扫荡、买次数、副本页都看不到它 */
@@ -12543,6 +12543,18 @@ async function bcMk(l) { const no = tmNo('bcat', l); if (no) return msg(no); con
 { const q0 = openP; openP = function (k, ...a) { return k == 'dg' && a[0] == 'bcat' ? q0('bcat') : k == 'team' && tmL() && tmL().k == 'bcat' ? q0('bcat') : q0(k, ...a); }; }
 document.head.insertAdjacentHTML('beforeend', '<style>.bcv{display:flex;justify-content:center;align-items:flex-end;background:linear-gradient(#2a1f5a,#b06a8a 78%,#6a3a4a 79%);border-radius:14px;padding:8px 2px 4px;margin-bottom:8px}.bcv img{width:34%;height:auto}.bcv img:nth-child(1){order:2;width:38%}.bcv img:nth-child(2){order:1}.bcv img:nth-child(3){order:3}</style>');
 
+/* ============================ 4x99. v1.94：前三个首领伙伴的小图改成高清 ============================
+ * 夜羽、雷羽、霸王龙三张：用高清原图画成 384 像素，裁掉四周空白，边缘加一圈细光。别的小图不变 */
+{ const t0 = thumb1; thumb1 = (id, key, sz) => {
+  if (sz != 128 || !/^k0[0-2]$/.test(id) || !spOk) return t0(id, key, sz);
+  const Z = 384, q = spGet(id); let s = q.c; try { s = hdTex(id, q) || s; } catch (e) {} const w = s.width, h = s.height;
+  const p = mkC(96, 96), g = p.getContext('2d', { willReadFrequently: true }); g.drawImage(s, 0, 0, 96, 96); const d = g.getImageData(0, 0, 96, 96).data; let a = 96, b = 96, c = -1, e = -1; for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if (d[(y * 96 + x) * 4 + 3] > 60) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > e) e = y; }
+  if (c < 0) return t0(id, key, sz); a = Math.max(0, a - 1); b = Math.max(0, b - 1); c = Math.min(95, c + 1); e = Math.min(95, e + 1);
+  const sx = (a / 96) * w, sy = (b / 96) * h, sw = ((c - a + 1) / 96) * w, sh1 = ((e - b + 1) / 96) * h, k = (Z * 0.93) / Math.max(sw, sh1), dw = sw * k, dh = sh1 * k; let im = mkC(Math.round(sw), Math.round(sh1)); im.getContext('2d').drawImage(s, sx, sy, sw, sh1, 0, 0, im.width, im.height);
+  while (im.width > dw * 2) { const n = mkC(im.width >> 1, im.height >> 1), v = n.getContext('2d'); v.imageSmoothingQuality = 'high'; v.drawImage(im, 0, 0, n.width, n.height); im = n; }      // 一半一半地缩，不会有锯齿
+  const o = mkC(Z, Z), v = o.getContext('2d'); v.imageSmoothingEnabled = true; v.imageSmoothingQuality = 'high'; v.shadowColor = '#ffffffcc'; v.shadowBlur = 9; v.drawImage(im, (Z - dw) / 2, (Z - dh) / 2, dw, dh); v.shadowColor = '#0000'; v.drawImage(im, (Z - dw) / 2, (Z - dh) / 2, dw, dh); return (THUMB[key] = d2b(o.toDataURL()));
+}; }
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -12554,7 +12566,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.93.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.94.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
