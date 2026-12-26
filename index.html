@@ -736,7 +736,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.83 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.84 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.83.sql
  * ==========================================================================*/
@@ -1549,7 +1549,7 @@ const gLv = () => (me.guild ? me.guild.lv : 0);
  * 音效总线带一点回声；每张地图按编号生成一首自己的曲子（调式、速度、乐器、和弦、旋律都不同），每次进来都一样。 */
 let SBUS = null, NBUF = null;
 ac = function () {
-  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); }
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { AC = new C({ latencyHint: 'balanced' }); } catch (e) { AC = new C(); } }
   if (AC.state != 'running' && AC.resume) { const p = AC.resume(); if (p && p.catch) p.catch(() => {}); }
   if (!SBUS || SBUS.c != AC) {
     const c = AC, out = c.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 5; const mk = c.createGain(); mk.gain.value = 1.12; out.connect(mk); mk.connect(c.destination);
@@ -1651,11 +1651,11 @@ const INS = {
   ghost(q, t, d, g, b) { snd(q, 0, d * 1.7, 'sine', g * 1.1, { abs: t, bus: b, at: 0.16, hold: 0.5, vib: 0.018 }); }, lead(q, t, d, g, b) { snd(q, 0, Math.max(0.16, d * 0.95), 'square', g * 0.42, { abs: t, bus: b, lp: 2600, hold: 0.55, vib: 0.005 }); snd(q, 0, Math.max(0.16, d * 0.95), 'sawtooth', g * 0.26, { abs: t, bus: b, lp: 2200, hold: 0.5, det: 9 }); }, saw(q, t, d, g, b) { snd(q, 0, 0.17, 'sawtooth', g * 0.6, { abs: t, bus: b, lp: 2600, lp2: 500 }); },
 };
 const DRM = {
-  k(t, g, b) { snd(140, 0, 0.2, 'sine', 0.62 * g, { abs: t, bus: b, f2: 42, fd: 0.1 }); }, s(t, g, b) { nz(0, 0.13, 0.3 * g, 1900, { abs: t, bus: b, q: 0.7 }); snd(190, 0, 0.08, 'triangle', 0.22 * g, { abs: t, bus: b }); }, h(t, g, b) { nz(0, 0.045, 0.13 * g, 8200, { abs: t, bus: b, ty: 'highpass' }); }, c(t, g, b) { nz(0, 0.1, 0.32 * g, 1500, { abs: t, bus: b, q: 1.8 }); }, t(t, g, b) { snd(170, 0, 0.24, 'sine', 0.42 * g, { abs: t, bus: b, f2: 88 }); }, w(t, g, b) { snd(920, 0, 0.05, 'triangle', 0.26 * g, { abs: t, bus: b }); }, j(t, g, b) { nz(0, 0.07, 0.1 * g, 6800, { abs: t, bus: b, q: 5 }); snd(5200, 0, 0.05, 'sine', 0.025 * g, { abs: t, bus: b }); },
+  k(t, g, b) { snd(140, 0, 0.2, 'sine', 0.62 * g, { abs: t, bus: b, f2: 42, fd: 0.1 }); }, s(t, g, b) { nz(0, 0.13, 0.3 * g, 1900, { abs: t, bus: b, q: 0.7 }); snd(190, 0, 0.08, 'triangle', 0.22 * g, { abs: t, bus: b }); }, h(t, g, b) { nz(0, 0.045, 0.13 * g, 8200, { abs: t, bus: b, ty: 'highpass' }); }, c(t, g, b) { nz(0, 0.1, 0.32 * g, 1500, { abs: t, bus: b, q: 1.8 }); }, t(t, g, b) { snd(170, 0, 0.24, 'sine', 0.42 * g, { abs: t, bus: b, f2: 88 }); }, w(t, g, b) { snd(920, 0, 0.05, 'triangle', 0.26 * g, { abs: t, bus: b }); }, j(t, g, b) { nz(0, 0.05, 0.035 * g, 5600, { abs: t, bus: b, q: 6 }); snd(4186, 0, 0.09, 'sine', 0.022 * g, { abs: t, bus: b }); },
 };
 /* 16 分音符鼓谱；三拍子用 12 格 */
 const DP = { soft: { k: 'x.......x.......', h: '..x...x...x...x.', w: '....x.......x...' }, shake: { k: 'x.....x.x.......', h: 'x.xxx.xxx.xxx.xx', c: '....x.......x...' }, clap: { k: 'x...x...x...x...', c: '....x.......x..x', h: '..x...x...x...x.' }, tribe: { t: 'x..x..x...x.x...', k: 'x.......x.......', w: '..x...xx..x...x.' }, wood: { w: 'x..x..x.x..x..x.', k: 'x.......x.......', h: '....x.......x...' }, calm: { k: 'x...............', h: '........x.......' }, sleigh: { j: 'x.x.x.x.x.x.', k: 'x...........', w: '....x...x...' }, march: { k: 'x...x...x...x...', s: '....x..x....x.xx', h: 'x.x.x.x.x.x.x.x.' }, four: { k: 'x...x...x...x...', h: '..x...x...x...x.', s: '....x.......x...' }, heavy: { k: 'x..x..x.x..x..x.', s: '....x.......x..x', h: 'x.x.x.x.x.x.x.x.', t: '..............xx' } };
-genStart = function () {
+genStart = function (rec) {
   const a = ac(); if (!a || GEN) return;
   const S = song(W.id), mg = a.createGain(), bus = a.createGain(), dl = a.createDelay(1), fb = a.createGain(), wt = a.createGain(), e8 = 60 / S.bpm / 2; mg.gain.setValueAtTime(0.0001, a.currentTime); mg.gain.linearRampToValueAtTime(MUSV * mvol, a.currentTime + 0.9); bus.connect(mg); dl.delayTime.value = Math.min(0.95, e8 * 1.5); fb.gain.value = 0.3; wt.gain.value = ['bell', 'ghost', 'flute'].includes(S.ld) ? 0.36 : 0.2; bus.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wt); wt.connect(mg); mg.connect(SBUS.o);
   const G = (GEN = { mg, map: W.id, step: 0, next: a.currentTime + 0.15, S });
@@ -1673,7 +1673,7 @@ genStart = function () {
       G.step++; G.next += e8;
     }
   };
-  G.id = setInterval(() => { if (GEN != G) return; if (G.next < a.currentTime - 0.3) G.next = a.currentTime + 0.1; G.fill(a.currentTime + 0.35); }, 90); G.fill(a.currentTime + 0.35);
+  G.id = setInterval(() => { if (GEN != G) return; if (G.next < a.currentTime - 0.3) G.next = a.currentTime + 0.1; G.fill(a.currentTime + 0.35); }, 90); if (!rec) G.fill(a.currentTime + 0.35);
 };
 genStop = function () { const G = GEN; if (!G) return; clearInterval(G.id); GEN = null; try { const t = AC.currentTime; G.mg.gain.cancelScheduledValues(t); G.mg.gain.setValueAtTime(G.mg.gain.value, t); G.mg.gain.linearRampToValueAtTime(0, t + 0.45); } catch (e) {} setTimeout(() => { try { G.mg.disconnect(); } catch (e) {} }, 600); };
 /** 换地图就换曲子 */
@@ -11694,6 +11694,30 @@ const SWK = {
   throne(x, y, t, b, w) { for (let i = 0; i < 12; i++) { const a = t * 0.2 + (i * TAU) / 12; star(X, x + Math.cos(a) * 88, y + Math.sin(a) * 40, 11, 4.4, `hsl(${i * 30},95%,72%)`, 5); } nbGl(x, y, 90, '#ffe27a', 0.8); star(X, x, y, 44 + Math.sin(t * 2) * 3, 17, '#fff3b0', 5); star(X, x, y, 24, 9, '#ffffff', 5); },
 };
 { const s0 = swSky; swSky = (i, vw, vh, t) => { const b = SWB[i]; if (i < 9) return s0(i, vw, vh, t); const mx = vw * 0.72, my = vh * 0.2; if (b.sk != 'cloud' && b.sk != 'mist' && b.sk != 'sunray') { X.fillStyle = '#fff'; for (let j = 0; j < 60; j++) { X.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(t * 0.9 + j * 1.7)); const z = j % 5 ? 1.7 : 2.8; X.fillRect((j * 173.3) % vw, (j * 97.7) % (vh * 0.62), z, z); } X.globalAlpha = 1; } SWK[b.sk](mx, my, t, b, vw, vh); X.globalAlpha = 1; }; }
+
+/* ============================ 4x87. v1.84：背景音乐先录好再放 ============================
+ * 以前是边玩边一个音一个音地算，主城人多时手机忙不过来就有杂音。现在每 4 小节在后台录成一段，提前几秒排好；
+ * 一首曲子 8 段，放过一遍后全部用录好的，几乎不占手机。曲子和以前一样。录不了的旧手机还用原来的办法 */
+const GNC = new Map(), GNO = 0.15, GNT = 2.4, GNS = 8, gnLive = genStart, gnStop0 = genStop;
+async function gnRec(S, k) {
+  const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, L = (4 * S.n * 60) / S.bpm / 2, mk = (sr) => new OC(1, Math.ceil((GNO + L + GNT) * sr), sr); let off; try { off = mk(32000); } catch (e) { off = mk(44100); }
+  const a = ac, b = SBUS, g0 = GEN, w = W.id; ac = () => off; SBUS = { c: off, i: off.destination, o: off.destination }; W.id = S.id;
+  try { GEN = null; gnLive(1); const q = GEN; clearInterval(q.id); q.mg.gain.cancelScheduledValues(0); q.mg.gain.setValueAtTime(1, 0); q.S = S; q.step = k * 4 * S.n; q.next = GNO; q.fill(GNO + L - 0.01); } finally { ac = a; SBUS = b; GEN = g0; W.id = w; }
+  return new Promise((ok, no) => { off.oncomplete = (e) => ok(e.renderedBuffer); const p = off.startRendering(); if (p && p.then) p.then(ok, no); });
+}
+genStart = function () {
+  const a = ac(); if (!a || GEN) return; if (!(window.OfflineAudioContext || window.webkitOfflineAudioContext) || genStart.bad) return gnLive();
+  const S = song(W.id), key = [S.id, S.bpm, S.r, S.dr, S.ld, S.ar, S.ap, S.sc, S.ml.join('|')].join(), mg = a.createGain(), G = (GEN = { mg, map: W.id, S, on: [] }), L = (4 * S.n * 60) / S.bpm / 2; mg.gain.setValueAtTime(0.0001, a.currentTime); mg.connect(SBUS.o);
+  const C = GNC.get(key) || []; GNC.delete(key); GNC.set(key, C); while (GNC.size > 2) GNC.delete(GNC.keys().next().value);
+  let i = 0, nx = 0, busy = 0; const tick = () => {
+    if (GEN != G) return; const now = a.currentTime;
+    while (C[i % GNS] && (!nx || nx < now + 4)) { const s = a.createBufferSource(); if (!nx) { mg.gain.cancelScheduledValues(now); mg.gain.setValueAtTime(0.0001, now); mg.gain.linearRampToValueAtTime(MUSV * mvol, now + 0.9); } nx = Math.max(nx, now + 0.08); s.buffer = C[i % GNS]; s.connect(mg); s.start(nx, GNO); G.on.push(s); s.onended = () => { G.on = G.on.filter((x) => x != s); s.disconnect(); }; nx += L; i++; }
+    let k = i; while (k < i + GNS && C[k % GNS]) k++; if (busy || k >= i + GNS || (nx && k > i + 1)) return; busy = 1; k %= GNS;
+    gnRec(S, k).then((b) => { C[k] = b; busy = 0; tick(); }).catch(() => { genStart.bad = 1; if (GEN == G) { genStop(); gnLive(); } });
+  };
+  G.id = setInterval(tick, 300); tick();
+};
+genStop = function () { const G = GEN; gnStop0(); if (G && G.on) setTimeout(() => G.on.forEach((s) => { try { s.stop(); } catch (e) {} }), 650); };
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
