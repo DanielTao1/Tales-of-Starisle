@@ -744,7 +744,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.95 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.96 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.94.sql
  * ==========================================================================*/
@@ -7254,9 +7254,13 @@ async function dgMore(k, how) {
 const dgMoreH = (k) => { const s = scN(k), b = dgBuyLeft(k), g = dgGold(k); return `<div class=dgm><div><small>免费</small><b>${Math.max(0, DGN(k) - dgI(k).used)} / ${DGN(k)}</b></div><div><small>还能买</small><b>${dgBuyMax(k) ? b + ' / ' + dgBuyMax(k) + ' 次' : '不能买'}</b></div><div><small>${icH(g ? 'scu' : 'scr')}${g ? '金色卷轴' : '副本卷轴'}</small><b>${s} 张</b></div><button ${b ? '' : 'disabled'} onclick="dgMore('${k}','buy')">${b ? `买 1 次 💎${f(dgBuyC(k))}` : '买完了'}</button><button class="${s ? 'bu' : 'off'}" onclick="dgMore('${k}','scr')">${s ? '用卷轴 +1 次' : g ? '怎么获得' : '去买卷轴'}</button></div>`; };
 /* 一键扫荡：所有通关过的副本，按最高难度打完今天剩下的次数 */
 const swK = () => (me.dg ? Object.keys(DGK).filter((k) => dgI(k).best > 0 && dgLeft(k) > 0 && dgTop(k) > 0) : []), swN = () => swK().reduce((n, k) => n + dgLeft(k), 0);
+async function swRun() {
+  let r = null; for (let i = 0; i < 60; i++) { const a = swN(); if (!a) break; const q = await apiW('rpg_dg_sweep_all', {}, 1); if (!q) break; q.r.forEach((x) => (me.dg.k[x.k] = { ...dgI(x.k), used: x.used, best: x.best })); r = r ? { ...q, r: r.r.concat(q.r) } : q; if (me.guest || swN() >= a) break; }
+  return r;
+}
 async function swAll() {
   if (lockRoom()) return; const n = swN(); if (!n) return msg('没有可以扫荡的：要先通关一次，而且今天还有次数'); if (!await cfm(`一键扫荡 ${swK().map((k) => DGK[k].n + ' ×' + dgLeft(k)).join('、')}？每个都按你通关过、现在也能打的最高难度。`)) return;
-  const r = await apiW('rpg_dg_sweep_all', {}, 1); if (!r) return; const T = { fr: {}, gear: {}, gem: {} };
+  const r = await swRun(); if (!r) return; const T = { fr: {}, gear: {}, gem: {} };
   r.r.forEach((x) => { if (x.k == 'stone') { const l = +x.l || 1; T.bp = (T.bp || 0) + bpDg(l); stLv(x, stDg(l)); Object.entries(x.stx || {}).forEach(([t, n2]) => { T.stx = T.stx || {}; T.stx[t] = (T.stx[t] || 0) + n2; }); } me.dg.k[x.k] = { ...dgI(x.k), used: x.used, best: x.best }; ['coin', 'exp', 'stone', 'dia', 'pf'].forEach((q) => x[q] && (T[q] = (T[q] || 0) + +x[q])); if (x.usd) T.usd = Math.round(((T.usd || 0) + +x.usd) * 100) / 100; if (x.frag) { T.fr[x.boss] = (T.fr[x.boss] || 0) + x.frag; me.frags[x.boss] = x.total; } if (x.gems) x.gems.forEach(([g, n2]) => (T.gem[g] = (T.gem[g] || 0) + n2)); if (x.ball) T.ball = (T.ball || 0) + x.ball; if (x.gear) x.gear.forEach(([s, q]) => { T.gear[q] = (T.gear[q] || 0) + 1; void s; }); });
   if (T.coin) me.coins += T.coin; if (T.stone) S.use.stone = (S.use.stone || 0) + T.stone; stGet(T); if (r.pet) me.pet = r.pet; if (r.gem) gemSet(r.gem); paySet(r.pay); if (T.exp) gainExp(T.exp); calc(); saveSoon(1); rp();
   rewBox(`一键扫荡 ${r.r.length} 次`, [...rwL({ ...T, frag: 0 }), ...Object.entries(T.fr).map(([b, n2]) => [kId(+b), n2, BX(+b).n + '碎片', BX(+b).c]), ...Object.entries(T.gear).map(([q, n2]) => ['pg1', n2, PGR[q] + '宠物装备', PGC[q][1]]), ...gmRw(Object.entries(T.gem)), ...(T.ball ? [['pball', T.ball, '麻痹时间球', '#fde047']] : [])], ldDg);
@@ -11798,7 +11802,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.95 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.96 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
