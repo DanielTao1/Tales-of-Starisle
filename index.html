@@ -745,7 +745,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.87 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.88 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.87.sql
  * ==========================================================================*/
@@ -1652,7 +1652,7 @@ const RH4 = ['x.xx.x.x', 'x..x..x.', 'xxx.x.x.', 'x.x.xxx.', 'x...x.xx', '.xx.x.
 const mHz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 /** 按地图编号写出一首 16 小节的曲子（A A' B A''），第二遍换编配 */
 function song(id) {
-  const M = MAP[id] || MAP.town, bs = !!M.bossMob, st = M.vl ? MST[VTV.on ? TVC[VTV.c][1] : 'vl'] : M.spa ? MST.spa : M.town ? MST.town : M.tower ? MST.tower : MST[M.sk] || MST.town, k = bs ? 3 : M.ch != null ? 'abc'.indexOf(id[1]) : 0, r = rng(hash('song' + id) + 77), pk = (a) => a[Math.floor(r() * a.length)];
+  const M = MAP[id] || MAP.town, bs = !!M.bossMob, st = M.vl ? MST[VTV.on ? TVC[VTV.c][1] : 'vl'] : M.spa ? MST.spa : M.town ? (evOn() ? MST.xm : MST.town) : M.tower ? MST.tower : MST[M.sk] || MST.town, k = bs ? 3 : M.ch != null ? 'abc'.indexOf(id[1]) : 0, r = rng(hash('song' + id) + 77), pk = (a) => a[Math.floor(r() * a.length)];
   for (let i = 0; i < 5; i++) r();
   const sc = SCL[bs && ['maj', 'mix', 'lyd'].includes(st.sc) ? 'har' : st.sc], w3 = st.w3 && !bs, n = w3 ? 6 : 8, pn = st.pn && !bs, P1 = st.pg[k % st.pg.length], P2 = st.pg[(k + 1) % st.pg.length];
   const S = { id, bs, r: st.r + [0, -3, 2, -5][k], bpm: bs ? Math.max(150, st.bpm + 34) : st.bpm + [0, 7, -6][k], sc, n, ld: bs ? 'lead' : st.ld[k % st.ld.length], ar: bs ? 'saw' : st.ar, dr: bs ? 'heavy' : st.dr, ap: pk(w3 ? ['0.1.2.', '012121', '0.2.1.'] : ['0.2.1.2.', '01210121', '0.1.2.1.', '0212.212', '0..1..2.']), sw: ['tea', 'bg'].includes(M.sk) && !bs ? 0.12 : 0, ch: [], ml: [] };
@@ -11622,7 +11622,7 @@ function smFx(rs) {
 }
 
 /* ---- 升阶成功或失败。o：n 目标名字，c 成功的颜色，ic 画中间的东西 (x, y, 大小, 第几秒, 1 成功 -1 失败 0 蓄力)，mt 坐骑突破 ---- */
-function upFx(ok, o) {
+function ujFx(ok, o) {
   const T1 = o.mt ? 1.9 : 1.6, D = T1 + (ok ? 2.3 : 1.9), Z = o.c, S0 = Array.from({ length: 52 }, (_, i) => [i * 2.39996, 0.35 + ((i * 0.7549) % 1) * 0.95, (i * 0.5698) % 1, i % 5]); let p = 0; sfx(o.mt ? 'ztc' : 'jjc');
   return fxFull(D, T1, (w, h, t) => {
     const x = w / 2, y = h * 0.43, R = Math.min(w * 0.36, 160), ch = Math.min(1, t / T1), hit = t >= T1, k = t - T1; if (hit && !p) { p = 1; sfx((o.mt ? 'zt' : 'jj') + (ok ? 'ok' : 'no')); }
@@ -11654,8 +11654,8 @@ function upFx(ok, o) {
     }
   });
 }
-const jjFx = (it, r0, ok) => upFx(ok, { c: r0 + 1 == 7 ? '#8a6bff' : RAR[r0 + 1][1], c0: RAR[r0][1], cd: r0 + 1 == 7 ? '#2b2540' : RAR[r0 + 1][1], n: `[${RAR[r0 + 1][0]}] ${eName(it)}`, ic: (x, y, z) => emb('e:' + ety(it) + ':' + etr(it), x, y, z) });
-const ztUp = (id, n, ok) => upFx(ok, { mt: 1, c: ZTQ[n][1], cd: ZTQ[n][2], n: `真·${ZTH[n]}阶「${ZTN[n]}」`, bk: (x, y, R, k) => { const s = R * 1.75 * eo(Math.min(1, k * 2.2)); X.save(); X.translate(x, n == 1 ? y + R * 0.85 : y); if (ZTS[n]) X.rotate(k * ZTS[n] * 1.6); X.drawImage(ztHalo(n), -s, -s, s * 2, s * 2); X.restore(); }, ic: (x, y, R, t, m) => { const S1 = spGet(id, 0), z = Math.min((R * 1.75) / S1.w, (R * 1.6) / S1.h) * (m ? 1 : 1 + Math.sin(t * 22) * 0.02); X.save(); X.translate(x, y); X.scale(z, z); X.drawImage(S1.c, -S1.w / 2, -S1.h / 2, S1.w, S1.h); X.restore(); } });
+const jjFx = (it, r0, ok) => ujFx(ok, { c: r0 + 1 == 7 ? '#8a6bff' : RAR[r0 + 1][1], c0: RAR[r0][1], cd: r0 + 1 == 7 ? '#2b2540' : RAR[r0 + 1][1], n: `[${RAR[r0 + 1][0]}] ${eName(it)}`, ic: (x, y, z) => emb('e:' + ety(it) + ':' + etr(it), x, y, z) });
+const ztUp = (id, n, ok) => ujFx(ok, { mt: 1, c: ZTQ[n][1], cd: ZTQ[n][2], n: `真·${ZTH[n]}阶「${ZTN[n]}」`, bk: (x, y, R, k) => { const s = R * 1.75 * eo(Math.min(1, k * 2.2)); X.save(); X.translate(x, n == 1 ? y + R * 0.85 : y); if (ZTS[n]) X.rotate(k * ZTS[n] * 1.6); X.drawImage(ztHalo(n), -s, -s, s * 2, s * 2); X.restore(); }, ic: (x, y, R, t, m) => { const S1 = spGet(id, 0), z = Math.min((R * 1.75) / S1.w, (R * 1.6) / S1.h) * (m ? 1 : 1 + Math.sin(t * 22) * 0.02); X.save(); X.translate(x, y); X.scale(z, z); X.drawImage(S1.c, -S1.w / 2, -S1.h / 2, S1.w, S1.h); X.restore(); } });
 
 /* ---- 声音 ---- */
 Object.assign(SF, {
@@ -11788,7 +11788,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.87 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.88 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
