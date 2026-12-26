@@ -728,7 +728,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.77 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.78 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.75.sql
  * ==========================================================================*/
@@ -5972,7 +5972,7 @@ PN.smith = () => {
   const T = [['up', '强化', RD.up()], ['fuse', '合成', RD.fuse()], ['jj', '升阶', jjDot()], ['st', '石头'], ['el', '附魔'], ['set', '套装'], ['setb', '套装加成']], all = [...Object.values(S.eq).filter(Boolean), ...S.inv];
   if (tabOf('smith', 'up') == 'fuse') { fuse = fuse.filter((u) => S.inv.some((i) => i.u == u)); return { t: T, h: `<div class=c><button class="bu wide" style="position:relative" ${fuseN() ? '' : 'disabled'} onclick="fuseAll()">${fuseN() ? `一键合成（可合 ${fuseN()} 次）` : '没有可以合的'}${dotH(fuseN())}</button><p class=m style="margin:9px 0 0">3 件同品质合成 1 件高一级，会一路往上合到红色神话。比身上好的、强化过的不会动。</p></div><b>自己挑</b> <span class=m>选 3 件同品质的</span><button style="margin-top:7px" class="${fuse.length == 3 ? 'bu' : 'off'} wide" ${fuse.length == 3 ? '' : 'disabled'} onclick="doFuse()">合成（${fuse.length}/3）</button>${SPL}<div class=ig style="margin-top:10px">${S.inv.filter((i) => i.r < 5).sort((a, b) => a.r - b.r).map((i) => itB(i, `fuseT(${i.u})`, fuse.includes(i.u))).join('') || '<span class=m style="grid-column:1/-1">背包里没有可以合成的装备。</span>'}</div>` }; }
   if (!selU || !findIt(selU)) { const w = S.eq.weapon || Object.values(S.eq).find(Boolean); selU = w ? w.u : null; }
-  if (tabOf('smith', 'up') == 'jj') return { t: T, h: jjH() }; if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: clH() + afH() }; if (tabOf('smith', 'up') == 'setb') return { t: T, h: setH() };
+  if (tabOf('smith', 'up') == 'jj') return { t: T, h: jjH() }; if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: clH() }; if (tabOf('smith', 'up') == 'setb') return { t: T, h: setH() + afH() };
   const it = selU && findIt(selU);
   const nx = it && (it.s >= 100 ? { ...it, k: (it.k || 0) + 1, s: 0 } : { ...it, s: it.s + 1 }), full = it && it.s >= 100;
   return { t: T, h: `${it ? `<div class=c style="text-align:center"><div style="width:78px;margin:0 auto">${itB(it, '')}</div><b style="color:${RAR[it.r][1]};font-size:17px">${eName(it)}</b>${it.k ? `<div style="font-size:23px">${rkS(it.k)}</div>` : ''}<div class=pb1 style="margin:7px 0"><i style="width:${it.s}%"></i><span>+${it.s} / 100</span></div>${upMax(it) ? '<p>三个太阳，已经是最高级</p>' : `<div class=kv><span>属性倍率</span><b>×${EM(it).toFixed(2)} → <span class=u>×${EM(nx).toFixed(2)}</span></b></div>${upMatH(it)}${upBtnH(it)}<button class="off wide" style="margin-top:8px" onclick="dgS=0;openP('dg','stone')">石头不够？去石头副本</button><p class=m>失败不会掉级。+10 开始要强化石，+80 起要高一级的石头。每满 100 级用突破丹突破，成功升 1 颗星：3 星变 1 月，3 月变 1 日。换装备时强化自动跟过去。</p>`}</div>` : '<p class=m>选一件装备：</p>'}${SPL}<div class=ig>${all.map((i) => itB(i, `selU=${i.u};rp()`, selU == i.u, Object.values(S.eq).includes(i) && upCan(i))).join('')}</div>` };
