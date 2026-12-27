@@ -744,9 +744,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.96 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.97 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v1.94.sql
+ * 数据库：先在 Supabase 运行 starisle-v1.97.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -6700,7 +6700,7 @@ const dgFresh = () => { if (!me.dg || me.dgd != tday()) { if (!dgFresh.b) { dgFr
 let dgS = 0; const dgDf = (i) => { dgS = i * 10 + 1; rp(); };
 PN.dg = () => {
   dgFresh(); const k = tabOf('dg', 'luck'), D = DGK[k], w = pwr(), top = dgTop(k), I1 = dgI(k), left = dgLeft(k), l = dgS || Math.max(1, top), need1 = dgP(k, l), lvOk = me.level >= dgO(l, k), pOk = w >= need1, op = true, ok = lvOk && pOk && left;
-  return { t: Object.entries(DGK).map(([q, x]) => [q, x.n, op && me.dg && dgTop(q) && dgLeft(q)]), h: `<div class=dgh><img src="${banner1('dg' + k, D.n, D.d, D.sk, D.c, artI(D.art))}" alt="${D.n}"><span>${me.level < dgO(1, k) ? 'Lv.' + dgO(1, k) + ' 开放' : `今天还能打 ${left} 次`}</span></div>${k == 'luck' ? '' : dgMoreH(k)}${swH()}
+  return { t: Object.entries(DGK).map(([q, x]) => [q, x.n, op && me.dg && dgTop(q) && dgLeft(q)]), h: `<div class=dgh><img src="${banner1('dg' + k, D.n, D.d, D.sk, D.c, artI(D.art))}" alt="${D.n}"><span>${me.level < dgO(1, k) ? 'Lv.' + dgO(1, k) + ' 开放' : `今天还能打 ${left} 次`}</span></div>${k == 'luck' ? '' : dgMoreH(k)}${sw1H(k, l)}${swH()}
 ${dfH(Math.floor((l - 1) / 10), 'dgDf')}<div class=dgl>${DGP.slice(Math.floor((l - 1) / 10) * 10, Math.floor((l - 1) / 10) * 10 + 10).map((p0, i0) => { const n = Math.floor((l - 1) / 10) * 10 + i0 + 1, lk = me.level < dgO(n, k), p = dgP(k, n); return `<button class="${l == n ? 'on' : ''} ${lk || w < p ? 'no' : ''}" onclick="dgS=${n};rp()"><b>难度 ${n}</b><small>${lk ? 'Lv.' + dgO(n, k) : '⚔️' + kf(p)}</small>${I1.best >= n ? '<i class=ck1></i>' : ''}</button>`; }).join('')}</div>
 <div class=c><div class=dgp><div><small>需要战斗力</small><b>${f(need1)}</b></div><div class="${pOk ? 'u' : 'dgx'}"><small>你的战斗力</small><b>${f(w)}</b></div></div>${k == 'luck' ? `<b style="display:block;margin-top:9px">通关一次全部拿到，两成机会翻倍</b>${lkGrid(l)}` : k == 'cat' ? `<b style="display:block;margin-top:9px">打倒三只猫，全部拿到</b>${ctGrid(l)}` : `<div class=kv><span>通关奖励</span><b>${dgTx(k, l)}</b></div>`}<div class=kv><span>怪物</span><b>${k == 'luck' ? 'Lv.' + DGL[l - 1] + ' · 2 波小怪 + 招财猫猫王' : k == 'cat' ? 'Lv.' + DGL[l - 1] + ' · 3 关猫首领（' + grNm('ct1', l) + '等）' : k == 'usd' ? 'Lv.' + DGL[l - 1] + ' ' + grNm('usd', l) + '·' + UB.n : 'Lv.' + dgLv(k, l) + ' · 3 关，每关 15 只 + ' + fzN[k]}</b></div><div class=kv><span>⏳ 限时</span><b>${dgTm(k)} 秒</b></div><div class=kv><span>开放时间</span><b>全天</b></div><div class=kv><span>次数刷新</span><b>${hms(86400 - nySec())} 后</b></div>
 <div class=r style="margin-top:11px">${I1.best >= l ? `<button class=b1 ${ok ? '' : 'disabled'} onclick="dgSweep('${k}',${l})">扫荡</button>` : ''}<button class=bu style="flex:1.6" ${ok ? '' : 'disabled'} onclick="dgGo('${k}',${l})">${!left ? '明天再来' : !lvOk ? 'Lv.' + dgO(l, k) + ' 开放' : !pOk ? '还差 ' + f(need1 - w) + ' 战斗力' : '挑战'}</button><button ${ok ? '' : 'disabled'} onclick="tmMk('${k}',${l})">组队</button></div><button class="b1 wide" style="margin-top:8px" ${ok ? '' : 'disabled'} onclick="tmAuto('${k}',${l})">${lvOk && !pOk ? '战斗力达标后才能自动组队' : '自动组队（匹配玩家和机器人）'}</button>${pOk ? '' : '<button class="off wide" style="margin-top:8px" onclick="openP(\'smith\')">去强化装备</button>'}<p class=m style="margin:9px 0 0">${k == 'luck' ? '幸运副本每天只有 3 次，不能买次数。翻倍的是金币、钻石、强化石和宠物粮。' : ''}失败不扣次数。通关过的难度可以直接扫荡，一键扫荡会打完所有副本剩下的次数。每天纽约时间 0 点刷新。</p></div>${k == 'usd' ? `<div class=c><b>美元能做什么</b><p class=m>去充值页换钻石、买月卡和成长基金，都会涨 VIP。每升 1 级 VIP，美元首领每天多打 1 次。</p><button class="bu wide" onclick="openP('pay','up')">去充值页（有 ${$m(usdN())}）</button></div>` : ''}` };
@@ -7254,18 +7254,27 @@ async function dgMore(k, how) {
 const dgMoreH = (k) => { const s = scN(k), b = dgBuyLeft(k), g = dgGold(k); return `<div class=dgm><div><small>免费</small><b>${Math.max(0, DGN(k) - dgI(k).used)} / ${DGN(k)}</b></div><div><small>还能买</small><b>${dgBuyMax(k) ? b + ' / ' + dgBuyMax(k) + ' 次' : '不能买'}</b></div><div><small>${icH(g ? 'scu' : 'scr')}${g ? '金色卷轴' : '副本卷轴'}</small><b>${s} 张</b></div><button ${b ? '' : 'disabled'} onclick="dgMore('${k}','buy')">${b ? `买 1 次 💎${f(dgBuyC(k))}` : '买完了'}</button><button class="${s ? 'bu' : 'off'}" onclick="dgMore('${k}','scr')">${s ? '用卷轴 +1 次' : g ? '怎么获得' : '去买卷轴'}</button></div>`; };
 /* 一键扫荡：所有通关过的副本，按最高难度打完今天剩下的次数 */
 const swK = () => (me.dg ? Object.keys(DGK).filter((k) => dgI(k).best > 0 && dgLeft(k) > 0 && dgTop(k) > 0) : []), swN = () => swK().reduce((n, k) => n + dgLeft(k), 0);
-async function swRun() {
-  let r = null; for (let i = 0; i < 60; i++) { const a = swN(); if (!a) break; const q = await apiW('rpg_dg_sweep_all', {}, 1); if (!q) break; q.r.forEach((x) => (me.dg.k[x.k] = { ...dgI(x.k), used: x.used, best: x.best })); r = r ? { ...q, r: r.r.concat(q.r) } : q; if (me.guest || swN() >= a) break; }
+async function swRun(k0, l0) {
+  const N = () => (k0 ? dgLeft(k0) : swN()); let r = null; for (let i = 0; i < 60; i++) { const a = N(); if (!a) break; const q = await (k0 ? apiW('rpg_dg_sweep_k', { p_k: k0, p_lv: l0 }, 1) : apiW('rpg_dg_sweep_all', {}, 1)); if (!q) break; q.r.forEach((x) => (me.dg.k[x.k] = { ...dgI(x.k), used: x.used, best: x.best })); r = r ? { ...q, r: r.r.concat(q.r) } : q; if (me.guest || N() >= a) break; }
   return r;
 }
 async function swAll() {
   if (lockRoom()) return; const n = swN(); if (!n) return msg('没有可以扫荡的：要先通关一次，而且今天还有次数'); if (!await cfm(`一键扫荡 ${swK().map((k) => DGK[k].n + ' ×' + dgLeft(k)).join('、')}？每个都按你通关过、现在也能打的最高难度。`)) return;
-  const r = await swRun(); if (!r) return; const T = { fr: {}, gear: {}, gem: {} };
+  const r = await swRun(); if (r) swShow(r, '一键扫荡');
+}
+/** 只扫一个副本：选中的难度通关过就扫它，没通关过就扫能打的最高难度 */
+const sw1L = (k, l) => { const m = Math.min(dgI(k).best || 0, dgTop(k)); return l && l <= m ? l : m; };
+async function sw1(k, l) {
+  if (lockRoom()) return; const n = dgLeft(k), v = sw1L(k, l); if (!n) return msg('今天的次数用完了'); if (!v) return msg('先通关一次才能扫荡'); if (!await cfm(`把「${DGK[k].n}」难度 ${v} 剩下的 ${n} 次全部扫完？别的副本不动。`)) return; const r = await swRun(k, v); if (r) swShow(r, DGK[k].n + ' 难度 ' + v + ' 扫荡');
+}
+const sw1H = (k, l) => { const n = me.dg ? dgLeft(k) : 0, v = me.dg ? sw1L(k, l) : 0, ok = n && v; return `<button class="${ok ? 'bu' : 'off'} wide swb" ${ok ? '' : 'disabled'} onclick="sw1('${k}',${l})">只扫${DGK[k].n}${ok ? `（难度 ${v} · ${n} 次）` : n ? '：先通关一次才能用' : '：今天没有次数了'}</button>`; };
+function swShow(r, ti) {
+  const T = { fr: {}, gear: {}, gem: {} };
   r.r.forEach((x) => { if (x.k == 'stone') { const l = +x.l || 1; T.bp = (T.bp || 0) + bpDg(l); stLv(x, stDg(l)); Object.entries(x.stx || {}).forEach(([t, n2]) => { T.stx = T.stx || {}; T.stx[t] = (T.stx[t] || 0) + n2; }); } me.dg.k[x.k] = { ...dgI(x.k), used: x.used, best: x.best }; ['coin', 'exp', 'stone', 'dia', 'pf'].forEach((q) => x[q] && (T[q] = (T[q] || 0) + +x[q])); if (x.usd) T.usd = Math.round(((T.usd || 0) + +x.usd) * 100) / 100; if (x.frag) { T.fr[x.boss] = (T.fr[x.boss] || 0) + x.frag; me.frags[x.boss] = x.total; } if (x.gems) x.gems.forEach(([g, n2]) => (T.gem[g] = (T.gem[g] || 0) + n2)); if (x.ball) T.ball = (T.ball || 0) + x.ball; if (x.gear) x.gear.forEach(([s, q]) => { T.gear[q] = (T.gear[q] || 0) + 1; void s; }); });
   if (T.coin) me.coins += T.coin; if (T.stone) S.use.stone = (S.use.stone || 0) + T.stone; stGet(T); if (r.pet) me.pet = r.pet; if (r.gem) gemSet(r.gem); paySet(r.pay); if (T.exp) gainExp(T.exp); calc(); saveSoon(1); rp();
-  rewBox(`一键扫荡 ${r.r.length} 次`, [...rwL({ ...T, frag: 0 }), ...Object.entries(T.fr).map(([b, n2]) => [kId(+b), n2, BX(+b).n + '碎片', BX(+b).c]), ...Object.entries(T.gear).map(([q, n2]) => ['pg1', n2, PGR[q] + '宠物装备', PGC[q][1]]), ...gmRw(Object.entries(T.gem)), ...(T.ball ? [['pball', T.ball, '麻痹时间球', '#fde047']] : [])], ldDg);
+  rewBox(`${ti} ${r.r.length} 次`, [...rwL({ ...T, frag: 0 }), ...Object.entries(T.fr).map(([b, n2]) => [kId(+b), n2, BX(+b).n + '碎片', BX(+b).c]), ...Object.entries(T.gear).map(([q, n2]) => ['pg1', n2, PGR[q] + '宠物装备', PGC[q][1]]), ...gmRw(Object.entries(T.gem)), ...(T.ball ? [['pball', T.ball, '麻痹时间球', '#fde047']] : [])], ldDg);
 }
-const swH = () => { const n = swN(); return `<button class="${n ? 'bu' : 'off'} wide swb" ${n ? '' : 'disabled'} onclick="swAll()">一键扫荡${n ? `（${n} 次）` : me.level < 15 ? '：经验副本 Lv.15 开放' : me.dg && Object.keys(DGK).some((k) => dgLeft(k)) ? '：先通关一次才能用' : '：今天没有次数了'}</button>`; };
+const swH = () => { const n = swN(); return `<button class="${n ? 'b1' : 'off'} wide swb" ${n ? '' : 'disabled'} onclick="swAll()">全部副本一键扫荡${n ? `（${n} 次）` : me.level < 15 ? '：经验副本 Lv.15 开放' : me.dg && Object.keys(DGK).some((k) => dgLeft(k)) ? '：先通关一次才能用' : '：今天没有次数了'}</button>`; };
 async function scrBuy(n) { if (me.diamonds < 60 * n) return msg('钻石不够'); const r = await apiW('rpg_scr_buy', { p_n: n }); if (!r) return; paySet(r.pay); sfx('buy'); msg('副本卷轴 +' + n); rp(); }
 const scrH = () => { const u = pkN('scr1'), l = 10 - u; return `<div class=c><div class=li><div class=bi>${icH('scr')}</div><div class=x><b>副本卷轴</b> <span class=m>有 ${payI().scr || 0} 张</span><br><span class=m>除美元首领和钻石副本外，任意副本 +1 次。今天还能买 ${l} 张</span></div></div><div class=r><button ${l > 0 ? '' : 'disabled'} onclick="scrBuy(1)">买 1 张 💎60</button><button class=bu ${l > 1 ? '' : 'disabled'} onclick="scrBuy(${Math.max(1, l)})">买 ${Math.max(1, l)} 张 💎${60 * Math.max(1, l)}</button></div></div><div class=c><div class=li><div class=bi>${icH('scu')}</div><div class=x><b>金色卷轴</b> <span class=m>有 ${payI().scu || 0} 张</span><br><span class=m>美元首领、钻石副本 +1 次</span></div></div><p class=m>从 VIP 礼包、VIP5 以上每日福利、美元礼包、钻石礼包、30 天礼包和每月任务获得。</p><button class=wide onclick="openP('pay','pk')">看礼包</button></div>`; };
 /* 美元礼包 */
@@ -7353,7 +7362,7 @@ function GPLUS(fn, a, no) {
   if (fn == 'rpg_boss_revive') { if (!p.scb) return no('没有复活卷轴，去商店买'); p.scb--; return give({}); }
   if (fn == 'rpg_cb_claim') { if (!cbCan(a.p_i)) return no('累计充值还不够'); p.cb.push(a.p_i); return give(cbR(CB[a.p_i - 1])); }
   if (fn == 'rpg_scr_buy') { const u = +(p.pk.scr1 || 0) + a.p_n; if (u > 10) return no('每天最多买 10 张'); p.pk.scr1 = u; return give({ dia: -60 * a.p_n, scr: a.p_n }); }
-  if (fn == 'rpg_dg_sweep_all') { const r = []; let pet = petD(), gem = gemD(), dia = 0, usd = 0; swK().forEach((k) => { const l = dgI(k).best, n = dgLeft(k); for (let i = 0; i < n; i++) { const x = GDG('rpg_dg_sweep', { p_k: k, p_lv: l }, no); if (!x) break; if (x.dia) dia += x.dia; if (x.usd) usd += x.usd; if (x.pet) me.pet = pet = x.pet; if (x.gem) { gem = x.gem; me.gem = gem; } if (x.frag) { x.total = fragN(x.boss) + x.frag; me.frags[x.boss] = x.total; } r.push({ k, l, ...x }); } }); return { r, pet, gem, pay: give({ dia, usd }).pay }; }
+  if (fn == 'rpg_dg_sweep_all' || fn == 'rpg_dg_sweep_k') { const r = []; let pet = petD(), gem = gemD(), dia = 0, usd = 0; (a.p_k ? [a.p_k] : swK()).forEach((k) => { const l = a.p_lv || dgI(k).best, n = dgLeft(k); for (let i = 0; i < n; i++) { const x = GDG('rpg_dg_sweep', { p_k: k, p_lv: l }, no); if (!x) break; if (x.dia) dia += x.dia; if (x.usd) usd += x.usd; if (x.pet) me.pet = pet = x.pet; if (x.gem) { gem = x.gem; me.gem = gem; } if (x.frag) { x.total = fragN(x.boss) + x.frag; me.frags[x.boss] = x.total; } r.push({ k, l, ...x }); } }); return { r, pet, gem, pay: give({ dia, usd }).pay }; }
   if (fn == 'rpg_tower_jump') { const q = twSk(a.p_f); return { f: a.p_f, k: q.k, coin: q.coin, stone: q.stone, jn: Math.max(twJn(), a.p_f) }; } if (fn == 'rpg_tower_claim') { const u = twCan(); if (!u) return no('还没有新的奖励'); return { ...give({ usd: u }), got: twM() }; }
   if (fn == 'rpg_ck_more') { const n = Math.min(a.p_n, ckXL()), [c, g] = CKR(me.ck.d0); if (n < 1) return no('VIP 的次数领完了'); const o = give({ usd: ckU(me.ck.d0) * n, dia: g * n }); return { n, x: (me.ck.x || 0) + n, coins: c * n, dia: g * n, usd: ckU(me.ck.d0) * n, pay: o.pay }; }
   const pay = (c) => { const t = utax(c); if (p.usd < t) return 0; p.usd -= t; p.usd_in += c; p.di = (p.di || 0) + c; return 1; };
@@ -11582,7 +11591,7 @@ async function tpMk() { const n = Math.floor(tpI()[1] / ZTF); if (n < 1) return;
 { const k0 = ksFix; ksFix = () => { k0(); const m = mD(me.wear); if (m && me.wear.mt > 8 && ztCan(m) && ztN(m)) me.wear.zt = ztN(m); else delete me.wear.zt; }; }
 { const w0 = cwear; cwear = (w) => { const o = w0(w), n = Math.floor(+((w || {}).zt)); if (o.mt > 8 && n > 0 && n <= ZTX && ztCan(o.ms || o.m)) o.zt = n; return o; }; }
 /** 打首领掉了碎片：提示一下，数量马上更新 */
-{ const a0 = api; api = async (...q) => { const r = await a0(...q); if (r && me) { const n = Array.isArray(r.r) ? r.r.reduce((s, x) => s + (+x.tpf || 0), 0) : +r.tpf || (r.x && +r.x.tpf) || 0; if (Array.isArray(r.tpn) && me.pay) me.pay.tp = r.tpn; if (n && ['rpg_boss_kill', 'rpg_dg_end', 'rpg_dg_sweep', 'rpg_dg_sweep_all', 'rpg_sw_end', 'rpg_wb_end'].includes(q[0])) setTimeout(() => msg(`🧩 掉了 ${n} 个突破丹碎片，${ZTF} 个合成 1 枚宠物突破丹`), 1300); } return r; }; }
+{ const a0 = api; api = async (...q) => { const r = await a0(...q); if (r && me) { const n = Array.isArray(r.r) ? r.r.reduce((s, x) => s + (+x.tpf || 0), 0) : +r.tpf || (r.x && +r.x.tpf) || 0; if (Array.isArray(r.tpn) && me.pay) me.pay.tp = r.tpn; if (n && ['rpg_boss_kill', 'rpg_dg_end', 'rpg_dg_sweep', 'rpg_dg_sweep_all', 'rpg_dg_sweep_k', 'rpg_sw_end', 'rpg_wb_end'].includes(q[0])) setTimeout(() => msg(`🧩 掉了 ${n} 个突破丹碎片，${ZTF} 个合成 1 枚宠物突破丹`), 1300); } return r; }; }
 /* ---- 试玩模式 ---- */
 { const g0 = GUEST; GUEST = (fn, a) => {
   const T = [...tpI()];
@@ -11590,7 +11599,7 @@ async function tpMk() { const n = Math.floor(tpI()[1] / ZTF); if (n < 1) return;
   if (fn == 'rpg_tp_up') { if (T[0] < ZTC) { msg('宠物突破丹不够'); return null; } const ok = Math.random() * 100 < ZTR; return { ok, zn: ztN(a.p_id) + (ok ? 1 : 0), pay: { ...JSON.parse(JSON.stringify(payI())), tp: [T[0] - ZTC, T[1]] } }; }
   const r = g0(fn, a); if (!r || r.err) return r;
   if (['rpg_boss_kill', 'rpg_dg_end', 'rpg_dg_sweep', 'rpg_sw_end'].includes(fn) && Math.random() < 0.09) r.tpf = 1;
-  if (fn == 'rpg_dg_sweep_all') r.tpf = r.r.filter(() => Math.random() < 0.09).length;
+  if (fn == 'rpg_dg_sweep_all' || fn == 'rpg_dg_sweep_k') r.tpf = r.r.filter(() => Math.random() < 0.09).length;
   const n = (+r.tp || 0) + ((r.rw && +r.rw.tp) || 0), g = fn == 'rpg_wheel' ? 0 : +r.jg || 0; if (n || r.tpf || g) { const tp = [T[0] + n, T[1] + (+r.tpf || 0)]; [r.pay, r.x && r.x.pay, r.rw && r.rw.pay].forEach((p) => { if (p) { p.tp = tp; p.jg = (p.jg || 0) + g; } }); if (me.pay) me.pay.tp = tp; }
   return r;
 }; }
@@ -11802,7 +11811,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.96 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.97 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -12676,7 +12685,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.94.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v1.97.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -12842,7 +12851,7 @@ function GUEST(fn, a) {
     case 'rpg_vip_daily': { const g0 = vipGt(), dd = VDIA[me.vip] - (g0 ? VDIA[g0] : 0), du = me.vip - g0; if (du < 1) return no('今天已经领过了'); return { diamonds: me.diamonds + dd, dia: dd, usd: du, cents: usdN() + du * 100, v: me.vip }; }
     case 'rpg_vip_gift': { const v = a.p_v; return { v, usd: 5 * v, coins: vgC(v), dia: vgD(v), got: [...(me.vip_got || []), v], pay: { ...JSON.parse(JSON.stringify(payI())), usd: usdN() + 500 * v, vip_exp: me.vip_exp, diamonds: me.diamonds + vgD(v) } }; }
     case 'rpg_ck_fix': { if (ckMiss() < 1) return no('没有漏签的日子'); const d = ckNext(), [c, g] = CKR(d); return { day: d, total: me.ck.total + 1, coins: c, dia: g, diamonds: me.diamonds - 50 + g, miss: ckMiss() - 1, usd: ckU(d), cents: usdN() + ckU(d) * 100 }; }
-    case 'rpg_task_claim': case 'rpg_dg_more': case 'rpg_scr_buy': case 'rpg_scb_buy': case 'rpg_boss_revive': case 'rpg_dc_claim': case 'rpg_cb_claim': case 'rpg_dg_sweep_all': case 'rpg_tower_claim': case 'rpg_tower_jump': case 'rpg_ck_more': case 'rpg_mp_buy': case 'rpg_mp_claim': case 'rpg_mpz_buy': case 'rpg_mpz_claim': case 'rpg_usd_pack': return GPLUS(fn, a, no);
+    case 'rpg_task_claim': case 'rpg_dg_more': case 'rpg_scr_buy': case 'rpg_scb_buy': case 'rpg_boss_revive': case 'rpg_dc_claim': case 'rpg_cb_claim': case 'rpg_dg_sweep_all': case 'rpg_dg_sweep_k': case 'rpg_tower_claim': case 'rpg_tower_jump': case 'rpg_ck_more': case 'rpg_mp_buy': case 'rpg_mp_claim': case 'rpg_mpz_buy': case 'rpg_mpz_claim': case 'rpg_usd_pack': return GPLUS(fn, a, no);
     case 'rpg_pet_feed': case 'rpg_pet_buy': case 'rpg_pet_eq': case 'rpg_pet_best': case 'rpg_pet_merge': case 'rpg_pet_sell': return GPET(fn, a, no);
     case 'rpg_spa_info': case 'rpg_spa_tick': case 'rpg_spa_buy': case 'rpg_spa_claim': return GSPA(fn, a, no);
     case 'rpg_villa_info': case 'rpg_villa_box': return GVIL(fn, a, no);
