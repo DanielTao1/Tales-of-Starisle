@@ -744,7 +744,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v1.98 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v1.99 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v1.97.sql
  * ==========================================================================*/
@@ -4575,9 +4575,9 @@ function petSp(id, lv, g, fr) {
   try { if (g) petGear(A, g, 0, t); const a = X.globalAlpha; drawPetV(id, 0, 0, 1, t, ev); X.globalAlpha = a; if (g) petGear(A, g, 1, t); } finally { X = bk; }
   return (PSP[key] = { c: sp3d(spLit(spInk(c, c.width, c.height), 0.6), 2, 0.24), x: -56, y: -76, w: W0, h: H0 });
 }
-const PZS = [1, 1.06, 1.5, 1.7, 1.95, 2.2, 2.5], PRC = ['', '', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'], petZ = (id, lv) => (id[0] == 'k' ? 0.52 : PZS[petRar(id)]) * (1 + Math.min(100, lv || 1) * 0.0035);
+const PZS = [1, 1.06, 1.5, 1.7, 1.95, 2.2, 2.5], PRC = ['', '', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'], petZ = (id, lv) => (ptSpc(id) ? PZS[6] * (1 + Math.min(100, lv || 1) * 0.0035) : ptUni(id, lv));
 function drawPet(id, x, y, f, t, lv = 1, g = null) {
-  const r = petRar(id), z = petZ(id, lv), A = X.globalAlpha, H = id[0] == 'k' ? 210 * z : 44 * z, m = X.globalCompositeOperation, fx = r > 1 && LITE < 2;
+  const r = petRar(id), z = petZ(id, lv), A = X.globalAlpha, H = ptSpc(id) ? 44 * z : PTH + 4, m = X.globalCompositeOperation, fx = r > 1 && LITE < 2;
   if (fx) { // 脚下法阵 + 身后的光
     const c = PRC[r]; X.save(); X.translate(x, y); X.scale(1, 0.27); X.rotate(t * 0.9); X.strokeStyle = c; X.globalAlpha = A * 0.85; X.lineWidth = 2; const R = H * 0.52; X.beginPath(); X.arc(0, 0, R, 0, TAU); X.stroke(); if (r > 2) { X.lineWidth = 1.2; X.beginPath(); X.arc(0, 0, R * 0.8, 0, TAU); X.stroke(); X.beginPath(); for (let i = 0; i <= r + 1; i++) { const a = (i * 2 * TAU) / (r + 1); X.lineTo(Math.cos(a) * R * 0.8, Math.sin(a) * R * 0.8); } X.stroke(); } X.restore();
     X.globalAlpha = A * (0.5 + Math.sin(t * 3) * 0.1); const G = petGl(c), q = H * (1.7 + r * 0.05); X.drawImage(G, x - q / 2, y - H * 0.52 - q / 2, q, q); X.globalAlpha = A;
@@ -5327,7 +5327,7 @@ function tgRide() { if (!me.wear.m) return msg('还没有装备坐骑，去「�
 function stepPets(dt) {
   const ids = me.wear.p || [];
   if (!P.pets || P.pets.map((q) => q.id).join() != ids.join()) P.pets = ids.map((id, i) => ({ id, i, x: P.x - P.face * 40, y: P.y, f: P.face }));
-  P.pets.forEach((q, i) => { const tx = P.x - P.face * (P.ride && me.wear.m ? ptOff(me.wear, i) : 48 + i * 40); if (Math.abs(tx - q.x) > 5) q.f = tx > q.x ? 1 : -1; else q.f = P.face; q.x += (tx - q.x) * Math.min(1, dt * (3.6 - i * 0.6)); q.y += (P.y - q.y) * Math.min(1, dt * 6); if (Math.abs(P.x - q.x) > 500) q.x = tx; });
+  P.pets.forEach((q, i) => { const tx = P.x - P.face * (P.ride && me.wear.m ? ptOff(me.wear, i) : ptIx(me.wear, i)); if (Math.abs(tx - q.x) > 5) q.f = tx > q.x ? 1 : -1; else q.f = P.face; q.x += (tx - q.x) * Math.min(1, dt * (3.6 - i * 0.6)); q.y += (P.y - q.y) * Math.min(1, dt * 6); if (Math.abs(P.x - q.x) > 500) q.x = tx; });
 }
 
 /* ---- 试炼塔：每层更强，60 秒内清完 ---- */
@@ -5380,13 +5380,19 @@ function plate(x, y, n, c, lv, v) {
   const E = NFX[c];
   if (E) for (let i = 0; i < 3; i++) { const k = (W.t * 0.42 + i / 3) % 1; X.globalAlpha = Math.sin(k * Math.PI) * 0.9; const ch = E[(i * 2 + 1) % E.length]; if (/[A-Za-z牛哥]/.test(ch)) txt(ch, x + (i - 1) * w * 0.4, y + 6 - k * 24, 11, `hsl(${i * 120},100%,65%)`); else drawEmo(ch, x + (i - 1) * w * 0.4, y + 6 - k * 24, 10); X.globalAlpha = 1; }
 }
+/** 公会牌的位置：和攻击牌的距离 = 名字和攻击牌的距离（宝石、皇冠可以碰到上面的牌子，不会盖住字） */
+function gpY(y, ay, o) {
+  const T = o.fr || 0, L = clamp((o.gp && o.gp[2]) || 1, 1, 10), y0 = ay + [1, 3, 5, 5, 8, 11, 11, 12, 13, 15][T], e = T > 1 ? 4.6 : 3, nb = y + (o.v > 10 ? 29.8 : o.v ? 26.5 : 23);
+  const gap = Math.max(1, y0 - e - (T > 4 ? 2.5 : 0) - nb), ed = L < 3 ? 2.6 : L < 6 ? 3.1 : 3.6, up = L > 7 ? 17 : L > 3 ? 7.6 : ed;
+  return y0 + 17 + e + (T > 4 ? 2 : 0) + Math.max(gap, (up - ed) * 0.92) - (16 - ed) * 0.92 + (L > 7 ? 1 : 9) * 0.92;
+}
 /** 名字 → 攻击力相框 → 公会，从上往下排，都在正中间；称号在头顶 */
 function tags(x, y, o) {
   plate(x, y, o.n, o.c, o.l, o.v);
   let q = y + (o.v > 3 ? 27 : 24);
   if (o.atk) q += afTag(x, q - 1, o.atk, o.fr || 0, W.t);
   { let h = y - (o.up || 96); [o.t, o.t2, o.t3].forEach((k, i) => { if (!k || !TITLE[k]) return; const z = i ? 0.8 : 0.92, H = titleSp(k).ph * z + (titleSp(k).bl > 6 ? 9 : 3); h -= H; titleTag(x, h, k, z); }); }
-  if (o.g) guildTag(x, q + 2, o.g, o.gp);
+  if (o.g) guildTag(x, o.atk ? gpY(y, y + (o.v > 3 ? 26 : 23), o) : q + 2, o.g, o.gp);
 }
 function bubble(x, y, t) {
   X.font = '600 13px system-ui, sans-serif';
@@ -5439,10 +5445,10 @@ function draw() {
     if (P.buffs.dup) { X.globalAlpha = 0.35; drawChar(P.x - P.face * 26, P.y, { look: { ...me.look, tc: '#4c1d95', bc: '#312e81', sk: '#a78bfa', hc: '#1e1b4b' }, face: P.face, anim: animOf(), t: P.t - 0.1, at: Math.max(0, P.at - 0.15), ...D }); X.globalAlpha = 1; }
     if (P.buffs.shield || P.buffs.def) { X.globalAlpha = 0.2 + Math.sin(t * 4) * 0.06; el(X, P.x, P.y - 34, 34, 45, P.buffs.shield ? '#60a5fa' : '#fde68a'); X.globalAlpha = 1; }
     X.globalAlpha = P.inv > 0 && !P.dash && !P.fly && Math.sin(t * 34) > 0 ? 0.45 : 1;
-    const pts = () => P.pets && P.pets.forEach((q) => drawPet(pSk(me.wear, q.id), q.x, q.y, q.f, t + q.i, petLv(q.id), petG(q.id))), rdg = rideY() > 0; if (!rdg) pts();
+    const pts = () => P.pets && P.pets.forEach((q) => drawPet(pSk(me.wear, q.id), q.x, q.y, q.f, t + q.i, petLv(q.id), petG(q.id))); pts();
     const pr = pvRk(me.id); if (pr) pvFx(P.x, P.y - rideY(), P.y, pr, t, 1);
     sfD('人物造型', () => selfD(() => hero(P.x, P.y, { em: P.em, look: me.look, face: P.face, anim: animOf(), t: P.t, at: P.dash ? 0.5 : P.at, pk: P.pk, cb: P.atS && P.atS.cb, mv: Math.abs(P.vx) > 28, air: !P.on, jp: jpP(), ...D })), selfP);
-    X.globalAlpha = 1; if (pr) pvFx(P.x, P.y - rideY(), P.y, pr, t, 0); if (rdg) pts();
+    X.globalAlpha = 1; if (pr) pvFx(P.x, P.y - rideY(), P.y, pr, t, 0);
     actD('me', P.x, P.y, [170, 330 + rideY(), 104], [me.level, atkAll(), me.vip, me.wear.t, me.wear.t2, me.wear.t3, me.name_color].join(), 0.07, () => tags(P.x, P.y, { v: me.vip, n: me.username, c: me.name_color, l: me.level, atk: atkAll(), fr: afNow(), t: me.wear.t, t2: me.wear.t2, t3: me.wear.t3, up: 96 + rideY(), g: me.guild && me.guild.name, gp: me.guild && [me.guild.role, me.guild.h, me.guild.lv] })); if (P.em && P.em.t > t) emoteD(P.x, P.y - rideY(), P.em, t);
     drawBad(t); iaFx(t);
     if (P.say && P.say.t > Date.now()) bubble(P.x, P.y - 82, P.say.s);
@@ -6285,7 +6291,7 @@ function pcDraw() {
   pcR = requestAnimationFrame(pcDraw);
   const w = c.clientWidth, d = DPR; if (c.width != Math.round(w * d)) { c.width = w * d; c.height = 300 * d; }
   const b = X, e = WHO.eq, T = (k) => (e[k] ? etr(e[k]) : -1); X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, 232);
-  try { sceneDraw(scenePv(WHO.wear), w, 300, 270, W.t); X.save(); const kz = (mD(WHO.wear) || '')[0] == 'k' || WHO.wear.p.some((x) => pSk(WHO.wear, x)[0] == 'k') ? 1.6 : WHO.wear.w ? 1.7 : 2; const hO = { jt: jTier(WHO.job), look: WHO.look, face: 1, anim: WHO.wear.m ? 'ride' : 'idle', t: W.t, at: 0, en: enT(e.weapon), wt: T('weapon'), wk: e.weapon ? ety(e.weapon) : 'sword', hat: T('hat'), top: T('top'), cape: T('cape'), shoe: T('shoe'), job: jb(WHO.job), cos: WHO.wear }, [kq0, by] = fitS(hO, w, 300, kz, WHO.wear.p.length ? 26 : 4, WHO.wear.t ? 40 : 26); const kq = WHO.wear.m && WHO.wear.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(WHO.wear)[0] + (WHO.wear.p.length > 2 ? 150 : 75))) : kq0; X.translate(w / 2 + (WHO.wear.p.length ? 26 : 4) * Math.min(1, kq), by); X.scale(kq, kq); const rd = WHO.wear.m, pts = () => WHO.wear.p.forEach((id, i) => drawPet(pSk(WHO.wear, id), rd ? -ptOff(WHO.wear, i) : -62 - i * (pSk(WHO.wear, id)[0] == 'k' ? 96 : 42), 0, 1, W.t + i, WHO.wear.pl ? WHO.wear.pl[i] : 1, WHO.wear.pe && WHO.wear.pe[i])); if (!rd) pts(); hero(0, 0, hO); if (rd) pts(); titleTag(0, 5, WHO.wear.t, 0.9); X.restore(); } finally { X = b; }
+  try { sceneDraw(scenePv(WHO.wear), w, 300, 270, W.t); X.save(); const kz = (mD(WHO.wear) || '')[0] == 'k' || WHO.wear.p.some((x) => pSk(WHO.wear, x)[0] == 'k') ? 1.6 : WHO.wear.w ? 1.7 : 2; const hO = { jt: jTier(WHO.job), look: WHO.look, face: 1, anim: WHO.wear.m ? 'ride' : 'idle', t: W.t, at: 0, en: enT(e.weapon), wt: T('weapon'), wk: e.weapon ? ety(e.weapon) : 'sword', hat: T('hat'), top: T('top'), cape: T('cape'), shoe: T('shoe'), job: jb(WHO.job), cos: WHO.wear }, [kq0, by] = fitS(hO, w, 300, kz, WHO.wear.p.length ? 26 : 4, WHO.wear.t ? 40 : 26); const kq = WHO.wear.m && WHO.wear.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(WHO.wear)[0] + (WHO.wear.p.length > 2 ? 150 : 75))) : kq0; X.translate(w / 2 + (WHO.wear.p.length ? 26 : 4) * Math.min(1, kq), by); X.scale(kq, kq); const rd = WHO.wear.m, pts = () => WHO.wear.p.forEach((id, i) => drawPet(pSk(WHO.wear, id), rd ? -ptOff(WHO.wear, i) : -12 - ptIx(WHO.wear, i), 0, 1, W.t + i, WHO.wear.pl ? WHO.wear.pl[i] : 1, WHO.wear.pe && WHO.wear.pe[i])); pts(); hero(0, 0, hO); titleTag(0, 5, WHO.wear.t, 0.9); X.restore(); } finally { X = b; }
 }
 async function like1() { const r = await api('rpg_like', { p_to: WHO.id }); if (!r) return; WHO.likes = r.likes; WHO.liked = true; me.dust = r.dust; sfx('claim'); msg(`❤️ 点赞成功，+2 星尘，今天还能赞 ${r.left} 次`); rp(); for (let i = 0; i < 12; i++) { const s = document.createElement('span'); s.className = 'hrt'; s.innerHTML = icH(pick1(['❤️', '💖', '💗'])); s.style.cssText = `left:${20 + Math.random() * 60}%;animation-delay:${i * 0.05}s`; $('pn').firstChild.append(s); setTimeout(() => s.remove(), 1900); } }
 async function block1() { const on = !WHO.blocked; if (on && !await cfm('拉黑后，你们互相收不到私聊和交易，你也看不到他的发言。确定吗？')) return; const r = await api('rpg_block_set', { p_to: WHO.id, p_on: on }); if (r === null) return; WHO.blocked = on; if (on) CHAT.list = CHAT.list.filter((x) => x.uid != WHO.id); msg(on ? '已拉黑' : '已解除拉黑'); rp(); }
@@ -6631,7 +6637,7 @@ function wcDraw() {
     // 舞台：天空、远山、草地和圆台
     sceneDraw(scenePv(pv, selC), w, H, gy, W.t);
     el(X, w / 2, gy + 3, Math.min(120, w * 0.36), 15, '#00000022'); el(X, w / 2, gy, Math.min(120, w * 0.36), 14, '#fff7dc'); X.strokeStyle = '#f0c35a'; X.lineWidth = 2.4; X.beginPath(); X.ellipse(w / 2, gy, Math.min(108, w * 0.32), 11, 0, 0, TAU); X.stroke();
-    X.save(); X.translate(w / 2 + px0 * Math.min(1, kq), gy); X.scale(kq, kq); const pts = () => pv.p.forEach((id, i) => drawPet(pSk(pv, id), ride ? -ptOff(pv, i) : -62 - i * (pSk(pv, id)[0] == 'k' ? 96 : 40), 0, 1, W.t + i, petLv(id), petG(id))); if (!ride) pts(); hero(0, 0, hO); if (ride) pts(); if (tT) { let h = -92; [pv.t, pv.t2, pv.t3].forEach((k) => { if (k) { h -= titleSp(k).ph * 0.72 + 5; titleTag(0, h, k, 0.72); } }); } X.restore();
+    X.save(); X.translate(w / 2 + px0 * Math.min(1, kq), gy); X.scale(kq, kq); const pts = () => pv.p.forEach((id, i) => drawPet(pSk(pv, id), ride ? -ptOff(pv, i) : -12 - ptIx(pv, i), 0, 1, W.t + i, petLv(id), petG(id))); pts(); hero(0, 0, hO); if (tT) { let h = -92; [pv.t, pv.t2, pv.t3].forEach((k) => { if (k) { h -= titleSp(k).ph * 0.72 + 5; titleTag(0, h, k, 0.72); } }); } X.restore();
   } finally { X = b; }
   if (tT) ttDraw();
 }
@@ -7220,7 +7226,7 @@ const pgB = (g, on, cl) => `<button class="it ${on ? 'on' : ''}" style="--q:${PG
 function ptDraw() {
   const c = $('ptc'); if (!c || pnl != 'pet') return; ptDraw.r = requestAnimationFrame(ptDraw); const now = performance.now(), dt = Math.min(0.05, (now - (ptDraw.at || now)) / 1000); if (ptDraw.at && now - ptDraw.at < 30) return; ptDraw.at = now; PTB.a = (PTB.a || 0) + dt; if (PTB.t > 0) PTB.t -= dt;
   const id = ptCur(), w = c.clientWidth, h = 210, d = DPR, bk = X; if (c.width != Math.round(w * d)) { c.width = Math.round(w * d); c.height = h * d; } X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); const g = X.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#8fd8f5'); g.addColorStop(0.72, '#dff6e4'); g.addColorStop(0.73, '#8fd06a'); g.addColorStop(1, '#5fae48'); X.fillStyle = g; X.fillRect(0, 0, w, h);
-  const lf = LITE; LITE = 0; try { const sk = pSk(me.wear, id), z = sk[0] == 'k' ? 1.1 : Math.min(2.4, 150 / (44 * petZ(id, petLv(id)))); X.translate(w / 2, h - 34); X.scale(z, z); drawPet(sk, 0, 0, 1, PTB.a, petLv(id), petG(id)); if (PTB.t > 0) for (let i = 0; i < 10; i++) { const q = 1 - PTB.t / 1.2; X.globalAlpha = Math.sin(q * Math.PI); star(X, Math.cos(i * 0.628) * q * 60, -26 + Math.sin(i * 0.628) * q * 46, PTB.up ? 9 : 5, 2.4, i % 2 ? '#fff' : '#ffd34d'); } X.globalAlpha = 1; } finally { LITE = lf; X = bk; }
+  const lf = LITE; LITE = 0; try { const sk = pSk(me.wear, id), z = ptSpc(sk) ? Math.min(2.4, 150 / (44 * petZ(id, petLv(id)))) : 2.4; X.translate(w / 2, h - 34); X.scale(z, z); drawPet(sk, 0, 0, 1, PTB.a, petLv(id), petG(id)); if (PTB.t > 0) for (let i = 0; i < 10; i++) { const q = 1 - PTB.t / 1.2; X.globalAlpha = Math.sin(q * Math.PI); star(X, Math.cos(i * 0.628) * q * 60, -26 + Math.sin(i * 0.628) * q * 46, PTB.up ? 9 : 5, 2.4, i % 2 ? '#fff' : '#ffd34d'); } X.globalAlpha = 1; } finally { LITE = lf; X = bk; }
 }
 PN.pet = () => {
   const id = ptCur(), T = [['feed', '喂养'], ['gear', '装备', ptUp() || ptMg()], ['go', '副本', me.dg && (dgLeft('pfood') || dgLeft('pgear')) && dgTop('pfood')]], t = tabOf('pet', 'feed'), D = petD(); if (t == 'go') return { t: T, h: ['pfood', 'pgear'].map((k) => `<button class=bnr onclick="openP('dg','${k}')"><img src="${banner1('dg' + k, DGK[k].n, DGK[k].d, DGK[k].sk, DGK[k].c, artI(DGK[k].art))}" alt="${DGK[k].n}"><span class=tg style="--q:${DGK[k].q}">${me.level < dgO(1, k) ? 'Lv.' + dgO(1, k) + ' 开放' : `今天还能打 ${dgLeft(k)} 次`}</span></button>`).join('') + '<div class=c><p class=m>在副本页点「组队」，可以邀请好友和其他玩家一起打。</p></div>' };
@@ -8077,7 +8083,7 @@ function actD(key, x, y, b, sig, gap, paint) {
 }
 /** 骑坐骑时三只宠物站哪里（正数是身后）：第 1 只在尾巴后面，第 2 只在坐骑前面，第 3 只在最后面。画在坐骑外面一层，不会被挡住 */
 function mtW(c) { const b = measure('zw' + c.m + (c.mt || 1), () => hero(0, 0, { look: DEFLOOK, face: 1, anim: 'ride', t: 1, at: 0, wt: -1, wk: 'sword', hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: { m: c.m, p: [] } }), 200, -30); return [clamp(-b[0], 60, 125), clamp(b[2], 60, 125)]; }
-const ptOff = (c, i) => { const [a, b] = mtW(c); return i == 1 ? -(b + 22) : i ? a + 82 : a + 14; };
+const ptOff = (c, i) => { const [a, b] = mtW(c), s = (j) => (c.p && c.p[j] && ptSpc(pSk(c, c.p[j])) ? 22 : 0); return i == 1 ? -(b + 26 + s(1)) : i ? a + 82 + s(0) * 1.6 + s(2) : a + 26 + s(0); };
 /** 画别的玩家：人物、坐骑、宠物、称号、名字一起缓存 */
 function othD(o, ok, t) {
   if (o.em && o.em.t > t && o.anim == 'ride' && !o.mv) o = { ...o, anim: 'idle' }; // 做动作时先下坐骑
@@ -8085,8 +8091,8 @@ function othD(o, ok, t) {
   const b = o.far ? [rh ? Math.min(190, mtHalf(c)) : 80, 160 + rh, 122] : [big ? Math.max(310, rh ? mtHalf(c) : 0) : ps.length ? 200 : 130, 130 + rh + (big ? Math.max(nt * 50 + 75, 235) : nt * 50 + 30), 122], at = o.at > 0 ? Math.min(3, Math.floor(o.at * 4)) : -1; o.lite = 0; o.jp = (o.anim == 'ride' && c.m) ? jpO(o) : 0;
   actD('o' + ok, o.x, o.y, b, [o.anim, o.face, o.jp ? 1 : 0, o.mv ? 1 : 0, at, o.l, o.v, o.n, o.c, o.atk, o.g, o.em && o.em.t > t ? o.em.e : ''].join(), o.far ? 0.34 : o.rk > 6 ? 0.2 : W.others.size > 8 ? 0.12 : 0.085, () => {
     const lt = LITE; if (o.rk > 6) LITE = 2; try {
-    const rd = o.anim == 'ride' && c.m, pts = () => ps.forEach((id, i) => drawPet(pSk(c, id), o.x - o.face * (rd ? ptOff(c, i) : 46 + i * 38), o.y, o.face, t + i, c.pl ? c.pl[i] : 1, c.pe && c.pe[i])); if (!rd) pts();
-    if (pr) pvFx(o.x, o.y - rh, o.y, pr, t, 1); G3O = RGO = 1; try { hero(o.x, o.y, o); } finally { G3O = RGO = 0; } if (pr) pvFx(o.x, o.y - rh, o.y, pr, t, 0); if (rd) pts();
+    const rd = o.anim == 'ride' && c.m, pts = () => ps.forEach((id, i) => drawPet(pSk(c, id), o.x - o.face * (rd ? ptOff(c, i) : ptIx(c, i)), o.y, o.face, t + i, c.pl ? c.pl[i] : 1, c.pe && c.pe[i])); pts();
+    if (pr) pvFx(o.x, o.y - rh, o.y, pr, t, 1); G3O = RGO = 1; try { hero(o.x, o.y, o); } finally { G3O = RGO = 0; } if (pr) pvFx(o.x, o.y - rh, o.y, pr, t, 0);
     tags(o.x, o.y, { v: o.v, n: o.n, c: o.c, l: o.l, atk: o.atk, fr: o.fr, t: c.t, t2: c.t2, t3: c.t3, up: 96 + rh, g: o.g, gp: o.gp }); } finally { LITE = lt; }
   });
   if (o.em && o.em.t > t) emoteD(o.x, o.y - rh, o.em, t); if (o.say && o.say.t > Date.now()) bubble(o.x, o.y - 82, o.say.s);
@@ -11816,7 +11822,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.98 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v1.99 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -12684,6 +12690,21 @@ const dhPut = (k, x) => { const [w, h, f] = dhSp[k]; if (vis(x, w)) X.drawImage(
 const skCap = () => (me && S ? Math.max(40, Math.ceil((spTotal() - 20) / 4)) : 40);
 /** 一键加点的顺序：先技能栏里的 4 个和被动，都满了再加别的 */
 const skFst = () => { const L = S.slot.slice(0, 4).filter((k) => k && SKILL[k] && S.sk[k] > 0); return L.length > 3 ? new Set([...L, ...Object.keys(S.sk).filter((k) => SKILL[k] && SKILL[k].ty == 'pass' && S.sk[k] > 0)]) : new Set(); };
+
+/* ---- v1.99：宠物都一样大（太空的除外），站在坐骑外面，永远画在人物和坐骑后面 ---- */
+const PTW = 60, PTH = 50, PTU = {}, ptSpc = (id) => id[0] != 'k' && petRar(id) > 5;
+/** 量出图案实际多大，缩放到同样的大小。图还没载入时先用平均大小，不记下来 */
+function ptUni(id, lv) {
+  const ev = petEv(lv || 1), k = id[0] == 'k' ? id : id + '|' + ev; if (PTU[k]) return PTU[k]; let w = 0, h = 0;
+  try {
+    if (id[0] == 'k') { if (!spOk || !spOf(id)) return 0.26; const b = measure('ptu' + id, () => mount0(id, 0, 0, 1, 1, 1, 1)); w = b[2] - b[0]; h = b[3] - b[1]; }
+    else { const S1 = petSp(id, ev, null, 0), c = S1.c, n = 116, m = 92, q = document.createElement('canvas'); q.width = n; q.height = m; const g = q.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0, n, m); const d = g.getImageData(0, 0, n, m).data; let a = n, b = m, e = -1, i = -1; for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) if (d[(y * n + x) * 4 + 3] > 120) { if (x < a) a = x; if (x > e) e = x; if (y < b) b = y; if (y > i) i = y; } w = e - a + 1; h = i - b + 1; }
+  } catch (x) { return id[0] == 'k' ? 0.26 : 1.3; }
+  if (w < 12 || h < 12) return id[0] == 'k' ? 0.26 : 1.3;
+  return (PTU[k] = Math.min(PTW / w, PTH / h));
+}
+/** 不骑坐骑时第 i 只宠物站在身后多远 */
+const ptIx = (c, i) => { const s = (j) => (c.p && c.p[j] && ptSpc(pSk(c, c.p[j])) ? 22 : 0); let d = 50 + s(0) + (c.w ? 34 : 0); for (let j = 1; j <= i; j++) d += 52 + s(j - 1) * 0.6 + s(j); return d; };
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
