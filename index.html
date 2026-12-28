@@ -655,6 +655,16 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 #dsk .wt span{filter:grayscale(.7) brightness(.55)}#dsk .emp i{place-items:end center;padding-bottom:6px;font-size:12px}#dsk .emp span{margin-top:-10px}#dsk .dn,#flb:active{filter:brightness(1.35)}
 #flb{--k:#fff27a;margin-left:2px!important}#flb svg{width:26px;height:26px;margin-top:-7px}#flb b{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:800 12px/1 system-ui;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;pointer-events:none}
 
+#lvu{position:fixed;z-index:61;left:50%;top:32%;width:0;height:0;pointer-events:none;animation:lvo 3s both}@keyframes lvo{0%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22px)}}
+#lvu .lvc{position:absolute;left:0;top:0;box-sizing:border-box;width:270px;padding:30px 16px 13px;border-radius:24px;border:4px solid #fff;background:linear-gradient(#fffdf2,#ffe9b0);box-shadow:0 0 0 3px #f5a623,0 10px 26px #7a430070;text-align:center;color:#6b3a10;transform:translate(-50%,-50%);animation:lvb .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes lvb{0%{transform:translate(-50%,-50%) scale(.3)}100%{transform:translate(-50%,-50%) scale(1)}}#lvu.again .lvc{animation-duration:.01s}
+#lvu .lvh{position:absolute;left:50%;top:-27px;transform:translateX(-50%);padding:7px 24px;border-radius:15px;border:3px solid #fff;background:linear-gradient(#ff9a5a,#f0503c);box-shadow:0 4px 0 #b8321f;color:#fff;font:900 23px/1.15 inherit;font-size:23px;font-weight:900;font-style:normal;letter-spacing:3px;text-indent:3px;white-space:nowrap;text-shadow:0 2px 0 #a02a18}
+#lvu .lvn{display:flex;align-items:center;justify-content:center;gap:11px;white-space:nowrap}#lvu .lvn s{text-decoration:none;font-size:20px;font-weight:800;color:#a97b45}#lvu .lvn b{font-size:34px;font-weight:900;line-height:1.15;color:#e0540f}#lvu .lvn i{width:20px;height:18px;background:#f5a623;clip-path:polygon(0 30%,50% 30%,50% 0,100% 50%,50% 100%,50% 70%,0 70%)}
+#lvu .lvg{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin-top:9px}#lvu .lvg span{display:flex;justify-content:space-between;padding:4px 9px;border-radius:10px;background:#fff;font-size:14px;font-weight:700}#lvu .lvg b{color:#1a9a4a}
+#lvu p{margin:9px 0 0;padding:6px 8px;border-radius:10px;background:#fff;color:#b8421a;font-size:14px;font-weight:800;line-height:1.45}
+#lvu .lvr{position:absolute;left:-190px;top:-190px;width:380px;height:380px;border-radius:50%;background:radial-gradient(#fff3a8e0,#ffd34d60 48%,#ffd34d00 70%);animation:pwr 1.8s ease-out both}#lvu.again .lvr{display:none}
+#lvu u{position:absolute;left:-11px;top:-11px;width:22px;height:22px;background:var(--c);opacity:0;clip-path:polygon(50% 0,63% 34%,100% 38%,72% 62%,81% 100%,50% 79%,19% 100%,28% 62%,0 38%,37% 34%);animation:lvs 1.5s ease-out both}@keyframes lvs{0%{opacity:0;transform:scale(.2)}20%,60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){#lvu .lvc,#lvu u,#lvu .lvr{animation:none}#lvu u{display:none}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -744,7 +754,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.02 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.03 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.02.sql
  * ==========================================================================*/
@@ -5160,6 +5170,15 @@ function rollEq(t, min = 0) {
   const own = JOB[me.job].w, ty = pick1(['hat', 'top', 'shoe', 'cape', 'ring', 'glove', 'neck', own, own, own]);
   return { u: 0, b: ty + t, r, s: 0, q: Math.floor(R1(88, 113)), e: Math.floor(Math.random() * 6) };
 }
+/** 恭喜升级的卡片：不挡操作，3 秒后自己消失。连着升级时合在一起显示 */
+const LVU = { t: 0, a: 0, g: [0, 0, 0, 0] };
+function lvShow(a, b, g) {
+  const now = performance.now(), more = now < LVU.t && $('lvu'); if (more) { a = LVU.a; g = g.map((x, i) => x + LVU.g[i]); } Object.assign(LVU, { t: now + 2900, a, g }); if (more) more.remove();
+  const nw = []; for (let l = a + 1; l <= b; l++) { const j = JLV.indexOf(l); if (l == 10) nw.push('回星屿村找云止转职'); else if (j > 0) nw.push(`可以${'一二三四五六七八九'[j - 1] || ''}次转职了`); if (l == 40) nw.push('宝石副本解锁'); if (l == 50) nw.push('麻痹手环、时间球副本解锁'); }
+  const e = document.createElement('div'), row = (n, v) => (v > 0 ? `<span>${n}<b>+${kf(v)}</b></span>` : ''); e.id = 'lvu'; e.className = more ? 'again' : '';
+  e.innerHTML = `<div class=lvr></div><div class=lvc><em class=lvh>恭喜升级</em><div class=lvn><s>Lv.${a}</s><i></i><b>Lv.${b}</b></div><div class=lvg>${row('生命', g[0])}${row('攻击', g[1])}${row('技能点', g[2])}${row('属性点', g[3])}</div>${nw.length ? `<p>🔓 ${nw.slice(-2).join('<br>🔓 ')}</p>` : ''}</div>${Array.from({ length: 12 }, (_, i) => { const q = (i / 12) * 6.283; return `<u style="--x:${Math.round(Math.cos(q) * 158)}px;--y:${Math.round(Math.sin(q) * 104)}px;--c:${['#ffd34d', '#ff7ab8', '#5fd8ff', '#8ee06a'][i % 4]};animation-delay:${(i % 3) * 0.05}s"></u>`; }).join('')}`;
+  document.body.appendChild(e); setTimeout(() => e.remove(), 3000);
+}
 function gainExp(n, m) {
   if (me.level >= MAXLV) return;
   if (m && me.level >= 200) n = dxAdd(n);
@@ -5167,15 +5186,14 @@ function gainExp(n, m) {
   if (m && W.tw && W.tw.wt) { W.tw.xp += n; W.tw.k++; }
   me.exp += n;
   if (m) ltAdd('e', n);
-  let up = 0;
+  let up = 0; const L0 = me.level, u0 = me.exp >= need(L0) ? [ST.hpM, atkAll(), spLeft(), apLeft()] : null;
   while (me.exp >= need(me.level) && me.level < MAXLV) { me.exp -= need(me.level); me.level++; up++; }
   if (me.level >= MAXLV) me.exp = 0;
   if (up) {
     if (!S.q.on) qFix();
-    if (S.autoAp !== 0) autoAp();
-    calc(); S.hp = ST.hpM; S.mp = ST.mpM;
+    const p1 = apLeft() - u0[3]; if (S.autoAp !== 0) autoAp();
+    calc(); S.hp = ST.hpM; S.mp = ST.mpM; lvShow(L0, me.level, [ST.hpM - u0[0], atkAll() - u0[1], spLeft() - u0[2], p1]);
     fxA({ k: 'lvl', x: P.x, y: P.y, d: 1.6, f: 1 });
-    banner('升级！Lv.' + me.level, me.level == 10 ? '回星屿村找云止转职吧' : me.level == 40 ? '🔓 宝石副本解锁了' : me.level == 50 ? '🔓 麻痹手环和时间球副本解锁了' : me.level == 30 ? '可以二次转职了，去「角色 → 转职」' : JLV.indexOf(me.level) > 2 ? '可以' + '一二三四五六七八九'[JLV.indexOf(me.level) - 1] + '次转职了，去「角色 → 转职」' : '技能点 +' + (me.level <= 30 ? 2 : 1));
     sfx('lvl'); saveSoon(1);
   }
   hud();
@@ -12103,7 +12121,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.02 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.03 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
