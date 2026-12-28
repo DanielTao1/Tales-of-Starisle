@@ -675,9 +675,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 
 .it .rkm{font-size:7px!important;letter-spacing:-1px;white-space:nowrap}
 
-.skd{display:flex;align-items:center;gap:10px;min-height:76px;position:sticky;top:0;z-index:3}.skd .x{flex:1;min-width:0}.skd .bu{flex:none;margin:0;width:auto}.skd .skc{width:58px;height:58px;flex:none;padding:0;display:grid;place-items:center}
-.skg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.skc{position:relative;margin:0!important;padding:7px 3px 6px!important;border-radius:13px!important;border:2.5px solid var(--k)!important;background:linear-gradient(#fff,color-mix(in srgb,var(--k) 22%,#fff))!important;box-shadow:0 2px 0 color-mix(in srgb,var(--k) 55%,#2a2a4a)!important;min-width:0;width:auto;height:auto;color:#24434a!important;text-shadow:none!important;display:block}.skc ic-n{font-size:34px;display:block;margin:0 auto;line-height:1;height:44px;text-align:center}.skc.skc ic-n::before{margin:0}.skc img{width:42px!important;height:42px!important;object-fit:contain;display:block;margin:0 auto}
-.skc u{position:absolute;right:3px;top:3px;text-decoration:none;font:900 13px/16px system-ui;color:#fff;background:#24323ed9;border-radius:8px;padding:0 6px}.skc b{display:block;font:700 12px/15px system-ui;margin-top:6px;height:30px;overflow:hidden}.skg .on{outline:3px solid #ffb52e;outline-offset:1px}
+.sakd{display:flex;align-items:center;gap:10px;min-height:76px;position:sticky;top:0;z-index:3}.sakd .x{flex:1;min-width:0}.sakd .bu{flex:none;margin:0;width:auto}.sakd .sakc{width:58px;height:58px;flex:none;padding:0;display:grid;place-items:center}
+.sakg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sakc{position:relative;margin:0!important;padding:7px 3px 6px!important;border-radius:13px!important;border:2.5px solid var(--k)!important;background:linear-gradient(#fff,color-mix(in srgb,var(--k) 22%,#fff))!important;box-shadow:0 2px 0 color-mix(in srgb,var(--k) 55%,#2a2a4a)!important;min-width:0;width:auto;height:auto;color:#24434a!important;text-shadow:none!important;display:block}.sakc ic-n{font-size:34px;display:block;margin:0 auto;line-height:1;height:44px;text-align:center}.sakc.sakc ic-n::before{margin:0}.sakc img{width:42px!important;height:42px!important;object-fit:contain;display:block;margin:0 auto}
+.sakc u{position:absolute;right:3px;top:3px;text-decoration:none;font:900 13px/16px system-ui;color:#fff;background:#24323ed9;border-radius:8px;padding:0 6px}.sakc b{display:block;font:700 12px/15px system-ui;margin-top:6px;height:30px;overflow:hidden}.sakg .on{outline:3px solid #ffb52e;outline-offset:1px}
 
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
@@ -713,7 +713,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .wlg{background:radial-gradient(circle at 50% 30%,var(--a),transparent 62%),linear-gradient(160deg,var(--b),#1b1034 78%)}
 .bsk i{background:linear-gradient(160deg,var(--e),var(--e))}
 .afg .afv{border-color:var(--c);box-shadow:0 0 8px var(--c)}
-.skc{background:linear-gradient(#fff,#fff)!important;box-shadow:0 2px 0 var(--k)!important}}
+.sakc{background:linear-gradient(#fff,#fff)!important;box-shadow:0 2px 0 var(--k)!important}}
 
 </style>
 </head>
@@ -770,7 +770,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.05 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.06 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.04.sql
  * ==========================================================================*/
@@ -2230,6 +2230,7 @@ function hzEyes(g, d, t, ex, cf, bl, atk, br) {
   if (ex == 'joy' || ex == 'laugh' || ex == 'love') { arc(E[0][0], E[0][1], 1, 0.04); arc(E[1][0], E[1][1], 1, 0.1); }
   else if (ex == 'cry') { arc(E[0][0], E[0][1], 1, -0.24); arc(E[1][0], E[1][1], 1, 0.34); const k = (t * 1.6) % 1; [[E[0][0] - 8, 0], [E[1][0] + 8, 0.5]].forEach(([x, q]) => { const y = E[0][1] + 14 + ((k + q) % 1) * 46; inkS(`M${x} ${y - 12}Q${x + 12} ${y + 4} ${x} ${y + 9}Q${x - 12} ${y + 4} ${x} ${y - 12}Z`, '#8fd8ff', 2.5, '#2b7fb8'); }); }
   else if (ex == 'sleep' || (bl && !ex)) { arc(E[0][0], E[0][1], -1, 0.04); arc(E[1][0], E[1][1], -1, 0.1); }
+  else if (ex == 'dizzy') { E.slice(0, 2).forEach(([x, y], j) => { el(X, x, y + 2, 25, 24, '#ffffff'); X.strokeStyle = '#1a1318'; X.lineWidth = 5; X.beginPath(); X.ellipse(x, y + 2, 25, 24, 0, 0, TAU); X.stroke(); X.lineWidth = 5.6; X.lineCap = 'round'; X.beginPath(); for (let i = 0; i < 26; i++) { const a = i * 0.56 + t * 6 * (j ? -1 : 1), r = 1 + i * 0.74; X.lineTo(x + Math.cos(a) * r, y + 2 + Math.sin(a) * r); } X.stroke(); }); const A = X.globalAlpha; X.globalAlpha = A * 0.45; [[E[0][0] - 12, E[0][1] + 38], [E[1][0] + 10, E[1][1] + 34]].forEach(([x, y]) => el(X, x, y, 28, 14, '#7cc41f')); X.globalAlpha = A; hzP(g + 'm', S); X.save(); X.translate(mx, my); inkS('M-17 -6Q0 -14 17 -5Q19 14 0 17Q-18 14 -17 -6Z', '#3a5a10', 4.5); inkS('M-10 4Q0 -2 11 4Q8 12 0 12Q-8 12 -10 4Z', '#a4e03a', 0.1, '#0000'); X.restore(); }
   else if (ex == 'wink') { arc(E[1][0], E[1][1], 1, 0.1); }
   else if (ex == 'shy') { arc(E[0][0], E[0][1], -1, 0.18); arc(E[1][0], E[1][1], -1, -0.06); }
   else if (ex == 'cool') { X.save(); X.translate((E[0][0] + E[1][0]) / 2, (E[0][1] + E[1][1]) / 2 - 2); X.rotate(0.12); inkS('M-140 -22L-86 -20M-6 -14L12 -14', null, 9); [-54, 58].forEach((x) => { inkS(`M${x - 46} -24L${x + 46} -24Q${x + 48} 14 ${x + 24} 24L${x - 22} 24Q${x - 46} 12 ${x - 46} -24Z`, '#1e1b26', 6); inkS(`M${x - 28} -14L${x - 10} -14L${x - 24} 10Z`, '#8d93ad88', 0.1, '#0000'); }); X.restore(); }
@@ -2279,7 +2280,7 @@ const EMP = [
   () => ['cool', { fa: -2.55, ba: 0.5, rot: -0.04 }], (k) => ['joy', { fa: 0.72 + Math.abs(Math.sin(k * 11)) * 0.4 - 0.5, ba: -0.72 - Math.abs(Math.sin(k * 11)) * 0.4 + 0.5 }], (k) => ['sleep', { rot: Math.sin(Math.min(1, k / 1.3) * Math.PI) * 0.62, fa: -0.1, ba: 0.1 }], () => ['wink', { fa: -2.5, ba: 0.6, rot: -0.05 }], (k) => ['shy', { fa: 0.5, ba: -0.5, rot: Math.sin(k * 6) * 0.05 }], (k) => ['', { fa: -2.3 + Math.sin(k * 7) * 0.2, ba: 2.3 - Math.sin(k * 7) * 0.2 }],
   (k) => ['laugh', { fa: k < 0.35 ? -0.6 : -2.2, ba: 0.4, dy: k > 0.2 && k < 0.7 ? -Math.sin((k - 0.2) * 6.28) * 9 : 0 }], (k) => ['love', { fa: -1.35, ba: -1.15, rot: 0.1 + Math.sin(k * 5) * 0.03, dx: 9 }], (k) => ['love', { fa: 2.46, ba: -2.46, rot: Math.sin(k * 4) * 0.05 }], (k) => ['wink', { fa: k < 0.35 ? -0.5 : -1.55, ba: 0.4, dx: k > 0.3 ? 3 : 0 }], (k) => ['laugh', { fa: -1.9 + Math.sin(k * 8) * 0.7, ba: 1.9 + Math.sin(k * 8) * 0.7, rot: Math.sin(k * 8) * 0.13, dy: -Math.abs(Math.sin(k * 8)) * 7 }], (k) => ['joy', { fa: k < 0.4 ? -0.9 : -1.75, ba: 0.4 }], () => ['wink', { fa: -2.55, ba: 0.5, rot: 0.05 }], () => ['', { fa: 0, ba: 0.1 }],
 ];
-const emOf = (o) => { const e = o.em; if (!e || !(e.t > W.t) || o.anim == 'climb' || o.anim == 'climbr' || o.anim == 'dead') return null; const i = EMOTE.indexOf(e.e); return i < 0 ? null : EMP[i](Math.max(0, 2.6 - (e.t - W.t))); };
+const emOf = (o) => { const e = o.em; if (!e || !(e.t > W.t) || o.anim == 'climb' || o.anim == 'climbr' || o.anim == 'dead') return null; if (e.e == 'sick') return ['dizzy', skPose()]; const i = EMOTE.indexOf(e.e); return i < 0 ? null : EMP[i](Math.max(0, 2.6 - (e.t - W.t))); };
 /** 头上的对话泡：白底粗墨线，跟参考图一样 */
 function emoteD(x, y, e, t) {
   const q = t - e.t + 2.6, k = q < 0.16 ? 0.4 + q * 4.6 : 1 - Math.max(0, 0.5 - Math.abs(q - 0.26)) * 0, o = Math.min(1, (e.t - t) * 6), A = X.globalAlpha; X.save(); X.globalAlpha = A * Math.max(0, o); X.translate(x + 26, y - 98 + Math.sin(t * 4) * 1.5); X.scale(k, k);
@@ -5761,12 +5762,12 @@ function draw() {
   spBeg(); W.others.forEach((o, ok) => { if (vis(o.x, 150)) sfD('别的玩家', () => othD(o, ok, t)); });
   if (mode == 'play') sfD('人物', () => {
     const D = myDraw();
-    if (P.buffs.dup) { X.globalAlpha = 0.35; drawChar(P.x - P.face * 26, P.y, { look: { ...me.look, tc: '#4c1d95', bc: '#312e81', sk: '#a78bfa', hc: '#1e1b4b' }, face: P.face, anim: animOf(), t: P.t - 0.1, at: Math.max(0, P.at - 0.15), ...D }); X.globalAlpha = 1; }
+    if (P.buffs.dup) { X.globalAlpha = 0.35; drawChar(P.x - P.face * 26, P.y, { look: { ...me.look, tc: '#4c1d95', bc: '#312e81', sk: '#a78bfa', hc: '#1e1b4b' }, face: P.face, anim: animOf(), t: P.t - 0.1, at: Math.max(0, P.at - 0.15), ...D, cos: { ...D.cos, w: null } }); X.globalAlpha = 1; }
     if (P.buffs.shield || P.buffs.def) { X.globalAlpha = 0.2 + Math.sin(t * 4) * 0.06; el(X, P.x, P.y - 34, 34, 45, P.buffs.shield ? '#60a5fa' : '#fde68a'); X.globalAlpha = 1; }
     X.globalAlpha = P.inv > 0 && !P.dash && !P.fly && Math.sin(t * 34) > 0 ? 0.45 : 1;
     const pts = () => P.pets && P.pets.forEach((q) => drawPet(pSk(me.wear, q.id), q.x, q.y, q.f, t + q.i, petLv(q.id), petG(q.id))); pts();
     const pr = pvRk(me.id); if (pr) pvFx(P.x, P.y - rideY(), P.y, pr, t, 1);
-    sfD('人物造型', () => selfD(() => hero(P.x, P.y, { em: P.em, look: me.look, face: P.face, anim: animOf(), t: P.t, at: P.dash ? 0.5 : P.at, pk: P.pk, cb: P.atS && P.atS.cb, mv: Math.abs(P.vx) > 28, air: !P.on, jp: jpP(), ...D })), selfP);
+    sfD('人物造型', () => selfD(() => hero(P.x, P.y, { em: P.sick > 0 ? { e: 'sick', t: W.t + 1 } : P.em, look: me.look, face: P.face, anim: animOf(), t: P.t, at: P.dash ? 0.5 : P.at, pk: P.pk, cb: P.atS && P.atS.cb, mv: Math.abs(P.vx) > 28, air: !P.on, jp: jpP(), ...D })), selfP);
     X.globalAlpha = 1; if (pr) pvFx(P.x, P.y - rideY(), P.y, pr, t, 0);
     actD('me', P.x, P.y, [170, 234 + tagUp(me.wear, rideY() > 0, !P.on), 104], [me.level, atkAll(), me.vip, me.wear.t, me.wear.t2, me.wear.t3, me.name_color].join(), 0.07, () => tags(P.x, P.y, { v: me.vip, n: me.username, c: me.name_color, l: me.level, atk: atkAll(), fr: afNow(), t: me.wear.t, t2: me.wear.t2, t3: me.wear.t3, up: tagUp(me.wear, rideY() > 0, !P.on && !P.lad && !(P.at > 0)), g: me.guild && me.guild.name, gp: me.guild && [me.guild.role, me.guild.h, me.guild.lv] })); if (P.em && P.em.t > t) emoteD(P.x, P.y - rideY(), P.em, t);
     drawBad(t); iaFx(t);
@@ -7516,7 +7517,7 @@ function stepMates(dt) {
     if (!o.mate || !o.ai) return; o.id0 = k0; const ms = W.mobs.filter((m) => !m.dead), ride = o.cos.m && !noRide(); o.cd -= dt;
     let m = o.gm && !o.gm.dead && W.mobs.includes(o.gm) ? o.gm : (o.gm = ms.sort((a, b) => Math.abs(a.x - o.x) + Math.abs(a.y - o.y) * 1.5 - Math.abs(b.x - o.x) - Math.abs(b.y - o.y) * 1.5)[0]); const rg = ['war', 'nov'].includes(o.job) ? 62 : 175, tx = m ? m.x + (o.x < m.x ? -rg : rg) : P.x - P.face * 70, ty = m ? Math.min(GY, m.pl ? m.pl.y : m.y) : P.y, dx = clamp(tx, 30, W.w - 30) - o.x, dy = ty - o.y, sp = (ride ? 270 : 205) * dt;
     if (Math.abs(dx) > sp + 2) { o.x += Math.sign(dx) * sp; o.face = Math.sign(dx); o.mv = 1; } else o.mv = 0; if (Math.abs(dy) > 3) o.y += Math.sign(dy) * Math.min(Math.abs(dy), 330 * dt); o.anim = ride ? 'ride' : Math.abs(dy) > 8 ? 'jump' : o.mv ? 'walk' : 'idle'; o.tx = o.x; o.ty = o.y;
-    if (m && o.cd <= 0 && Math.abs(m.x - o.x) < rg + 40 && Math.abs(dy) < 50) { o.cd = 0.7; o.face = m.x > o.x ? 1 : -1; o.at = 0.001; o.cb = ((o.cb || 0) + 1) % 3; const v = Math.max(1, Math.round(ST.dmg * 1.5 * clamp(o.pw / Math.max(1, pwr()), 0.12, 2.5) * R1(0.85, 1.15))); burst(m.x, m.y - 26, JOB[o.job] && JOB[o.job].c ? JOB[o.job].c : '#fde047', 5); if (M.lead || !TCH) { dmW = o.id0; dealM(m, isBc() && m.d.boss ? Math.max(v, Math.ceil(m.hm * 0.0025)) : v, 'hit'); dmW = null; } }
+    if (m && o.cd <= 0 && Math.abs(m.x - o.x) < rg + 40 && Math.abs(dy) < 50) { o.cd = 0.7; o.face = m.x > o.x ? 1 : -1; o.at = 0.001; o.cb = ((o.cb || 0) + 1) % 3; const v = Math.max(1, Math.round(ST.dmg * 1.5 * clamp(o.pw / Math.max(1, pwr()), 0.12, 2.5) * R1(0.85, 1.15))); burst(m.x, m.y - 26, JOB[o.job] && JOB[o.job].c ? JOB[o.job].c : '#fde047', 5); if (M.lead || !TCH) { dmW = o.id0; dealM(m, isBc() && m.d.boss ? Math.max(v, Math.ceil(m.hm * 0.0025)) : tmBv(o, m, v), 'hit'); dmW = null; } }
   });
 }
 
@@ -12179,7 +12180,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.05 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.06 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -12960,7 +12961,7 @@ const DWH = [
   (M, A) => { dMir(() => { X.save(); X.translate(34, -40); X.rotate(-0.95); [[0, 74], [0.34, 62], [0.68, 46]].forEach(([r, L]) => { X.save(); X.rotate(r); dP(`M0 -7L${L * 0.7} -13L${L} 0L${L * 0.66} 8L0 8Z`, lg(-12, 8, '#ffffff', M[1]), 2.2); X.restore(); }); X.restore(); }); dP('M-40 -14C-46 -60 -22 -74 0 -76C22 -74 46 -60 40 -14L29 -22Q0 -40 -29 -22Z', lg(-76, -14, M[2], M[1]), 3); dP('M-8 -36L0 -96L8 -36Q0 -30 -8 -36Z', lg(-96, -32, '#fff', M[0])); BGM(0, -46, 6, A == '#ffffff' ? '#38d0ff' : A); BLN('M-30 -42Q-26 -60 -12 -68', '#fff', 3.6); X.save(); X.translate(0, -104); X.scale(1, 0.3); [[11, DO], [6.4, '#ffd34d'], [2, '#fffbe0']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.arc(0, 0, 36, 0, TAU); X.stroke(); }); X.restore(); },
 ];
 /* ---------- 铠甲：身体坐标，盖住背和肚子，露出金项圈 ---------- */
-const DWT = 'M-78 -108C-72 -136 -40 -143 -6 -139C10 -142 22 -139 29 -130C22 -112 20 -90 25 -60C10 -52 -12 -57 -36 -51C-62 -50 -80 -74 -78 -108Z', dwIn = (f, fn, w = 3) => { const p = dP(DWT, f, 0); X.save(); X.clip(p); fn(); X.restore(); BS(DWT, null, DO, w); }, dwCl = (a, b, n = 5) => { let d = 'M-74 -76L24 -76L28 -40'; for (let i = 1; i <= n * 2; i++) d += `L${28 - (i * 96) / (n * 2)} ${i % 2 ? -26 : -40}`; return dP(d + 'Z', lg(-76, -28, a, b)); };
+let DWT = 'M-78 -108C-72 -136 -40 -143 -6 -139C10 -142 22 -139 29 -130C22 -112 20 -90 25 -60C10 -52 -12 -57 -36 -51C-62 -50 -80 -74 -78 -108Z', dwIn = (f, fn, w = 3) => { const p = dP(DWT, f, 0); X.save(); X.clip(p); fn(); X.restore(); BS(DWT, null, DO, w); }, dwCl = (a, b, n = 5) => { let d = 'M-74 -76L24 -76L28 -40'; for (let i = 1; i <= n * 2; i++) d += `L${28 - (i * 96) / (n * 2)} ${i % 2 ? -26 : -40}`; return dP(d + 'Z', lg(-76, -28, a, b)); };
 const DWR = [
   (M, A) => { dwCl(A, dk(A, 0.5)); dwIn(lg(-142, -52, M[0], M[1]), () => { BLN('M-70 -92Q-20 -84 26 -94M-66 -68Q-20 -62 26 -72', DO, 2.4); [-58, -36, -14, 8].forEach((x) => [-128, -100, -76].forEach((y) => el(X, x, y, 3.2, 3.2, M[2]))); BLN('M-66 -124Q-30 -138 10 -134', '#ffffffaa', 5); }); star(X, -24, -98, 21, 9, DO, 5); star(X, -24, -98, 17, 7.4, A, 5); },
   (M, A) => { dwIn(lg(-142, -52, lit(A, 0.1), dk(A, 0.45)), () => { X.fillStyle = '#fff27a'; X.fillRect(-90, -84, 130, 13); X.fillStyle = '#e6edf5'; X.fillRect(-90, -80, 130, 5); BLN('M-2 -142V-50', DO, 3); }); txt('K9', -38, -96, 27, '#fff', DO, 900); dP('M8 -122L20 -116L18 -100L8 -93L-2 -100L-4 -116Z', lg(-122, -93, M[2], M[1]), 2.2); dgPrint(8, -107, 5, '#7a4300'); dP('M-66 -70H-46V-54H-66ZM-40 -68H-22V-53H-40Z', lg(-70, -53, '#2a3348', '#0f1420'), 2.2); },
@@ -12986,10 +12987,10 @@ const dwCf = (hind, T, M, A) => { const x = hind ? -44 : 38, y = hind ? 0 : 0; d
 
 /* ---------- 拼装 ---------- 每件装备一张 4 倍小图；一帧最多画一张，不会顿 */
 let DWL = 0; const DWG = { nc: [], s: -1, l: [], w: -1, wl: [], at: 0 };
-const dwPc = (s) => { const k = dwK(s); return [() => dgIn(-140, -256, 210, 224, () => DWB[k.b](k.M, k.A)), () => dgIn(-100, -200, 140, 185, () => DWR[k.a](k.M, k.A)), () => dgIn(-72, -72, 54, 78, () => dwCf(1, k.a, k.M, k.A)), () => dgIn(10, -74, 56, 80, () => dwCf(0, k.a, k.M, k.A)), () => dgIn(-104, -128, 208, 160, () => DWH[k.h](k.M, k.A))]; };
+const dwPc = (s) => { const k = dwK(s); return [() => dgIn(-140, -256, 210, 224, () => DWB[k.b](k.M, k.A)), () => dgIn(-100, -200, 140, 185, () => DWR[k.a](k.M, k.A)), () => dgIn(-72, -72, 54, 78, () => dwCf(1, k.a, k.M, k.A)), () => dgIn(10, -74, 56, 80, () => dwCf(0, k.a, k.M, k.A)), () => dgIn(-104, -128, 208, 160, () => DWH[k.h](k.M, k.A)), () => { const q = DWT; DWT = DWF; try { return dgIn(-100, -200, 140, 185, () => DWR[k.a](k.M, k.A)); } finally { DWT = q; } }]; };
 function dwReady(n) {
   const s = dwS(n), G = DWG, now = performance.now(), go = LVM.force || now - G.at > 25; if (G.nc.length < 2) { if (go) { G.at = now; const i = G.nc.length; dgNC = 1; try { G.nc.push(i ? dgIn(-48, -92, 96, 176, () => dgHead(1)) : dgIn(-48, -92, 96, 150, () => dgHead(0))); } finally { dgNC = 0; } } return false; }
-  if (G.s == s) return true; if (G.w != s) { G.w = s; G.wl = []; } if (go) { G.at = now; G.wl.push(dwPc(s)[G.wl.length]()); if (G.wl.length == 5) { G.s = s; G.l = G.wl; G.w = -1; } } return G.s >= 0;      // 新的没画好之前先穿旧的
+  if (G.s == s) return true; if (G.w != s) { G.w = s; G.wl = []; } if (go) { G.at = now; G.wl.push(dwPc(s)[G.wl.length]()); if (G.wl.length == 6) { G.s = s; G.l = G.wl; G.w = -1; } } return G.s >= 0;      // 新的没画好之前先穿旧的
 }
 { const d0 = dgDraw; dgDraw = (t, mv, sq, k = 0.78) => {
   if (!DWL || !dwReady(DWL)) return d0(t, mv, sq, k); const L = DOG.l, E = DWG.l, N = DWG.nc, S = dgPose(t, mv), D1 = (g) => X.drawImage(g.c, g.x, g.y, g.w, g.h), P1 = (g, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy); X.rotate(a); X.translate(-ox, -oy); g.forEach(D1); X.restore(); };
@@ -13617,11 +13618,31 @@ const jpF = (c) => { if (!c || !c.m || !spOk) return 0; const k = y3K(c.m); retu
 { const u0 = tagUp; tagUp = (c, on, j) => { const v = u0(c, on); return on && j && LITE < 2 && jpF(mV(c)) ? Math.max(v, jpHy(mV(c)) + 92) : v; }; }
 /** 自己跳的时候也走上面这条；先把正面图准备好，第一次跳不会顿 */
 setInterval(() => { if (mode != 'play' || !spOk || !P.ride || !mD(me.wear) || !P.on) return; const m = mD(me.wear), k = y3K(m); if (!y3Has(k, 1)) return; const a = Y3A; Y3A = 1; try { y3Of(m); } finally { Y3A = a; } }, 1700);
-/** 世界首领狗：也会转正面和背面，穿着当前这一档的装备 */
-{ const c0 = y3Can; y3Can = (m, v) => (m.k == 'dog' ? v : c0(m, v)); const b0 = bossD; bossD = (m) => {
-  const v = m.y3 || 0; if (m.k != 'dog' || !v || m.dead) return b0(m); const n = m.wb ? m.d.lv : 1, h = m.d.h, L = DWL; DWL = n; X.save(); X.scale(m.y3s || 1, 1);
-  try { if (m.wb) dwAura(n, h, m.t, 0); const q = y3Img('g_dog' + (m.wb ? dwS(n) : ''), m.wb ? 'dogw' : 'k10', v, y3Gen('dog', h)); X.rotate(Math.sin(m.t * 2.6) * 0.02); X.drawImage(q.c, q.x, q.y, q.w, q.h); if (m.wb) dwAura(n, h, m.t, 1); } finally { DWL = L; X.restore(); }
+/** 世界首领狗的正面和背面（v2.06 重画）：头、耳朵、尾巴、腿、头盔、铠甲、背饰、护腿全部直接用侧面的那些图，
+ * 所以每一档装备前后左右的颜色和花样完全一样；表情、耳朵、尾巴的动作也一样 */
+let DGV = 0; const DGX_2 = {}, DWF = 'M-24 -141C6 -141 30 -132 34 -104C36 -78 24 -56 4 -51Q-24 -45 -52 -51C-72 -56 -84 -78 -82 -104C-78 -132 -54 -141 -24 -141Z';
+const dgXp_2 = {
+  b: () => dgIn(-66, -150, 132, 112, () => { const p = BS('M0 -142C32 -142 56 -130 60 -102C62 -74 50 -52 28 -47Q0 -41 -28 -47C-50 -52 -62 -74 -60 -102C-56 -130 -32 -142 0 -142Z', dgFur(-8, -112, 80, '#93a9dc', '#33405f', '#121624'), DGKz9, 2.9); BIN(p, () => { [[-40, -108, 18, 11, 0.4, '#c6d3ec'], [38, -92, 18, 11, -0.3, '#aebde0'], [-30, -72, 18, 9, 0.2, '#8fa0c4'], [26, -122, 18, 8, 0.2, '#7485ab']].forEach((q) => dgSpot(...q)); }); }),
+  c: () => dgIn(-56, -142, 112, 92, () => { BS('M-26 -122C-40 -108 -36 -92 -30 -84L-22 -90L-20 -72L-10 -80L0 -60L10 -80L20 -72L22 -90L30 -84C36 -92 40 -108 26 -122Z', dgFur(-4, -100, 40, '#ffffff', '#dfe7f5', '#93a1c0'), '#4a546e', 1.7); BS('M-46 -132Q0 -92 46 -132L48 -116Q0 -74 -48 -116Z', dgGoldz9(-132, -84), '#5e3200', 2.2); BLN('M-42 -125Q0 -87 42 -125', '#fffbe0', 1.8); [[-38, -118], [-24, -107], [24, -107], [38, -118]].forEach((q) => BS(`M${q[0] - 4} ${q[1]}L${q[0] + 4} ${q[1]}L${q[0]} ${q[1] + 14}Z`, lg(q[1], q[1] + 14, '#ffd98a', '#fff'), '#5e3200', 1.2)); BS('M0 -106L14 -97L0 -80L-14 -97Z', dgGoldz9(-106, -80), '#5e3200', 1.8); BGM(0, -95, 5, '#ff8a1f'); BS('M-21 -96L-12 -93L-14 -78L-24 -81Z', lg(-96, -78, '#7dffa0', '#128a3a'), '#0b3d1c', 1.4); [[17, -91], [18, -82]].forEach(([x, y]) => { el(X, x, y, 5.2, 5.2, '#5c0a0a'); el(X, x, y, 4, 4, '#ff4d4d'); }); }),
+  h: () => dgIn(-50, -92, 100, 152, () => { BS('M-35 -20C-34 -46 -16 -50 0 -50C16 -50 34 -46 35 -20C41 -6 42 4 38 16L43 19L35 25L36 32L26 31C20 46 14 50 0 51C-14 50 -20 46 -26 31L-36 32L-35 25L-43 19L-38 16C-42 4 -41 -6 -35 -20Z', dgFur(-3, -14, 54, '#7f95c9', '#2f3a59', '#10131f'), DGKz9, 2.8); [[-14, 4, 13, 8, 0.4, '#8fa0c4'], [15, 18, 12, 7, -0.3, '#7485ab'], [2, 34, 11, 6, 0, '#c6d3ec']].forEach((q) => dgSpot(...q)); BLN('M-30 -16Q-36 0 -32 12', '#b9caf566', 3); }),
+  g: () => dgIn(-48, -92, 96, 70, () => { BS('M-24 -42L-31 -69L-15 -58L0 -80L15 -58L31 -69L24 -42Q0 -32 -24 -42Z', dgGoldz9(-80, -40), '#5e3200', 2.3); BS('M-24 -44Q0 -32 24 -44L23 -36Q0 -24 -23 -36Z', dgGoldz9(-46, -30), '#5e3200', 1.7); BGM(-31, -70, 2.8, '#38d0ff'); BGM(0, -81, 3.6, '#ff4d5e'); BGM(31, -70, 2.8, '#38d0ff'); }),
+  n: () => dgIn(-56, -142, 112, 92, () => { BS('M-46 -138Q0 -104 46 -138L48 -124Q0 -88 -48 -124Z', dgGoldz9(-138, -92), '#5e3200', 2.2); BLN('M-42 -131Q0 -98 42 -131', '#fffbe0', 1.8); [[-37, -122], [-24, -114], [24, -114], [37, -122]].forEach((q) => BS(`M${q[0] - 4} ${q[1]}L${q[0] + 4} ${q[1]}L${q[0]} ${q[1] + 13}Z`, lg(q[1], q[1] + 13, '#ffd98a', '#fff'), '#5e3200', 1.2)); BGM(0, -107, 6, '#ff8a1f'); }),
+  k: () => dgIn(-56, -142, 112, 60, () => { BS('M-46 -134Q0 -112 46 -134L48 -118Q0 -94 -48 -118Z', dgGoldz9(-134, -98), '#5e3200', 2.2); BLN('M-42 -127Q0 -106 42 -127', '#fffbe0', 1.8); [-30, -10, 10, 30].forEach((x) => BS(`M${x - 4} ${-111 - Math.abs(x) * 0.26}L${x + 4} ${-111 - Math.abs(x) * 0.26}L${x} ${-97 - Math.abs(x) * 0.26}Z`, lg(-116, -97, '#ffd98a', '#fff'), '#5e3200', 1.2)); }),
+};
+const dgXg = (k) => DGX_2[k] || (DGX_2[k] = dgXp_2[k]());
+/** 背面：把帽子正面露脸的洞用帽子自己的颜色补上（取帽子上的一行颜色往下铺） */
+const dgHood = (g, h) => { const s = DGX['hd' + DWG.s] || (Object.keys(DGX).filter((k) => k[1] == 'd').forEach((k) => delete DGX[k]), (DGX['hd' + DWG.s] = dgIn(-44, -56, 88, 84, () => { const p = BS('M-38 -30Q-36 -52 0 -54Q36 -52 38 -30L38 6Q30 22 0 24Q-30 22 -38 6Z', '#0000', '', 0), y = (([, , -57, , -60, , , -62][h] || -58) - g.y) * DGZ; X.save(); X.clip(p); X.drawImage(g.c, ((h == 7 ? -4 : -30) - g.x) * DGZ, y, (h == 7 ? 8 : 24) * DGZ, 2, -42, -56, 84, 84); X.restore(); BS('M-38 -30Q-36 -52 0 -54Q36 -52 38 -30L38 6Q30 22 0 24Q-30 22 -38 6Z', null, DO, 2.8); BLN('M-28 12Q0 20 28 12', '#00000055', 3); }))); X.drawImage(s.c, s.x, s.y, s.w, s.h); };
+{ const d0 = dgDraw; dgDraw = (t, mv, sq, k = 0.78) => {
+  const v = DGV; if (!v) return d0(t, mv, sq, k); const w = DWL && dwReady(DWL), L = DOG.l, E = w ? DWG.l : [], S = dgPose(t, mv), D1 = (g) => g && X.drawImage(g.c, g.x, g.y, g.w, g.h);
+  const P1 = (g, ox, oy, a, dx = 0, dy = 0, f = 1, z = 1) => { X.save(); X.translate(dx, dy); X.scale(f * z, z); X.rotate(a); X.translate(-ox, -oy); g.forEach(D1); X.restore(); }, br = 1 + Math.sin(t * 2.4) * 0.012, sw = Math.sin(t * 1.7) * 0.02, st = (i) => S.lg[i] * 0.22;
+  const leg = (x, y, i, far, z = 1) => P1([L[far ? 2 : 4], E[3]], 38, -74, st(i), x, y - 74, x < 0 ? -1 : 1, z), hd = () => { X.save(); X.translate(S.hx * 0.3, -174 + S.hy + S.by); X.rotate(S.hr * 0.7); X.scale(1.12, 1.12); [-1, 1].forEach((s) => { X.save(); X.translate(s * 25, -30); X.scale(s, 1); X.rotate(-S.ear); D1(L[6]); X.restore(); }); if (v == 1) { D1((w ? DWG.nc : [L[7], L[8]])[S.op ? 1 : 0]); D1(E[4]); } else { D1(dgXg('h')); X.scale(-1, 1); { const h = w ? dwK(DWG.s).h : -1; if (h == 7) D1(E[4]); if (h == 0 || h == 2 || h == 4 || h == 7) dgHood(E[4], h); if (h != 7) D1(w ? E[4] : dgXg('g')); } } X.restore(); };
+  X.save(); X.scale(k, k * sq); X.rotate(sw);
+  if (v == 1) { P1([L[0]], -60, -106, S.tl, -38, -100 + S.by); P1([E[0]], -20, -116, 0, 4, -120 + S.by); leg(-43, -3, 1, 1, 0.96); leg(43, -3, 2, 1, 0.96); if (w) { leg(-24, 2, 0, 0); leg(24, 2, 3, 0); } P1([dgXg('b')], 0, -80, 0, 0, -76 + S.by, 1, br); P1([E[5]], -24, -80, 0, 0, -69 + S.by, 1, br); if (!w) { leg(-23, 2, 0, 0); leg(23, 2, 3, 0); } P1([dgXg(w ? 'n' : 'c')], 0, -100, 0, 0, -104 + S.by); hd(); }
+  else { leg(-40, -4, 1, 1, 0.96); leg(40, -4, 2, 1, 0.96); hd(); if (w) { leg(-26, 2, 0, 0); leg(26, 2, 3, 0); } P1([dgXg('b')], 0, -80, 0, 0, -76 + S.by, 1, br); P1([E[5]], -24, -80, 0, 0, -69 + S.by, 1, br); P1([dgXg('k')], 0, -110, 0, 0, -108 + S.by); if (!w) { leg(-27, 2, 0, 0); leg(27, 2, 3, 0); } P1([E[0]], -20, -116, 0, 4, -112 + S.by, -1); P1([L[0]], -60, -106, 0.45 + S.tl, w ? -14 : 4, -72 + S.by); }
+  X.restore();
 }; }
+{ const w0 = y3Warm; y3Warm = (m) => { if (m.k != 'dog') return w0(m); Object.keys(dgXp_2).forEach((k, i) => setTimeout(() => dgXg(k), 300 + i * 160)); }; }
+{ const c0 = y3Can; y3Can = (m, v) => (m.k == 'dog' ? v : c0(m, v)); const b0 = bossD; bossD = (m) => { const v = m.y3 || 0; if (m.k != 'dog' || !v || m.dead) return b0(m); DGV = v; m.y3 = 0; try { b0(m); } finally { DGV = 0; m.y3 = v; } }; }
 
 /* ============================ 4z06. v2.05：大B猫吐毛球、神犬狂吠、背包 ============================ */
 /* ---- 大B猫「毛球呕吐」：打中后呕吐 6 秒，每秒掉「现在剩下的血」1–3%。
@@ -13629,21 +13650,22 @@ setInterval(() => { if (mode != 'play' || !spOk || !P.ride || !mD(me.wear) || !P
 /** 异常状态能不能打中：刚挨过打的短暂无敌挡不住，闪现、冲刺、必杀时可以躲开 */
 const ctOk = () => !P.dead && (P.inv <= 0 || (W.t - P.lastHit < 1.2 && !P.dash && (P.flT || 0) - W.t < FLCD - 0.5 && P.pk != 'ult'));
 const SKN = 6, skPct = (r) => clamp(3 / Math.max(0.01, r), 1, 3) / 100, skR = () => pwr() / Math.max(1, dgP('bcat', W.tw && W.tw.dg ? W.tw.dg.l : 1));
-function skSick() { if (P.dead || mode != 'play') return; const nw = !(P.sick > 0); P.sick = SKN; P.skp = skPct(skR()); if (nw) { P.skn = 1; fxA({ k: 'sickP', d: 999 }); } num(P.x, P.y - 112, '呕吐！', 'hurt'); skSnd(); }
+function skSick() { if (P.dead || mode != 'play' || P.sick > 0 || P.ski > W.t) return; P.sick = SKN; P.ski = W.t + SKN + 8; P.skp = skPct(skR()); P.skn = 1; P.at = 0; P.atS = null; P.dash = null; P.go = null; P.tgt = null; P.lad = null; fxA({ k: 'sickP', d: 999 }); num(P.x, P.y - 112, '呕吐！', 'hurt'); skSnd(); }
 const skSnd = () => { if (!sfxOn) return; snd(190, 0, 0.34, 'sawtooth', 0.09, { f2: 78, lp: 620 }); nz(0.05, 0.42, 0.2, 520, { f2: 170, ty: 'lowpass' }); };
 const skTick = () => { const v = Math.max(1, Math.round(S.hp * P.skp)); if (S.hp <= 1) return; S.hp = Math.max(1, S.hp - v); num(P.x + R1(-12, 12), P.y - 88, v, 'hurt'); skSnd(); if (S.auto && S.hp < ST.hpM * 0.35) drink(0, 1); hud(); };
 /* ---- 神犬「震魂狂吠」：打中后被嘲讽，左右乱跑，不能攻击、放技能、闪现、爬梯子、跳；还可以自动喝药。
  * 3 秒 ÷ √(战斗力 ÷ 这一级要求的战斗力)，最少 1.5 秒；结束后 6 秒内不会再被嘲讽 ---- */
 const tnSec = (r) => clamp(3 / Math.sqrt(Math.max(0.01, r)), 1.5, 3), tnR = () => pwr() / Math.max(1, wbNeed(W.tw && W.tw.n ? W.tw.n : 1)), tnOn = () => P.tnt > 0 && !P.dead;
-function tnHit(m) { if (P.dead || mode != 'play' || P.tnt > 0 || P.tni > W.t) return; P.tnt = P.tnm = tnSec(tnR()); P.tni = W.t + P.tnt + 6; P.at = 0; P.atS = null; P.dash = null; P.go = null; P.tgt = null; P.lad = null; P.tnd = P.x < W.w / 2 ? 1 : -1; fxA({ k: 'tntP', d: 999 }); num(P.x, P.y - 112, '被嘲讽！', 'hurt'); if (m && !m.dead) m.sp = Math.min(m.sp, 0.35); hud(); }
-const tnNo = () => { if (!tnOn()) return false; if (!(tnNo.t > performance.now())) { tnNo.t = performance.now() + 900; msg('被神犬嘲讽了，暂时不能攻击和放技能'); } return true; };
+function tnHit(m) { if (P.dead || mode != 'play' || P.tnt > 0 || P.sick > 0 || P.tni > W.t) return; P.tnt = P.tnm = tnSec(tnR()); P.tni = W.t + P.tnt + 6; P.at = 0; P.atS = null; P.dash = null; P.go = null; P.tgt = null; P.lad = null; P.tnd = P.x < W.w / 2 ? 1 : -1; fxA({ k: 'tntP', d: 999 }); num(P.x, P.y - 112, '被嘲讽！', 'hurt'); if (m && !m.dead) m.sp = Math.min(m.sp, 0.35); hud(); }
+const skOn = () => P.sick > 0 && !P.dead, ctOn = () => tnOn() || skOn();
+const tnNo = () => { if (!ctOn()) return false; if (!(tnNo.t > performance.now())) { tnNo.t = performance.now() + 900; msg(skOn() ? '正在呕吐，站不稳，先等一下' : '被神犬嘲讽了，暂时不能攻击和放技能'); } return true; };
 const bkSnd = () => { if (!sfxOn) return; [0, 0.17].forEach((t) => { snd(330, t, 0.13, 'sawtooth', 0.13, { f2: 120, lp: 1500 }); nz(t, 0.1, 0.24, 900, { f2: 300 }); }); };
 { const s0 = stepP; stepP = (dt) => {
   s0(dt); if (P.dead || !(W.boss && !W.boss.dead)) { P.sick = 0; P.tnt = 0; return; }
   if (P.sick > 0) { P.sick -= dt; if ((P.skn -= dt) <= 0) { P.skn += 1; skTick(); } } if (P.tnt > 0) P.tnt -= dt;
 }; }
-{ const r0 = readKeys; readKeys = (dt) => { r0(dt); if (!tnOn()) return; KEYS.forEach((k) => (K[k] = 0)); K.jp = 0; P.go = null; P.tgt = null; if (P.x < 70) P.tnd = 1; else if (P.x > W.w - 70) P.tnd = -1; else if (Math.floor((P.tnm - P.tnt) / 0.5) != P.tnq) { P.tnq = Math.floor((P.tnm - P.tnt) / 0.5); P.tnd = -P.tnd; } K[P.tnd > 0 ? 'r' : 'l'] = 1; }; }
-{ const b0 = basic; basic = () => { if (!tnOn()) b0(); }; const u0 = useSkill; useSkill = (id) => { if (!tnOn()) u0(id); }; const f0 = flGo; flGo = () => { if (!tnNo()) f0(); }; const l0 = ulGo; ulGo = (a) => (tnOn() ? (a ? true : void tnNo()) : l0(a)); const m0 = skmGo; skmGo = (id) => { if (!tnNo()) m0(id); }; const g0 = goMap; goMap = (...a) => { P.sick = 0; P.tnt = 0; P.tni = 0; return g0(...a); }; }
+{ const r0 = readKeys; readKeys = (dt) => { r0(dt); if (!ctOn()) return; KEYS.forEach((k) => (K[k] = 0)); K.jp = 0; P.go = null; P.tgt = null; if (skOn()) return; if (P.x < 70) P.tnd = 1; else if (P.x > W.w - 70) P.tnd = -1; else if (Math.floor((P.tnm - P.tnt) / 0.5) != P.tnq) { P.tnq = Math.floor((P.tnm - P.tnt) / 0.5); P.tnd = -P.tnd; } K[P.tnd > 0 ? 'r' : 'l'] = 1; }; }
+{ const b0 = basic; basic = () => { if (!ctOn()) b0(); }; const u0 = useSkill; useSkill = (id) => { if (!ctOn()) u0(id); }; const f0 = flGo; flGo = () => { if (!tnNo()) f0(); }; const l0 = ulGo; ulGo = (a) => (ctOn() ? (a ? true : void tnNo()) : l0(a)); const m0 = skmGo; skmGo = (id) => { if (!tnNo()) m0(id); }; const g0 = goMap; goMap = (...a) => { P.sick = 0; P.tnt = 0; P.tni = 0; P.ski = 0; return g0(...a); }; }
 /* ---- 图案 ---- */
 const hbDr = (r, a) => { X.save(); X.rotate(a); X.beginPath(); for (let i = 0; i < 26; i++) { const q = (i * TAU) / 26, z = r * (i % 2 ? 0.84 : 1.1 + 0.08 * Math.sin(i * 5)); X.lineTo(Math.cos(q) * z, Math.sin(q) * z); } X.closePath(); const g = X.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r * 1.15); g.addColorStop(0, '#d8b98e'); g.addColorStop(0.55, '#8a6a4a'); g.addColorStop(1, '#4a3424'); X.fillStyle = g; X.fill(); X.strokeStyle = '#2a1a10'; X.lineWidth = r * 0.14; X.lineJoin = 'round'; X.stroke(); X.lineCap = 'round'; X.lineWidth = r * 0.1; [[-0.5, 0.2, 0.62], [0.1, -0.35, 0.5], [0.25, 0.35, 0.46]].forEach(([x, y, z], i) => { X.strokeStyle = i % 2 ? '#e6cfa8' : '#3a281a'; X.beginPath(); X.arc(x * r, y * r, z * r, i, i + 3.6); X.stroke(); }); X.restore(); el(X, r * 0.3, r * 0.75, r * 0.42, r * 0.26, '#8fd33a'); el(X, -r * 0.45, r * 0.6, r * 0.26, r * 0.2, '#b8ee5a'); el(X, r * 0.2, r * 0.68, r * 0.13, r * 0.08, '#f0ffc0'); };
 const skFace = () => { el(X, 0, 0, 27, 27, '#27460c'); const g = X.createRadialGradient(-9, -11, 3, 0, 0, 27); g.addColorStop(0, '#e6ff8a'); g.addColorStop(0.6, '#a4d93a'); g.addColorStop(1, '#5c9a1c'); el(X, 0, 0, 24, 24, g); X.strokeStyle = '#27460c'; X.lineWidth = 3.4; X.lineCap = X.lineJoin = 'round'; X.beginPath(); X.moveTo(-15, -9); X.lineTo(-7, -4); X.lineTo(-15, 1); X.moveTo(15, -9); X.lineTo(7, -4); X.lineTo(15, 1); X.stroke(); el(X, 0, 10, 8.5, 6.5, '#27460c'); BS('M-7 9Q0 4 7 9L9 28Q4 33 0 28Q-5 34 -9 27Z', '#7ccf1f', '#27460c', 2.4); el(X, -2, 17, 1.8, 5, '#dcff8a'); };
@@ -13660,7 +13682,16 @@ DFX.bcvom = (q, k, a) => { const m = q.m; if (!m) return; const f = q.f, x0 = m.
 /** 玩家身上：绿着脸往前吐，头顶有倒数 */
 const stBar = (x, y, k, s, c, ic) => { X.fillStyle = '#1a1026d0'; rr(X, x - 27, y, 54, 11, 5.5); X.fill(); X.fillStyle = c; rr(X, x - 25, y + 2, Math.max(7, 50 * clamp(k, 0, 1)), 7, 3.5); X.fill(); X.drawImage(ico(ic), x - 45, y - 6, 22, 22); txt(s, x + 3, y + 10, 11, '#fff', '#1a1026', 900); };
 const stY = () => P.y - tagUp(me.wear, rideY() > 0) - [me.wear.t, me.wear.t2, me.wear.t3].filter(Boolean).length * 21 - 22;
-DFX.sickP = (q) => { if (!(P.sick > 0)) { q.d = 0.001; return; } const t = W.t, f = P.face, x = P.x + f * 13, y = P.y - rideY() - 38; X.save(); X.globalAlpha = 1; if (P.skn > 0.45) { for (let i = 0; i < 9; i++) { const u = (t * 2.1 + i / 9) % 1, px = x + f * (4 + u * 40), py = y - Math.sin(u * 2.2) * 9 + u * u * 40; el(X, px, py, 6.6 - u * 2, 6.6 - u * 2, '#33590e'); el(X, px, py, 5 - u * 2, 5 - u * 2, i % 3 ? '#a4e03a' : '#d8f27a'); } } X.save(); X.globalAlpha = 0.85; X.translate(P.x + f * 44, P.y - 2); el(X, 0, 0, 25, 5.6, '#33590e'); el(X, 0, -0.6, 22, 4.2, '#8fd33a'); X.restore(); for (let i = 0; i < 3; i++) { const a = t * 3 + i * 2.1; el(X, P.x + Math.cos(a) * 22, P.y - rideY() - 74 + Math.sin(a) * 6, 3.4, 3.4, '#b8ee4a'); } stBar(P.x, stY(), P.sick / SKN, Math.ceil(P.sick) + '秒', '#8fd33a', 'sick'); X.restore(); };
+DFX.sickP = (q) => {
+  if (!(P.sick > 0)) { q.d = 0.001; return; } const t = W.t, f = P.face, r = skPose().rot, y0 = P.y, hx = P.x + f * Math.sin(r) * 54, hy = y0 - Math.cos(r) * 54, mx = hx + f * 12, my = hy + 9, on = P.skn > 0.4; X.save(); X.globalAlpha = 1;
+  { const gx = P.x + f * 52, w = 16 + Math.min(1, (SKN - P.sick) / 3) * 17; X.globalAlpha = 0.92; el(X, gx, y0 - 1, w, w * 0.24, '#33590e'); el(X, gx, y0 - 2, w - 3, w * 0.19, '#8fd33a'); el(X, gx - w * 0.3, y0 - 2.6, w * 0.26, w * 0.07, '#d8f27a'); [[-0.45, 2.6, '#d8a868'], [0.35, 3, '#e8c088'], [0.05, 2, '#fff0b0']].forEach(([a, z, c]) => el(X, gx + a * w, y0 - 2.4, z, z * 0.6, c)); X.globalAlpha = 1; }
+  if (on) { const u = Math.min(1, (1 - P.skn) * 5), ex = P.x + f * 54, ey = y0 - 3, L = (w, c) => { X.beginPath(); X.moveTo(mx, my); X.quadraticCurveTo(mx + f * 17, my + 3, mx + (ex - mx) * u, my + (ey - my) * u); X.strokeStyle = c; X.lineWidth = w; X.lineCap = 'round'; X.stroke(); }; L(12.5, '#33590e'); L(9.4, '#7cc41f'); L(4.6, '#c4f060'); for (let i = 0; i < 7; i++) { const k = (t * 3 + i / 7) % 1, x = mx + (ex - mx) * k + f * 9 * Math.sin(k * Math.PI), y = my + (ey - my) * k * k; el(X, x, y, 3.4, 3.4, i % 3 ? '#a4e03a' : '#d8a868'); } for (let i = 0; i < 4; i++) { const k = (t * 4 + i / 4) % 1; el(X, ex + (i - 1.5) * 13 * k, ey - Math.sin(k * Math.PI) * 13, 2.6, 2.6, '#8fd33a'); } }
+  for (let i = 0; i < 5; i++) { const a = t * 4.2 + (i * TAU) / 5, x = hx + Math.cos(a) * 25, y = hy - 27 + Math.sin(a) * 7; if (i % 2) star(X, x, y, 6.4, 2.8, '#ffe27a'); else { X.strokeStyle = '#5b3a9a'; X.lineWidth = 2.6; X.lineCap = 'round'; X.beginPath(); for (let j = 0; j < 15; j++) { const b = j * 0.72 - t * 7, z = 0.6 + j * 0.36; X.lineTo(x + Math.cos(b) * z, y + Math.sin(b) * z); } X.stroke(); X.strokeStyle = '#d9c2ff'; X.lineWidth = 1.1; X.stroke(); } }
+  stBar(P.x, stY(), P.sick / SKN, Math.ceil(P.sick) + '秒', '#8fd33a', 'sick'); X.restore();
+};
+/** 呕吐的人物动作：每秒弯腰吐一次，中间直起来头晕晃两下。两只手捂着肚子 */
+function skPose() { const u = 1 - clamp(P.skn || 0, 0, 1), b = u < 0.1 ? u / 0.1 : u < 0.56 ? 1 : u < 0.74 ? 1 - (u - 0.56) / 0.18 : 0; return { rot: 0.5 * b + (1 - b) * Math.sin(W.t * 9) * 0.09, dy: b * Math.abs(Math.sin(W.t * 24)) * 1.6, fa: 0.62 - b * 1.1, ba: -0.5 - b * 0.25 }; }
+{ const h0 = hurt; hurt = (v, ...a) => h0(P.sick > 0 ? v * 0.5 : v, ...a); }
 DFX.tntP = (q) => { if (!(P.tnt > 0)) { q.d = 0.001; return; } const t = W.t, y = P.y - rideY() - 86; X.save(); X.globalAlpha = 1; for (let i = 0; i < 4; i++) { const a = t * 5 + (i * TAU) / 4; star(X, P.x + Math.cos(a) * 27, y + Math.sin(a) * 7, 7, 3, i % 2 ? '#ffe27a' : '#ff8a2a'); } BS(`M${P.x - 17} ${y - 26}L${P.x - 5} ${y - 21}M${P.x + 17} ${y - 26}L${P.x + 5} ${y - 21}`, null, '#ff3b2f', 5); [-1, 1].forEach((s) => { const u = (t * 3 + (s > 0 ? 0.5 : 0)) % 1; X.globalAlpha = 1 - u; el(X, P.x - (P.tnd || 1) * (14 + u * 22), P.y - 4 - u * 9, 5 + u * 6, 4 + u * 4, '#f0e0c0'); }); X.globalAlpha = 1; stBar(P.x, stY() - (P.sick > 0 ? 16 : 0), P.tnt / P.tnm, '嘲讽', '#ff7a2a', 'bark'); X.restore(); };
 /* ---- 招式 ---- */
 BSK.bcat[4] = ['毛球呕吐', (m, R) => {
@@ -13670,7 +13701,7 @@ BSK.bcat[4] = ['毛球呕吐', (m, R) => {
 }]; BSI.bcat[4] = 'hbal';
 BSK.dog[4] = ['震魂狂吠', (m, R) => { const n = R ? 4 : 3; for (let j = 0; j < n; j++) later(m, 0.12 + j * 0.62, () => { bkSnd(); W.shake = Math.max(W.shake, 9); const [x, y] = Bxy(m); dgFx({ k: 'dgroar', x: x - m.face * 10, y: y - 20, f: m.face, r: 260, d: 0.7 }); [-1, 1].forEach((s) => Be(m, { x: m.x + s * 70, y: GY - 34, vx: s * (390 + j * 45), vy: 0, r: 25, wf: 1, tnt: 1, c: '#ffb52e', life: 2.6, m: 0.7 })); }); }]; BSI.dog[4] = 'bark';
 [MOB.bcat, MOB.dog].forEach((d) => { if (!d.at.includes('5')) d.at = d.at[0] + '5' + d.at.slice(1); });
-const BSX = { bcat5: () => `打中后呕吐 ${SKN} 秒，每秒掉现在剩余血量的 1–3%，战斗力越高掉得越少（你现在 ${(skPct(skR()) * 100).toFixed(1)}%）。绿圈和毛球都要躲`, dog5: () => `打中后被嘲讽 1.5–3 秒，左右乱跑，不能攻击和放技能，战斗力越高时间越短（你现在 ${tnSec(tnR()).toFixed(1)} 秒）。声波贴着地面，跳起来或站到台子上就能躲` };
+const BSX = { bcat5: () => `打中后站在原地呕吐、头晕 ${SKN} 秒，不能动也不能攻击，每秒掉现在剩余血量的 1–3%，战斗力越高掉得越少（你现在 ${(skPct(skR()) * 100).toFixed(1)}%）。这时别的伤害减半，吐完 8 秒内不会再中。绿圈和毛球都要躲`, dog5: () => `打中后被嘲讽 1.5–3 秒，左右乱跑，不能攻击和放技能，战斗力越高时间越短（你现在 ${tnSec(tnR()).toFixed(1)} 秒）。声波贴着地面，跳起来或站到台子上就能躲` };
 
 /* ============================ 背包：所有材料、药品、碎片都在这里 ============================ */
 const SKT = [['all', '全部'], ['mat', '材料'], ['pot', '药品'], ['frag', '碎片'], ['scr', '卷轴'], ['gem', '宝石'], ['pet', '宠物']]; let skS = '';
@@ -13694,7 +13725,7 @@ const skIm = (i) => (/^[a-z]+\d+$/.test(i) && !hasI(i) ? `<img src="${thumb(i)}"
 PNN.sack = '🎒 背包'; GRP.char.splice(1, 0, ['sack', '背包']); DOTS.sack = () => 0;
 PN.sack = () => {
   const L = skL(), t = tabOf('sack', 'all'), q = t == 'all' ? L : L.filter((x) => x[1] == t), s = q.find((x) => x[0] == skS), T = SKT.map(([k, n]) => [k, n]);
-  return { t: T, h: `<div class="c skd">${s ? `<div class="skc" style="--k:${s[5]}">${skIm(s[2])}</div><div class=x><b>${s[4]}</b> <span class=m>×${f(s[3])}</span><br><span class=m>${s[6]}</span></div>${s[7] ? `<button class=bu onclick="${s[8]}">${s[7]}</button>` : ''}` : `<div class="skc" style="--k:#d9a35a">${icH('🎒')}</div><div class=x><b>${t == 'all' ? '全部资源' : SKT.find((x) => x[0] == t)[1]}</b> <span class=m>${q.length} 种</span><br><span class=m>点一个看用处，再点按钮直接去用</span></div>`}</div>${q.length ? `<div class=skg>${q.map((x) => `<button class="skc ${x[0] == skS ? 'on' : ''}" style="--k:${x[5]}" onclick="skS='${x[0]}';sfx('click');rp()">${skIm(x[2])}<u>${kf(x[3])}</u><b>${x[4]}</b></button>`).join('')}</div>` : '<p class=m style="text-align:center;margin:30px 0">这里还是空的。打怪、副本和首领都会掉。</p>'}` };
+  return { t: T, h: `<div class="c sakd">${s ? `<div class="sakc" style="--k:${s[5]}">${skIm(s[2])}</div><div class=x><b>${s[4]}</b> <span class=m>×${f(s[3])}</span><br><span class=m>${s[6]}</span></div>${s[7] ? `<button class=bu onclick="${s[8]}">${s[7]}</button>` : ''}` : `<div class="sakc" style="--k:#d9a35a">${icH('🎒')}</div><div class=x><b>${t == 'all' ? '全部资源' : SKT.find((x) => x[0] == t)[1]}</b> <span class=m>${q.length} 种</span><br><span class=m>点一个看用处，再点按钮直接去用</span></div>`}</div>${q.length ? `<div class=sakg>${q.map((x) => `<button class="sakc ${x[0] == skS ? 'on' : ''}" style="--k:${x[5]}" onclick="skS='${x[0]}';sfx('click');rp()">${skIm(x[2])}<u>${kf(x[3])}</u><b>${x[4]}</b></button>`).join('')}</div>` : '<p class=m style="text-align:center;margin:30px 0">这里还是空的。打怪、副本和首领都会掉。</p>'}` };
 };
 
 /* ============================ 副本首领重新配强度 ============================
@@ -13705,6 +13736,9 @@ const DGBD = [[1, 0.38], [2, 0.95], [3, 1.35], [5, 2.6], [8, 8.3], [12, 21], [16
 const dgBoss = () => { const T = W.tw; return T && T.dg && T.dg.k != 'bcat' ? W.mobs.find((m) => m.d.boss && !m.dead) : null; };
 { const w0 = dgWave; dgWave = () => { const o = dgGo.p || { k: 'coin', l: 1 }, had = new Set(W.mobs); w0(); if (o.k == 'bcat') return; const n = o.tm ? o.tm.m.filter((x) => x.st == 'in').length : 1, tz = 1 + 0.35 * (n - 1); W.mobs.forEach((m) => { if (had.has(m) || !m.d.boss) return; const k = m.hm > 0 ? m.hp / m.hm : 1; m.hm = Math.round(dgBh(o.k, o.l) * tz); m.hp = Math.max(1, Math.round(m.hm * k)); m.nd = dgP(o.k, o.l); m.da = mbDef(m.nd); m.dc = 1; }); }; }
 { const g0 = gtT; gtT = (m) => { const T = W.tw; return m.d.boss && T && T.dg && T.dg.k != 'bcat' ? dgBs(T.dg.k) : g0(m); }; const h0 = gtH; gtH = (v) => { const m = dgBoss(); if (!m) return h0(v); if (!W.gp) W.gp = pwr(); const r = Math.max(0.2, W.gp / m.nd), H = ST.hpM; return r >= 0.97 ? Math.max(1, Math.round(clamp(v, (H * 0.036) / r, (H * 0.05) / r))) : Math.max(1, Math.round(Math.min(H * 0.35, Math.max(v, (H * 0.05) / Math.pow(r, 2.2))))); }; }
+
+/* ---- 多人副本：电脑队友打首领，至少补上自己多出来的那 35% 血，再多一点，所以组队一定比单人快 ---- */
+const tmBv = (o, m, v) => { const T = W.tw; if (!T || !T.dg || T.dg.k == 'bcat' || !m.d.boss || !m.nd) return v; const n = W.tm ? W.tm.n : 1, r = clamp((o.pw || 1) / m.nd, 0.1, 1.2); return Math.max(v, Math.round((m.hm / (1 + 0.35 * (n - 1))) * (0.5 / dgBs(T.dg.k)) * 0.7 * Math.pow(r, 1.5))); };
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
