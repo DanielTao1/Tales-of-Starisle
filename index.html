@@ -804,7 +804,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.21 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.22 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.16.sql
  * ==========================================================================*/
@@ -3777,7 +3777,7 @@ function rider(x, y, o) {
   try {
   const se = spOk ? rgSeat(c.m, o.t, o.mv) : [0, 0, 0], ly = (U - R.h + se[1] * R.z) * sq0, cs = Math.cos(ti0), sn = Math.sin(ti0), lx = R.x + se[0] * R.z, rx = x + f * (lx * cs - ly * sn), bk = R.sp && R.f.length > 0, hy = y - U - b0 * R.z + lx * sn + ly * cs + (!R.sp && !R.s && c.m != 'k04' ? 9 : 0), pc = R.s ? '#6b4423' : bk ? '' : pkCol(c.m), pw = R.s ? R.s * Math.min(1.25, R.z) * 0.44 : 14, ph = R.s ? 4.6 : 3.6, dn = bk ? 13 : 16, cy = hy - (R.s ? 5 : 9), A = X.globalAlpha, rot = f * (ti0 + se[2] * 0.8), pr = o.mv ? 0.965 + 0.035 * Math.abs(Math.sin(o.t * 11)) : 1 + Math.sin(o.t * 2.7) * 0.008; // 人坐的点跟着坐骑的身体走
   const RT = () => { X.save(); if (RGO && (LITE || W.others.size > 6)) return; X.translate(rx, hy); X.rotate(rot); X.scale(2 - pr, pr); X.translate(-rx, -hy); }; // 人、翅膀、鞍和武器跟坐骑一起倾斜、一起颠
-  const HQ = !(RGO && (LITE || W.others.size > 6)) && LITE < 2, wz = 0.8 * Math.max(1, Math.min(1.6, R.z)), WG = () => { if (!c.w) return; RT(); X.translate(rx, hy + 13); X.scale(wz * f, wz); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); X.globalAlpha = A; }; if (HQ && c.w) mvWing(c, rx, hy, f, o, R, RT); else WG(); X.globalAlpha = A; if (HQ && c.a) mvAura(c, x, y, o.t, R); X.globalAlpha = A; if (c.a && !HQ) aura(c.a, x, y, o.t, c.at);
+  const HQ = !(RGO && (LITE || W.others.size > 6)) && LITE < 2, wz = 0.92, WG = () => { if (!c.w) return; RT(); X.translate(rx, hy + 13); X.scale(wz * f, wz); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); X.globalAlpha = A; }; if (HQ && c.w) mvWing(c, rx, hy, f, o, R, RT); else WG(); X.globalAlpha = A; if (HQ && c.a) mvAura(c, x, y, o.t, R); X.globalAlpha = A; if (c.a && !HQ) aura(c.a, x, y, o.t, c.at);
   const oc = { ...o, noShadow: 1, cos: { ...c, w: null } }, pcl = R.pk ? bpCol(c.m) : 0, BP = () => { RT(); bpDraw(0, rx, cy, f, R.pz, pcl); pkClip(rx, cy + 1, 19 * R.pz, 4.6); drawChar(rx, hy + dn, { ...oc, part: 'body' }); X.restore(); RT(); bpDraw(1, rx, cy, f, R.pz, pcl); X.restore(); };
   if (R.pk == 2) BPB = () => { BP(); X.globalAlpha = A; }; // 背包背在身后，坐骑挡住一部分；拿武器的手最后画
   mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt);
@@ -12291,7 +12291,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.21 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.22 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -13667,7 +13667,7 @@ const mvAura = (c, x, y, t, R) => { const S1 = spGet(c.m, 0), s = clamp((S1.w * 
 /** 骑着坐骑时的翅膀：在坐骑和人的后面，按坐骑的大小放大、往上抬，两边都露出来 */
 const WGR = {}, wgR = (id, n) => { // 量一次翅膀的实际半宽（每对只量一次）
   const k = id + '_' + (n || 1); if (WGR[k]) return WGR[k]; const cv = document.createElement('canvas'), bk = X, s = 0.25; cv.width = cv.height = 200; let r = 0; try { X = cv.getContext('2d', { willReadFrequently: true }); X.setTransform(s, 0, 0, s, 100, 110); X.translate(-30, -93); wings(id, n, 0.4, 0); const d = X.getImageData(0, 0, 200, 200).data; const n1 = new Array(101).fill(0); for (let i = 3; i < d.length; i += 4) if (d[i] > 150) n1[Math.min(100, Math.abs(((i >> 2) % 200) - 100))]++; for (let q = 100; q > 0; q--) if (n1[q] > 2) { r = q / s; break; } } catch (q) {} finally { X = bk; } if (!r) return 118; return (WGR[k] = r); };
-const mvWing = (c, rx, hy, f, o, R, RT) => { const S1 = spGet(c.m, 0), W1 = (S1.v ? S1.w * 0.6 : S1.w) * R.z, r = wgR(c.w, c.wd), z = clamp((W1 * WNGR[cosI(c.w).r || 0]) / r, 0.8, 2.4), up = clamp(r * z * 0.16, 0, 34); RT(); X.translate(rx, hy + 13 - up); X.scale(z * f, z); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); };
+const mvWing = (c, rx, hy, f, o, R, RT) => { const S1 = spGet(c.m, 0), W1 = (S1.v ? S1.w * 0.6 : S1.w) * R.z, r = wgR(c.w, c.wd), z = 0.92, up = clamp(r * z * 0.16, 0, 34); RT(); X.translate(rx, hy + 13 - up); X.scale(z * f, z); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); };
 /** 光环脚边的前半圈，盖在坐骑脚前面 */
 const mvFoot = (c, x, y, t, R) => { if (LITE || RGO) return; X.save(); X.beginPath(); X.rect(x - 400, y - 8, 800, 120); X.clip(); mvAura(c, x, y, t, R); X.restore(); };
 /** 把坐骑的头再画一遍，盖在翅膀和光环上面 */
@@ -14427,11 +14427,11 @@ let chEq = (o) => ({ b: [[-150, -256, 220, 240], () => chBkp(o)], a: [[-100, -20
 const chPut = (S, eq, D, E, P, t, v) => {
   const J = (f, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy); if (a) X.rotate(a); X.translate(-ox, -oy); f(); X.restore(); }, wv = Math.sin(t * 3.2) * 0.07 + P.br, ears = () => [-1, 1].forEach((s) => { X.save(); X.translate(s * 25, -30); X.scale(s, 1); X.rotate(-P.ear * (S.hn ? 0.3 : 1)); D('er'); X.restore(); });
   if (!v) {
-    J(() => D('tl'), -60, -100, P.tl, 0, P.by); if (S.wg) { J(() => D('wg'), -16, -112, wv + 0.2, 22, P.by - 4); } if (S.bg) J(() => D('bk'), -20, -110, P.br, 0, P.by); if (eq && !S.wg && !S.bg) J(() => E('b'), -20, -116, P.br + Math.sin(t * 2.4) * 0.025, 0, P.by); if (S.wg) J(() => D('wg'), -16, -112, wv, 0, P.by);
+    J(() => D('tl'), -60, -100, P.tl, 0, P.by); if (S.wg) { J(() => D('wg'), -16, -112, wv + 0.2, 22, P.by - 4); } if (S.bg) J(() => D('bk'), -20, -110, P.br, 0, P.by); if (eq && !S.wg && (S.qt || !S.bg)) J(() => E('b'), -20, -116, P.br + Math.sin(t * 2.4) * 0.025, 0, P.by); if (S.wg) J(() => D('wg'), -16, -112, wv, 0, P.by);
     J(() => { D('l0'); if (eq) E('ch'); }, -44, -74, P.lg[0], 24, -2); J(() => { D('l1'); if (eq) E('cf'); }, 38, -74, P.lg[1], -22, -2); J(() => { D('l2'); if (eq) E('ch'); }, -44, -74, P.lg[2]); J(() => { D('bd'); if (eq) E('a'); }, -44, -80, P.br, 0, P.by); J(() => { D('l3'); if (eq) E('cf'); }, 38, -74, P.lg[3]);
     X.save(); X.translate(70 + P.hx, -150 + P.hy + P.by); X.rotate(P.hr); X.scale(1.08 * (S.hz || 1), 1.08 * (S.hz || 1)); if (S.cr) D('cr'); ears(); D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.qt || S.tp == 'uni')) D('tp'); if (eq) E('h'); X.restore(); return;
   }
-  const leg = (x, y, i, far, z = 1) => { X.save(); X.translate(x, y - 74); X.scale((x < 0 ? -1 : 1) * z, z); X.rotate(P.lg[i] * 0.22); X.translate(-38, 74); D(far ? 'l1' : 'l3'); if (eq) E('cf'); X.restore(); }, wg = () => S.wg && [-1, 1].forEach((s) => { X.save(); X.translate(s * 26, -116 + P.by); X.scale(-s, 1); X.rotate(wv); X.translate(16, 112); D('wg'); X.restore(); }), bk = () => S.bg && J(() => D('bk'), 0, 0, 0, 18, P.by + 6), bd = () => { J(() => D('fb'), 0, 0, 0, 0, P.by + 4); if (eq) J(() => E('af'), 0, 0, 0, 24, P.by + 11); }, hd = () => { X.save(); X.translate(P.hx * 0.3, -174 + P.hy + P.by); X.rotate(P.hr * 0.7); X.scale(1.12 * (S.hz || 1), 1.12 * (S.hz || 1)); if (v == 1 && S.cr) D('cr'); ears(); if (v == 1) { D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.qt || S.tp == 'uni')) D('tp'); if (eq) E('h'); } else { D('hb'); if (eq) { X.scale(-1, 1); E('h'); X.scale(-1, 1); } if (S.cr && S.cr != 'heads') { X.save(); X.beginPath(); X.rect(-130, -150, 260, eq ? 96 : 230); X.clip(); D('cr'); X.restore(); if (!eq) D('hb'); } } X.restore(); };
+  const leg = (x, y, i, far, z = 1) => { X.save(); X.translate(x, y - 74); X.scale((x < 0 ? -1 : 1) * z, z); X.rotate(P.lg[i] * 0.22); X.translate(-38, 74); D(far ? 'l1' : 'l3'); if (eq) E('cf'); X.restore(); }, wg = () => S.wg && [-1, 1].forEach((s) => { X.save(); X.translate(s * 26, -116 + P.by); X.scale(-s, 1); X.rotate(wv); X.translate(16, 112); D('wg'); X.restore(); }), bk = () => S.bg && J(() => D('bk'), 0, 0, 0, 18, P.by + 6), bd = () => { J(() => D('fb'), 0, 0, 0, 0, P.by + 4); if (eq) J(() => E('af'), 0, 0, 0, 24, P.by + 11); }, hd = () => { X.save(); X.translate(P.hx * 0.3, -174 + P.hy + P.by); X.rotate(P.hr * 0.7); X.scale(1.12 * (S.hz || 1), 1.12 * (S.hz || 1)); if ((v == 1 || (S.qt && S.cr != 'heads')) && S.cr) D('cr'); ears(); if (v == 1) { D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.qt || S.tp == 'uni')) D('tp'); if (eq) E('h'); } else { D('hb'); if (eq) { X.scale(-1, 1); E('h'); X.scale(-1, 1); } if (S.cr && S.cr != 'heads' && !S.qt) { X.save(); X.beginPath(); X.rect(-130, -150, 260, eq ? 96 : 230); X.clip(); D('cr'); X.restore(); if (!eq) D('hb'); } } X.restore(); };
   if (v == 1) { J(() => D('tl'), -60, -100, P.tl, 24, P.by); wg(); bk(); leg(-43, -3, 1, 1, 0.96); leg(43, -3, 2, 1, 0.96); bd(); if (!eq) J(() => D('fc'), 0, 0, 0, 0, P.by + 4); leg(-24, 2, 0, 0); leg(24, 2, 3, 0); J(() => D('fn'), 0, 0, 0, 0, P.by); hd(); }
   else { leg(-40, -4, 1, 1, 0.96); leg(40, -4, 2, 1, 0.96); hd(); leg(-26, 2, 0, 0); leg(26, 2, 3, 0); bd(); bk(); wg(); J(() => D('tl'), -60, -100, 0.35 + P.tl, 52, P.by + 26); }
 };
@@ -15101,7 +15101,7 @@ const qtEar = (S) => {
 /* ---------- 每一阶的小装饰 ---------- */
 const QTN = ['', '', '蝴蝶结和铃铛', '暖暖小围巾', '小花环', '小绒帽', '小翅膀', '星星披风', '小皇冠', '天使光环'];
 const QTC = { deer: [['#ff5a6a', '#fff4f4'], ['#3fb868', '#fff6e0']], bear: [['#5ab4ff', '#ffffff'], ['#a98aff', '#f4f0ff']], panda: [['#5fc46a', '#f4ffe8'], ['#ff7a8a', '#fff4f4']], tanu: [['#ff9a3a', '#fff4dc'], ['#5fb87a', '#f8ffe8']] };
-const qtMot = (k, x, y, z) => { X.save(); X.translate(x, y); X.scale(z, z); if (k == 'panda') { BS('M-3 13V-12H4V13Z', '#7ed06a', '#2f7a34', 1.8); BLN('M-3 1H4', '#2f7a34', 1.8); BS('M3 -5Q9 -17 18 -14Q14 -4 3 -5Z', '#a4e87c', '#2f7a34', 1.6); BS('M-3 3Q-9 -8 -18 -5Q-14 5 -3 3Z', '#a4e87c', '#2f7a34', 1.6); } else if (k == 'tanu') { BS('M0 13C-13 6 -12 -8 0 -15C12 -8 13 6 0 13Z', '#ffd25a', '#a85a12', 1.8); BLN('M0 15V-8', '#a85a12', 1.8); } else if (k == 'bear') { for (let i = 0; i < 3; i++) { X.save(); X.rotate((i * Math.PI) / 3); BLN('M0 -13V13M-4 -9L0 -5L4 -9M-4 9L0 5L4 9', '#ffffff', 2.8); X.restore(); } } else star(X, 0, 0, 13, 6, '#ffe06a', 5); X.restore(); };
+let qtMot = (k, x, y, z) => { X.save(); X.translate(x, y); X.scale(z, z); if (k == 'panda') { BS('M-3 13V-12H4V13Z', '#7ed06a', '#2f7a34', 1.8); BLN('M-3 1H4', '#2f7a34', 1.8); BS('M3 -5Q9 -17 18 -14Q14 -4 3 -5Z', '#a4e87c', '#2f7a34', 1.6); BS('M-3 3Q-9 -8 -18 -5Q-14 5 -3 3Z', '#a4e87c', '#2f7a34', 1.6); } else if (k == 'tanu') { BS('M0 13C-13 6 -12 -8 0 -15C12 -8 13 6 0 13Z', '#ffd25a', '#a85a12', 1.8); BLN('M0 15V-8', '#a85a12', 1.8); } else if (k == 'bear') { for (let i = 0; i < 3; i++) { X.save(); X.rotate((i * Math.PI) / 3); BLN('M0 -13V13M-4 -9L0 -5L4 -9M-4 9L0 5L4 9', '#ffffff', 2.8); X.restore(); } } else star(X, 0, 0, 13, 6, '#ffe06a', 5); X.restore(); };
 const qtBow = (x, y, z, r, c) => { X.save(); X.translate(x, y); X.rotate(r); X.scale(z, z); BS('M0 0C-10 -20 -34 -20 -32 0C-34 20 -10 18 0 0C10 -20 34 -20 32 0C34 20 10 18 0 0Z', lg(-18, 18, lit(c, 0.4), dk(c, 0.82)), BSO, 2.8); BLN('M-9 -2L-22 -7M9 -2L22 -7', dk(c, 0.62), 2.2); el(X, 0, 0, 8.4, 9, BSO); el(X, 0, 0, 6, 6.6, lit(c, 0.25)); el(X, -2, -2.4, 2, 2, '#ffffffcc'); X.restore(); };
 const qtFlw = (x, y, r, c) => { for (let i = 0; i < 5; i++) { const a = (i * TAU) / 5 - 1.57; el(X, x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.92, r * 0.92, BSO); } for (let i = 0; i < 5; i++) { const a = (i * TAU) / 5 - 1.57; el(X, x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.74, r * 0.74, c); } el(X, x, y, r * 0.72, r * 0.72, '#ffd84a'); };
 const qtBel = (x, y, r) => { el(X, x, y, r + 2, r + 2, '#5e3200'); el(X, x, y, r, r, dgGoldz9(y - r, y + r)); BLN(`M${x - r * 0.7} ${y + 1}H${x + r * 0.7}M${x} ${y + 2}V${y + r * 0.8}`, '#5e3200', 1.8); el(X, x - r * 0.35, y - r * 0.4, r * 0.25, r * 0.25, '#fff'); };
@@ -15109,10 +15109,11 @@ const qtHat = (o) => {
   const { i: n, q, C: [a, b] } = o, hs = q == 'deer' ? 0 : 1;
   if (n == 2) qtBow(27, -45, 0.72, 0.42, a); else if (n == 3) { qtFlw(29, -42, 7, lit(a, 0.35)); }
   else if (n == 4) { [[-38, -31], [-21, -43], [0, -48], [21, -43], [38, -31]].forEach(([x, y], i) => { X.save(); X.translate(x + (i < 3 ? 9 : -9), y + 2); X.rotate(i - 2); BS('M0 0Q8 -14 18 -10Q14 3 0 0Z', '#7ed06a', '#2f7a34', 1.6); X.restore(); qtFlw(x, y, i % 2 ? 6 : 7.5, i % 2 ? '#ffffff' : lit(a, 0.3)); }); }
+  else if (n == 5 && o.nh) qtFlw(34, -36, 8, lit(a, 0.35));
   else if (n == 5) { X.save(); X.translate(hs ? 0 : 0, -46); X.rotate(0.14); X.scale(0.82, 0.82); BS('M-30 4C-26 -34 0 -50 26 -36C40 -28 44 -12 40 -4C32 -14 28 -8 30 4Z', lg(-46, 4, lit(a, 0.3), dk(a, 0.8)), BSO, 2.8); el(X, 41, -2, 10, 10, BSO); el(X, 41, -2, 7.8, 7.8, '#ffffff'); BS('M-34 8C-40 -4 -26 -10 -16 -4C-8 -12 8 -12 14 -4C24 -10 40 -4 34 8C24 14 -24 14 -34 8Z', '#ffffff', BSO, 2.6); X.restore(); }
   else if (n == 6) { BLN('M-44 -24Q0 -62 44 -24', BSO, 8); BLN('M-44 -24Q0 -62 44 -24', a, 4.6); star(X, 0, -47, 15, 7.5, BSO, 5); star(X, 0, -47, 11.5, 5.6, '#ffe06a', 5); }
   else if (n == 7) { qtFlw(30, -41, 8, '#ffffff'); star(X, 13, -50, 9, 4.4, BSO, 5); star(X, 13, -50, 6.8, 3.2, '#ffe06a', 5); }
-  else { X.save(); X.translate(0, n == 9 ? 2 : 0); BS('M-22 -42L-27 -65L-12 -55L0 -74L12 -55L27 -65L22 -42Q0 -50 -22 -42Z', dgGoldz9(-74, -40), '#5e3200', 2.4); [[-27, -66], [0, -75], [27, -66]].forEach(([x, y], i) => { el(X, x, y, 4.6, 4.6, '#5e3200'); el(X, x, y, 3.2, 3.2, i == 1 ? a : b); }); X.save(); X.translate(0, -50); X.scale(0.55, 0.55); BS('M0 9C-14 -1 -9 -12 0 -5C9 -12 14 -1 0 9Z', '#ff5a7a', '#5e3200', 2.6); X.restore(); X.restore(); if (n == 9) { [[8, '#8a5a10'], [5, '#ffe06a'], [1.8, '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.ellipse(0, -96, 31, 9, 0, 0, TAU); X.stroke(); }); } }
+  else { if (o.nh) qtFlw(34, -36, 8, lit(a, 0.35)); else { X.save(); X.translate(0, n == 9 ? 2 : 0); BS('M-22 -42L-27 -65L-12 -55L0 -74L12 -55L27 -65L22 -42Q0 -50 -22 -42Z', dgGoldz9(-74, -40), '#5e3200', 2.4); [[-27, -66], [0, -75], [27, -66]].forEach(([x, y], i) => { el(X, x, y, 4.6, 4.6, '#5e3200'); el(X, x, y, 3.2, 3.2, i == 1 ? a : b); }); X.save(); X.translate(0, -50); X.scale(0.55, 0.55); BS('M0 9C-14 -1 -9 -12 0 -5C9 -12 14 -1 0 9Z', '#ff5a7a', '#5e3200', 2.6); X.restore(); X.restore(); } if (n == 9) { X.save(); if (o.nh) X.translate(0, -16); [[8, '#8a5a10'], [5, '#ffe06a'], [1.8, '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.ellipse(0, -96, 31, 9, 0, 0, TAU); X.stroke(); }); X.restore(); } }
 };
 /** 身上：围巾、小毯子。f = 正面 */
 const qtArm = (o, f) => {
@@ -15141,6 +15142,50 @@ CHTP.lf1 = () => { X.save(); X.translate(-4, -46); X.rotate(-0.3); BS('M0 2C-24 
 { const N = { '圣诞麋鹿': { qt: 'deer', c: '#c98448', b: '#fff0d8', hc: '#e8c078', ey: '#8a4a20', tl: 'ball', hz: 1.18, fur: 0, sk: '#fff6e6' }, '圣诞雪橇': { qt: 'deer', c: '#d08a4c', b: '#fff0d8', hc: '#ffd34d', ey: '#8a4a20', tl: 'ball', hz: 1.18, fur: 0 }, '圣诞雪熊': { qt: 'bear', ei: '#ffc0d0', ey: '#2f7ad8', tl: 'ball', hz: 1.16, fur: 0, fg: 0 },
     '功夫熊猫': { qt: 'panda', c: '#ffffff', b: '#ffffff', pc: '#2c2a3c', ec: '#2c2a3c', ei: '#4a4660', lc: '#34324a', pt: 'pand', mk: 0, ey: '#5a3a24', tl: 'ball', hz: 1.22, fur: 0 }, '落叶狸猫': { qt: 'tanu', c: '#c98a50', b: '#fff0d4', pc: '#5a3820', ec: '#6a4426', ei: '#ffc8a0', lc: '#6a4426', mk: 0, cr: 0, tp: 'lf1', ey: '#7a4a14', tl: 'tanu', hz: 1.2, fur: 0 } };
   CHSP.forEach((S, i) => { if (S && i < 100 && N[S.n]) Object.assign(S, N[S.n]); }); }
+/* ============================ 4z24. v2.22：其他坐骑也全部换成可爱版——圆脸、大眼睛、小嘴巴，没有胡子和獠牙；角、耳朵、尾巴、花纹、翅膀都保留 ============================ */
+const qgN = (S, y, c = '#2c2030', w = 8) => { BS(`M${-w} ${y}C${-w + 0.5} ${y - 5} ${w - 0.5} ${y - 5} ${w} ${y}C${w - 0.5} ${y + 5.5} 2.500 ${y + 8} 0 ${y + 8}C-2.500 ${y + 8} ${-w + 0.5} ${y + 5.5} ${-w} ${y}Z`, c, S.o, 1.5); el(X, -2.6, y - 0.6, 2.4, 1.4, '#ffffffcc'); };
+const qgD = (S, x, y, r = 2.2) => [-1, 1].forEach((s) => el(X, s * x, y, r, r * 0.8, S.o)), qgF = (S, x, y) => [-1, 1].forEach((s) => BS(`M${s * x - 2.2} ${y}L${s * x + 2.2} ${y - s * 0.5}L${s * x} ${y + 4.6}Z`, '#ffffff', S.o, 0.9)), qgS = (S, y, op, w = 14) => { if (op) return qtMouth(S, y, op); BLN(`M${-w} ${y}Q0 ${y + 10} ${w} ${y}`, S.o, 2.4); qgF(S, w * 0.56, y + 4); };
+/** 嘴巴：[脸里面的底色块, 画在上面的] */
+const QGM = {
+  dog: [(S) => el(X, 0, 37, 24, 17, S.b), (S, op) => { qtMouth(S, 32, op); qgN(S, 23); }],
+  cat: [(S) => { el(X, -11, 36, 15, 13, S.b); el(X, 11, 36, 15, 13, S.b); }, (S, op) => { qtMouth(S, 30, op); BS('M-6.500 21.500Q0 18 6.500 21.500Q5 28 0 29Q-5 28 -6.500 21.500Z', S.ns || '#ff7a9a', S.o, 1.6); el(X, -2, 22.4, 1.8, 1.1, '#ffffffcc'); }],
+  dino: [(S) => el(X, 0, 38, 33, 20, S.b), (S, op) => { qgD(S, 7, 24); qgS(S, 32, op); }],
+  drg: [(S) => el(X, 0, 38, 32, 20, S.b), (S, op) => { BS('M-13 24C-13 16 -4 17 0 20C4 17 13 16 13 24C11 30 -11 30 -13 24Z', chG(mixc(S.c, S.b, 0.3), -4, 20, 18), S.o, 1.9); qgD(S, 6, 24, 2); qgS(S, 34, op, 12); }],
+  beak: [(S) => el(X, 0, 42, 30, 16, S.b), (S, op) => { const c = S.bk || '#ffb52e'; if (op) BS('M-9 28Q0 34 9 28Q8 41 0 42Q-8 41 -9 28Z', '#c93a5c', S.o, 2); BS('M-14 22C-12 13 -5 11 0 11C5 11 12 13 14 22C10 28 5 31 0 36C-5 31 -10 28 -14 22Z', chG(c, -4, 17, 22), S.o, 2.4); BLN('M-8 18Q-5 14.500 0 15', '#ffffffcc', 2.6); }],
+  lbk: [(S) => el(X, 0, 42, 30, 16, S.b), (S, op) => { const c = S.bk || '#ffb52e'; if (op) BS('M-8 30Q0 34 8 30Q6 50 0 52Q-6 50 -8 30Z', '#c93a5c', S.o, 2); BS('M-14 21C-12 12 -5 10 0 10C5 10 12 12 14 21C11 30 5 40 0 50C-5 40 -11 30 -14 21Z', chG(c, -4, 18, 28), S.o, 2.4); BLN('M-8 17Q-5 13.500 0 14', '#ffffffcc', 2.6); }],
+  duck: [(S) => el(X, 0, 44, 28, 13, S.b), (S, op) => { const c = S.bk || '#ff9a2e'; if (op) BS('M-14 27Q0 32 14 27Q12 41 0 42Q-12 41 -14 27Z', '#c93a5c', S.o, 2); BS('M-20 25C-21 16 -9 13 0 13C9 13 21 16 20 25C14 32 6 34 0 34C-6 34 -14 32 -20 25Z', chG(c, -5, 18, 26), S.o, 2.4); BLN('M-17 25Q0 32 17 25', dk(c, 0.6), 2); qgD(S, 4.6, 19, 1.7); BLN('M-12 19Q-9 16 -5 16', '#ffffffcc', 2.4); }],
+  horse: [(S) => el(X, 0, 38, 30, 21, S.b), (S, op) => { qgD(S, 8, 28, 2.7); qtMouth(S, 34, op); }],
+  bull: [(S) => el(X, 0, 37, 33, 19, S.b), (S, op) => { qgD(S, 9, 27, 3); qtMouth(S, 35, op); if (S.nr) { BLN('M-6 28C-7 40 7 40 6 28', '#5e3200', 5); BLN('M-6 28C-7 40 7 40 6 28', '#ffd34d', 2.8); } if (S.nh) { BS('M-10 18C-8 4 -3 -10 4 -18C8 -6 11 6 11 18Q0 23 -10 18Z', lg(-18, 20, '#fffdf0', S.hc || '#d0b080'), S.o, 2.4); BLN('M-6 9Q1 13 9 9', '#a8885a', 1.8); } }],
+  sea: [(S) => BS('M-60 16Q0 34 60 16V70H-60Z', S.b, '', 0), (S, op) => { qgS(S, 26, op, 15); }],
+  ele: [(S) => el(X, 0, 44, 26, 12, S.b), (S) => { [-1, 1].forEach((s) => BS(`M${s * 12} 30Q${s * 17} 44 ${s * 27} 42Q${s * 24} 30 ${s * 19} 26Z`, '#fffdf4', S.o, 2)); BS('M-12 14C-14 32 -13 46 -2 54C8 60 22 56 21 45C13 47 8 42 9 34C10 26 12 22 12 14Q0 8 -12 14Z', chG(S.c, -4, 26, 38), S.o, 2.6); [22, 31, 40].forEach((y, i) => BLN(`M${-11 + i * 0.6} ${y}Q-2 ${y + 5} ${7 - i * 0.3} ${y}`, dk(S.c, 0.66), 1.9)); }],
+  ape: [(S) => BS('M0 -22C-12 -34 -40 -28 -39 0C-38 12 -32 16 -32 28C-30 46 30 46 32 28C32 16 38 12 39 0C40 -28 12 -34 0 -22Z', S.b, '', 0), (S, op) => { qgD(S, 4, 24, 2); qtMouth(S, 31, op); }],
+  smile: [(S) => el(X, 0, 40, 26, 14, S.b), (S) => { BS('M-9 26Q0 30 9 26Q8.500 38 0 38.500Q-8.500 38 -9 26Z', '#8a2038', S.o, 2); el(X, 0, 35, 4.6, 2.8, '#ff93a8'); if (S.fg) qgF(S, 5, 27.5); }],
+  turt: [(S) => el(X, 0, 39, 30, 17, S.b), (S, op) => { qgD(S, 4, 23, 1.8); qtMouth(S, 30, op); }],
+  mech: [(S) => { BLN('M-60 -25H60', S.o, 2); BS('M-39 -14Q0 -22 39 -14Q46 4 38 21Q0 28 -38 21Q-46 4 -39 -14Z', '#1a2040', S.a, 2.6); }, (S, op) => { BLN(op ? 'M-7 34H7M-7 39H7' : 'M-9 34Q0 40 9 34', S.o, 5); BLN(op ? 'M-7 34H7M-7 39H7' : 'M-9 34Q0 40 9 34', S.a, 2.6); }],
+  snow: [() => 0, (S, op) => { if (op) qtMouth(S, 34, op); else [[-13, 32], [-7, 36.5], [0, 38], [7, 36.5], [13, 32]].forEach(([x, y]) => el(X, x, y, 2.5, 2.5, '#1c2030')); BS('M-6 17C-4 12 5 12 8 16L30 24L6 28C-3 28 -8 23 -6 17Z', lg(12, 28, '#ffc27a', '#f0701a'), '#7a2c08', 2.2); BLN('M3 16L6 20M13 19L15 23', '#c9560e', 1.8); }],
+};
+QGM.owl = QGM.beak;
+const qgL = (c) => { const v = parseInt(c.slice(1, 7), 16); return (v >> 16) * 0.3 + ((v >> 8) & 255) * 0.59 + (v & 255) * 0.11; };
+QTFC.g = (S, op) => {
+  const M = QGM[S.mz] || QGM.dog, mk = S.mk || [], dkF = qgL(S.c) < 105 || mk.includes('msk');
+  BIN(BS(QTF, chG(S.c, -8, -20, 76), S.o, 3), () => {
+    M[0](S); if (mk.includes('msk')) [-1, 1].forEach((s) => { X.save(); X.translate(s * 25, 5); X.rotate(s * -0.4); el(X, 0, 0, 17.5, 20, S.pc); X.restore(); });
+    mk.forEach((k) => { if (k == 'tiger') { BLN('M0 -54V-29M-14 -52L-10 -31M14 -52L10 -31', S.pc, 5.4); [-1, 1].forEach((s) => BLN(`M${s * 52} 12L${s * 41} 13M${s * 50} 23L${s * 40} 21`, S.pc, 4.6)); } else if (k == 'blz') BS('M-8 -54C-5 -30 -9 -10 -11 12H11C9 -10 5 -30 8 -54Z', S.b, '', 0); else if (!['msk', 'brw', 'pan'].includes(k)) CHMK[k](S); }); if (S.mk2) CHMK[S.mk2](S);
+  });
+  qtChk(28); M[1](S, op); if (dkF && S.mz != 'mech') [-1, 1].forEach((s) => el(X, s * 23, 5, 14.4, 15.8, '#ffffffee')); if (S.mz == 'mech') [-1, 1].forEach((s) => nbGl(s * 23, 5, 22, S.ey, 0.8));
+  if (!dkF && S.mz != 'mech') [-1, 1].forEach((s) => BLN(`M${s * 18} -16Q${s * 24} -20.500 ${s * 30} -16`, dk(S.c, 0.58), 2.6));
+};
+{ const f0 = chFace; chFace = (S, op) => (S.qt ? qtFace(S, op) : f0(S, op)); }
+/* 爱心、脚印的花样；小毯子的颜色 */
+{ const f0 = qtMot; qtMot = (k, x, y, z) => { if (k != 'g1' && k != 'g2') return f0(k, x, y, z); X.save(); X.translate(x, y); X.scale(z, z); if (k == 'g1') BS('M0 13C-20 -1 -13 -17 0 -7C13 -17 20 -1 0 13Z', '#ffffff', '', 0); else { el(X, 0, 5, 8, 6.6, '#ffffff'); [[-9, -3], [-3.4, -9], [3.4, -9], [9, -3]].forEach(([a, b]) => el(X, a, b, 3.1, 3.9, '#ffffff')); } X.restore(); }; }
+const QGC = [['#ff7a9a', '#fff4f6'], ['#4ab8f0', '#f2fbff'], ['#5fc48a', '#f4ffee'], ['#a98aff', '#f6f2ff'], ['#ff9f4a', '#fff6e4'], ['#36c8c0', '#f0fffc'], ['#f0566a', '#fff2ea'], ['#5a86f0', '#f0f5ff']];
+QTC.g = QTC.g1 = QTC.g2 = null;
+{ const f0 = chO; chO = (id, n) => { if (isMk(id)) return f0(id, n); const S = chSpec(id); if (!S || S.qt != 'g') return f0(id, n); if (n < 2) return null; const i = Math.min(9, n), h = chH(id), q = ['g', 'g1', 'g2'][h % 3], C = QGC[(h + i * 3) % 8], nh = /hat|egg|crown/.test(S.tp || '') && (i == 5 || i > 7) ? 1 : 0; return { s: 'Q' + i, t: 'Q', i, q, C, M: C, A: C[0], k: 'Q' + i + q + (nh ? 'n' : ''), nh }; }; }
+/* 头大一圈，耳朵和帽子跟着大一点 */
+{ const f0 = chPt; chPt = (S) => { const P = f0(S); if (S.qt != 'g') return P; const er = CHER[S.er || 'cat'], fin = S.er == 'fin' ? 0.86 : S.er == 'long' || S.er == 'bat' || S.er == 'ele' ? 1 : 1.14;
+  P.er = [[-60, -130, 176, 210], () => { X.save(); X.translate(5, -3); if (S.hn) { X.save(); X.translate(-10, -8); CHHN[S.hn](S); X.restore(); X.translate(8, 12); X.rotate(0.28); X.scale(0.9, 0.9); } X.scale(fin, fin); er(S); X.restore(); }];
+  P.tp = [[-62, -132, 124, 126], () => { if (!S.tp) return; X.save(); X.scale(1.17, 1.12); if (S.tp == 'bang') X.translate(0, -5); CHTP[S.tp](S); X.restore(); }]; if (S.cr && !/heads|orb/.test(String(S.cr))) P.cr = [[-136, -160, 272, 250], () => { X.save(); X.scale(1.14, 1.1); [].concat(S.cr).forEach((k) => CHCR[k](S)); X.restore(); }]; return P; }; }
+{ const go = (S) => { if (!S || S.qt) return; Object.assign(S, { qt: 'g', fur: 0, ag: 0, sl: 0, ex: 0, qx: S.mz == 'ape' ? 20 : 23, fs: 0, hz: /mane|frill|halo|heads/.test(String(S.cr)) || S.mz == 'ele' ? 1.1 : 1.18 }); }; CHSP.forEach((S, i) => i < 100 && go(S)); CHCS.forEach(go); }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
