@@ -804,7 +804,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.20 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.21 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.16.sql
  * ==========================================================================*/
@@ -12291,7 +12291,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.20 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.21 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -14281,7 +14281,7 @@ const CHBD = 'M-80 -96C-80 -130 -44 -140 -6 -134C22 -152 64 -146 74 -114C80 -86 
 const chTag = (S, x, y, z = 1) => { X.save(); X.translate(x, y); X.scale(z, z); const c = S.cl || '#e5383b'; el(X, 0, 9, 12.5, 12.5, '#5e3200'); el(X, 0, 9, 10.6, 10.6, dgGoldz9(-2, 20)); if (S.em) { el(X, 0, 9, 8.8, 8.8, '#fffaf0'); X.drawImage(moCl(S.em, '#5a3020'), -9.6, -0.6, 19.2, 19.2); } else { el(X, 0, 9, 7, 7, dk(S.a, 0.6)); el(X, 0, 9, 5.8, 5.8, S.a); el(X, -2, 7, 2, 1.7, '#fff'); } void c; X.restore(); };
 const chBody = (S) => {
   const p = BS(S.fur ? CHBD : CHBS, chE(S, -12, -116, 92), S.o, 3); BIN(p, () => { X.globalAlpha = 1; if (S.pt) CHPT[S.pt](S); BS('M-90 -60Q-40 -76 0 -70Q40 -62 78 -92L80 -30H-90Z', lg(-78, -46, S.b, mixc(S.b, dk(S.c, 0.8), 0.42)), '', 0); BLN('M-90 -60Q-40 -76 0 -70Q40 -62 78 -92', mixc(S.c, S.b, 0.45), 3); BLN('M-70 -118Q-40 -135 0 -128', '#ffffff77', 6); });
-  if (S.fur) BS('M36 -108C62 -108 76 -92 70 -74L63 -78L62 -60L53 -68L48 -50L40 -64L31 -56L30 -72L20 -72C18 -90 24 -106 36 -108Z', chG(S.b, 44, -92, 36), S.o, 1.8); else BS('M34 -110C60 -112 74 -96 68 -72Q58 -54 44 -52Q26 -58 24 -80Q24 -104 34 -110Z', chG(S.b, 44, -90, 36), S.o, 1.8), [-94, -82, -70].forEach((y) => BLN(`M29 ${y}Q46 ${y + 8} 65 ${y - 1}`, dk(S.b, 0.72), 2));
+  if (S.qt) { if (S.qt != 'panda') BS('M42 -110C70 -110 72 -74 50 -62C28 -56 18 -78 24 -98Q30 -110 42 -110Z', chG(S.b, 44, -92, 36), '', 0); } else if (S.fur) BS('M36 -108C62 -108 76 -92 70 -74L63 -78L62 -60L53 -68L48 -50L40 -64L31 -56L30 -72L20 -72C18 -90 24 -106 36 -108Z', chG(S.b, 44, -92, 36), S.o, 1.8); else BS('M34 -110C60 -112 74 -96 68 -72Q58 -54 44 -52Q26 -58 24 -80Q24 -104 34 -110Z', chG(S.b, 44, -90, 36), S.o, 1.8), [-94, -82, -70].forEach((y) => BLN(`M29 ${y}Q46 ${y + 8} 65 ${y - 1}`, dk(S.b, 0.72), 2));
   const c = S.cl || '#e5383b'; BS('M16 -124Q44 -96 78 -118L76 -103Q46 -80 12 -110Z', S.rg ? dgGoldz9(-124, -84) : lg(-124, -84, lit(c, 0.35), dk(c, 0.6)), S.rg ? '#5e3200' : S.o, 2.2); BLN('M20 -118Q46 -95 74 -111', '#ffffffaa', 1.8); if (S.rg) [[26, -110], [36, -103], [60, -103], [69, -108]].forEach(([x, y]) => el(X, x, y, 2.6, 2.6, S.a)); chTag(S, 47, -98);
 };
 /* ---------- 尾巴 ---------- 根在 (-60,-100) */
@@ -14405,7 +14405,7 @@ function chFace(S, op) {
   if (S.fur && !(S.mk || []).includes('brw')) [-1, 1].forEach((s) => BLN(`M${s * 9} -22Q${s * 18} -28 ${s * 28} -21`, S.bw || lit(S.c, 0.6), 3)); if (S.mk2) CHMK[S.mk2](S); if (S.mz != 'mech') [-1, 1].forEach((s) => el(X, s * 32, 13, 7.4, 4.8, '#ff6f93bb'));
 }
 /* ---------- 一只坐骑的全部零件 ---------- [框, 画法] */
-const chPt = (S) => ({
+const chPt0 = (S) => ({
   tl: [[-196, -236, 164, 226], () => CHTL[S.tl || 'dog'](S)], bk: [[-120, -230, 200, 180], () => S.bg && CHBK[S.bg](S)], wg: [[-170, -290, 190, 210], () => { if (!S.wg) return; X.save(); X.translate(-16, -112); CHWG[S.wg](S); X.restore(); }],
   l0: [[-86, -104, 78, 116], () => chLeg(S, 1, 1)], l1: [[6, -100, 70, 112], () => chLeg(S, 0, 1)], l2: [[-86, -104, 78, 116], () => chLeg(S, 1, 0)], l3: [[6, -100, 70, 112], () => chLeg(S, 0, 0)],
   bd: [[-92, -162, 180, 126], () => chBody(S)], er: [[-40, -116, 130, 178], () => { X.save(); if (S.hn) { X.save(); X.translate(-8, -8); CHHN[S.hn](S); X.restore(); } if (S.hn && S.er != 'none') X.translate(8, 10), X.rotate(0.28), X.scale(0.86, 0.86); CHER[S.er || 'cat'](S); X.restore(); }],
@@ -14415,22 +14415,23 @@ const chPt = (S) => ({
   fn: [[-56, -146, 112, 84], () => { const c = S.cl || '#e5383b'; BS('M-46 -132Q0 -92 46 -132L48 -116Q0 -74 -48 -116Z', S.rg ? dgGoldz9(-132, -84) : lg(-132, -84, lit(c, 0.35), dk(c, 0.6)), S.rg ? '#5e3200' : S.o, 2.2); BLN('M-42 -125Q0 -87 42 -125', '#ffffffaa', 1.8); chTag(S, 0, -100); }],
   hb: [[-56, -60, 112, 124], () => { BS(CHFC[S.fs || (S.fur ? 'fur' : 'rnd')], chE(S, -4, -14, 60), S.o, 3); if (S.pt == 'stripe') BLN('M0 -48V-18M-14 -46L-11 -22M14 -46L11 -22', S.pc, 5); BLN('M-28 -30Q-20 -44 -4 -46', '#ffffff77', 4); }],
 });
+let chPt = chPt0;
 /* ---------- 套装：D 神犬的，B 大B猫的 ---------- */
 const CHOT = [['D0', 'D1', 'B0'], ['D2', 'B1', 'D2'], ['D3', 'B3', 'B6'], ['D7', 'B2', 'B7'], ['D4', 'D5', 'D4'], ['D6', 'B4', 'B5'], ['D8', 'B8', 'D8'], ['D9', 'B9', 'D9']];
-const chH = (id) => { let h = id[0] == 'k' ? 7 : 3; for (const q of id.slice(1)) h = h * 7 + +q; return h; }, chO = (id, n) => { if (n < 2 || isMk(id)) return null; const h = chH(id), L = CHOT[Math.min(9, n) - 2], s = n == 5 && /^m9[789]$/.test(id) ? 'D10' : L[(h + n * 2) % 3], i = +s.slice(1), M = s[0] == 'D' ? DWM[i] : GRM[[2, 1, 2, 0, 1, 2, 1, 2, 2, 2][i]], A = s[0] == 'D' ? DWA[(h + n) % 3][i] : BGA[(h + n) % 3][i]; return { s, t: s[0], i, M, A, k: s + '_' + ((h + n) % 3) }; }, chNm = (o) => (o ? (o.t == 'D' ? DWN[o.i] : BGN[o.i]) : '原来的样子');
+let chH = (id) => { let h = id[0] == 'k' ? 7 : 3; for (const q of id.slice(1)) h = h * 7 + +q; return h; }, chO = (id, n) => { if (n < 2 || isMk(id)) return null; const h = chH(id), L = CHOT[Math.min(9, n) - 2], s = n == 5 && /^m9[789]$/.test(id) ? 'D10' : L[(h + n * 2) % 3], i = +s.slice(1), M = s[0] == 'D' ? DWM[i] : GRM[[2, 1, 2, 0, 1, 2, 1, 2, 2, 2][i]], A = s[0] == 'D' ? DWA[(h + n) % 3][i] : BGA[(h + n) % 3][i]; return { s, t: s[0], i, M, A, k: s + '_' + ((h + n) % 3) }; }, chNm = (o) => (o ? (o.t == 'D' ? DWN[o.i] : BGN[o.i]) : '原来的样子');
 const chHat = (o) => { if (o.t == 'D') DWH[o.i](o.M, o.A); else { X.save(); X.translate(0, -30); X.scale(0.84, 0.86); BGHbc[o.i](o.M, o.A, 0.4, 0); X.restore(); } };
 const chArm = (o, f) => { const d = DWT; DWT = f ? DWF : d; try { if (o.t == 'D') DWR[o.i](o.M, o.A); else { const cx = f ? -24 : -26, p = new Path2D(DWT), T = o.i, c1 = T == 5 ? '#5a4a4c' : T == 6 ? '#b07a44' : T == 3 ? '#9a5f34' : T == 8 ? '#4a2f70' : lit(o.A, 0.12); dwCl(o.M[0], o.M[1], 6); BS(DWT, lg(-142, -52, lit(c1, 0.15), dk(c1, 0.5)), DO, 0); X.save(); X.clip(p); BLN('M-90 -122Q-24 -106 40 -126M-90 -66Q-24 -52 40 -68', o.M[0], 5); X.translate(cx, -98); X.scale(0.82, 0.86); BGC1[T](o.M, o.A); X.restore(); BS(DWT, null, DO, 3.2); BLN('M-66 -126Q-34 -138 4 -134', '#ffffff88', 4); } } finally { DWT = d; } };
 const chBkp = (o) => { if (o.t == 'D') DWB[o.i](o.M, o.A); else { X.save(); X.translate(-34, -132); X.rotate(0.12); X.scale(0.72, 0.66); BGB[o.i](o.M, o.A, 0.4); X.restore(); } }, chCuf = (h, o) => dwCf(h, o.t == 'D' ? o.i : [1, 1, 9, 5, 8, 7, 2, 5, 6, 9][o.i], o.M, o.A);
-const chEq = (o) => ({ b: [[-150, -256, 220, 240], () => chBkp(o)], a: [[-100, -200, 140, 185], () => chArm(o, 0)], ch: [[-72, -76, 54, 82], () => chCuf(1, o)], cf: [[10, -76, 56, 84], () => chCuf(0, o)], h: [[-104, -140, 208, 172], () => chHat(o)], af: [[-100, -200, 140, 185], () => chArm(o, 1)] });
+let chEq = (o) => ({ b: [[-150, -256, 220, 240], () => chBkp(o)], a: [[-100, -200, 140, 185], () => chArm(o, 0)], ch: [[-72, -76, 54, 82], () => chCuf(1, o)], cf: [[10, -76, 56, 84], () => chCuf(0, o)], h: [[-104, -140, 208, 172], () => chHat(o)], af: [[-100, -200, 140, 185], () => chArm(o, 1)] });
 /** 组装。D(零件名) 画坐骑的零件，E(零件名) 画装备 */
 const chPut = (S, eq, D, E, P, t, v) => {
   const J = (f, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy); if (a) X.rotate(a); X.translate(-ox, -oy); f(); X.restore(); }, wv = Math.sin(t * 3.2) * 0.07 + P.br, ears = () => [-1, 1].forEach((s) => { X.save(); X.translate(s * 25, -30); X.scale(s, 1); X.rotate(-P.ear * (S.hn ? 0.3 : 1)); D('er'); X.restore(); });
   if (!v) {
     J(() => D('tl'), -60, -100, P.tl, 0, P.by); if (S.wg) { J(() => D('wg'), -16, -112, wv + 0.2, 22, P.by - 4); } if (S.bg) J(() => D('bk'), -20, -110, P.br, 0, P.by); if (eq && !S.wg && !S.bg) J(() => E('b'), -20, -116, P.br + Math.sin(t * 2.4) * 0.025, 0, P.by); if (S.wg) J(() => D('wg'), -16, -112, wv, 0, P.by);
     J(() => { D('l0'); if (eq) E('ch'); }, -44, -74, P.lg[0], 24, -2); J(() => { D('l1'); if (eq) E('cf'); }, 38, -74, P.lg[1], -22, -2); J(() => { D('l2'); if (eq) E('ch'); }, -44, -74, P.lg[2]); J(() => { D('bd'); if (eq) E('a'); }, -44, -80, P.br, 0, P.by); J(() => { D('l3'); if (eq) E('cf'); }, 38, -74, P.lg[3]);
-    X.save(); X.translate(70 + P.hx, -150 + P.hy + P.by); X.rotate(P.hr); X.scale(1.08, 1.08); if (S.cr) D('cr'); ears(); D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.tp == 'uni')) D('tp'); if (eq) E('h'); X.restore(); return;
+    X.save(); X.translate(70 + P.hx, -150 + P.hy + P.by); X.rotate(P.hr); X.scale(1.08 * (S.hz || 1), 1.08 * (S.hz || 1)); if (S.cr) D('cr'); ears(); D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.qt || S.tp == 'uni')) D('tp'); if (eq) E('h'); X.restore(); return;
   }
-  const leg = (x, y, i, far, z = 1) => { X.save(); X.translate(x, y - 74); X.scale((x < 0 ? -1 : 1) * z, z); X.rotate(P.lg[i] * 0.22); X.translate(-38, 74); D(far ? 'l1' : 'l3'); if (eq) E('cf'); X.restore(); }, wg = () => S.wg && [-1, 1].forEach((s) => { X.save(); X.translate(s * 26, -116 + P.by); X.scale(-s, 1); X.rotate(wv); X.translate(16, 112); D('wg'); X.restore(); }), bk = () => S.bg && J(() => D('bk'), 0, 0, 0, 18, P.by + 6), bd = () => { J(() => D('fb'), 0, 0, 0, 0, P.by + 4); if (eq) J(() => E('af'), 0, 0, 0, 24, P.by + 11); }, hd = () => { X.save(); X.translate(P.hx * 0.3, -174 + P.hy + P.by); X.rotate(P.hr * 0.7); X.scale(1.12, 1.12); if (v == 1 && S.cr) D('cr'); ears(); if (v == 1) { D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.tp == 'uni')) D('tp'); if (eq) E('h'); } else { D('hb'); if (eq) { X.scale(-1, 1); E('h'); X.scale(-1, 1); } if (S.cr && S.cr != 'heads') { X.save(); X.beginPath(); X.rect(-130, -150, 260, eq ? 96 : 230); X.clip(); D('cr'); X.restore(); if (!eq) D('hb'); } } X.restore(); };
+  const leg = (x, y, i, far, z = 1) => { X.save(); X.translate(x, y - 74); X.scale((x < 0 ? -1 : 1) * z, z); X.rotate(P.lg[i] * 0.22); X.translate(-38, 74); D(far ? 'l1' : 'l3'); if (eq) E('cf'); X.restore(); }, wg = () => S.wg && [-1, 1].forEach((s) => { X.save(); X.translate(s * 26, -116 + P.by); X.scale(-s, 1); X.rotate(wv); X.translate(16, 112); D('wg'); X.restore(); }), bk = () => S.bg && J(() => D('bk'), 0, 0, 0, 18, P.by + 6), bd = () => { J(() => D('fb'), 0, 0, 0, 0, P.by + 4); if (eq) J(() => E('af'), 0, 0, 0, 24, P.by + 11); }, hd = () => { X.save(); X.translate(P.hx * 0.3, -174 + P.hy + P.by); X.rotate(P.hr * 0.7); X.scale(1.12 * (S.hz || 1), 1.12 * (S.hz || 1)); if (v == 1 && S.cr) D('cr'); ears(); if (v == 1) { D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.qt || S.tp == 'uni')) D('tp'); if (eq) E('h'); } else { D('hb'); if (eq) { X.scale(-1, 1); E('h'); X.scale(-1, 1); } if (S.cr && S.cr != 'heads') { X.save(); X.beginPath(); X.rect(-130, -150, 260, eq ? 96 : 230); X.clip(); D('cr'); X.restore(); if (!eq) D('hb'); } } X.restore(); };
   if (v == 1) { J(() => D('tl'), -60, -100, P.tl, 24, P.by); wg(); bk(); leg(-43, -3, 1, 1, 0.96); leg(43, -3, 2, 1, 0.96); bd(); if (!eq) J(() => D('fc'), 0, 0, 0, 0, P.by + 4); leg(-24, 2, 0, 0); leg(24, 2, 3, 0); J(() => D('fn'), 0, 0, 0, 0, P.by); hd(); }
   else { leg(-40, -4, 1, 1, 0.96); leg(40, -4, 2, 1, 0.96); hd(); leg(-26, 2, 0, 0); leg(26, 2, 3, 0); bd(); bk(); wg(); J(() => D('tl'), -60, -100, 0.35 + P.tl, 52, P.by + 26); }
 };
@@ -15074,6 +15075,72 @@ const wGal = (w, t, back) => {
   X.globalAlpha = A; X.globalCompositeOperation = m;
 };
 { const f0 = wepFx; wepFx = (w, t, back, atk) => { const sp = w.n9 != null && w.n9 < 97; if (sp && back) wGal(w, t, 1); f0(w, t, back, atk); if (sp && !back) wGal(w, t, 0); }; }
+/* ============================ 4z23. v2.21：可爱版坐骑——圣诞麋鹿、圣诞雪橇、圣诞雪熊、功夫熊猫、落叶狸猫 ============================
+ * 圆圆的脸、大黑眼睛、小鼻子，没有胡子一样的毛；每一阶换可爱的小装饰，不戴挡脸的头盔 */
+const QTF = 'M-47 0C-49 -36 -26 -52 0 -52C26 -52 49 -36 47 0C52 26 34 47 0 47C-34 47 -52 26 -47 0Z';
+/** 大眼睛 */
+const qtEye = (S, s, op) => { X.save(); X.translate(s * (S.qx || 23), 5); el(X, 0, 0, 12.6, op ? 14.6 : 14, '#140a1c'); const g = X.createRadialGradient(0, 7, 1, 0, 1, 13); g.addColorStop(0, lit(S.ey, 0.55)); g.addColorStop(0.55, dk(S.ey, 0.72)); g.addColorStop(1, '#1c0f24'); X.fillStyle = g; X.beginPath(); X.ellipse(0, 0.6, 10.8, 12, 0, 0, TAU); X.fill(); el(X, 0, 0, 6.6, 7.6, '#0c0612'); el(X, -3.8, -5, 5, 5.4, '#ffffff'); el(X, 4.2, 5.4, 2.7, 2.7, '#ffffffee'); el(X, -4, 7, 1.5, 1.5, '#ffffffaa'); X.restore(); };
+const qtChk = (y = 25) => [-1, 1].forEach((s) => { el(X, s * 35, y, 9.4, 6, '#ff7f9fcc'); BLN(`M${s * 35 - 4} ${y + 1.5}l2.6 -4M${s * 35 + 1.4} ${y + 1.5}l2.6 -4`, '#ffffffaa', 1.5); });
+const qtMouth = (S, y, op) => { if (op) { BS(`M-9 ${y}Q0 ${y + 4} 9 ${y}Q8.500 ${y + 14} 0 ${y + 14.5}Q-8.500 ${y + 14} -9 ${y}Z`, '#8a2038', S.o, 2); el(X, 0, y + 10.5, 4.8, 3, '#ff93a8'); } else BLN(`M-8.500 ${y}Q-4.500 ${y + 5.5} 0 ${y + 0.6}Q4.500 ${y + 5.5} 8.500 ${y}`, S.o, 2.5); };
+const QTFC = {
+  /** 小鹿：红鼻子、额头白点，嘴边一小圈奶油色 */
+  deer(S, op) { BIN(BS(QTF, chG(S.c, -8, -20, 74), S.o, 3), () => { el(X, 0, 38, 27, 21, S.b); [[-9, -36, 4], [6, -42, 3.4], [15, -32, 3]].forEach(([x, y, r]) => el(X, x, y, r, r * 0.85, '#fff3dc')); }); qtChk(); qtMouth(S, 34, op); BS('M-11.500 23C-11.500 16 -6 13 0 13C6 13 11.500 16 11.500 23C11.500 29.500 6 32 0 32C-6 32 -11.500 29.500 -11.500 23Z', lg(12, 33, '#ff8078', '#dc1420'), S.o, 2.2); el(X, -4, 18, 4, 2.6, '#ffffffdd'); [-1, 1].forEach((s) => BLN(`M${s * 17} -17Q${s * 24} -22 ${s * 31} -17`, dk(S.c, 0.55), 2.8)); },
+  /** 熊猫：八字黑眼圈，小黑鼻 */
+  panda(S, op) { BS(QTF, chG(S.c, -8, -20, 78), S.o, 3); [-1, 1].forEach((s) => { X.save(); X.translate(s * 24, 7); X.rotate(s * -0.62); el(X, 0, 0, 16.5, 21.5, S.pc); X.restore(); }); qtChk(30); qtMouth(S, 31, op); BS('M-7.500 23C-7 18.500 7 18.500 7.500 23C7 28 2.500 30.500 0 30.500C-2.500 30.500 -7 28 -7.500 23Z', '#1c1626', S.o, 1.4); el(X, -2.6, 22.6, 2.4, 1.4, '#ffffffcc'); [-1, 1].forEach((s) => X.globalAlpha && el(X, s * 23, 5, 14.4, 15.8, '#ffffff')); },
+  /** 狸猫：往下垂的深色眼圈、奶油色眉毛和脸蛋 */
+  tanu(S, op) { BIN(BS(QTF, chG(S.c, -8, -20, 74), S.o, 3), () => { [-1, 1].forEach((s) => { el(X, s * 24, 34, 28, 19, S.b); X.save(); X.translate(s * 25, -17); X.rotate(s * 0.3); el(X, 0, 0, 14, 8, S.b); X.restore(); X.save(); X.translate(s * 29, 10); X.rotate(s * 0.62); el(X, 0, 0, 22, 16.5, S.pc); X.restore(); }); el(X, 0, 32, 17, 16, S.b); }); qtChk(32); qtMouth(S, 32, op); BS('M-8 23C-7.500 18.500 7.500 18.500 8 23C7.500 28.500 2.500 31 0 31C-2.500 31 -7.500 28.500 -8 23Z', '#1c1626', S.o, 1.4); el(X, -2.6, 22.6, 2.4, 1.4, '#ffffffcc'); [-1, 1].forEach((s) => el(X, s * 23, 5, 14, 15.4, '#fff8ea')); },
+  /** 雪熊 */
+  bear(S, op) { BIN(BS(QTF, chG(S.c, -8, -20, 78), S.o, 3), () => el(X, 0, 32, 20, 15, '#ffffff')); qtChk(); qtMouth(S, 32, op); BS('M-8.500 23C-8 18 8 18 8.500 23C8 28.500 2.500 31 0 31C-2.500 31 -8 28.500 -8.500 23Z', '#2c3a5e', S.o, 1.4); el(X, -2.6, 22.4, 2.6, 1.5, '#ffffffcc'); [-1, 1].forEach((s) => BLN(`M${s * 18} -16Q${s * 24} -20 ${s * 30} -16`, '#9ab4d8', 2.8)); },
+};
+const qtFace = (S, op) => { QTFC[S.qt](S, op); qtEye(S, -1, op); qtEye(S, 1, op); BLN('M-28 -36Q-14 -46 4 -45', '#ffffff99', 4.4); };
+/** 圆头短鹿角、圆耳朵 */
+const qtEar = (S) => {
+  if (S.qt == 'deer') { X.save(); X.translate(-7, -10); X.scale(0.86, 0.8); const d = 'M0 0C4 -24 14 -36 14 -62M10 -34C24 -38 36 -48 38 -64', c = S.hc; BLN(d, S.o, 19); BLN(d, lg(-70, 0, lit(c, 0.55), dk(c, 0.82)), 13); BLN('M3 -14Q10 -32 10 -58', '#ffffff99', 3); X.restore(); X.save(); X.translate(12, 10); X.rotate(0.95); BS('M-13 6C-22 -18 -12 -44 2 -48C18 -42 24 -16 13 8Z', chG(S.c, 0, -20, 36), S.o, 2.8); BS('M-6 0C-11 -16 -5 -31 2 -34C10 -30 13 -14 7 2Z', '#ffb3c4', '', 0); X.restore(); return; }
+  const c = S.ec || S.c; BS('M-14 0C-18 -28 6 -42 26 -32C46 -20 44 10 20 16Q0 16 -14 0Z', chG(c, 12, -18, 34), S.o, 2.8); BS('M0 -4C0 -18 12 -25 22 -19C31 -12 28 4 16 7Q4 6 0 -4Z', S.ei, '', 0);
+};
+/* ---------- 每一阶的小装饰 ---------- */
+const QTN = ['', '', '蝴蝶结和铃铛', '暖暖小围巾', '小花环', '小绒帽', '小翅膀', '星星披风', '小皇冠', '天使光环'];
+const QTC = { deer: [['#ff5a6a', '#fff4f4'], ['#3fb868', '#fff6e0']], bear: [['#5ab4ff', '#ffffff'], ['#a98aff', '#f4f0ff']], panda: [['#5fc46a', '#f4ffe8'], ['#ff7a8a', '#fff4f4']], tanu: [['#ff9a3a', '#fff4dc'], ['#5fb87a', '#f8ffe8']] };
+const qtMot = (k, x, y, z) => { X.save(); X.translate(x, y); X.scale(z, z); if (k == 'panda') { BS('M-3 13V-12H4V13Z', '#7ed06a', '#2f7a34', 1.8); BLN('M-3 1H4', '#2f7a34', 1.8); BS('M3 -5Q9 -17 18 -14Q14 -4 3 -5Z', '#a4e87c', '#2f7a34', 1.6); BS('M-3 3Q-9 -8 -18 -5Q-14 5 -3 3Z', '#a4e87c', '#2f7a34', 1.6); } else if (k == 'tanu') { BS('M0 13C-13 6 -12 -8 0 -15C12 -8 13 6 0 13Z', '#ffd25a', '#a85a12', 1.8); BLN('M0 15V-8', '#a85a12', 1.8); } else if (k == 'bear') { for (let i = 0; i < 3; i++) { X.save(); X.rotate((i * Math.PI) / 3); BLN('M0 -13V13M-4 -9L0 -5L4 -9M-4 9L0 5L4 9', '#ffffff', 2.8); X.restore(); } } else star(X, 0, 0, 13, 6, '#ffe06a', 5); X.restore(); };
+const qtBow = (x, y, z, r, c) => { X.save(); X.translate(x, y); X.rotate(r); X.scale(z, z); BS('M0 0C-10 -20 -34 -20 -32 0C-34 20 -10 18 0 0C10 -20 34 -20 32 0C34 20 10 18 0 0Z', lg(-18, 18, lit(c, 0.4), dk(c, 0.82)), BSO, 2.8); BLN('M-9 -2L-22 -7M9 -2L22 -7', dk(c, 0.62), 2.2); el(X, 0, 0, 8.4, 9, BSO); el(X, 0, 0, 6, 6.6, lit(c, 0.25)); el(X, -2, -2.4, 2, 2, '#ffffffcc'); X.restore(); };
+const qtFlw = (x, y, r, c) => { for (let i = 0; i < 5; i++) { const a = (i * TAU) / 5 - 1.57; el(X, x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.92, r * 0.92, BSO); } for (let i = 0; i < 5; i++) { const a = (i * TAU) / 5 - 1.57; el(X, x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.74, r * 0.74, c); } el(X, x, y, r * 0.72, r * 0.72, '#ffd84a'); };
+const qtBel = (x, y, r) => { el(X, x, y, r + 2, r + 2, '#5e3200'); el(X, x, y, r, r, dgGoldz9(y - r, y + r)); BLN(`M${x - r * 0.7} ${y + 1}H${x + r * 0.7}M${x} ${y + 2}V${y + r * 0.8}`, '#5e3200', 1.8); el(X, x - r * 0.35, y - r * 0.4, r * 0.25, r * 0.25, '#fff'); };
+const qtHat = (o) => {
+  const { i: n, q, C: [a, b] } = o, hs = q == 'deer' ? 0 : 1;
+  if (n == 2) qtBow(27, -45, 0.72, 0.42, a); else if (n == 3) { qtFlw(29, -42, 7, lit(a, 0.35)); }
+  else if (n == 4) { [[-38, -31], [-21, -43], [0, -48], [21, -43], [38, -31]].forEach(([x, y], i) => { X.save(); X.translate(x + (i < 3 ? 9 : -9), y + 2); X.rotate(i - 2); BS('M0 0Q8 -14 18 -10Q14 3 0 0Z', '#7ed06a', '#2f7a34', 1.6); X.restore(); qtFlw(x, y, i % 2 ? 6 : 7.5, i % 2 ? '#ffffff' : lit(a, 0.3)); }); }
+  else if (n == 5) { X.save(); X.translate(hs ? 0 : 0, -46); X.rotate(0.14); X.scale(0.82, 0.82); BS('M-30 4C-26 -34 0 -50 26 -36C40 -28 44 -12 40 -4C32 -14 28 -8 30 4Z', lg(-46, 4, lit(a, 0.3), dk(a, 0.8)), BSO, 2.8); el(X, 41, -2, 10, 10, BSO); el(X, 41, -2, 7.8, 7.8, '#ffffff'); BS('M-34 8C-40 -4 -26 -10 -16 -4C-8 -12 8 -12 14 -4C24 -10 40 -4 34 8C24 14 -24 14 -34 8Z', '#ffffff', BSO, 2.6); X.restore(); }
+  else if (n == 6) { BLN('M-44 -24Q0 -62 44 -24', BSO, 8); BLN('M-44 -24Q0 -62 44 -24', a, 4.6); star(X, 0, -47, 15, 7.5, BSO, 5); star(X, 0, -47, 11.5, 5.6, '#ffe06a', 5); }
+  else if (n == 7) { qtFlw(30, -41, 8, '#ffffff'); star(X, 13, -50, 9, 4.4, BSO, 5); star(X, 13, -50, 6.8, 3.2, '#ffe06a', 5); }
+  else { X.save(); X.translate(0, n == 9 ? 2 : 0); BS('M-22 -42L-27 -65L-12 -55L0 -74L12 -55L27 -65L22 -42Q0 -50 -22 -42Z', dgGoldz9(-74, -40), '#5e3200', 2.4); [[-27, -66], [0, -75], [27, -66]].forEach(([x, y], i) => { el(X, x, y, 4.6, 4.6, '#5e3200'); el(X, x, y, 3.2, 3.2, i == 1 ? a : b); }); X.save(); X.translate(0, -50); X.scale(0.55, 0.55); BS('M0 9C-14 -1 -9 -12 0 -5C9 -12 14 -1 0 9Z', '#ff5a7a', '#5e3200', 2.6); X.restore(); X.restore(); if (n == 9) { [[8, '#8a5a10'], [5, '#ffe06a'], [1.8, '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.ellipse(0, -96, 31, 9, 0, 0, TAU); X.stroke(); }); } }
+};
+/** 身上：围巾、小毯子。f = 正面 */
+const qtArm = (o, f) => {
+  const { i: n, q, C: [a, b] } = o, nk = (c, tail) => { if (f) { X.save(); X.translate(-24, -7); BS('M-46 -134Q0 -98 46 -134L48 -114Q0 -72 -48 -114Z', lg(-134, -80, lit(c, 0.3), dk(c, 0.8)), BSO, 2.8); if (tail) BS('M12 -96L30 -92L26 -56L8 -60Z', lg(-96, -56, lit(c, 0.2), dk(c, 0.85)), BSO, 2.6), BLN('M11 -70L27 -66', b, 4); X.restore(); } else { BS('M10 -130Q42 -92 80 -120L78 -100Q44 -70 6 -106Z', lg(-130, -76, lit(c, 0.3), dk(c, 0.8)), BSO, 2.8); if (tail) BS('M36 -92L54 -94L56 -56L38 -52Z', lg(-94, -52, lit(c, 0.2), dk(c, 0.85)), BSO, 2.6), BLN('M37 -66L55 -69', b, 4); } };
+  const cx = f ? -24 : 45;
+  if (n > 3 && !f) { const big = n > 6; BS(big ? 'M-74 -132Q-30 -150 12 -138L16 -76Q8 -66 0 -75Q-10 -64 -20 -74Q-30 -63 -40 -73Q-50 -63 -60 -74Q-70 -68 -78 -80Z' : 'M-64 -134Q-28 -147 6 -139L9 -90Q-28 -76 -66 -88Z', lg(-146, -70, lit(a, 0.3), dk(a, 0.85)), BSO, 3); BLN(big ? 'M-73 -86Q-28 -72 12 -84' : 'M-62 -95Q-28 -84 7 -96', n > 7 ? '#ffd84a' : b, 5); qtMot(q, -50, -108, 0.66); qtMot(q, -6, -108, 0.66); BLN('M-60 -128Q-28 -138 0 -132', '#ffffff88', 3.6); }
+  if (n == 3) nk(a, 1); else if (n == 5) nk('#ffffff', 0); else if (n > 6) nk(n > 7 ? '#ffc93a' : a, 0);
+  if (n == 2 || n == 4) { nk(a, 0); }
+  if (n != 3) { if (n == 2 || n > 7) qtBow(cx, f ? -100 : -88, 0.62, 0, n > 7 ? a : lit(a, 0.2)); qtBel(cx, f ? -88 : -75, 9); }
+};
+const qtWng = (o) => { const z = [0.5, 0.64, 0.78, 1][o.i - 6]; if (!z) return; X.save(); X.translate(-30, -124); X.scale(z, z); CHWG.fea({ o: BSO, w1: '#ffffff', w2: lit(o.C[0], 0.62) }); X.restore(); };
+const qtCuf = (h, o) => { if (o.i < 5) return; const x = h ? -41 : 41, c = o.i > 7 ? '#ffd84a' : '#ffffff'; BS(`M${x - 19} -27C${x - 24} -38 ${x - 12} -41 ${x - 6} -36C${x} -42 ${x + 8} -41 ${x + 10} -36C${x + 20} -40 ${x + 25} -30 ${x + 18} -25C${x + 10} -19 ${x - 10} -19 ${x - 19} -27Z`, chG(c, x, -32, 22), BSO, 2.6); if (o.i > 6) qtBel(x, -22, 5); };
+{ const f0 = chO; chO = (id, n) => { const S = id && id[0] == 'm' && CHSP[+id.slice(1)]; if (!S || !S.qt) return f0(id, n); if (n < 2) return null; const i = Math.min(9, n), C = QTC[S.qt][i % 2]; return { s: 'Q' + i, t: 'Q', i, q: S.qt, C, M: C, A: C[0], k: 'Q' + i + S.qt }; }; }
+{ const f0 = chNm; chNm = (o) => (o && o.t == 'Q' ? QTN[o.i] : f0(o)); }
+{ const f0 = chEq; chEq = (o) => (o.t != 'Q' ? f0(o) : { b: [[-176, -268, 240, 200], () => qtWng(o)], a: [[-100, -200, 190, 185], () => qtArm(o, 0)], ch: [[-76, -76, 70, 82], () => qtCuf(1, o)], cf: [[6, -76, 70, 84], () => qtCuf(0, o)], h: [[-104, -140, 208, 172], () => qtHat(o)], af: [[-100, -200, 160, 185], () => qtArm(o, 1)] }); }
+/* ---------- 零件 ---------- */
+CHPT.pand = (S) => { BS('M4 -160H50C40 -120 42 -80 56 -40H8C16 -80 14 -120 4 -160Z', S.pc, '', 0); };
+CHTL.tanu = (S) => { const d = 'M-54 -86C-78 -70 -112 -80 -126 -108C-136 -134 -122 -160 -98 -162C-78 -162 -74 -146 -78 -134C-74 -118 -50 -112 -54 -86Z'; BIN(BS(d, chG(S.c, -98, -124, 50), S.o, 3), () => { BLN('M-84 -70Q-76 -92 -54 -118M-116 -84Q-96 -104 -72 -128', S.pc, 13); BS('M-140 -128Q-104 -142 -70 -126V-180H-140Z', S.pc, '', 0); }); BLN('M-116 -116Q-110 -98 -92 -92', '#ffffff55', 4); };
+CHTL.ball = (S) => { BS('M-88 -104C-96 -88 -84 -74 -70 -78C-56 -80 -52 -100 -64 -108C-74 -114 -84 -112 -88 -104Z', chG(S.pc && S.qt == 'panda' ? '#ffffff' : lit(S.c, 0.4), -74, -98, 22), S.o, 2.8); };
+CHTP.lf1 = () => { X.save(); X.translate(-4, -46); X.rotate(-0.3); BS('M0 2C-24 -2 -26 -26 -4 -44C16 -34 22 -10 0 2Z', lg(-44, 2, '#a4e86a', '#3f9a3a'), BSO, 2.8); BLN('M0 6Q-4 -16 -4 -34M-2 -12L-12 -20M-2 -18L8 -26', '#2f7a34', 2.2); X.restore(); };
+{ const f0 = chPt; chPt = (S) => { const P0 = f0(S); if (!S.qt) return P0; const L = S.lc ? { ...S, c: S.lc, sk: 0 } : S;
+  P0.l0[1] = () => chLeg(L, 1, 1); P0.l1[1] = () => chLeg(L, 0, 1); P0.l2[1] = () => chLeg(L, 1, 0); P0.l3[1] = () => chLeg(L, 0, 0); P0.er = [[-60, -116, 150, 178], () => qtEar(S)]; P0.hd = [P0.hd[0], () => qtFace(S, 0)]; P0.ho = [P0.ho[0], () => qtFace(S, 1)];
+  if (S.qt == 'panda') P0.fb = [P0.fb[0], () => { BIN(BS('M0 -142C32 -142 56 -130 60 -102C62 -74 50 -52 28 -47Q0 -41 -28 -47C-50 -52 -62 -74 -60 -102C-56 -130 -32 -142 0 -142Z', chG('#ffffff', -10, -114, 80), S.o, 3), () => BS('M-80 -160H80V-104Q0 -84 -80 -104Z', S.pc, '', 0)); }];
+  P0.hb = [P0.hb[0], () => { BS(QTF, chG(S.c, -8, -20, 74), S.o, 3); BLN('M-28 -36Q-14 -46 4 -45', '#ffffff88', 4.4); }]; P0.fc = [P0.fc[0], () => { if (S.qt == 'panda') return; BS('M0 -122C-34 -122 -40 -72 -22 -56Q0 -46 22 -56C40 -72 34 -122 0 -122Z', chG(S.b, -4, -96, 48), '', 0); }]; return P0; }; }
+/* ---------- 换成可爱版 ---------- */
+{ const N = { '圣诞麋鹿': { qt: 'deer', c: '#c98448', b: '#fff0d8', hc: '#e8c078', ey: '#8a4a20', tl: 'ball', hz: 1.18, fur: 0, sk: '#fff6e6' }, '圣诞雪橇': { qt: 'deer', c: '#d08a4c', b: '#fff0d8', hc: '#ffd34d', ey: '#8a4a20', tl: 'ball', hz: 1.18, fur: 0 }, '圣诞雪熊': { qt: 'bear', ei: '#ffc0d0', ey: '#2f7ad8', tl: 'ball', hz: 1.16, fur: 0, fg: 0 },
+    '功夫熊猫': { qt: 'panda', c: '#ffffff', b: '#ffffff', pc: '#2c2a3c', ec: '#2c2a3c', ei: '#4a4660', lc: '#34324a', pt: 'pand', mk: 0, ey: '#5a3a24', tl: 'ball', hz: 1.22, fur: 0 }, '落叶狸猫': { qt: 'tanu', c: '#c98a50', b: '#fff0d4', pc: '#5a3820', ec: '#6a4426', ei: '#ffc8a0', lc: '#6a4426', mk: 0, cr: 0, tp: 'lf1', ey: '#7a4a14', tl: 'tanu', hz: 1.2, fur: 0 } };
+  CHSP.forEach((S, i) => { if (S && i < 100 && N[S.n]) Object.assign(S, N[S.n]); }); }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
