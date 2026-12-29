@@ -789,7 +789,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.10 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.11 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.08.sql
  * ==========================================================================*/
@@ -4803,9 +4803,9 @@ function spTint(c, w, h, [col, a, md]) {
   g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(o, 0, 0); g.globalCompositeOperation = 'source-over';
 }
 /** 给一张图描深色边、加高光，让手绘的和贴图看起来是一套 */
-function spInk(src, w, h) {
+function spInk(src, w, h, IR = 3.2) {
   const s = mkC(w, h), g = s.getContext('2d'), o = mkC(w, h), q = o.getContext('2d'); g.drawImage(src, 0, 0); { const D1 = g.getImageData(0, 0, w, h), d = D1.data; for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 150 ? 255 : 0; g.putImageData(D1, 0, 0); } g.globalCompositeOperation = 'source-in'; g.fillStyle = '#3a2340'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 12; i++) q.drawImage(s, Math.cos((i * TAU) / 12) * 3.2, Math.sin((i * TAU) / 12) * 3.2);
+  for (let i = 0; i < 12; i++) q.drawImage(s, Math.cos((i * TAU) / 12) * IR, Math.sin((i * TAU) / 12) * IR);
   const p = src.getContext('2d'); p.setTransform(1, 0, 0, 1, 0, 0); p.globalCompositeOperation = 'source-atop'; const L = p.createLinearGradient(0, 0, 0, h); L.addColorStop(0.15, 'rgba(255,255,255,.12)'); L.addColorStop(0.5, 'rgba(255,255,255,0)'); L.addColorStop(1, 'rgba(90,40,140,.07)'); p.fillStyle = L; p.fillRect(0, 0, w, h); q.drawImage(src, 0, 0); return o;
 }
 /** 取坐骑贴图：{c 画布, x, y, w, h}，坐标以脚下为原点、朝右 */
@@ -4893,15 +4893,17 @@ function petGear(A, g, part, t) {
   if (c >= 0) { const C = PGC[c], [x, y] = A.ch, u = A.hd[2] / 9; X.strokeStyle = C[2]; X.lineWidth = u * 4.4; X.lineCap = 'round'; X.beginPath(); X.moveTo(x - u * 6.4, y - u * 1.2); X.quadraticCurveTo(x, y + u * 2.6, x + u * 6.4, y - u * 1.2); X.stroke(); X.strokeStyle = C[1]; X.lineWidth = u * 2.9; X.stroke(); X.strokeStyle = C[0]; X.lineWidth = u * 0.8; X.stroke(); el(X, x, y + u * 3, u * (2.3 + c * 0.22), u * (2.3 + c * 0.22), C[2]); el(X, x, y + u * 3, u * (1.7 + c * 0.2), u * (1.7 + c * 0.2), c > 2 ? '#fff3a0' : C[0]); if (c > 3) star(X, x, y + u * 3, u * 4.6, u * 1.2, '#fff', 4); }
   if (h >= 0) { const C = PGC[h], [x, y, hw] = A.hd, u = hw / 9; X.save(); X.translate(x, y); if (h < 2) { [-1, 1].forEach((s) => poly(X, [[0, 0], [s * u * 6, -u * 4.6], [s * u * 6.4, u * 2.4]], C[1])); el(X, 0, -u * 0.6, u * 2, u * 2, C[2]); el(X, 0, -u * 0.8, u * 1.1, u * 1.1, C[0]); } else { const k = h > 3 ? 5 : 3; for (let i = 0; i < k; i++) { const d = i - (k - 1) / 2; mtB(d * hw * (k > 3 ? 0.42 : 0.62), 0, d * 0.22, u * (d ? 6 : 9) * (1 + h * 0.07), u * 2.5, i % 2 && h > 3 ? ['#fff7cc', '#f59e0b', '#7a3d00'] : C); } X.fillStyle = lg(-u * 2, u * 2.6, C[0], C[1]); rr(X, -hw * 0.95, -u * 1.6, hw * 1.9, u * 3.8, u * 1.6); X.fill(); X.strokeStyle = C[2]; X.lineWidth = u * 0.7; X.stroke(); el(X, 0, u * 0.2, u * 1.5, u * 1.5, '#fff'); el(X, 0, u * 0.2, u * 1.05, u * 1.05, h > 4 ? '#ff5fc8' : '#ef4444'); } X.restore(); }
 }
+/** 宠物的描边改细：这张画布上 1.3–1.7 粗的边线都画成 0.8 */
+const LWD = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'lineWidth'), thinLw = (g) => { if (LWD && LWD.set) Object.defineProperty(g, 'lineWidth', { configurable: true, get() { return LWD.get.call(this); }, set(v) { LWD.set.call(this, v >= 1.3 && v <= 1.7 ? 0.8 : v); } }); return g; };
 const PSP = {}, petEv = (l) => (l >= 30 ? 29 : l >= 20 ? 20 : l >= 10 ? 10 : 1);
 /** 一只宠物的贴图（fr 0–3） */
 function petSp(id, lv, g, fr) {
   const ev = petEv(lv), key = id + '|' + ev + '|' + (g ? g.join() : '') + '|' + fr; if (PSP[key]) return PSP[key];
-  if (Object.keys(PSP).length > 240) Object.keys(PSP).slice(0, 120).forEach((k) => delete PSP[k]);
-  const Z = 3, W0 = 116, H0 = 92, c = mkC(W0 * Z, H0 * Z), bk = X, t = 0.13 + fr * 0.2618; X = c.getContext('2d'); X.scale(Z, Z); X.translate(56, 76);
+  if (Object.keys(PSP).length > 130) Object.keys(PSP).slice(0, 65).forEach((k) => delete PSP[k]);
+  const Z = 4, W0 = 116, H0 = 92, c = mkC(W0 * Z, H0 * Z), bk = X, t = 0.13 + fr * 0.2618; X = thinLw(c.getContext('2d')); X.scale(Z, Z); X.translate(56, 76);
   const k = cosI(id).s, fly = (isTs(id) ? [4, 7].includes(+id.slice(1) % 10) : [4, 5, 6, 7].includes(k)) && !isEv(id), h = fly ? 12 + Math.sin(t * 4) * 4 : Math.abs(Math.sin(t * 6)) * 3, z = 0.86 * (ev >= 20 ? 1.18 : 1), q = (x, y) => [x * z, y * z - h], A = { hd: [...q(4.4, -26.5), 8.6 * z], ch: q(3.4, -9.6), bd: [...q(-4.6, -8.4), 8.4 * z, 6 * z] };
   try { if (g) petGear(A, g, 0, t); const a = X.globalAlpha; drawPetV(id, 0, 0, 1, t, ev); X.globalAlpha = a; if (g) petGear(A, g, 1, t); } finally { X = bk; }
-  return (PSP[key] = { c: sp3d(spLit(spInk(c, c.width, c.height), 0.6), 2, 0.24), x: -56, y: -76, w: W0, h: H0 });
+  return (PSP[key] = { c: sp3d(spLit(spInk(c, c.width, c.height, 1.3), 0.6), 1, 0.24), x: -56, y: -76, w: W0, h: H0 });
 }
 const PZS = [1, 1.06, 1.5, 1.7, 1.95, 2.2, 2.5], PRC = ['', '#ffc94a', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'], ptBig = (id) => (id[0] == 'k' ? 1 : [1, 1, 1, 1, 1, 1, 1.4, 1.8, 1.8][petRar(id)]), petZ = (id, lv) => ptUni(id, lv) * ptBig(id);
 function drawPet(id, x, y, f, t, lv = 1, g = null) {
@@ -5408,7 +5410,7 @@ function stepP(dt) {
   }
   // 上：先看门和 NPC，再爬梯
   if (K.u || K.d) {
-    const L = W.lads.find((l) => Math.abs(l.x - P.x) < 20 && (K.u ? P.y > l.y1 + 6 && P.y <= l.y2 + 4 : P.y >= l.y1 - 4 && P.y < l.y2 - 8 && P.on));
+    const L = W.lads.find((l) => Math.abs(l.x - P.x) < 20 && (K.u ? P.y > l.y1 + 6 && P.y <= l.y2 + (P.on && P.on.sl ? 24 : 4) : P.y >= l.y1 - (P.on && P.on.sl ? 24 : 4) && P.y < l.y2 - 8 && P.on));
     if (L && !P.at) { P.lad = L; P.on = null; P.vx = 0; if (K.d) P.y += 6; return; }
   }
   const slow = P.at > 0 && P.on && !P.stun ? 0.25 : 1;
@@ -5422,7 +5424,7 @@ function stepP(dt) {
   if (P.on) { if (P.x < P.on.x1 - 6 || P.x > P.on.x2 + 6) P.on = null; }
   if (!P.on) {
     const y0 = P.y; P.vy = Math.min(900, P.vy + GRAV * dt); P.y += P.vy * dt;
-    if (P.vy >= 0) for (const p of W.plats) if (y0 <= p.y + 0.5 && P.y >= p.y && P.x >= p.x1 - 6 && P.x <= p.x2 + 6 && !(P.dropT > 0 && p == P.drop)) { P.y = p.y; if (P.vy > 520) sfx('land'); P.vy = 0; P.on = p; break; }
+    if (P.vy >= 0) for (const p of W.plats) if (y0 <= (p.sl ? pyAt(p, P.x) + 7 : p.y + 0.5) && P.y >= pyAt(p, P.x) && P.x >= p.x1 - 6 && P.x <= p.x2 + 6 && !(P.dropT > 0 && p == P.drop)) { P.y = pyAt(p, P.x); if (P.vy > 520) sfx('land'); P.vy = 0; P.on = p; break; }
   }
 }
 function stepAct(dt) {
@@ -5752,10 +5754,10 @@ function draw() {
   const sx = W.shake ? R1(-W.shake, W.shake) : 0, sy = W.shake ? R1(-W.shake, W.shake) * 0.6 : 0;
   X.save(); X.translate(-W.cx + sx, -W.cy + sy);
   W.props.forEach((p) => vis(p.x) && drawEmo(p.e, p.x, p.y - p.s * 0.52 + Math.sin(t * 1.4 + p.b), p.s));
-  if (!M.vl) W.lads.forEach((l) => { if (!vis(l.x)) return; X.fillStyle = sh(M.c[1], 0.62); X.fillRect(l.x - 14, l.y1 - 6, 5, l.y2 - l.y1 + 6); X.fillRect(l.x + 9, l.y1 - 6, 5, l.y2 - l.y1 + 6); X.fillStyle = M.c[0]; for (let y = l.y1 + 8; y < l.y2 - 3; y += 17) { rr(X, l.x - 13, y, 26, 5, 2); X.fill(); } });
+  if (!M.vl) W.lads.forEach((l) => { if (l.tw || !vis(l.x)) return; X.fillStyle = sh(M.c[1], 0.62); X.fillRect(l.x - 14, l.y1 - 6, 5, l.y2 - l.y1 + 6); X.fillRect(l.x + 9, l.y1 - 6, 5, l.y2 - l.y1 + 6); X.fillStyle = M.c[0]; for (let y = l.y1 + 8; y < l.y2 - 3; y += 17) { rr(X, l.x - 13, y, 26, 5, 2); X.fill(); } });
   if (M.town && !M.spa && !M.vl) TOWNH.forEach((h) => vis(h[0], 160) && house(...h, t));
   W.plats.forEach((p) => (p.g || (p.x2 > W.cx && p.x1 < W.cx + VW)) && plat(p, M.c));
-  if (!M.vl) W.lads.forEach((l) => { if (!vis(l.x)) return; X.fillStyle = sh(M.c[1], 0.62); X.fillRect(l.x - 14, l.y1 - 6, 5, 34); X.fillRect(l.x + 9, l.y1 - 6, 5, 34); X.fillStyle = M.c[2]; rr(X, l.x - 13, l.y1 + 10, 26, 5, 2); X.fill(); });
+  if (!M.vl) W.lads.forEach((l) => { if (l.tw || !vis(l.x)) return; X.fillStyle = sh(M.c[1], 0.62); X.fillRect(l.x - 14, l.y1 - 6, 5, 34); X.fillRect(l.x + 9, l.y1 - 6, 5, 34); X.fillStyle = M.c[2]; rr(X, l.x - 13, l.y1 + 10, 26, 5, 2); X.fill(); });
   W.ports.forEach((p) => { if (M.vl || !vis(p.x)) return; const c = p.d == 'b' ? '#ff4d4d' : '#7dd3fc'; for (let i = 0; i < 4; i++) { X.globalAlpha = 0.2 + i * 0.1; el(X, p.x, GY - 44, 34 - i * 7 + Math.sin(t * 4 + i) * 2, 48 - i * 9, i % 2 ? '#fff' : c); } X.globalAlpha = 1; for (let i = 0; i < 5; i++) { const k = (t * 0.6 + i / 5) % 1; X.globalAlpha = 1 - k; el(X, p.x + Math.sin(i * 2 + t * 2) * 22, GY - k * 88, 2.5, 2.5, '#fff'); } X.globalAlpha = 1; txt((p.d == 'l' ? '◀ ' : '') + MAP[p.to].n + (p.d == 'r' ? ' ▶' : ''), clamp(p.x, W.cx + 60, Math.max(W.cx + 60, W.cx + VW - 60)), GY - 104, 14, '#fff', '#0009'); });
   if (M.town && !M.spa && !M.vl && evOn()) xmasTree(1190, GY, t);
   if (M.town) npcs().forEach((n) => { if (!vis(n.x)) return; const fc = mode == 'play' && P.x < n.x ? -1 : 1; actD('n' + n.id, n.x, GY, [110, 190, 34], String(fc), 0.14, () => { drawChar(n.x, GY, { npc: 1, look: n.look, face: mode == 'play' && P.x < n.x ? -1 : 1, anim: 'idle', t: t + n.x, at: 0, wt: n.wt == null ? -1 : n.wt, wk: n.wk, hat: -1, top: -1, cape: n.id == 'tower' ? 5 : -1, shoe: -1, job: 'nov', cos: n.cos, acc: n.acc }); plate(n.x, GY, n.n, 'yellow'); }); const q = n.id == 'chief' && S && questMark(); txt(q || n.tag, n.x, GY - 88 + (q ? Math.sin(t * 5) * 3 : 0), q ? 26 : 12, q ? '#fde047' : '#e2e8f0', '#0008'); });
@@ -7189,13 +7191,14 @@ function stepBots(dt) {
     if (!W.plats.includes(o.pl)) o.pl = W.plats[0];
     if ((o.w0 -= dt) > 0) { o.mv = 0; o.anim = idle; if (o.hitM && !o.at) { const m = o.hitM; if (m.dead || !W.mobs.includes(m) || Math.abs(m.x - o.x) > 320) o.hitM = null; else { o.face = m.x > o.x ? 1 : -1; o.at = 0.001; o.cb = ((o.cb || 0) + 1) % 3; } } o.tx = o.x; o.ty = o.y; return; }
     if (!o.gl) {
-      const ms = town ? [] : W.mobs.filter((m) => !m.dead && !m.d.boss), m = ms.length && Math.random() < 0.85 ? pick1(ms) : null, p = m ? m.pl : pick1(town ? [W.plats[0]] : W.plats), rg = ['war', 'nov'].includes(o.job) ? 56 : 190; o.gl = { p, m, x: clamp(m ? m.x + (Math.random() < 0.5 ? -rg : rg) : MAP[W.id].spa ? spaX() : R1(p.x1 + 30, p.x2 - 30), p.x1 + 20, p.x2 - 20), t: 0 }; if (Math.random() < 0.05) o.em = { e: pick1(EMOTE.slice(0, 14)), t: W.t + 2.6 };
+      const ms = town ? [] : W.mobs.filter((m) => !m.dead && !m.d.boss), m = ms.length && Math.random() < 0.85 ? pick1(ms) : null, p = m ? m.pl : pick1(town && (MAP[W.id].spa || Math.random() < 0.4) ? [W.plats[0]] : W.plats.filter((q) => !q.hop)), rg = ['war', 'nov'].includes(o.job) ? 56 : 190; o.gl = { p, m, x: clamp(m ? m.x + (Math.random() < 0.5 ? -rg : rg) : MAP[W.id].spa ? spaX() : R1(p.x1 + 30, p.x2 - 30), p.x1 + 20, p.x2 - 20), t: 0 }; if (Math.random() < 0.05) o.em = { e: pick1(EMOTE.slice(0, 14)), t: W.t + 2.6 };
     }
     if ((o.gl.t += dt) > 16) { o.gl = null; return; }
     let tx = o.gl.x, l = null; if (o.pl != o.gl.p) { const s = ladTo(o.pl, o.gl.p); if (!s) { o.gl = null; return; } tx = s.l.x; l = s; }
     const dx = tx - o.x; if (Math.abs(dx) > sp + 1) { o.face = dx > 0 ? 1 : -1; o.x += Math.sign(dx) * sp; o.anim = ride ? 'ride' : 'walk'; o.mv = 1; }
     else if (l) { const y = l.v < 0 ? l.l.y1 : l.l.y2; o.lad = { x: l.l.x, y, p: W.plats.find((q) => q.y == y && q.x1 <= l.l.x && q.x2 >= l.l.x) || W.plats[0] }; }
     else { o.hitM = o.gl.m; o.w0 = o.gl.m ? R1(2.5, 6) : R1(1.5, 7) * (MAP[W.id].spa ? 5 : 1); o.gl = null; o.mv = 0; o.anim = idle; }
+    if (!o.lad && o.pl.sl) o.y = pyAt(o.pl, o.x); // 屋顶是斜的
     o.tx = o.x; o.ty = o.y;
   });
 }
@@ -12213,7 +12216,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.10 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.11 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -14059,6 +14062,63 @@ const wp3d = (c, k = 0.34, C1 = '#4a1280') => {
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = al; g.drawImage(s, 0, 0); g.restore(); };
   pass(m * 0.028, m * 0.045, C1, k, 1); pass(m * 0.009, m * 0.012, sh(C1, 0.55), k * 0.8, 1); pass(m * 0.01, m * 0.014, '#fffbe6', k * 0.9, -1); return c;
 };
+
+/* ============================ 4z10. v2.11：城里的屋顶、阳台、雨棚都能站人；空中加云朵路、吊桥和木台 ============================
+ * 平台 p 多两个字段：sl(x) 斜面在 x 处的高度（屋顶用），k 画法（r 屋顶、阳台：不画；c 云；b 吊桥；w 木台） */
+const pyAt = (p, x) => (p.sl ? p.sl(clamp(x, p.x1, p.x2)) : p.y);
+const TWUP = {}; // 每张地图的平台和梯子，只算一次
+/** 小屋屋顶：两面斜坡。返回 [平台, 左檐梯子 x, 右檐梯子 x] */
+const roofP = (x, z) => { const f = (q) => GY - (207 - Math.min(116, Math.abs(q - x) / z) * 0.966) * z, l = x - 104 * z, r = x + 104 * z; return [{ x1: x - 113 * z, x2: x + 113 * z, y: Math.round(f(l)), sl: f, k: 'r' }, Math.round(l), Math.round(r)]; };
+function twMk(id) {
+  if (TWUP[id]) return TWUP[id]; const P1 = [], L = [], add = (x1, x2, h, k) => { const p = { x1, x2, y: GY - h, k }; P1.push(p); return p; }, lad = (x, a, b) => L.push({ x, y1: a.y, y2: b ? b.y : GY, tw: 1 }), R = {};
+  const rf = (n, x, z) => { const q = roofP(x, z); P1.push(q[0]); R[n] = q; L.push({ x: q[1], y1: q[0].y, y2: GY, tw: 1 }); return q; };
+  if (id == 'spa') { rf('a', 950, 1.02); rf('b', 300, 0.95); }
+  else {
+    TOWNH.forEach((h, i) => rf(i, h[0], h[1])); rf('h', HMX, 1.02);
+    // 左边：木台 → 吊桥 → 云
+    const w1 = add(165, 335, 124, 'w'), b1 = add(295, 610, 236, 'b'), c1 = add(395, 690, 345, 'c'), b2 = add(770, 1040, 236, 'b'), c2 = add(740, 1000, 345, 'c'), c3 = add(1055, 1345, 300, 'c');
+    lad(215, w1); lad(315, b1, w1); lad(R[0][2], b1, R[0][0]); lad(450, c1, b1); lad(R[2][2], b2, R[2][0]); lad(870, c2, b2); lad(1325, c3);
+    const c0 = add(560, 860, 450, 'c'); lad(640, c0, c1); lad(800, c0, c2);
+    // 右边：吊桥 → 云 → 豪宅
+    const b4 = add(1510, 1770, 236, 'b'), c4 = add(1385, 1640, 345, 'c'), w5 = add(1700, 1850, 330, 'w'); lad(R[3][2], b4, R[3][0]); lad(1610, c4, b4); lad(1740, w5, b4);
+    // 豪宅：雨棚、两层阳台（接两边的木台）、大屋顶
+    const m0 = add(VLX - 60, VLX + 60, 104, 'r'), m1 = add(1830, VLX + 76, 142, 'm'), m2 = add(VLX - 76, 2330, 246, 'n'), f = (q) => GY - 437 + Math.min(198, Math.abs(q - VLX)) * 0.515, mr = { x1: VLX - 200, x2: VLX + 200, y: Math.round(f(VLX + 186)), sl: f, k: 'r' }; P1.push(mr); lad(VLX - 44, m1, m0);
+    lad(1850, m1); lad(VLX + 62, m2, m1); lad(VLX + 186, mr, m2);
+    const c6 = add(2370, 2640, 350, 'c'), b6 = add(2470, 2700, 240, 'b'); lad(R.h[2], b6, R.h[0]); lad(2600, c6, b6);
+  }
+  return (TWUP[id] = { P: P1, L });
+}
+{ const b0 = build; build = (id) => { b0(id); if (id != 'town' && id != 'spa') return; const T = twMk(id); W.plats = [W.plats[0], ...T.P]; W.lads = T.L; }; }
+/* ---- 在斜面上走：脚跟着屋顶高低 ---- */
+{ const s0 = stepP; stepP = (dt) => {
+  const p0 = P.on; s0(dt); if (P.lad || P.dead) return;
+  if (!P.on && p0 && p0.sl && P.vy >= 0 && P.vy < 200 && !(P.dropT > 0)) { const q = W.plats.find((p) => p.sl && p != p0 && P.x >= p.x1 - 4 && P.x <= p.x2 + 4 && Math.abs(pyAt(p, P.x) - P.y) < 18); if (q) { P.on = q; P.vy = 0; } } // 从一个屋顶走到隔壁屋顶
+  if (P.on && P.on.sl) P.y = pyAt(P.on, P.x);
+}; }
+/* ---- 画：平台、梯子都画在房子前面 ---- */
+const twPl = (p) => {
+  const w = p.x2 - p.x1, H = 74;
+  const T = gKey('tw' + p.k + w, w + 40, H, (g) => {
+    const r = rng(hash(p.k + w)), y = 14, x0 = 20, x1 = 20 + w, I = '#4a2a16';
+    if (p.k == 'c') { // 云朵路：上面平，下面一团一团
+      const B = []; for (let x = x0 + 16; x < x1 - 8; x += 25) B.push([x, y + 17 + r() * 7, 17 + r() * 8]); g.fillStyle = '#7fa8d8'; B.forEach(([a, b, q]) => el(g, a, b + 5, q + 2, q * 0.86 + 2, '#8fb4e0')); B.forEach(([a, b, q]) => el(g, a, b + 2, q, q * 0.84, '#cfe4fb')); B.forEach(([a, b, q]) => el(g, a - 2, b - 3, q * 0.86, q * 0.66, '#ffffff'));
+      rr(g, x0, y - 1, w, 15, 7.5); const G = g.createLinearGradient(0, y - 1, 0, y + 14); G.addColorStop(0, '#ffffff'); G.addColorStop(1, '#e3f0ff'); g.fillStyle = G; g.fill(); g.strokeStyle = '#8fb4e0'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x0 + 5, y); g.lineTo(x1 - 5, y); g.stroke();
+      ['#ffd35c', '#ff9ec8', '#8be0ff', '#b9a2ff'].forEach((c, i) => { const a = x0 + (w * (i + 0.6)) / 4.2; star(g, a, y + 24 + (i % 2) * 7, 6.4, 2.8, c, 5); }); return;
+    }
+    if (p.k == 'b') { // 木吊桥
+      g.strokeStyle = I; g.lineWidth = 2.6; g.lineCap = 'round'; for (let a = x0 + 4; a < x1 - 2; ) { const q = Math.min(15 + r() * 4, x1 - 2 - a); rr(g, a, y - 1 + r() * 1.2, q - 1.6, 11, 2.6); const G = g.createLinearGradient(0, y - 1, 0, y + 10), c = ['#d99a5e', '#c98748', '#e0a76c'][Math.floor(r() * 3)]; G.addColorStop(0, lit(c, 0.34)); G.addColorStop(0.4, c); G.addColorStop(1, sh(c, 0.62)); g.fillStyle = G; g.fill(); g.strokeStyle = I; g.lineWidth = 1.4; g.stroke(); a += q; }
+      [[I, 4.4], ['#f0c98a', 2]].forEach(([c, l]) => { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(x0, y + 8); g.quadraticCurveTo(x0 + w / 2, y + 27, x1, y + 8); g.stroke(); }); for (let i = 1; i < w / 34; i++) { const a = x0 + i * 34, u = (a - x0) / w, b = y + 8 + 38 * u * (1 - u); g.strokeStyle = I; g.lineWidth = 1.5; g.beginPath(); g.moveTo(a, y + 9); g.lineTo(a, b); g.stroke(); el(g, a, b + 3, 3.4, 3.4, I); el(g, a, b + 3, 2.4, 2.4, ['#ff7a9c', '#ffe36e', '#7ad8ff', '#9be27a'][i % 4]); }
+      [x0 + 3, x1 - 3].forEach((a) => { rr(g, a - 5, y - 7, 10, 25, 3); g.fillStyle = '#a8683f'; g.fill(); g.strokeStyle = I; g.lineWidth = 1.6; g.stroke(); el(g, a, y - 7, 4.6, 3.6, '#ffd35c'); }); return;
+    }
+    // 木台：横木 + 斜撑
+    const a0 = p.k == 'm' ? x0 : p.k == 'n' ? x0 + 152 : x0, a1 = p.k == 'm' ? x1 - 152 : x1; for (let a = a0 + 16; a < a1 - 6; a += 62) { g.strokeStyle = I; g.lineWidth = 6.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(a, y + 10); g.lineTo(a + 12, y + 25); g.moveTo(a + 26, y + 10); g.lineTo(a + 14, y + 25); g.stroke(); g.strokeStyle = '#b87646'; g.lineWidth = 3.4; g.stroke(); }
+    rr(g, a0, y - 1, a1 - a0, 13, 4); const G = g.createLinearGradient(0, y - 1, 0, y + 12); G.addColorStop(0, '#f0bd86'); G.addColorStop(0.35, '#c98a58'); G.addColorStop(1, '#8a5230'); g.fillStyle = G; g.fill(); g.strokeStyle = I; g.lineWidth = 1.8; g.stroke(); g.strokeStyle = '#4a2a1677'; g.lineWidth = 1.2; for (let a = a0 + 24; a < a1 - 4; a += 24) { g.beginPath(); g.moveTo(a, y); g.lineTo(a, y + 11); g.stroke(); }
+    for (let a = a0 + 14, i = 0; a < a1 - 8; a += 21, i++) { el(g, a, y + 13, 5.6, 4.4, i % 2 ? '#79bf4e' : '#5aa344'); if (i % 2) el(g, a + 2, y + 14, 2.8, 2.8, ['#ff7a9c', '#ffe36e', '#ffffff'][i % 3]); }
+  });
+  X.drawImage(T, p.x1 - 20, p.y - 14, w + 40, H);
+};
+const twLad = (l) => { const h = l.y2 - l.y1, T = gKey('twl' + h, 40, h + 14, (g) => { const I = '#4a2a16'; [[7, 0], [27, 0]].forEach(([a]) => { rr(g, a, 1, 6, h + 11, 3); const G = g.createLinearGradient(a, 0, a + 6, 0); G.addColorStop(0, '#e8b27a'); G.addColorStop(1, '#8a5230'); g.fillStyle = G; g.fill(); g.strokeStyle = I; g.lineWidth = 1.4; g.stroke(); }); for (let y = 14; y < h + 6; y += 16) { rr(g, 5, y, 30, 5.4, 2.4); g.fillStyle = '#d99a5e'; g.fill(); g.strokeStyle = I; g.lineWidth = 1.3; g.stroke(); g.fillStyle = '#ffffff66'; g.fillRect(10, y + 1.2, 19, 1.3); } }); X.drawImage(T, l.x - 20, l.y1 - 10, 40, h + 14); };
+{ const p0 = plat; plat = (p, C) => { if (!p.k) p0(p, C); }; const d0 = drawPools; drawPools = (t) => { d0(t); if (W.id != 'town' && W.id != 'spa') return; W.lads.forEach((l) => vis(l.x, 30) && twLad(l)); W.plats.forEach((p) => p.k && p.k != 'r' && p.x2 > W.cx - 20 && p.x1 < W.cx + VW + 20 && twPl(p)); }; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
