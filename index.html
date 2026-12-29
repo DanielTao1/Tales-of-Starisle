@@ -789,7 +789,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.09 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.10 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.08.sql
  * ==========================================================================*/
@@ -1881,12 +1881,13 @@ function drawChar(x, y, o) {
   if (climb) fa = Math.PI + 0.4 + sw;
   else if (pz) fa = pz.fa;
   else if (ep && ep.fa != null) fa = ep.fa;
-  else if (ride && !atk) fa = -2.3 + Math.sin(t * 3) * 0.05; // 骑乘时把武器举起来
+  else if (ride && !atk) fa = (cs.s ? -1.75 : -2.3) + Math.sin(t * 3) * 0.05; // 骑乘时把武器举起来
   else if (atk) {
     const k = o.at, p = k < 0.35 ? 0 : (k - 0.35) / 0.65, e = k < 0.35 ? k / 0.35 : 1 - p;
     if (o.wk == 'sword') fa = cb == 0 ? (k < 0.35 ? -2.5 : -2.3 + p * 2.5) : cb == 1 ? (k < 0.35 ? 0.5 : 0.4 - p * 2.9) : k < 0.35 ? -2.9 - e * 0.4 : -3.1 + p * 3.6;
     else fa = (o.wk == 'claw' && cb == 1 ? -0.4 : -1.45) - e * (cb == 2 ? 0.55 : 0.25);
   } else fa -= o.wk == 'sword' ? 0.5 : 0.35;
+  if (cs.s && !climb && !pz && !atk && !ride && !(ep && ep.fa != null)) fa = -0.95 - sw * 0.25; // 拿武器的手往外伸，握得到手柄也不挡脸
   if (o.part == 'body') { X.restore(); return; }
   const hold1 = !climb && !ep && (o.wt >= 0 || cs.s || (cs.wl != null && !cs.wh));
   if (o.part && !atk) { X.translate(60, 0); X.scale(-1, 1); } // 骑坐骑：靠近屏幕的那只手拿武器，斜着举向坐骑尾巴那边，不挡脸也不挡坐骑的头
@@ -1940,9 +1941,8 @@ function weapon(o, a, atk, pz) {
     if (pz) X.rotate(-a + pz.wr);
     else if (atk && o.wk == 'sword') X.rotate(-a - 0.55 + Math.min(1, k * 1.7) ** 2 * 1.95); // 从头顶往前劈到水平，再大的武器也不会插进地里
     else if (atk) X.rotate(-a + 0.35 + Math.sin(k * Math.PI) * 0.95);
-    else { X.rotate(-a); const q = evoZ(id, o.cos.st) - 1; const V = WPV[id] || WP0, r = o.part ? 3 : 0; X.translate(q * 15 + V[r + 1], -q * 9 + V[r + 2]); X.rotate((r ? 0.3 : 0.42 + q * 0.09) + V[r]); } // 越大的武器越往外拿，不挡住人
-    X.scale(0.98, 1.2); // 抵消身体的压扁
-    wTip(0, -wskOf(id).L * evoZ(id, o.cos.st)); return skinWeapon(id, o.t, atk, o.cos.st);
+    else { X.rotate(-a); X.rotate((WTL[id] || WTL0)[o.part ? 1 : 0] + ((o.cos.st || 1) - 1) * 0.03); }
+    wUni(); wTip(0, -wskOf(id).L * evoZ(id, o.cos.st)); const fl = (WTL[id] || WTL0)[o.part ? 3 : 2]; if (fl) X.scale(-1, 1); skinWeapon(id, o.t, atk, o.cos.st); if (fl) X.scale(-1, 1); return wFist(id, o.look && o.look.sk);
   }
   if (o.wk == 'sword') {
     if (pz) X.rotate(-a + pz.wr + Math.PI); else X.rotate(atk ? 0.15 : 2.2 + 0.4);
@@ -3635,7 +3635,7 @@ function wingSp(k, L, D, gl) {
   const key = k + L + D + gl; if (WSP.has(key)) return WSP.get(key);
   if (WSP.size > 90) WSP.clear();
   const Z = 2, c = document.createElement('canvas'), b = document.createElement('canvas'); c.width = b.width = 170 * Z; c.height = b.height = 260 * Z;
-  let g = b.getContext('2d'); g.scale(Z, Z); g.translate(28, 134); WGA[k](g, L, D); spLit(b, 0.35); sp3d(b, 2, 0.26);
+  let g = b.getContext('2d'); g.scale(Z, Z); g.translate(28, 134); WGA[k](g, L, D); spLit(b, 0.35); sp3d(b, 2, 0.26); wp3d(b, 0.38, D[0] == '#' ? sh(D, 0.35) : '#3a1a6a');
   g = c.getContext('2d'); if (gl) { g.shadowColor = [6, 1].includes(k) ? D : L; g.shadowBlur = gl * Z; g.drawImage(b, 0, 0); if (gl > 12) g.drawImage(b, 0, 0); } g.shadowBlur = 0; g.drawImage(b, 0, 0);
   WSP.set(key, c); return c;
 }
@@ -3654,7 +3654,7 @@ function wings(id, wd, t, fast) {
     X.restore();
   }
   const sp = wingSp(k, L, D, gl), P1 = r > 2 ? [[0.95, 0.66, 0.9], [-0.62, 0.78, 0.5], [0, 1, 0]] : r > 1 ? [[0.9, 0.7, 0.9], [0, 1, 0]] : [[0, 1, 0]];
-  P1.forEach(([ro, z, ph]) => [-1, 1].forEach((s) => { const f = Math.sin(t * (fast ? 10 : 2.8) - ph) * am; X.save(); X.translate(cx + s * 5, cy); X.scale(s * Z * z * (1 - Math.abs(f) * 0.35), Z * z); X.rotate(ro - 0.02 + f); drawW(sp, k == 4 || k == 7 ? 0.93 : 1); if (r && !ro) { X.globalCompositeOperation = 'lighter'; drawW(sp, (0.12 + 0.12 * Math.sin(t * 4 + ph)) * (k == 7 ? 0.6 : r > 1 ? 1.5 : 1)); X.globalCompositeOperation = m; } X.restore(); }));
+  P1.forEach(([ro, z, ph]) => [-1, 1].forEach((s) => { const f = Math.sin(t * (fast ? 10 : 2.8) - ph) * am; X.save(); X.translate(cx + s * 5, cy); X.scale(s * Z * z * (1 - Math.abs(f) * 0.35), Z * z); X.rotate(ro - 0.02 + f); drawW(sp, k == 4 || k == 7 ? 0.93 : 1); if (r && !ro) { X.globalCompositeOperation = 'lighter'; drawW(sp, (0.12 + 0.12 * Math.sin(t * 4 + ph)) * (k == 7 ? 0.4 : r > 1 ? 0.7 : 0.5)); X.globalCompositeOperation = m; } X.restore(); }));
   if (r > 1) { // 沿着翅膀跑的电弧
     const q = rng(Math.floor(t * 12) * 7 + 3); X.globalCompositeOperation = 'lighter'; [-1, 1].forEach((s) => { for (let j = 0; j < Math.min(2, r - 1); j++) { const a = -0.75 + j * 0.9 + fl * am, l = 94 * Z; X.globalAlpha = A * 0.85; X.beginPath(); X.moveTo(cx + s * 6, cy); for (let i = 1; i < 8; i++) X.lineTo(cx + s * (6 + (Math.cos(a) * l * i) / 7) + (q() - 0.5) * 13, cy + (Math.sin(a) * l * i) / 7 - Math.sin((i / 7) * 3.1) * 20 + (q() - 0.5) * 13); X.strokeStyle = L; X.lineWidth = 2.6; X.stroke(); X.strokeStyle = '#fff'; X.lineWidth = 0.9; X.stroke(); } }); X.globalCompositeOperation = m;
   }
@@ -8581,7 +8581,7 @@ var G3Z = 2.2; // 清晰度：自己拿的武器画得更细
 function g3(key, t, b, draw) {
   const Z = G3Z, fr = t && !G3O ? [0, 1, 2, 3, 2, 1][Math.floor(t / 0.13) % 6] : 0, Q = G3[key]; let q = Q && Q[fr];
   if (!q) { const now = performance.now(); if (G3F || now - G3T > 70) {
-    const c = mkC(Math.ceil(b[2] * Z), Math.ceil(b[3] * Z)), bk = X; X = c.getContext('2d', { willReadFrequently: false }); X.setTransform(Z, 0, 0, Z, -b[0] * Z, -b[1] * Z); try { X.save(); draw(fr * 0.13 + 0.04); X.restore(); } finally { X = bk; } spLit(c, Z > 3 ? 0.14 : 0.4); sp3d(c, 2, 0.28);
+    const c = mkC(Math.ceil(b[2] * Z), Math.ceil(b[3] * Z)), bk = X; X = c.getContext('2d', { willReadFrequently: false }); X.setTransform(Z, 0, 0, Z, -b[0] * Z, -b[1] * Z); try { X.save(); draw(fr * 0.13 + 0.04); X.restore(); } finally { X = bk; } spLit(c, Z > 3 ? 0.14 : 0.4); sp3d(c, 2, 0.28); if (key[0] == 's' && key[1] == 's') wp3d(c, 0.34, WSH(key.slice(1).replace('H', '')));
     if (++G3N > 64) { const L = Object.keys(G3).filter((k) => k != key).sort((x, y) => G3[x].u - G3[y].u).slice(0, 8); L.forEach((k) => { G3N -= Object.keys(G3[k]).length - 1; delete G3[k]; }); }
     (G3[key] = Q || {})[fr] = q = g3Cut(c, b, Z); G3T = performance.now(); } else if (Q) q = Q[0] || Q[1] || Q[2] || Q[3]; }
   if (!q) return draw(t); G3[key].u = performance.now(); X.drawImage(q.c, q.x, q.y, q.w, q.h);
@@ -12213,7 +12213,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.09 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.10 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -13934,6 +13934,7 @@ function wStaff() {
 }
 /** 星际光能炮：枪口朝右画，握把在原点 */
 function wCannon() {
+  X.translate(-8, -3);
   const O = '#0c1440', WH = ['#ffffff', '#cfdcff', '#7f93dc'], NV = ['#5a7bff', '#2438b8', '#0d1660']; X.lineJoin = X.lineCap = 'round'; X.rotate(-Math.PI / 2);
   // 后面的星环
   X.save(); X.translate(8, -11); X.rotate(-0.22); [[4.6, O], [2.9, '#38c8ff'], [1.1, '#eaffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.ellipse(0, 0, 31, 8.4, 0, Math.PI, TAU); X.stroke(); }); X.restore();
@@ -13954,6 +13955,7 @@ function wCannon() {
 }
 /** 混沌黑洞枪：刀刃一样的枪管夹着紫晶，机身中间一个黑洞 */
 function wHole() {
+  X.translate(-9, -3);
   const O = '#12031f', DK = ['#7a4ae0', '#3a1478', '#160430'], PR = ['#f6d8ff', '#c05aff', '#5a12c8']; X.lineJoin = X.lineCap = 'round'; X.rotate(-Math.PI / 2);
   [[-0.62, 40], [-0.24, 44], [0.16, 36]].forEach(([r, l], i) => { X.save(); X.translate(-10, -10 + i * 3); X.rotate(r); BS(`M4 -5Q${-l * 0.4} -13 ${-l} -7Q${-l * 0.7} -3 ${-l * 0.82} 2Q${-l * 0.4} 1 4 5Z`, wG_2(-l, 0, 4, 0, i == 1 ? '#ff7ae0' : '#b47aff', '#5a14c8', '#1a0538'), O, 1.4); BLN(`M0 -3Q${-l * 0.4} -9 ${-l * 0.86} -6`, '#f4d0ff', 0.9); X.restore(); });
   BS('M-5 -4L6 -4L2 15Q-4 18 -9 13Z', wG_2(-6, 0, 6, 0, ...DK), O, 1.4); BLN('M-3 1L-5.500 12M1 1L-1.500 13', '#b47aff', 1); BLN('M6 -2Q14 7 15 -3', O, 3.4); BLN('M6 -2Q14 7 15 -3', '#ffce5a', 1.4);
@@ -13984,7 +13986,7 @@ const WFS = {}, wfS = (k, a, b) => { // 软边小图：fl 火苗、bd 光带、g
   return (WFS[key] = c); };
 const wDi = (c, x, y, w, h, r, al) => { X.globalAlpha = Math.max(0, Math.min(1, al)); if (r) { X.save(); X.translate(x, y); X.rotate(r); X.drawImage(c, -w / 2, -h / 2, w, h); X.restore(); } else X.drawImage(c, x - w / 2, y - h / 2, w, h); };
 /** 绕着武器转的光带：后半圈画在武器后面，前半圈画在前面，看得出前后 */
-const wHelix = (L, t, back, C, A, n, R) => { const c = wfS('bd', C[1], C[2]); for (let s = 0; s < n; s++) for (let i = 0; i < 9; i++) { const u = i / 9, a = t * 3.6 + (s * TAU) / n - u * 3.1, z = Math.sin(a); if ((z < 0) != !!back) continue; const y = -10 - ((t * 0.34 + s / n - u * 0.34 + 2) % 1) * (L - 6), k = (1 - u) * (0.6 + 0.4 * Math.abs(z)); if (y < -L || y > -8) continue; wDi(c, Math.cos(a) * R, y, 19 * (0.35 + 0.65 * Math.abs(z)), 9 * (1 - u * 0.6), z > 0 ? Math.PI + 0.24 : 0.24, A * k); } };
+const wHelix = (L, t, back, C, A, n, R) => { const c = wfS('bd', C[1], C[2]); for (let s = 0; s < n; s++) for (let i = 0; i < 9; i++) { const u = i / 9, a = t * 3.6 + (s * TAU) / n - u * 3.1, z = Math.sin(a); if ((z < 0) != !!back) continue; const y = -10 - ((t * 0.34 + s / n - u * 0.34 + 2) % 1) * (L - 6), k = (1 - u) * (0.6 + 0.4 * Math.abs(z)); if (y < -L || y > -28) continue; wDi(c, Math.cos(a) * R, y, 19 * (0.35 + 0.65 * Math.abs(z)), 9 * (1 - u * 0.6), z > 0 ? Math.PI + 0.24 : 0.24, A * k); } };
 { const f0 = wepFx; wepFx = (w, t, back, atk) => {
   const C = w.n9 != null && w.r >= 1 ? wPal(w, t) : null; if (!C) return f0(w, t, back, atk);
   const A = X.globalAlpha, m = X.globalCompositeOperation, r = Math.floor(w.r), L = w.L, low = LITE || G3O, hi = r > 3, pu = 1 + Math.sin(t * 4.4) * 0.06 + (atk ? 0.2 : 0), gun = w.n9 != null && WXE[w.n9] && 'gfub'.includes(WXE[w.n9][6]); X.save(); X.globalCompositeOperation = 'source-over';
@@ -14030,6 +14032,33 @@ skinWeapon = (id, t, atk, n = 1) => {
 const WNGM = { w00: 238, w01: 231, w02: 206, w03: 240, w04: 214, w05: 231, w06: 227, w07: 221, w08: 234, w09: 233, w10: 211, w11: 242, w12: 212, w13: 231, w14: 226, w15: 219, w16: 238, w17: 231, w18: 206, wg1: 238, wg2: 231, wg3: 206, wg4: 240, wg5: 214, wg6: 231, wg7: 227, wg8: 221, wg9: 234, wh0: 227, wh1: 221, wh2: 234, wh3: 233, wh4: 211, wh5: 242, wh6: 212, wh7: 231, wh8: 226, wh9: 219, wb0: 206, wb1: 240, wb2: 214, wb3: 231, wb4: 227, wb5: 221, wb6: 234, wb7: 233, wb8: 211, wb9: 242, we0: 214, we1: 231, we2: 227, we3: 221, we4: 234, we5: 233, we6: 211, we7: 242, we8: 212, we9: 231, wv0: 233, wv1: 211, wv2: 242, wv3: 212, wv4: 231, wv5: 226, wv6: 219, wv7: 238, wv8: 231, wv9: 206, w19: 240, w20: 212, w21: 231, w22: 227, w23: 221, w24: 234, w25: 233, w26: 211, w27: 242, w28: 208, w29: 231, w30: 226, w31: 219, w32: 238, w33: 231, w34: 206, w35: 240, w36: 219, w37: 231, w38: 229, w39: 221, w40: 234, w41: 233, w42: 212, w43: 237, w44: 208, w45: 231, w46: 226, w47: 219, w48: 238, w49: 231, w50: 206, w51: 234, w52: 214, w53: 236, w54: 227, w55: 221, w56: 234, wx1: 229, wx2: 229, wx3: 229, wx4: 229, wx5: 229, wx6: 229, wx7: 229, wx8: 229, wx9: 229, w57: 261, w58: 241, w59: 266, w60: 248, w61: 261, w62: 254, w63: 246, w64: 264, w65: 261, w66: 232, w67: 264, w68: 241, w69: 263, w70: 256, w71: 250, w72: 263, wy1: 261, wy4: 248, wy7: 246, wx0: 261, w73: 299, w74: 284, w75: 320, w76: 308, w77: 301, w78: 315, w79: 300, w80: 327, w81: 301, wy0: 284, wy2: 308, wy3: 301, wy5: 300, wy6: 327, wy8: 299, wy9: 284, w82: 281, w83: 315, w84: 305, w85: 299, w86: 314, w87: 302, w88: 316, w89: 299, w90: 284, wq0: 281, wq1: 315, wq2: 305, wq3: 299, wq4: 314, wq5: 302, wq6: 316, wq7: 299, wq8: 284, w91: 358, w92: 345, w93: 340, w94: 357, w95: 342, w96: 370, wg0: 448, wq9: 358, w97: 360, w98: 339, w99: 374, wz0: 360, wz1: 339, wz2: 374 }, WNGT = [205, 205, 240, 274, 306, 328, 356, 384, 398], WNGR = [0.56, 0.56, 0.6, 0.64, 0.68, 0.7, 0.73, 0.76, 0.76];
 const wngZ = (id) => { const m = WNGM[id]; return m ? (id == 'wg0' ? 400 : WNGT[cosI(id).r] || 205) / m : 1; };
 { const w0 = wings; wings = (id, wd, t, fast) => { const z = wngZ(id); if (z == 1) return w0(id, wd, t, fast); X.save(); X.translate(30, 48); X.scale(z, z); X.translate(-30, -48); try { w0(id, wd, t, fast); } finally { X.restore(); } }; }
+
+/* ============================ v2.10：手真的握住武器、武器不再被压扁、武器和翅膀立体明暗 ============================ */
+/** 改正握点（图里的坐标）：[握 x, y, 尖端 x, y] */
+const WGX = { 12: [104, 192, 104, 1], 20: [102, 138, 259, 38], 25: [104, 172, 112, 4], 34: [62, 26, 64, 187], 49: [207, 13, 10, 247], 51: [160, 44, 11, 247], 52: [118, 208, 124, 3], 61: [139, 194, 168, 17], 62: [148, 200, 148, 9], 74: [198, 18, 8, 188], 93: [62, 120, 239, 71] };
+Object.keys(WGX).forEach((n) => { const v = WXE[n]; if (v) WGX[n].forEach((q, i) => (v[i + 2] = q)); });
+/** 原图没有手柄的，补画一根缠绳的柄：[起点 x, y, 末端 x, y, 粗细, 深色, 主色, 亮色] */
+const WHD_2 = { 49: [168, 58, 226, -9, 15, '#1c0836', '#6a2bd0', '#e3c8ff'], 51: [122, 92, 180, 19, 13, '#1c0836', '#6a2bd0', '#e3c8ff'], 61: [150, 140, 134, 228, 16, '#3a1500', '#c9281f', '#ffd96a'], 74: [148, 62, 222, -4, 15, '#1a0306', '#a3141c', '#ffb06a'] };
+const wHilt = (h) => { const [x0, y0, x1, y1, w, O, M, H] = h, l = Math.hypot(x1 - x0, y1 - y0); X.save(); X.translate(x0, y0); X.rotate(Math.atan2(y1 - y0, x1 - x0)); const g = X.createLinearGradient(0, -w / 2, 0, w / 2); [[0, O], [0.22, M], [0.36, H], [0.5, M], [1, O]].forEach(([p, c]) => g.addColorStop(p, c)); X.fillStyle = O; rr(X, -2, -w / 2 - 2.6, l + 3, w + 5.2, 5); X.fill(); X.fillStyle = g; rr(X, 0, -w / 2, l, w, 4); X.fill(); X.strokeStyle = O; X.lineWidth = 2; for (let i = 8; i < l - 8; i += 9) { X.beginPath(); X.moveTo(i, -w / 2); X.lineTo(i + 6, w / 2); X.stroke(); } el(X, l + 3, 0, w * 0.62 + 2.4, w * 0.62 + 2.4, O); X.fillStyle = wR ? wR(l + 3, 0, w * 0.62, '#fffbe0', '#ffc93a', '#a85a06') : H; X.beginPath(); X.arc(l + 3, 0, w * 0.62, 0, TAU); X.fill(); X.restore(); };
+{ const w1 = tsW; tsW = (n) => { const o = w1(n); if (o.v10) return o; o.v10 = 1; const v = WXE[n]; if (v && WEI && TS[n].w == 'P' && n < 97) { const [w, h, gx, gy, , , m] = v; o.mo = m;
+  if (m == 'b') { const z = 104 / Math.hypot(w, h); o.d = () => { const I = WEI[n]; if (!I) return; X.scale(z, z); X.drawImage(I, -gx, -gy, w, h); }; } // 弓：手握弓身，弦朝外，不挡人
+  else if (WHD_2[n]) { const d0 = o.d, dx = v[4] - gx, dy = v[5] - gy, a = -(Math.atan2(dy, dx) + Math.PI / 2), z = Math.min((86 * (v[9] || 1)) / Math.hypot(dx, dy), 124 / Math.max(w, h)); o.d = () => { X.save(); X.rotate(a); X.scale(z, z); X.translate(-gx, -gy); wHilt(WHD_2[n]); X.restore(); d0(); }; } }
+  return o; }; }
+/** 把当前坐标换成不变形的：以前跟着身体一起被压扁，圆的会变成椭圆 */
+const wUni = () => { const m = X.getTransform(), dt = m.a * m.d - m.b * m.c, s = Math.sqrt(Math.abs(dt)) * 1.12, l = Math.hypot(m.c, m.d) || 1, ux = (m.c / l) * s, uy = (m.d / l) * s, q = dt < 0 ? -1 : 1; if (s > 0) X.setTransform(uy * q, -ux * q, ux, uy, m.e, m.f); };
+/** 握住手柄的拳头，画在武器前面 */
+const wFist = (id, sk0) => { const w = wskOf(id), sk = HZOK && typeof sk0 == "string" ? hzSk(sk0, "m") : sk0; if (w.mo == 'f' || typeof sk != 'string') return; const O = dk(sk, 0.42); X.lineJoin = 'round'; X.fillStyle = O; rr(X, -6.2, -6.4, 12.2, 12.8, 5); X.fill(); X.fillStyle = vol2(0, 0, 7, sk); rr(X, -5.2, -5.4, 10.2, 10.8, 4.2); X.fill(); X.strokeStyle = dk(sk, 0.6); X.lineWidth = 0.9; X.beginPath(); [-2.6, 0.1, 2.8].forEach((y) => { X.moveTo(-1.6, y); X.lineTo(4.6, y); }); X.stroke(); X.fillStyle = lit(sk, 0.25); X.strokeStyle = O; X.lineWidth = 0.8; rr(X, -5, -4.6, 4.2, 6.6, 2); X.fill(); X.stroke(); };
+/** 每把武器往外斜多少，刚好不挡脸：[站着, 骑着, 站着翻面, 骑着翻面] */
+const WTL = {s00:[0.7,0.35,0,0],s01:[0.5,0.35,0,0],s02:[0.35,0.35,0,0],s03:[0.35,0.35,0,0],s04:[0.5,0.35,0,0],s05:[0.5,0.35,1,1],s06:[0.4,0.45,1,0],s07:[0.05,0,0,0],s08:[0.35,0.35,0,0],s09:[0.35,0.35,0,0],s10:[0.3,0.15,0,0],s11:[0.7,0.35,0,0],s12:[0.8,0.35,1,1],s13:[0.5,0.3,0,0],s14:[0.35,0.35,0,0],s15:[0.3,0.3,0,0],s16:[0.5,0.35,0,0],s17:[0.8,0.55,1,1],s18:[0.35,0.25,0,0],s19:[0.35,0.45,1,0],s20:[0.4,0.35,1,1],s21:[1.3,1.1,1,1],s22:[1,0.4,0,0],s23:[0.6,0.3,0,0],s24:[0.5,0.35,1,1],s25:[1.15,0.7,1,1],s26:[1,0.5,0,0],s27:[1.3,1.1,1,1],s28:[0.65,0.1,0,0],s29:[0.65,0.35,0,0],s30:[0.6,0.35,1,1],s31:[0.85,0.35,0,0],s32:[0.85,0.45,0,0],s33:[-0.1,0,0,0],s34:[0.75,0.6,1,0],s35:[0.6,0.35,0,0],s36:[1.3,0.75,0,0],s37:[0.65,0.35,0,0],s38:[0.5,0.35,0,0],s39:[0.6,0.15,0,0],s40:[0.6,0.25,0,0],s41:[0.65,0.35,1,1],s42:[1.15,0.55,1,1],s43:[0.5,0.35,0,0],s44:[0.5,0.25,0,0],s45:[0.65,0,0,0],s46:[1.3,1.1,1,1],s47:[0.55,0.3,1,1],s48:[1,0.45,0,0],s49:[0.65,0.35,0,0],s50:[0.8,0.35,0,0],s51:[0.9,0.6,1,0],s52:[1.3,1,1,1],s53:[0.35,0.25,0,0],s54:[1.1,0.8,0,1],s55:[0.8,0.35,0,0],s56:[1.3,1.1,1,0],s57:[1.25,0.75,1,1],s58:[0.65,0.15,0,0],s59:[0.35,0.3,1,1],s60:[0.55,0.25,1,1],s61:[1.3,0.75,1,1],s62:[1.3,0.85,1,1],s63:[0.4,0.35,1,1],s64:[1,0.45,1,1],s65:[0.5,0.35,0,0],s66:[0.65,0.35,1,1],s67:[0.6,0.3,1,1],s68:[0.85,0.35,1,1],s69:[0.2,0,0,0],s70:[0.65,0.35,1,1],s71:[0.4,0.35,1,0],s72:[0.6,0.35,1,1],s73:[0.6,0.1,0,0],s74:[0.75,0.35,1,1],s75:[0.35,0.25,0,0],s76:[1.3,0.9,1,1],s77:[0.55,0,0,0],s78:[0.35,0.35,1,1],s79:[0.35,0.15,0,0],s80:[0.35,0.35,0,0],s81:[0.5,0.35,1,1],s82:[0.35,0.25,1,1],s83:[0.35,0.1,0,0],s84:[1.05,0.7,1,1],s85:[0.55,0.1,0,0],s86:[1.3,1.1,1,1],s87:[0.55,0.35,1,1],s88:[0.85,0.3,1,1],s89:[0.55,0.35,1,1],s90:[0.35,0.25,0,0],s91:[1.3,0.85,0,0],s92:[0.9,0.35,1,1],s93:[1.15,0.7,1,1],s94:[0.3,0,0,0],s95:[1.25,0.85,1,1],s96:[0.3,0.25,0,0],s97:[0.7,0.7,1,1],s98:[1,0.35,0,0],s99:[0.55,0.45,1,1]}, WTL0 = [0.5, 0.45];
+/** 立体明暗：左上受光、右下有阴影，像坐骑一样鼓起来。k 是阴影深浅 */
+const WSH = (id) => { const r = Math.floor(wskOf(id).r), n = +id.slice(1); return n == 98 || r == 3 ? '#8a3200' : r == 4 ? '#4a0010' : r == 1 ? '#0c1c7a' : r > 1 ? '#42108a' : '#33244e'; };
+const wp3d = (c, k = 0.34, C1 = '#4a1280') => {
+  const w = c.width, h = c.height, g = c.getContext('2d'), m = Math.max(w, h), s = mkC(w, h), q = s.getContext('2d');
+  const pass = (off, bl, col, al, dir) => { // 剪影减去往一边挪的模糊剪影 = 只剩一侧的边
+    q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, w, h); q.drawImage(c, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, w, h); q.globalCompositeOperation = 'destination-out'; q.shadowColor = '#000'; q.shadowBlur = bl; q.shadowOffsetX = w * 2 - off * dir; q.shadowOffsetY = -off * 1.15 * dir; q.drawImage(c, -w * 2, 0); q.shadowColor = 'transparent'; q.shadowBlur = q.shadowOffsetX = q.shadowOffsetY = 0;
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = al; g.drawImage(s, 0, 0); g.restore(); };
+  pass(m * 0.028, m * 0.045, C1, k, 1); pass(m * 0.009, m * 0.012, sh(C1, 0.55), k * 0.8, 1); pass(m * 0.01, m * 0.014, '#fffbe6', k * 0.9, -1); return c;
+};
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
