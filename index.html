@@ -832,9 +832,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.38 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.39 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v2.38.sql
+ * 数据库：先在 Supabase 运行 starisle-v2.39.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -5176,7 +5176,7 @@ function calc() {
     mpR: 1 + pv('mp') * 2,
     crit: Math.min(1, cr0), gm,
     g, base: ((main * 4 + sec) * atk) / 100,
-    cd: 1.5 + pv('cd') + (sb.d + g.crit) / 100 + gmCd(gm.c), sb, ja,
+    cd: 1 + pv('cd') + (sb.d + g.crit) / 100 + gmCd(gm.c), sb, ja,
     spd: 205 * (1 + g.spd / 100 + bv('spd')),
     as: (1 + bv('spd') * 0.8) * (1 + Math.min(1, gm.s / 100)),
     shield: Math.min(0.8, bv('shield')), dup: bv('dup'),
@@ -5189,7 +5189,7 @@ const atkAll = () => Math.round(ST.dmg * 10); // 名字下面显示的总攻击�
 /** 战斗力（v1.51）：五个职业用同一把尺子。暴击按影侠和弓手里高的那个算，生命按战士算，看的都是自己第 5 个技能的等级，
  *  所以换职业不会变。只影响显示、排行和门槛，不影响真正的伤害和生命。和 SQL 的 rpg_pow 一样 */
 const power = () => {
-  const L = Math.min(20, S.sk[jb(me.job) + '5'] || 0), c0 = 0.03 + (cosCr() + ST.sb.c) / 100 + (P.buffs.crit ? P.buffs.crit.v : 0), d0 = 1.5 + (ST.sb.d + ST.g.crit) / 100 + gmCd(ST.gm.c);
+  const L = Math.min(20, S.sk[jb(me.job) + '5'] || 0), c0 = 0.03 + (cosCr() + ST.sb.c) / 100 + (P.buffs.crit ? P.buffs.crit.v : 0), d0 = 1 + (ST.sb.d + ST.g.crit) / 100 + gmCd(ST.gm.c);
   const e = (c, d) => 1 + Math.min(1, c) * (d - 1), k = Math.max(e(c0 + (L ? skv('thf5', L) : 0), d0), e(c0, d0 + (L ? skv('bow5', L) : 0)));
   const hp = Math.round((100 + JOB.war.hp * me.level + ST.g.hp) * (1 + (L ? skv('war5', L) : 0)) * ST.hx * (1 + ST.sb.h / 100)); return Math.max(1, Math.round(ST.dmg * k * 3 + hp * 0.4 + ST.def * 4 - 58 * Math.max(0, 1 - me.level / 10))); // 0 级从 1 开始
 };
@@ -12354,7 +12354,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.38 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.39 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -14268,7 +14268,7 @@ const twLad = (l) => { const h = l.y2 - l.y1, T = gKey('twl' + h, 40, h + 14, (g
 
 /* ============================ 4z11. v2.12：双手拿武器——枪口朝前、弓身朝前、书和盾捧在胸前、拳套爪子一手一只 ============================ */
 let ARS = 1; // 手臂长短：让手刚好碰到握的地方
-const twK = (id) => { if (!isTs(id)) return ''; const w = wskOf(id), n = w.n9; return n == 97 || n == 99 ? 'g' : 'gbuf'.includes(w.mo || '-') ? w.mo : ''; };
+const twK = (id) => { if (!isTs(id) || wpId(id)) return ''; const w = wskOf(id), n = w.n9; return n == 97 || n == 99 ? 'g' : 'gbuf'.includes(w.mo || '-') ? w.mo : ''; };
 /** 每把枪、弓：[握点 x, y, 角度, 大小, 骑坐骑时的角度]，算好不挡脸 */
 const TWP_2 = {s06:[34,68,-0.08,1,-0.3],s07:[54,62,0.52,0.95,0.42000000000000004],s11:[34,68,-0.08,1,-0.3],s17:[34,72,-0.08,1,-0.3],s20:[34,72,-0.08,1,-0.3],s24:[34,68,-0.08,1,-0.3],s33:[54,62,0.5,0.85,0.4],s36:[34,72,-0.08,1,-0.3],s41:[34,76,-0.08,0.6,-0.3],s45:[54,62,0.48,0.82,0.38],s47:[30,76,-0.08,0.6,-0.3],s63:[36,79,-0.08,1.0,-0.3],s69:[80,66,0.3,1.1,0.26],s70:[38,81,-0.08,0.95,-0.3],s72:[36,79,-0.08,1.12,-0.3],s81:[37,82,-0.08,1.4,-0.3],s87:[42,90,-0.14,0.9,-0.32],s89:[46,93,-0.14,0.82,-0.32],s93:[42,82,-0.14,0.98,-0.32],s97:[41,88,-0.1,0.84,-0.3],s99:[41,88,-0.1,0.84,-0.3]};
 /** 拳套和爪子：图里每只手的那一半 [[多边形], 手腕 x, y, 转多少]，单只的就左右各戴一只 */
@@ -16014,6 +16014,31 @@ const Z9M = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.819,0.771,0.768,0.782,0.819
 const DGS1 = { bcat: 20, cat: 40, gem: 40, ball: 50 };
 dgO = (l, k) => (k == 'exp' ? 10 : (DGS1[k] || 10) + 10 * (l - 1)); dgP = (k, l) => (k == 'exp' ? DGB2[l - 1] : npw(dgO(l, k)) / 2);
 
+/* ============================ 4z42. v2.39：枪、弓、爪子装上长柄，像剑和长枪那样握，不挡脸 ============================
+ * WPL = 编号: [转正多少, 图中间 x, 最上 y, 最下 y, 大小]，都是量出来的；图、特效、颜色不变 */
+const WPL = { 6: [-0.12, -6, -60, 15, 1], 7: [0.06, 3, -13, 20, 0.86], 11: [0.05, -1, -67, 15, 0.92], 17: [0, -4, -60, 40, 0.82], 20: [0, -11, -60, 26, 0.9], 21: [0.38, 1, -26, 13, 1.02], 24: [-0.15, -8, -60, 11, 1], 33: [0, 2, -24, 25, 0.88], 34: [-0.35, -16, -52, 8, 0.95], 36: [0.05, 1, -60, 20, 0.92], 41: [-0.05, -12, -65, 25, 0.84], 45: [0.03, 0, -20, 22, 0.86], 46: [0, -2, -40, 26, 1], 47: [-0.12, -12, -61, 74, 0.66], 63: [-0.2, -13, -61, 19, 0.94], 69: [0, -3, -21, 60, 0.92], 70: [-0.15, -12, -66, 35, 0.8], 72: [-0.28, -12, -59, 24, 0.94], 73: [0, 0, -58, 26, 0.94], 81: [0, -5, -61, 6, 1.12], 84: [-0.2, -5, -58, 17, 1.02], 87: [-0.55, -19, -66, 54, 0.72], 89: [-0.42, -26, -62, 68, 0.68], 93: [-0.62, -13, -59, 17, 1], 97: [0, -15, -78, 46, 0.72], 99: [0, -18, -86, 51, 0.7] };
+const WPH = 27, wpId = (id) => (isTs(id) ? WPL[+id.slice(1)] : 0); // 握的地方到武器底下有多长
+/** 长柄：缠绳的握把、金箍、宝石底托，颜色跟着武器 */
+const wPoleX = (L, D, top, r) => {
+  const O = dk(D, 0.68), w = r > 3 ? 7 : 6, y1 = 40, g = X.createLinearGradient(-w / 2, 0, w / 2, 0); [[0, dk(D, 0.45)], [0.3, lit(L, 0.35)], [0.55, D], [1, dk(D, 0.55)]].forEach(([p, c]) => g.addColorStop(p, c));
+  X.fillStyle = O; rr(X, -w / 2 - 1.7, top - 1.5, w + 3.4, y1 - top + 3, 3.5); X.fill(); X.fillStyle = g; rr(X, -w / 2, top, w, y1 - top, 2.6); X.fill();
+  X.strokeStyle = dk(D, 0.62); X.lineWidth = 1.5; X.beginPath(); for (let y = -13; y < 14; y += 5) { X.moveTo(-w / 2, y); X.lineTo(w / 2, y + 3.4); } X.stroke();
+  const G = X.createLinearGradient(-6, 0, 6, 0); [[0, '#a85a06'], [0.35, '#fff3b8'], [0.6, '#ffc93a'], [1, '#8a4404']].forEach(([p, c]) => G.addColorStop(p, c)); const ring = (y, q, h) => { X.fillStyle = '#4a2503'; rr(X, -q - 1.3, y - h / 2 - 1.3, q * 2 + 2.6, h + 2.6, 2.4); X.fill(); X.fillStyle = G; rr(X, -q, y - h / 2, q * 2, h, 1.8); X.fill(); };
+  ring(-17, w / 2 + 1, 3.6); ring(18, w / 2 + 1, 3.6); X.fillStyle = O; X.beginPath(); X.moveTo(-6.6, y1 - 1); X.lineTo(6.6, y1 - 1); X.lineTo(0, y1 + 15); X.closePath(); X.fill(); X.fillStyle = G; X.beginPath(); X.moveTo(-4.6, y1 + 0.6); X.lineTo(4.6, y1 + 0.6); X.lineTo(0, y1 + 11.5); X.closePath(); X.fill(); ring(y1 - 2, w / 2 + 1.8, 4.6);
+};
+/** 武器底下的托：两片小翼夹一颗宝石 */
+const wCup = (y, L, D) => { const O = dk(D, 0.68); [-1, 1].forEach((s) => { X.save(); X.scale(s, 1); X.fillStyle = O; X.beginPath(); X.moveTo(0, y + 7.5); X.quadraticCurveTo(13, y + 6, 16.5, y - 9); X.quadraticCurveTo(9, y - 4.500, 0, y - 4); X.closePath(); X.fill(); X.fillStyle = '#ffc93a'; X.beginPath(); X.moveTo(0, y + 5.6); X.quadraticCurveTo(11, y + 4.400, 14.2, y - 5.6); X.quadraticCurveTo(8, y - 2.600, 0, y - 2.4); X.closePath(); X.fill(); X.restore(); }); el(X, 0, y + 1.4, 5.4, 6, O); el(X, 0, y + 1.4, 4, 4.6, D); el(X, -1.1, y - 0.2, 1.6, 1.8, lit(L, 0.7)); };
+{ const w0 = tsW; tsW = (n) => { const o = w0(n), P2 = WPL[n]; if (!P2 || o.v42) return o; o.v42 = 1; const [a, cx, y0, y1, z] = P2, m = WXE[n][6], [L, D] = TS[n].col, d0 = o.d, bow = m == 'b', top = -WPH - (y1 - y0) * z;
+  o.mo = ''; o.both = 0; o.L = WPH + (y1 - y0) * z; o.len = o.L;
+  const art = (t) => { X.save(); X.translate(0, -WPH); X.scale(z, z); X.translate(-cx, -y1); X.rotate(a); if (bow) { const v = WXE[n], I = WEI[n], k = 104 / Math.hypot(v[0], v[1]); if (I) { X.rotate(-(Math.atan2(v[5] - v[3], v[4] - v[2]) + Math.PI / 2)); X.scale(k, k); X.drawImage(I, -v[2], -v[3], v[0], v[1]); } } else d0(t); X.restore(); };
+  o.d = (t) => { const k = Math.min(1, Math.pow((WPT[n == 99 ? 8 : TS[n].r] || 100) / o.L, -0.6)), ps = (f) => { X.save(); X.scale(k, k); f(); X.restore(); }; ps(() => wPoleX(L, D, (bow ? top + 9 * z : top * 0.62) / k, TS[n].r)); art(t); ps(() => wCup((-WPH + 2) / k, L, D)); };
+  return o; }; }
+/** 大小：和同品质的剑一样长；升阶变大的比例不变 */
+const WPT = [88, 98, 112, 126, 146, 170, 192, 206, 206], wpZ = (id) => ((WPT[cosI(id).r] || 100) / wskOf(id).L) * ([7, 21, 33, 45].includes(+id.slice(1)) ? 0.85 : 1);
+{ const z0 = evoZ; evoZ = (id, n) => (id && id[0] == 's' && wpId(id) ? (wpZ(id) * z0(id, n)) / z0(id, 1) : z0(id, n)); }
+/** 往外斜多少：[站着, 骑着] */
+Object.keys(WPL).forEach((n) => { const m = WXE[n][6]; WTL['s' + String(n).padStart(2, '0')] = [m == 'b' ? 0.86 : [21, 34, 46].includes(+n) ? 0.8 : 0.66, m == 'b' ? 0.6 : 0.5, 0, 0]; });
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -16025,7 +16050,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.38.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.39.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
