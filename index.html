@@ -773,6 +773,19 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .ulg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}.ulg button{margin:0;padding:5px 7px;min-height:44px;display:flex;align-items:center;gap:6px;text-align:left;background:#fff8dc;color:#6b4527;border:2px solid #ffd98a;border-radius:12px;box-shadow:none!important;text-shadow:none!important}.ulg ic-n,.ulg img{flex:none;width:26px;height:26px}.ulg b{font:800 13px/1.2 system-ui}
 @media (orientation:landscape) and (max-height:520px){.ulp .ulb{width:auto;height:76px;margin:0 auto}.ulg{grid-template-columns:1fr 1fr 1fr}.ulp h3{margin-bottom:6px}.ulp .big{margin-top:6px}}
 
+/* v2.50：头像栏、下面菜单、活动按钮改成淡黄色，带一点透明 */
+.hd{background:linear-gradient(#fff6cfe0,#ffeba6d4);border-bottom:2.5px solid #f2b93b;box-shadow:0 2px 8px #7a4a0026}
+.cur button{background:#fffdf2d9;color:#6b4020;text-shadow:none!important}.cur button b{text-shadow:none}
+.ex,.hb2 .gb{background:#8a6a3aa6}.ex{border-color:#fffdf2}.av em{background:#e07a12}
+#hn{background:#fffdf2}
+#nav{background:linear-gradient(#fff6cfe6,#ffeba6de);border-top:2.5px solid #f2b93b;box-shadow:0 -2px 8px #7a4a0026}
+#nav b{text-shadow:0 0 2px #fffdf2,0 1px 1px #fffdf2,1px 0 1px #fffdf2,-1px 0 1px #fffdf2,0 -1px 1px #fffdf2}
+#nav button:nth-child(1) b{color:#b4430a}#nav button:nth-child(2) b{color:#157a3c}#nav button:nth-child(3) b{color:#c0266f}#nav button:nth-child(4) b{color:#96590a}#nav button:nth-child(5) b{color:#1c6aa8}
+#nav .on::before{background:radial-gradient(ellipse at 50% 40%,#fff,#ffd95e);border-color:#f2b93b}
+#tmb button:not(.on),#tmb .hdx,.ql .qx{background:#fff3c4e0!important;color:#7a4a12!important;box-shadow:inset 0 0 0 1.8px #f2b93b!important;text-shadow:none!important}
+@media (orientation:landscape) and (max-height:520px){:root{--nb:calc(46px + env(safe-area-inset-bottom,0px)*.62)}
+#nav{background:linear-gradient(#fff6cfe6,#ffeba6de);border-top:2.5px solid #f2b93b;box-shadow:0 -2px 8px #7a4a0026;padding-bottom:calc(env(safe-area-inset-bottom,0px)*.62)}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -867,7 +880,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.49 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.50 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -5972,9 +5985,9 @@ function resize() {
   DPR = Math.min(devicePixelRatio || 1, 2);
   CDP = LITE > 1 ? Math.min(DPR, 1.5) : DPR; cv.width = w * CDP; cv.height = h * CDP;
   PADB = mode == 'play' ? (port ? 156 : lsP() ? 92 : 120) : 0;
-  SCALE = clamp(Math.min((h - PADB) / 640, w / 470), 0.62, 1.5);
+  SCALE = clamp(lsP() ? h / 470 : Math.min((h - PADB) / 640, w / 470), 0.62, 1.5); // 横屏用短边算，和竖着玩一样大
   VW = w / SCALE; VH = h / SCALE; LSX = mode == 'play' && lsP() ? Math.max(0, $('hud').getBoundingClientRect().left) / SCALE : 0;
-  W.cyMax = GY + 70 + PADB / SCALE - VH;
+  W.cyMax = GY + (lsP() ? 44 : 70) + PADB / SCALE - VH;
 }
 let lastT = 0, camT = 0, FPS = 60, LITE = 0, loT = 0, hiT = 0; // LITE：手机跟不上时，先减少别的玩家的特效
 let FRN = 0, LTR = null, LOFF = 0, CDP = 1; // CDP：主画面的清晰度，很卡时降到 1.5 倍
@@ -5994,7 +6007,7 @@ function frame(ts) {
   for (; dt > 0; dt -= 0.025) step(Math.min(dt, 0.025));
   if (mode != 'play') { camT += 1 / 60; W.cx = (W.w - VW) * (0.5 + 0.5 * Math.sin(camT * 0.09)); W.cy = W.cyMax; }
   else {
-    const tx = P.x - (VW + LSX) / 2 + P.face * 26, ty = P.y - (VH - PADB / SCALE) * 0.62;
+    const tx = P.x - (VW + LSX) / 2 + P.face * 26, ty = P.y - (VH - PADB / SCALE) * (lsP() ? 0.8 : 0.62);
     W.cx += (tx - W.cx) * 0.11; W.cy += (ty - W.cy) * 0.11;
     W.cx = W.w > VW ? clamp(W.cx, -LSX, W.w - VW) : (W.w - VW - LSX) / 2; W.cy = Math.min(W.cy, W.cyMax);
   }
@@ -6513,7 +6526,7 @@ PN.shop = () => {
 function addAp(k, n) { n = Math.min(n, apLeft()); if (n < 1) return; S.ap[k] += n; S.autoAp = 0; calc(); rp(); hud(); saveSoon(); }
 PN.stat = () => { const L = apLeft(), j = JOB[me.job], g = ST.g, kv = (a, b) => `<div class=kv><span>${a}</span><b>${b}</b></div>`, pc = (v) => f(v * 100, 1).replace(/\.0$/, '') + '%', gb = (v) => (v ? ` <span style="color:#22c55e;font-weight:600">(+${f(v)} 装备)</span>` : ''); return { f: () => { selC = null; cancelAnimationFrame(cosRAF); wcDraw(); }, h: `<div class=c style="text-align:center"><canvas id=wc style="margin-bottom:8px"></canvas><b class=big>${E(me.username)}</b><br><span class=m>Lv.${me.level} ${j.ic} ${j.n} · ${vn(me.vip)}</span>${rnH()}<div class=r style="margin-top:10px"><div style="flex:1"><span class=m>⚔️ 总攻击力</span><br><b class=big style="color:#fb923c">${f(atkAll())}</b></div><div style="flex:1"><span class=m>🏅 战斗力</span><br><b class=big>${f(power())}</b></div></div></div>
 <div class=c><b>生存</b>${kv('❤️ 生命', `${f(Math.ceil(S.hp))} / ${f(ST.hpM)}${gb(g.hp)}`)}${kv('🪽 翅膀加生命', '+' + f(cosHp(), 1) + '%')}${kv('💧 魔力', `${f(Math.floor(S.mp))} / ${f(ST.mpM)}`)}${kv('🛡️ 防御', f(ST.def) + gb(g.def))}${kv('受到的伤害', '−' + pc(ST.def / (100 + ST.def)))}${kv('生命恢复（脱战 6 秒后）', f(ST.hpM * 0.018, 1) + ' / 秒')}${kv('魔力恢复', f(ST.mpM * 0.012 * ST.mpR, 1) + ' / 秒')}</div>
-<div class=c><b>攻击</b>${kv('⚔️ 总攻击力', f(atkAll()))}${kv('武器和装备攻击', '+' + f(g.atk))}${kv('普攻一下（对同级怪）', f(ST.dmg * 0.88) + ' – ' + f(ST.dmg * 1.12))}${kv('第 3 段连击', '×1.7')}${kv('💥 暴击率', pc(ST.crit) + `（光环 +${f(cosCr(), 1)}%${ST.sb.c ? `，套装 +${ST.sb.c}%` : ''}）`)}${kv('暴击伤害', pc(ST.cd - 1))}${kv('攻击速度', pc(ST.as))}${kv('👟 移动速度', pc(ST.spd / 205))}</div>
+<div class=c><b>攻击</b>${kv('⚔️ 总攻击力', f(atkAll()))}${kv('武器和装备攻击', '+' + f(g.atk))}${kv('普攻一下（对同级怪）', f(ST.dmg * 0.88) + ' – ' + f(ST.dmg * 1.12))}${kv('第 3 段连击', '×1.7')}${kv('💥 暴击率', pc(ST.crit) + `（光环 +${f(cosCr(), 1)}%${ST.sb.c ? `，套装 +${ST.sb.c}%` : ''}）`)}${kv('暴击伤害', pc(ST.cd))}${kv('攻击速度', pc(ST.as))}${kv('👟 移动速度', pc(ST.spd / 205))}</div>
 <div class=c><b>伤害公式</b> <span class=m>全游戏通用</span><p class=m style="margin:6px 0 0"><b>打怪</b> = 攻击 × 技能倍率 × 防御系数 × 等级压制 × 元素 × 暴击 × 浮动 ±12%<br>首领防御系数 = 2 × 攻击 ÷（攻击 + 首领防御），最低 0.1，最高 2<br>等级压制：怪物每高 1 级 −3.5%，最低 25%<br><b>挨打</b> = 怪物攻击 × 100 ÷（100 + 我的防御）</p></div>
 <div class=c><b>攻击加成来源</b> <span class=m>全部叠加，拥有就算</span>${kv('坐骑', '+' + ownBy('m') + '%')}${kv('宠物', '+' + ownBy('p') + '%')}${kv('首领伙伴', '+' + ownBy('k') + '%')}${kv('武器', '+' + ownBy('s') + '%')}${kv('头饰、衣服、发型、眼睛、脸饰', '+' + ['h', 'f', 'c', 'o', 'b', 'e'].reduce((a, k) => a + Math.round(ownBy(k) * 100), 0) / 100 + '%')}${kv('图鉴数量', '+' + bookAtk() + '%')}${setAtk() ? kv('套装', '+' + setAtk() + '%') : ''}${kv(vn(me.vip), '+' + VB.atk(me.vip) + '%')}${cardB()[0] ? kv('月卡', '+' + cardB()[0] + '%') : ''}${petB()[0] ? kv('出战宠物', '+' + f(petB()[0] / 100, 2) + '%') : ''}${kv('公会', '+' + gLv() + '%')}${kv('强化套装（单独相乘）', ST.sb.a ? '+' + ST.sb.a + '%' : '—')}${kv('转职（单独相乘）', ST.ja ? '+' + ST.ja + '%' : '—')}${kv('增益技能', P.buffs.atk ? '+' + pc(P.buffs.atk.v) : '—')}</div>
 <div class=c><b>收益</b>${kv('打怪经验', '+' + (VB.exp(me.vip) + gLv() + cardB()[2]) + '%')}${kv('打怪金币', '+' + (VB.coin(me.vip) + cardB()[3]) + '%')}${kv('累计打怪', f(S.kills))}${kv('试炼塔最高', (S.tower || 0) + ' 层')}</div>
@@ -7112,7 +7125,7 @@ function wcDraw() {
   ['s', 'a'].forEach((k) => { const v = pv[k]; if (!v) return; const n = (mtP && selC == v ? mtP : 0) || (me.cos.includes(v) ? evoLv(v) : 1); if (n > 1 && evoCan(v)) pv[k + 't'] = n; else delete pv[k + 't']; }); // 点哪一阶就预览哪一阶
   if (tab == 's') { delete pv.a; delete pv.at; } else if (tab == 'a') { delete pv.s; delete pv.st; } else if ('mk'.includes(tab || '-')) { delete pv.a; delete pv.at; delete pv.s; delete pv.st; } // 看哪一类，就不让别的大特效挡住它
   if (tab == 'y') { delete pv.a; delete pv.at; delete pv.s; delete pv.st; } else if (tab && 'cobhfe'.includes(tab)) ['a', 'at', 's', 'st', 'w'].forEach((k) => delete pv[k]); // 看衣服、帽子时只留人物，看得清楚
-  const ride = tab == 'th' || tab == 'q' ? pv.m : pv.m && (selC && selC[0] != 'T' ? 'mk'.includes(selC[0]) : 'mk'.includes(tab || '-')), bag = pnl == 'bag'; let gy = H - (tT ? 78 : 28); if (bag) pv.p = pv.p.filter((x) => x[0] == 'p').slice(0, 1); else if ('mkcobhfewa'.includes(tab || '-')) pv.p = []; else if (tab == 's') pv.p = pv.p.filter((x) => x[0] == 'p').slice(0, 1); const one = tab == 's' || tab == 'a' || tab == 'w'; if (tab == 'w' || tab == 'p') ['a', 'at', 's', 'st'].forEach((k) => delete pv[k]); if ('mkpa'.includes(tab || '-')) { delete pv.w; delete pv.wd; }
+  const ride = pnl == 'bag' || tab == 'th' || tab == 'q' ? pv.m : pv.m && (selC && selC[0] != 'T' ? 'mk'.includes(selC[0]) : 'mk'.includes(tab || '-')), bag = pnl == 'bag'; let gy = H - (tT ? 78 : 28); if (bag) pv.p = pv.p.filter((x) => x[0] == 'p').slice(0, 1); else if ('mkcobhfewa'.includes(tab || '-')) pv.p = []; else if (tab == 's') pv.p = pv.p.filter((x) => x[0] == 'p').slice(0, 1); const one = tab == 's' || tab == 'a' || tab == 'w'; if (tab == 'w' || tab == 'p') ['a', 'at', 's', 'st'].forEach((k) => delete pv[k]); if ('mkpa'.includes(tab || '-')) { delete pv.w; delete pv.wd; }
   const kb = (ride && mD(pv)[0] == 'k') || pv.p.some((x) => pSk(pv, x)[0] == 'k'), kf1 = Math.min(one ? 2.1 : 1.4, pv.s ? (gy - 14) / (46 + wskOf(pv.s).L * 1.08 * evoZ(pv.s, pv.st)) : 9, pv.a ? (gy - 8) / ((pv.at > 8 ? 186 : cosI(pv.a).r > 1 ? 152 : 122) * evoZ(pv.a, pv.at)) : 9), kz = tab == 's' || tab == 'a' ? kf1 : tab == 'th' || tab == 'q' || tab == 'y' ? Math.min(ride ? 1.6 : 1.7, kf1 * 1.2) : kb ? 2.6 : bag ? (pv.w ? 1.4 : 1.7) : tT ? (pv.t2 ? 0.86 : 1.1) : ride && isEv(pv.m) && EVI[pv.m].nw ? 2.4 : ride ? 2.4 : pv.w ? 1.9 : 2.3; const D = myDraw(), px0 = tT || one ? 0 : pv.p.length && !bag ? 24 : 0; D.cos = pv; const hO = { look: me.look, face: 1, anim: ride ? 'ride' : 'idle', t: W.t, at: 0, mv: 0, ...D, ...(bag ? {} : { jt: 0, en: tab == 's' ? D.en : 0 }) }, [kq0, gy1] = fitS(hO, w, H, kz, px0, tT ? 78 : bag ? 46 : 28); gy = gy1; const kq = !ride && !tT && !one && pv.p.length ? Math.min(kq0, (w / 2 - 8) / (92 + (pv.p.length - 1) * (pSk(pv, pv.p[0])[0] == 'k' ? 96 : 40))) : ride && pv.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(pv)[0] + (pv.p.length > 2 ? 150 : 75))) : kq0;
   try {
     // 舞台：天空、远山、草地和圆台
@@ -12374,7 +12387,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.49 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.50 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
