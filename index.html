@@ -738,6 +738,35 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 #pp{padding:8px calc(12px + var(--sr)) 8px calc(12px + var(--si))}#pp .sheet,#pn.raw .sheet{max-height:94vh;max-height:94dvh}#pn.raw{padding:8px}#toast{top:30%}
 }
 
+/* ============ v2.48：蓝色的地方改成透明，配亮色；横屏菜单放回最下面 ============ */
+.hd{background:linear-gradient(#ffffff3d,#ffffff1f);border-bottom:2.5px solid #ffd84d;box-shadow:none}
+.av{outline-color:#ffb52e}.av em{background:#ff8a1f}
+.cur button,#tmb button,#tmb .hdx,.ql .qx{background:#1b1f3a80;border:0}
+.cur button{box-shadow:inset 0 0 0 1.6px #ffd84d!important;text-shadow:0 1px 2px #000a}.cur button:nth-child(2){box-shadow:inset 0 0 0 1.6px #6fe3ff!important}.cur button:nth-child(3){box-shadow:inset 0 0 0 1.6px #7dff8a!important}
+#tmb button{box-shadow:inset 0 0 0 1.6px #ffe27a!important;color:#fff7cf}.ql .qx{box-shadow:inset 0 0 0 1.6px #ffe27a!important;color:#ffe27a}
+.ex,.hb2 .gb{background:#1b1f3a80}.ex small,.hb2 .gb>span{text-shadow:0 1px 1px #1a1030,0 0 2px #1a1030}
+.ql b,#evb small,#whb small,#nav b,.npb b{text-shadow:0 0 2px #2a1836,0 1px 1px #2a1836,1px 0 1px #2a1836,-1px 0 1px #2a1836,0 -1px 1px #2a1836}
+#nav{background:linear-gradient(#ffffff14,#ffffff38);border-top:2.5px solid #ffd84d;box-shadow:none}#nav::before{display:none}
+#nav button:nth-child(1) b{color:#ffe14a}#nav button:nth-child(2) b{color:#8dff9c}#nav button:nth-child(3) b{color:#ffb8e6}#nav button:nth-child(4) b{color:#ffc56b}#nav button:nth-child(5) b{color:#9fe8ff}
+#nav .ni{filter:drop-shadow(0 0 3px #fff9)}
+@media (orientation:landscape) and (max-height:520px){
+:root{--nb:calc(46px + env(safe-area-inset-bottom,0px)/3);--lw:var(--si)}
+#nav{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--nb);flex-direction:row;justify-content:center;gap:10px;padding:0 var(--sr) calc(env(safe-area-inset-bottom,0px)/3) var(--si);border-right:0;border-top:2.5px solid #ffd84d;background:linear-gradient(#ffffff14,#ffffff38);box-shadow:none}
+#nav button{flex:1;width:auto;max-width:120px;height:100%;padding:0 0 1px;justify-content:flex-end}#nav .ni{height:29px;width:44px}#nav .ni ic-n,#nav .ni img,#nav .nch{width:30px;height:30px}#nav b{font-size:12px;line-height:14px;margin:0}
+#nav .on::before{left:12%;right:12%;top:1px;bottom:0;border-radius:12px}#nav .dot,#nav .on>.dot{right:22%;top:-3px}
+#ctl{bottom:calc(var(--nb) + 5px)}#fdw{bottom:calc(var(--nb) + 110px)}
+.npb{left:50%;bottom:calc(var(--nb) + 6px);max-height:calc(96vh - var(--nb))}
+#pn.pg{left:0;bottom:var(--nb)}#pn.pg .sheet{padding-left:var(--si)}#pn.pg .pb,.pb.spl>.scr{padding-bottom:12px}#pn.pg .pb.spl{padding-bottom:0}
+
+/* 转盘、圣诞活动排在 VIP 右边；好友那一条竖着放在最右边 */
+#whb,#evb{top:calc(5px - var(--tp));width:44px;height:auto}#whb ic-n,#evb ic-n,#whb img,#evb img{width:32px;height:32px}#evb{right:38px}#whb{right:82px}#whb.no{right:38px}#whb small{margin-top:0}#evb small{margin-top:-7px}
+#hds,.hd-s #hds{top:calc(7px - var(--tp));right:4px;width:30px;height:32px;border-width:2px;border-radius:9px;font-size:19px}.hd-s #hds ic-n{width:22px;height:22px}
+.sg{top:calc(50px - var(--tp));right:4px;width:50px;box-sizing:border-box;flex-direction:column;padding:3px 0;background:repeating-linear-gradient(#0000 0 calc(100%/6 - 1.5px),#8a5a2b55 calc(100%/6 - 1.5px) calc(100%/6)),linear-gradient(100deg,#e3b377,#c98f52)}
+.sg button{width:100%;height:min(37px,calc((100vh - var(--nb) - 122px)/6));height:min(37px,calc((100dvh - var(--nb) - 122px)/6));justify-content:center;font-size:18px;line-height:22px}.sg ic-n{width:22px;height:22px}.sg b{font-size:11.5px;line-height:13px}.sg .dot{right:1px;top:-1px;width:14px;height:14px}.sg .dot::before{font-size:11px;line-height:14px}
+#ulb{right:64px}#skm{right:64px}#ltw{right:134px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:740px){.ql{left:326px;gap:0}.ql button{width:34px}.ql ic-n{width:28px;height:28px}.ql b,#whb small,#evb small{font-size:11px}.ql .qx{width:18px}#whb,#evb{width:38px}#evb{right:34px}#whb{right:72px}#whb.no{right:34px}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -832,7 +861,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.47 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.48 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.47.sql
  * ==========================================================================*/
@@ -5936,9 +5965,9 @@ function resize() {
   const w = innerWidth, h = innerHeight, port = h > w * 0.9;
   DPR = Math.min(devicePixelRatio || 1, 2);
   CDP = LITE > 1 ? Math.min(DPR, 1.5) : DPR; cv.width = w * CDP; cv.height = h * CDP;
-  PADB = mode == 'play' ? (port ? 156 : lsP() ? 46 : 120) : 0;
+  PADB = mode == 'play' ? (port ? 156 : lsP() ? 92 : 120) : 0;
   SCALE = clamp(Math.min((h - PADB) / 640, w / 470), 0.62, 1.5);
-  VW = w / SCALE; VH = h / SCALE; LSX = mode == 'play' && lsP() ? (($('nav') || {}).offsetWidth || 64) / SCALE : 0;
+  VW = w / SCALE; VH = h / SCALE; LSX = mode == 'play' && lsP() ? Math.max(0, $('hud').getBoundingClientRect().left) / SCALE : 0;
   W.cyMax = GY + 70 + PADB / SCALE - VH;
 }
 let lastT = 0, camT = 0, FPS = 60, LITE = 0, loT = 0, hiT = 0; // LITE：手机跟不上时，先减少别的玩家的特效
@@ -10712,8 +10741,8 @@ const rgHit = (u) => (u < 0.38 ? -eo(u / 0.38) : u < 0.55 ? -1 + 2 * eo((u - 0.3
 /** 这一刻，一个关节转多少：[角度, 横移, 竖移, 膝盖] */
 let rgAng = function (b, clip, u, lag = 0) {
   const k = b[0], vx = b[3] - b[1], vy = b[4] - b[2], len = Math.hypot(vx, vy), o = b[6] || 0, g = b[7] || 1, ph = TAU * u, s = Math.sin(ph + o - lag), up = vx >= 0 ? -1 : 1, fw = vx * 0.35 - vy > 0 ? 1 : -1, w = clip == 'walk', at = clip == 'hit' ? rgHit(u) : 0, ro = clip == 'roar' ? rgRoar(u) : 0, sh1 = ro ? Math.sin(u * 60) * 0.02 * ro : 0;
-  if (k == 'L') { if (w) { const l = Math.max(0, Math.cos(ph + o)); return [0.34 * s * g, 0, -l * len * 0.12, 0.6 * l * g]; } return [at * 0.05, 0, 0, at < 0 ? -at * 0.12 : 0]; }
-  if (k == 'F') { if (w) { const l = Math.max(0, Math.cos(ph + o)); return [0.34 * s * g, 0, -l * len * 0.12, 0.6 * l * g]; } return at < 0 ? [at * 0.75 * g, 0, at * len * 0.16, -at * 0.5] : [at * 0.06, 0, 0, 0]; }
+  if (k == 'L') { if (w) { const l = Math.max(0, -Math.cos(ph + o)); return [0.34 * s * g, 0, -l * len * 0.12, 0.7 * l * g]; } return [at * 0.05, 0, 0, at < 0 ? -at * 0.12 : 0]; }
+  if (k == 'F') { if (w) { const l = Math.max(0, -Math.cos(ph + o)); return [0.34 * s * g, 0, -l * len * 0.12, 0.7 * l * g]; } return at < 0 ? [at * 0.75 * g, 0, at * len * 0.16, -at * 0.5] : [at * 0.06, 0, 0, 0]; }
   if (k == 'A') return [w ? 0.15 * s * g : at ? fw * at * 0.5 * g : ro ? up * 0.34 * ro * g + sh1 : 0.055 * s * g, 0, 0, w ? 0.07 * s * g : at ? fw * at * 0.32 : ro ? up * 0.2 * ro : 0.05 * s * g];
   if (k == 'H') return w ? [0.04 * Math.sin(2 * ph + o) * g, 0, Math.sin(2 * ph + 1) * len * 0.02, 0] : at ? [0.15 * at * Math.min(1, g), len * 0.1 * at * Math.min(1, g), len * 0.03 * at, 0] : ro ? [-0.15 * ro + sh1, -len * 0.03 * ro, -len * 0.02 * ro, 0] : [0.03 * s * g, 0, Math.sin(ph + o + 1) * len * 0.016, 0];
   if (k == 'N') return [w ? 0.07 * s * g : at ? 0.2 * at * g : ro ? -0.14 * ro + sh1 * 2 : 0.06 * s * g, at * len * 0.05, 0, at ? 0.14 * at : 0.06 * Math.sin(ph + o - 1) * g];
@@ -11785,7 +11814,7 @@ function dgPose(t, mv) {
 }
 function dgDraw(t, mv, sq, k = 0.78) {
   const L = DOG.l, S = dgPose(t, mv), D1 = (g) => X.drawImage(g.c, g.x, g.y, g.w, g.h), P1 = (i, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy); X.rotate(a); X.translate(-ox, -oy); D1(L[i]); X.restore(); };
-  X.save(); X.scale(k, k * sq); P1(0, -60, -106, S.tl, 0, S.by); P1(1, -44, -74, S.lg[0], 24, -2); P1(2, 38, -74, S.lg[1], -22, -2); P1(3, -44, -74, S.lg[2]); P1(5, -44, -80, S.br, 0, S.by); P1(4, 38, -74, S.lg[3]);
+  X.save(); X.scale(k, k * sq); P1(0, -60, -106, S.tl, 0, S.by); const RN = mv && !RGK; if (RN) { lgRun([L[1]], 0, t, S.by); lgRun([L[2]], 1, t, S.by); lgRun([L[3]], 2, t, S.by); } else { P1(1, -44, -74, S.lg[0], 24, -2); P1(2, 38, -74, S.lg[1], -22, -2); P1(3, -44, -74, S.lg[2]); } P1(5, -44, -80, S.br, 0, S.by); if (RN) lgRun([L[4]], 3, t, S.by); else P1(4, 38, -74, S.lg[3]);
   dgTag(54, -88 + S.by, Math.sin(t * 2.6) * 0.07); X.translate(70 + S.hx, -150 + S.hy + S.by); X.rotate(S.hr); X.scale(1.08, 1.08); [-1, 1].forEach((s) => { X.save(); X.translate(s * 25, -30); X.scale(s, 1); X.rotate(-S.ear); D1(L[6]); X.restore(); }); D1(L[S.op ? 8 : 7]); X.restore();
 }
 const isDg = (id) => (id == 'k10' || id == 'm98') && !Y3A && !rgOff;
@@ -11895,14 +11924,14 @@ const nbRock = (d, y0, y1, w = 2.3) => BS(d, lg(y0, y1, '#d9cbb4', '#6e5a46'), '
 /* ---------- v1.82：造型换回原图。原图切成头、嘴、身体、翅膀、腿、尾巴，每块只整块转动，脸不会拉长 ---------- */
 const NBT = {"crow":{"h":[0,0,241,356,205.8,2.0,92.8,136.8],"t1":[245,0,542,355,9.5,13.0,208.5,136.5],"b":[0,360,380,352,145.5,112.0,146.0,135.5],"t0":[384,360,506,311,1.5,126.8,194.5,119.5],"w":[894,360,183,197,147.8,137.2,70.2,75.8],"l1":[0,716,109,153,178.8,207.8,42.0,59.0],"l0":[113,716,122,134,215.8,208.8,46.8,51.5],"j":[239,716,83,68,263.2,96.5,32.0,26.2]},"rex":{"b":[0,0,489,506,55.2,43.0,188.2,194.5],"l1":[493,0,226,315,69.2,157.2,86.8,121.2],"h":[723,0,352,294,163.0,1.5,135.5,113.2],"t":[0,510,262,289,1.8,79.8,100.8,111.2],"l0":[266,510,206,205,149.2,193.8,79.2,78.8],"j":[476,510,199,125,203.5,75.8,76.5,48.0],"a1":[679,510,127,122,157.2,128.2,48.8,46.8],"a0":[810,510,55,100,237.2,136.2,21.0,38.5]},"roc":{"w1":[0,0,367,457,1.2,6.2,141.2,175.8],"w0":[371,0,259,391,199.0,23.0,99.8,150.5],"b":[634,0,426,370,56.0,114.5,163.8,142.2],"h":[0,461,351,367,93.2,1.2,135.0,141.0],"t":[355,461,215,135,37.0,171.2,82.8,52.0],"j":[574,461,61,69,205.8,104.8,23.5,26.5]}};
 /** 画一块：以原图的 (px, py) 为轴转 a，再移动 (dx, dy) */
-const nbI = (k, n, px, py, a = 0, dx = 0, dy = 0, s = 1) => { if (TGZ != 1 && n[0] == 't') s *= TGZ; const q = NBT[k][n], m = nbLit(k); if (!m) return; X.save(); X.translate(px + dx, py + dy); if (a) X.rotate(a); if (s != 1) X.scale(s, s); X.drawImage(m, q[0], q[1], q[2], q[3], q[4] - px, q[5] - py, q[6], q[7]); X.restore(); };
+const nbI = (k, n, px, py, a = 0, dx = 0, dy = 0, s = 1) => { if (TGZ != 1 && n[0] == 't') s *= TGZ; const q = NBT[k][n], m = nbLit(k); if (!m) return; X.save(); X.translate(px + dx, py + dy - nbLf); nbLf = 0; if (a) X.rotate(a); if (s != 1) X.scale(s, s); X.drawImage(m, q[0], q[1], q[2], q[3], q[4] - px, q[5] - py, q[6], q[7]); X.restore(); };
 /** 嘴里面：从嘴角 (x, y) 张开，上边到 (ux, uy)，下边跟着下巴转 a */
 const nbMth = (x, y, ux, uy, lx, ly, a, tg) => { const c = Math.cos(a), s = Math.sin(a), bx = x + (lx - x) * c - (ly - y) * s, by = y + (lx - x) * s + (ly - y) * c; X.fillStyle = '#5e0f1f'; X.strokeStyle = '#2a0a12'; X.lineWidth = 2.4; X.lineJoin = 'round'; X.beginPath(); X.moveTo(x, y); X.lineTo(ux, uy); X.lineTo(bx, by); X.closePath(); X.fill(); X.stroke(); if (tg) { X.fillStyle = '#f0596a'; X.beginPath(); X.ellipse(x + (bx - x) * 0.5, y + (by - y) * 0.5 - 1, tg, tg * 0.42, Math.atan2(by - y, bx - x), 0, TAU); X.fill(); } };
 /** 巨鹏跳起来时露出的脚 */
 const nbFt = (x, y, a, dy) => { X.save(); X.translate(x, y + dy); X.rotate(a); X.lineCap = X.lineJoin = 'round'; [['#4a1d08', 9.5], ['#f5a02c', 5.6]].forEach(([c, w]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(0, -18); X.lineTo(0, 6); X.moveTo(-9, 11); X.lineTo(0, 5); X.lineTo(10, 11); X.moveTo(0, 5); X.lineTo(1, 13); X.stroke(); }); X.strokeStyle = '#ffd98a'; X.lineWidth = 1.6; X.beginPath(); X.moveTo(-1.4, -14); X.lineTo(-1.4, 3); X.stroke(); X.restore(); };
 /* ---------- 动作 ---------- */
 function nbPose(t, mv) { const K = RGK, c = K ? K[0] : mv ? 'walk' : 'idle', u = K ? K[1] : 0, at = c == 'hit' ? rgHit(u) : 0, ro = c == 'roar' ? rgRoar(u) : 0, J = c == 'jump' ? jpJ(u) : 0, w = c == 'walk' ? 1 : 0, s = Math.sin(t * 11), q = Math.sin(u * 70) * 0.03 * ro; return { at, ro, J, w, s, q, by: w ? -Math.abs(s) * 3 : Math.sin(t * 2.4) * 1.4, op: (K && R3B) || at > 0.12 || ro > 0.25 || J > 0.5, i: Math.sin(t * 2.4), l: (o) => w * Math.sin(t * 11 + o) * 0.4 }; }
-const nbP = (g, x, y, a, dx = 0, dy = 0, s = 1) => { X.save(); X.translate(x + dx, y + dy); X.rotate(a); if (s != 1) X.scale(s, s); X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore(); }, nbA = (g, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy); X.rotate(a); X.translate(-ox, -oy); X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore(); };
+const nbP = (g, x, y, a, dx = 0, dy = 0, s = 1) => { X.save(); X.translate(x + dx, y + dy - nbLf); nbLf = 0; X.rotate(a); if (s != 1) X.scale(s, s); X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore(); }, nbA = (g, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy - nbLf); nbLf = 0; X.rotate(a); X.translate(-ox, -oy); X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore(); };
 const nbUp = (v) => Math.max(0, v), nbHa = (S) => S.at * 0.2 - S.ro * 0.16 - S.J * 0.08 + S.i * 0.025 + S.q, nbOp = (S) => Math.min(1, S.ro + nbUp(S.at) * 0.9 + nbUp(-S.at) * 0.35 + S.J * 0.8), nbHd = (N, S, y, f) => { X.save(); X.translate(N.nk[0] + S.at * N.lg, N.nk[1] + y + nbUp(S.at) * 5); X.rotate(nbHa(S)); X.translate(-N.nk[0], -N.nk[1]); f(); X.restore(); };
 const NB = {
   k00: { im: 'crowL', a: [205, 262], st: [-55, -140], b: 'crow', sp: 'crow3', K: 0.62, box: [-262, -290, 390, 296], hd: [57, -196, 34, 0.22, 1], ch: [52, -84], nk: [245, 138], lg: 9, D(S, t) { const y = S.by, k = 'crow', o = nbOp(S), wg = S.ro * 1.05 + S.J * 1.15 + nbUp(-S.at) * 1.15 - nbUp(S.at) * 0.25, fl = (S.ro + S.J) * Math.sin(t * 16) * 0.13; X.translate(0, 0);
@@ -12338,7 +12367,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.47 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.48 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -13159,7 +13188,7 @@ function dwReady(n) {
 }
 { const d0 = dgDraw; dgDraw = (t, mv, sq, k = 0.78) => {
   if (!DWL || !dwReady(DWL)) return d0(t, mv, sq, k); const L = DOG.l, E = DWG.l, N = DWG.nc, S = dgPose(t, mv), D1 = (g) => X.drawImage(g.c, g.x, g.y, g.w, g.h), P1 = (g, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy); X.rotate(a); X.translate(-ox, -oy); g.forEach(D1); X.restore(); };
-  X.save(); X.scale(k, k * sq); P1([L[0]], -60, -106, S.tl, 0, S.by); P1([E[0]], -20, -116, S.br + Math.sin(t * 2.4) * 0.025, 0, S.by); P1([L[1], E[2]], -44, -74, S.lg[0], 24, -2); P1([L[2], E[3]], 38, -74, S.lg[1], -22, -2); P1([L[3], E[2]], -44, -74, S.lg[2]); P1([L[5], E[1]], -44, -80, S.br, 0, S.by); P1([L[4], E[3]], 38, -74, S.lg[3]);
+  X.save(); X.scale(k, k * sq); P1([L[0]], -60, -106, S.tl, 0, S.by); P1([E[0]], -20, -116, S.br + Math.sin(t * 2.4) * 0.025, 0, S.by); const RN = mv && !RGK; if (RN) { lgRun([L[1], E[2]], 0, t, S.by); lgRun([L[2], E[3]], 1, t, S.by); lgRun([L[3], E[2]], 2, t, S.by); } else { P1([L[1], E[2]], -44, -74, S.lg[0], 24, -2); P1([L[2], E[3]], 38, -74, S.lg[1], -22, -2); P1([L[3], E[2]], -44, -74, S.lg[2]); } P1([L[5], E[1]], -44, -80, S.br, 0, S.by); if (RN) lgRun([L[4], E[3]], 3, t, S.by); else P1([L[4], E[3]], 38, -74, S.lg[3]);
   dgTag(54, -88 + S.by, Math.sin(t * 2.6) * 0.07); X.translate(70 + S.hx, -150 + S.hy + S.by); X.rotate(S.hr); X.scale(1.08, 1.08); [-1, 1].forEach((s) => { X.save(); X.translate(s * 25, -30); X.scale(s, 1); X.rotate(-S.ear); D1(L[6]); X.restore(); }); D1(N[S.op ? 1 : 0]); D1(E[4]); X.restore();
 }; }
 
@@ -13659,7 +13688,7 @@ const dmOf = (id, n) => { if (id == 'k10' && n < 2) return null; const i = id ==
 const dmGet = (o) => { let L = DMC.get(o.k); if (!L) { DMC.set(o.k, (L = [])); if (DMC.size > 4) DMC.delete(DMC.keys().next().value); } while (L.length < 6) { const now = performance.now(); if (!LVM.force && now - dmAt < 18) return null; dmAt = now; const { i, M, A } = o, j = L.length; if (!j) { dgNC = 1; try { L.push(dgIn(-48, -92, 96, 150, () => dgHead(0))); } finally { dgNC = 0; } } else L.push([0, () => dgIn(-140, -256, 210, 224, () => DWB[i](M, A)), () => dgIn(-100, -200, 140, 185, () => DWR[i](M, A)), () => dgIn(-72, -72, 54, 78, () => dwCf(1, i, M, A)), () => dgIn(10, -74, 56, 80, () => dwCf(0, i, M, A)), () => dgIn(-104, -128, 208, 160, () => DWH[i](M, A))][j]()); } return L; };
 { const d0 = dgDraw; dgDraw = (t, mv, sq, k = 0.78) => {
   const E = DMO && dmGet(DMO); if (!E) return d0(t, mv, sq, k); const L = DOG.l, S = dgPose(t, mv), D1 = (g) => X.drawImage(g.c, g.x, g.y, g.w, g.h), P1 = (g, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy); X.rotate(a); X.translate(-ox, -oy); g.forEach(D1); X.restore(); };
-  X.save(); X.scale(k, k * sq); P1([L[0]], -60, -106, S.tl, 0, S.by); P1([E[1]], -20, -116, S.br + Math.sin(t * 2.4) * 0.025, 0, S.by); P1([L[1], E[3]], -44, -74, S.lg[0], 24, -2); P1([L[2], E[4]], 38, -74, S.lg[1], -22, -2); P1([L[3], E[3]], -44, -74, S.lg[2]); P1([L[5], E[2]], -44, -80, S.br, 0, S.by); P1([L[4], E[4]], 38, -74, S.lg[3]);
+  X.save(); X.scale(k, k * sq); P1([L[0]], -60, -106, S.tl, 0, S.by); P1([E[1]], -20, -116, S.br + Math.sin(t * 2.4) * 0.025, 0, S.by); const RN = mv && !RGK; if (RN) { lgRun([L[1], E[3]], 0, t, S.by); lgRun([L[2], E[4]], 1, t, S.by); lgRun([L[3], E[3]], 2, t, S.by); } else { P1([L[1], E[3]], -44, -74, S.lg[0], 24, -2); P1([L[2], E[4]], 38, -74, S.lg[1], -22, -2); P1([L[3], E[3]], -44, -74, S.lg[2]); } P1([L[5], E[2]], -44, -80, S.br, 0, S.by); if (RN) lgRun([L[4], E[4]], 3, t, S.by); else P1([L[4], E[4]], 38, -74, S.lg[3]);
   dgTag(54, -88 + S.by, Math.sin(t * 2.6) * 0.07); X.translate(70 + S.hx, -150 + S.hy + S.by); X.rotate(S.hr); X.scale(1.08, 1.08); [-1, 1].forEach((s) => { X.save(); X.translate(s * 25, -30); X.scale(s, 1); X.rotate(-S.ear); D1(L[6]); X.restore(); }); D1(E[0]); D1(E[5]); X.restore();
 }; }
 { const m0 = mount; mount = (id, x, y, f, t, mv, z = 1, n = 1) => {
@@ -14305,7 +14334,7 @@ const chK = (c, a = 0.2) => dk(mixc(c, '#1a1028', 0.45), a + 0.28), chG = (c, x,
 /* ---------- 腿 ---------- */
 const CHLG = {
   paw(S, x, far) { const c = far ? dk(S.c2 || S.c, 0.74) : S.c2 || S.c; BS(`M${x - 18} 0C${x - 22} -16 ${x - 8} -19 ${x + 2} -18C${x + 16} -18 ${x + 23} -11 ${x + 20} 0Q${x} 5 ${x - 18} 0Z`, chG(c, x, -9, 22), S.o, 2.4); [-7, 3, 12].forEach((d) => BS(`M${x + d - 3.4} -3Q${x + d} -9 ${x + d + 3.4} -3Q${x + d + 1} 3.5 ${x + d} 3.5Q${x + d - 1} 3.5 ${x + d - 3.4} -3Z`, lg(-8, 3, '#ffffff', S.cw || '#c9d2e6'), S.o, 1)); },
-  hoof(S, x, far) { const c = S.hf || '#4a3850'; BS(`M${x - 15} -17Q${x} -21 ${x + 15} -17L${x + 20} 0Q${x} 6 ${x - 20} 0Z`, lg(-18, 3, lit(c, far ? 0.1 : 0.45), dk(c, 0.55)), S.o, 2.4); BLN(`M${x - 10} -13L${x - 12} -3`, '#ffffff88', 3); },
+  hoof(S, x, far) { const c = S.hf || '#4a3850'; BS(`M${x - 13} -16Q${x} -20 ${x + 12} -16L${x + 17} -1Q${x + 1} 5 ${x - 16} -1Z`, lg(-18, 3, lit(c, far ? 0.1 : 0.45), dk(c, 0.55)), S.o, 2.4); BLN(`M${x - 8} -12L${x - 10} -4`, far ? '#ffffff44' : '#ffffff88', 2.6); },
   bird(S, x, far) { const c = far ? dk(S.bk || '#ffb52e', 0.75) : S.bk || '#ffb52e'; [-11, 1, 13].forEach((d) => BS(`M${x - 2 + d * 0.4} -16Q${x + d - 5} -12 ${x + d - 5} -1Q${x + d + 1} 5 ${x + d + 7} -1Q${x + d + 6} -11 ${x + 4 + d * 0.4} -16Z`, lg(-16, 3, lit(c, 0.35), dk(c, 0.72)), S.o, 2)); },
   mech(S, x, far) { BS(`M${x - 19} 1L${x - 16} -15H${x + 14}L${x + 22} 1Z`, lg(-15, 1, far ? '#8fa0bc' : '#eef4ff', far ? '#3a4766' : '#7488ac'), S.o, 2.4); BLN(`M${x - 10} -8H${x + 12}`, S.a, 3); },
 };
@@ -14314,7 +14343,7 @@ const chLeg = (S, hind, far) => {
   if (hind) BS('M-72 -80C-80 -58 -64 -44 -57 -36C-62 -26 -60 -16 -56 -5L-32 -5C-32 -18 -38 -26 -36 -35C-22 -46 -14 -62 -18 -80C-20 -100 -68 -102 -72 -80Z', chG(c, -46, -62, 40), S.o, 2.8); else BS('M20 -78C18 -52 26 -32 25 -5L51 -5C50 -32 58 -54 56 -78C54 -98 24 -98 20 -78Z', chG(c, 38, -58, 40), S.o, 2.8);
   const x = hind ? -44 : 38; if (S.sk) BS(`M${x - 14} -34Q${x} -27 ${x + 14} -34L${x + 14} -8H${x - 13}Z`, chG(S.sk, x, -22, 20), S.o, 1.8); if (S.pt == 'stripe' && !far) BLN(hind ? 'M-70 -72Q-58 -64 -48 -70M-64 -52Q-54 -46 -46 -50' : 'M23 -70Q32 -62 42 -66M26 -48Q34 -42 42 -46', S.pc, 5);
   CHLG[S.lg || 'paw'](S, x + 3, far);
-  if (S.rg) { BS(`M${x - 17} -31Q${x} -26 ${x + 16} -31L${x + 15} -18Q${x} -12 ${x - 15} -18Z`, dgGoldz9(-32, -14), '#5e3200', 1.8); BLN(`M${x - 13} -27Q${x - 2} -23.5 ${x + 6} -25`, '#fffbe0', 1.6); BGM(x, -21.5, 2.8, S.a); }
+  if (S.rg) { BS(`M${x - 17} -31Q${x} -26 ${x + 16} -31L${x + 15} -18Q${x} -12 ${x - 15} -18Z`, far ? lg(-32, -14, '#d9992a', '#8a5208') : dgGoldz9(-32, -14), '#5e3200', 1.8); BLN(`M${x - 13} -27Q${x - 2} -23.5 ${x + 6} -25`, far ? '#fffbe044' : '#fffbe0', 1.6); BGM(x, -21.5, 2.8, S.a); }
   if (!far) BLN(hind ? 'M-62 -76Q-66 -60 -56 -48' : 'M27 -76Q26 -58 30 -42', '#ffffff66', 3.6);
 };
 /* ---------- 花纹 ---------- 在身体里面画 */
@@ -14478,7 +14507,7 @@ const chPut = (S, eq, D, E, P, t, v) => {
   const J = (f, ox, oy, a, dx = 0, dy = 0) => { X.save(); X.translate(ox + dx, oy + dy); if (a) X.rotate(a); X.translate(-ox, -oy); f(); X.restore(); }, wv = Math.sin(t * 3.2) * 0.07 + P.br, ears = () => [-1, 1].forEach((s) => { X.save(); X.translate(s * 25, -30); X.scale(s, 1); X.rotate(-P.ear * (S.hn ? 0.3 : 1)); D('er'); X.restore(); });
   if (!v) {
     J(() => D('tl'), -60, -100, P.tl, 0, P.by); if (S.wg) { J(() => D('wg'), -16, -112, wv + 0.2, 22, P.by - 4); } if (S.bg) J(() => D('bk'), -20, -110, P.br, 0, P.by); if (eq && !S.wg && !S.bg) J(() => E('b'), -20, -116, P.br + Math.sin(t * 2.4) * 0.025, 0, P.by); if (S.wg) J(() => D('wg'), -16, -112, wv, 0, P.by);
-    J(() => { D('l0'); if (eq) E('ch'); }, -44, -74, P.lg[0], 24, -2); J(() => { D('l1'); if (eq) E('cf'); }, 38, -74, P.lg[1], -22, -2); J(() => { D('l2'); if (eq) E('ch'); }, -44, -74, P.lg[2]); J(() => { D('bd'); if (eq) E('a'); }, -44, -80, P.br, 0, P.by); J(() => { D('l3'); if (eq) E('cf'); }, 38, -74, P.lg[3]); if (S.qt == 'ql') J(() => D('nk'), 40, -100, P.br, 0, P.by);
+    const RN = LGT && LGT.P.l0 ? (i) => lgRun([LGT.P['l' + i], eq && LGT.Q && LGT.Q[i & 1 ? 'cf' : 'ch']], i, t, P.by) : 0; if (RN) { RN(0); RN(1); RN(2); } else { J(() => { D('l0'); if (eq) E('ch'); }, -44, -74, P.lg[0], 24, -2); J(() => { D('l1'); if (eq) E('cf'); }, 38, -74, P.lg[1], -22, -2); J(() => { D('l2'); if (eq) E('ch'); }, -44, -74, P.lg[2]); } J(() => { D('bd'); if (eq) E('a'); }, -44, -80, P.br, 0, P.by); if (RN) RN(3); else J(() => { D('l3'); if (eq) E('cf'); }, 38, -74, P.lg[3]); if (S.qt == 'ql') J(() => D('nk'), 40, -100, P.br, 0, P.by);
     X.save(); X.translate(70 + P.hx, -150 + P.hy + P.by); X.rotate(P.hr); X.scale(1.08 * (S.hz || 1), 1.08 * (S.hz || 1)); if (S.cr) D('cr'); ears(); D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.tp == 'uni')) D('tp'); if (eq) E('h'); X.restore(); return;
   }
   const leg = (x, y, i, far, z = 1) => { X.save(); X.translate(x, y - 74); X.scale((x < 0 ? -1 : 1) * z, z); X.rotate(P.lg[i] * 0.22); X.translate(-38, 74); D(far ? 'l1' : 'l3'); if (eq) E('cf'); X.restore(); }, wg = () => S.wg && [-1, 1].forEach((s) => { X.save(); X.translate(s * 26, -116 + P.by); X.scale(-s, 1); X.rotate(wv); X.translate(16, 112); D('wg'); X.restore(); }), bk = () => S.bg && J(() => D('bk'), 0, 0, 0, 18, P.by + 6), bd = () => { J(() => D('fb'), 0, 0, 0, 0, P.by + 4); if (eq) J(() => E('af'), 0, 0, 0, 24, P.by + 11); }, hd = () => { X.save(); X.translate(P.hx * 0.3, -174 + P.hy + P.by); X.rotate(P.hr * 0.7); X.scale(1.12 * (S.hz || 1), 1.12 * (S.hz || 1)); if ((v == 1 || (S.qt && S.cr != 'heads')) && S.cr) D('cr'); ears(); if (v == 1) { D(P.op ? 'ho' : 'hd'); if (S.tp && (!eq || S.tp == 'uni')) D('tp'); if (eq) E('h'); } else { D('hb'); if (eq) { X.scale(-1, 1); E('h'); X.scale(-1, 1); } if (S.cr && S.cr != 'heads' && !S.qt) { X.save(); X.beginPath(); X.rect(-130, -150, 260, eq ? 96 : 230); X.clip(); D('cr'); X.restore(); if (!eq) D('hb'); } } X.restore(); };
@@ -14547,7 +14576,7 @@ const chSet = (id, n, v) => {
 const chNt = () => 0;
 /** 首领 7 阶以后，自己的尾巴在原来的位置放大 */
 const tlZ = (id, n) => (n > 6 && id && (isMk(id) || TLB[id]) ? 1 + ([0.22, 0.4, 0.58][Math.min(9, n) - 7]) * (TLB[id] || 1) : 1), TLB = { k00: 0.45, k01: 1, k02: 0.8, k03: 1, k07: 0.8, k09: 0.9, k11: 0.8, k17: 0.8, k18: 1.3, k20: 1, k21: 0.35 }, tlS = (id, n, a, f) => { const z = a == 'tl' ? tlZ(id, n) : 1; if (z == 1) return f(); X.save(); X.translate(-60, -100); X.scale(z, z); X.translate(60, 100); f(); X.restore(); };
-const chD1 = (g) => X.drawImage(g.c, g.x, g.y, g.w, g.h), chDraw = (T, t, mv, sq, k, v) => { X.save(); X.scale(k, k * sq); if (v == 2 ? T.S.sled : !v && T.S.sled) chSled(v); chPut(T.S, !!T.o, (a) => T.P[a] && tlS(T.id, T.n, a, () => chD1(T.P[a])), (a) => T.Q && T.Q[a] && chD1(T.Q[a]), dgPose(t, mv), t, v); X.restore(); };
+const chD1 = (g) => X.drawImage(g.c, g.x, g.y, g.w, g.h); let chDraw = (T, t, mv, sq, k, v) => { X.save(); X.scale(k, k * sq); if (v == 2 ? T.S.sled : !v && T.S.sled) chSled(v); chPut(T.S, !!T.o, (a) => T.P[a] && tlS(T.id, T.n, a, () => chD1(T.P[a])), (a) => T.Q && T.Q[a] && chD1(T.Q[a]), dgPose(t, mv), t, v); X.restore(); };
 /** 合好的一张图（别人骑的、小图、还没画好零件时先用） */
 const CHBq = [[236, 356, 190, 16], [210, 356, 210, 16], [210, 356, 210, 16]], CHB = [[196, 292, 190, 16], [190, 330, 190, 16], [190, 330, 190, 16]], chBC = new Map(), MXL = [0], mxGet = (id, v) => {
   const S = chSpec(id), n = clamp(MXN || 1, 1, 9), B = S.qt == 'ql' ? CHBq[v] : v || !S.sled ? CHB[v] : [262, 292, 190, 16]; const key = chKey(id) + '#' + n + '#' + v + (MXL[0] ? 'l' : ''); return chLru(chBC, key, () => {
@@ -14808,9 +14837,9 @@ const ZPC = new Map(), ZPF = [
   () => dgIn(-60, -18, 120, 88, () => zgColl(0)), () => dgIn(-116, -118, 232, 186, () => { const h = ZGNH; ZGNH = 1; try { zgHead(0.2, 0); } finally { ZGNH = h; } }), () => dgIn(-116, -118, 232, 192, () => { const h = ZGNH; ZGNH = 1; try { zgHead(0.2, 1, 1); } finally { ZGNH = h; } }),
 ]; let zpAt = 0;
 const zpGet = (n0, cat = '') => { const n = cat ? n0 + cat : n0; let q = ZPC.get(n); if (q) ZPC.delete(n); else q = []; ZPC.set(n, q); if (ZPC.size > 3) ZPC.delete(ZPC.keys().next().value); while (q.length < ZPF.length) { const now = performance.now(); if (!LVM.force && now - zpAt < 25) return null; zpAt = now; const L = ZGL; ZGL = n0; SPQ1 = 1; try { q.push(ZPF[q.length]()); } finally { ZGL = L; SPQ1 = 0; } if (!LVM.force) break; } return q.length == ZPF.length ? q : null; };
-const zpDraw = (q, t, mv, sq, k = 0.64) => {
+const zpDraw = (q, t, mv, sq, k = 0.64) => { const zpLf = (o) => (mv && !RGK ? Math.max(0, -Math.cos(t * 11 + o)) * 8 : 0);
   const S = dgPose(t, mv), P1 = (g, x, y, a, z = 1) => { X.save(); X.translate(x, y); X.rotate(a); X.scale(z, z); X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore(); };
-  X.save(); X.scale(k, k * sq); X.translate(0, -3); P1(q[0], -90, -78 + S.by, S.tl * 0.8); P1(q[1], -50, -48, S.lg[0] * 0.8); P1(q[1], 52, -48, S.lg[1] * 0.8); P1(q[3], 0, S.by, S.br * 0.6); P1(q[2], -68, -48, S.lg[2] * 0.8); P1(q[2], 66, -48, S.lg[3] * 0.8);
+  X.save(); X.scale(k, k * sq); X.translate(0, -3); P1(q[0], -90, -78 + S.by, S.tl * 0.8); P1(q[1], -50, -48 - zpLf(0), S.lg[0] * 0.8); P1(q[1], 52, -48 - zpLf(PIh), S.lg[1] * 0.8); P1(q[3], 0, S.by, S.br * 0.6); P1(q[2], -68, -48 - zpLf(PIh), S.lg[2] * 0.8); P1(q[2], 66, -48 - zpLf(0), S.lg[3] * 0.8);
   P1(q[4], 62 + S.hx * 0.3, -108 + S.by, Math.sin(t * 2.2) * 0.03); zgTg(62 + S.hx * 0.3, -68 + S.by); X.translate(64 + S.hx, -156 + S.hy + S.by); X.rotate(S.hr); const g = q[S.op ? 6 : 5]; X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore();
 };
 /* ============================ 4z18. v2.15：「Ziggy 的世界」首领副本、通用猫碎片 ============================
@@ -15817,7 +15846,7 @@ const m9Tee = (L, d = 1, s = 5) => L.forEach(([x, y, k = 1]) => BS(`M${x - 3.4 *
 const m9Leg = (id, C) => ({ a: m9(id, 'la' + (C.k || ''), [-40, -30, 80, 92], () => { BS('M-28 -12C-28 -30 26 -30 28 -10C30 14 20 34 15 50C8 58 -12 58 -17 48C-20 32 -30 12 -28 -12Z', m9F(C.c, -8, -10, 50), C.o, 3); BLN('M-18 -10Q-16 -20 -4 -21', '#ffffff77', 4); C.th && C.th(); }), b: m9(id, 'lb' + (C.k || ''), [-36, -20, 76, 72], () => {
   BS('M-16 -10C-10 -16 12 -16 16 -8C17 6 16 14 24 22C34 30 30 42 20 43H-18C-28 42 -28 30 -22 22C-17 12 -17 0 -16 -10Z', m9F(C.s || C.c, -4, 4, 38), C.o, 3); if (C.s) BS('M-17 -12C-10 -18 12 -18 17 -10L15 2L8 -4L3 6L-4 -3L-10 5L-17 -2Z', C.c, '', 0); if (C.pw) BS('M-24 26C-14 18 14 18 27 26C32 34 28 42 20 42H-18C-28 41 -28 32 -24 26Z', C.pw, '', 0); BS('M-16 -10C-10 -16 12 -16 16 -8C17 6 16 14 24 22C34 30 30 42 20 43H-18C-28 42 -28 30 -22 22C-17 12 -17 0 -16 -10Z', null, C.o, 3); BLN('M-3 31V41M10 30V41', C.o, 2.4); if (C.cl) [-14, 4, 19].forEach((x) => BS(`M${x - 4} 39Q${x + 4} 32 ${x + 9} 44Q${x + 1} 48 ${x - 4} 39Z`, C.cl, C.o, 1.8)); if (C.gd) { BS('M-19 6Q0 14 19 6L20 14Q0 22 -20 14Z', m9G(6, 20), M9O, 2); el(X, 0, 14, 3.6, 3.6, C.gd); } }) });
 /** 迈步：大腿前后摆，小腿往回勾 */
-let M9F = null; const m9L = (g, x, y, S, ph, z = 1, dim = 0, J = 0) => { if (!dim && M9F) { m9f(M9F[0], x - 22 * z, -4, 0.62, S.tt, 1, M9F[1], M9F[2], -0.42); m9f(M9F[0], x + 20 * z, -3, 0.5, S.tt, 2, M9F[1], M9F[2], 0.3); } const a = S.l(ph) * 0.9 + J, k = -a * 0.75 + (S.w ? Math.max(0, Math.sin(ph + S.tt * 11 + 1.2)) * 0.5 : 0), h = S.w ? Math.max(0, Math.cos(ph + S.tt * 11)) * -7 : 0; X.save(); X.translate(x, y + h); X.scale(z, z); X.rotate(a); if (dim) X.globalAlpha *= 1; X.save(); X.translate(-1, 43); X.rotate(k); X.drawImage(g.b.c, g.b.x, g.b.y, g.b.w, g.b.h); if (M9GR) M9GR(g.b, 'b'); X.restore(); X.drawImage(g.a.c, g.a.x, g.a.y, g.a.w, g.a.h); if (M9GR) M9GR(g.a, 'a'); X.restore(); };
+let M9F = null; const m9L = (g, x, y, S, ph, z = 1, dim = 0, J = 0) => { if (!dim && M9F) { m9f(M9F[0], x - 22 * z, -4, 0.62, S.tt, 1, M9F[1], M9F[2], -0.42); m9f(M9F[0], x + 20 * z, -3, 0.5, S.tt, 2, M9F[1], M9F[2], 0.3); } const a = S.l(ph) * 0.9 + J, c9 = S.w ? Math.max(0, -Math.cos(ph + S.tt * 11 - 0.25)) : 0, k = -a * 0.75 + c9 * 0.85, h = (nbLf = 0, S.w ? Math.max(0, -Math.cos(ph + S.tt * 11)) * -8 : 0); X.save(); X.translate(x, y + h); X.scale(z, z); X.rotate(a); if (dim) X.globalAlpha *= 1; X.save(); X.translate(-1, 43); X.rotate(k); X.drawImage(g.b.c, g.b.x, g.b.y, g.b.w, g.b.h); if (M9GR) M9GR(g.b, 'b'); X.restore(); X.drawImage(g.a.c, g.a.x, g.a.y, g.a.w, g.a.h); if (M9GR) M9GR(g.a, 'a'); X.restore(); };
 
 /* ---------- 狗头：侧脸 + 下巴；正脸 ---------- 原点是脖子 */
 const m9Dog = (id, C) => {
@@ -16521,6 +16550,64 @@ const h7Bn = (x, y, r) => { el(X, x, y, r + 5, r * 0.94 + 5, HK); const g = X.cr
 const h7Sp = (x0, y0, x1, y1, w, bd) => { const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, mx = (x0 + x1) / 2 + nx * bd, my = (y0 + y1) / 2 + ny * bd, S = (k) => [x0 + nx * w * k, y0 + ny * w * k], M = (k) => [mx + nx * w * k * 0.62, my + ny * w * k * 0.62], a = S(1), b = S(-1), c = M(1), d = M(-1), g = X.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, hdk(HC.c, 0.4)); g.addColorStop(0.45, hrT(HC.c, 0.06)); g.addColorStop(0.7, hrT(HC.c, 0.26)); g.addColorStop(1, hdk(HC.e, 0.1)); inkS(`M${a[0]} ${a[1]}Q${c[0]} ${c[1]} ${x1} ${y1}Q${d[0]} ${d[1]} ${b[0]} ${b[1]}Z`, g, 6); [[0.45, -0.45, 3.500], [0, -0.35, 3], [-0.35, 0.34, 3.500], [-0.62, 0.2, 2.500]].forEach(([k, t, z]) => { const e = S(k), f = M(k); inkS(`M${e[0]} ${e[1]}Q${f[0]} ${f[1]} ${x1 + (f[0] - x1) * 0.3} ${y1 + (f[1] - y1) * 0.3}`, null, z, t < 0 ? hdk(HC.c, -t) : hrT(HC.c, t)); }); };
 HST.spk7 = { b: () => { [[0, 34, 96], [10, 30, 92], [1, 78, -8], [9, 84, -10], [2, 118, -66], [8, 150, -70], [3, 158, -92], [7, 190, -104], [4, 206, -128], [6, 236, -118], [5, 262, -156]].forEach(([i]) => { const u = i / 10, a = Math.PI * (1.02 + u * 0.96), R = 226 + (i % 2 ? 30 : 0) + (i == 5 ? 16 : 0), c = Math.cos(a), s = Math.sin(a), bd = (u - 0.5) * 60; h7Sp(266 + c * 92, 176 + s * 96, 266 + c * R + 14, 176 + s * R, 44, bd); }); }, f: () => {} };
 HST.bun7 = { b: () => { h7Bn(262, -8, 56); tie(262, 48, 62, 18, '#e5383b'); }, f: () => {} }; HST.bnf7 = { b: () => { h7Bn(125, 34, 54); h7Bn(417, 36, 54); tie(152, 82, 46, 16, '#ff8fb0', -0.7); tie(392, 84, 46, 16, '#ff8fb0', 0.7); }, f: () => {} };
+/* ============================ 4z48. v2.48：坐骑跑步的步伐 ============================
+ * 四条腿对角一组（左后+右前、右后+左前）。脚踩地时贴着地往后蹬，抬起来的时候才往前迈，膝盖和脚腕会弯。
+ * 腿的图不变，只是沿着骨头弯；站着不动时和以前一模一样 */
+const LGN = { a: 0, b: 0, c: 0, H: [0, 0], r: [0, 0], k: 1 }, lgSm = (x) => x * x * (3 - 2 * x), lgSW = 0.58;
+/** 这一刻腿怎么弯。p 0~1：前 42% 踩地，后 58% 抬脚往前 */
+const lgCalc = (p, hind, by) => {
+  p -= Math.floor(p); const st = 1 - lgSW, A = hind ? 27 : 29; let x, y = 0, c = 0;
+  if (p < st) { const q = p / st; x = A - 2 * A * q; c = q > 0.72 ? (q - 0.72) * 1.5 : 0; y = -c * 9; }
+  else { const q = (p - st) / lgSW, e = lgSm(q); x = -A + 2 * A * e; y = -Math.sin(Math.PI * Math.min(1, q * 1.06)) * (hind ? 15 : 16) - (1 - Math.min(1, q * 4)) * 3.8; c = q < 0.5 ? 0.42 + Math.sin(q * TAU) * 0.5 : 0.42 * (1 - (q - 0.5) * 2) - Math.sin((q - 0.5) * TAU) * 0.2; }
+  /* 从胯到脚腕：两段骨头 */
+  const L1 = 34, L2 = 24, hy = -74 + by, ay = -16 + y, dx = x, dy = ay - hy, d = Math.hypot(dx, dy), k = Math.min(1.16, Math.max(1, d / 57.9)), l1 = L1 * k, l2 = L2 * k, D = Math.min(d, l1 + l2 - 0.01), th = Math.atan2(-dx, dy), a1 = Math.acos(clamp((l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), -1, 1)), a2 = Math.acos(clamp((l1 * l1 + l2 * l2 - D * D) / (2 * l1 * l2), -1, 1)), a = th - a1, b = a + Math.PI - a2;
+  LGN.a = a; LGN.b = b; LGN.c = c; LGN.k = k; LGN.x = x; LGN.y = ay; LGN.h = hy; return LGN;
+};
+/* 横着切成一条条，每条再分左右两块；每条边按骨头的角度转，拼起来就是弯好的腿 */
+const LGYS = [-130, -57, -53, -49, -45, -41, -37, -33, -29, -25, -21, -17, -13, 40], lgAt = (y, G) => (y < -57 ? G.a : y < -27 ? G.a + (G.b - G.a) * ((y + 57) / 30) : y < -25 ? G.b : y < -13 ? G.b + (G.c - G.b) * ((y + 25) / 12) : G.c);
+const lgTri = (g, z, S, D, pd) => { /* S 图上的三个点，D 画到哪里 */
+  const [x0, y0, x1, y1, x2, y2] = S, [u0, v0, u1, v1, u2, v2] = D, q = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0); if (Math.abs(q) < 1e-4) return; const a = ((u1 - u0) * (y2 - y0) - (u2 - u0) * (y1 - y0)) / q, b = ((v1 - v0) * (y2 - y0) - (v2 - v0) * (y1 - y0)) / q, c = ((u2 - u0) * (x1 - x0) - (u1 - u0) * (x2 - x0)) / q, d = ((v2 - v0) * (x1 - x0) - (v1 - v0) * (x2 - x0)) / q, mx = (u0 + u1 + u2) / 3, my = (v0 + v1 + v2) / 3; if (a * d - b * c <= 0) return;
+  X.save(); X.beginPath(); for (let i = 0; i < 6; i += 2) { const p = D[i] - mx, r = D[i + 1] - my, l = Math.hypot(p, r) || 1; X.lineTo(D[i] + (p / l) * pd, D[i + 1] + (r / l) * pd); } X.clip(); X.transform(a, b, c, d, u0 - a * x0 - c * y0, v0 - b * x0 - d * y0); X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore(); };
+/** 画一条腿：L 是要一起弯的图（腿、护腿）；ox 胯的左右位置。画在 (0, 0) = 胯正下方的地面 */
+const lgMesh = (L, ox, G) => {
+  let x = 0, y = G.h, ya = -74; const B = LGYS.map((s) => { const ym = Math.max(-74, Math.min(-13, s)), am = lgAt((ya + ym) / 2, G), st = (ym - ya) * G.k; x -= Math.sin(am) * st; y += Math.cos(am) * st; ya = ym; return [x, y, lgAt(ym, G), s - ym, clamp((ym + 74) / 58, 0, 1)]; }), E = B[LGYS.length - 2], ex = G.x - (E[0] + Math.sin(E[2]) * 3), ey = G.y - (E[1] - Math.cos(E[2]) * 3);
+  const pt = (j, q) => { const [px, py, a, r, w] = B[j], c = Math.cos(a), s = Math.sin(a); return [px + ex * w + q * c - r * s, py + ey * w + q * s + r * c]; };
+  for (const g of L) { if (!g || g.w < 1) continue; const l = g.x - ox, r = l + g.w, C = [l, ...[-24, 0, 24].filter((v) => v > l + 1 && v < r - 1), r]; for (let j = 0; j < LGYS.length - 1; j++) { const s0 = LGYS[j], s1 = LGYS[j + 1]; if (s1 <= g.y || s0 >= g.y + g.h) continue; for (let i = 0; i < C.length - 1; i++) { const a = C[i], b = C[i + 1], A = pt(j, a), Q = pt(j, b), R = pt(j + 1, a), T = pt(j + 1, b); if (LGBB) { const u0 = Math.max(g.y, s0), u1 = Math.min(g.y + g.h, s1), m = (P, W, v) => [P[0] + (W[0] - P[0]) * v, P[1] + (W[1] - P[1]) * v]; for (const [x, y] of [m(A, R, (u0 - s0) / (s1 - s0)), m(Q, T, (u0 - s0) / (s1 - s0)), m(A, R, (u1 - s0) / (s1 - s0)), m(Q, T, (u1 - s0) / (s1 - s0))]) { if (x < LGBB[0]) LGBB[0] = x; if (y < LGBB[1]) LGBB[1] = y; if (x > LGBB[2]) LGBB[2] = x; if (y > LGBB[3]) LGBB[3] = y; } continue; } lgTri(g, 0, [ox + a, s0, ox + b, s0, ox + a, s1], [...A, ...Q, ...R], j ? 0.9 : 0.4); lgTri(g, 0, [ox + b, s0, ox + b, s1, ox + a, s1], [...Q, ...T, ...R], j ? 0.9 : 0.4); } } }
+};
+/* 弯好的腿存成小图：每条腿 20 步，走到哪一步才画哪一步，之后每一帧只贴一张 */
+const LGC = new Map(), LGFN = 20, LGZ = 2.2; let LGDR = 0, lgAt0 = 0, LGBB = null;
+/** 走到哪一步：身体最低的时候正好脚踩在正下方 */
+const lgPh = (t) => (t * 11 - 0.58 * Math.PI) / TAU;
+/** i 0 远后 1 远前 2 近后 3 近前 */
+const lgRun = (L, i, t, by) => {
+  const hind = !(i & 1), far = i < 2, ox = hind ? -44 : 38, tx = ox + (far ? (hind ? 13 : -9) : 0), ty = far ? -2 : 0, p0 = lgPh(t) + (i == 0 || i == 3 ? 0.5 : 0); if (LGDR) { X.save(); X.translate(tx, ty); lgMesh(L, ox, lgCalc(p0, hind, by)); X.restore(); return; }
+  const g0 = L[0], E = lgSet(L, i), n = Math.round((p0 - Math.floor(p0)) * LGFN) % LGFN; let f = E.f[n]; if (!f) { if (LVM.force || lgTm()) f = lgBake(E, L, n); else for (let k = 1; k < LGFN / 2 && !f; k++) f = E.f[(n - k + LGFN) % LGFN] || E.f[(n + k) % LGFN]; }
+  if (f) X.drawImage(f.c, tx + f.x, ty + f.y, f.w, f.h); else { X.save(); X.translate(tx, ty - 74); X.rotate(Math.sin(p0 * TAU - 0.6) * -0.3); X.translate(-ox, 74); for (const g of L) if (g) X.drawImage(g.c, g.x, g.y, g.w, g.h); X.restore(); } void g0;
+};
+/** 每 1/60 秒最多弯一条腿的一步；站着的时候先准备好，跑起来就不用等 */
+const lgTm = () => { const w = performance.now(); if (w - lgAt0 < 14) return 0; lgAt0 = w; return 1; };
+const lgSet = (L, i) => { const g0 = L[0], c0 = L[1] || 0; let E = LGC.get(g0); if (E && E.q != c0) E = null; if (!E) { E = { q: c0, f: [], i }; LGC.set(g0, E); if (LGC.size > 8) { const k = LGC.keys().next().value; LGC.get(k).f.forEach((f) => f && (f.c.width = f.c.height = 1)); LGC.delete(k); } } return E; };
+const lgBake = (E, L, n) => {
+  const hind = !(E.i & 1), ox = hind ? -44 : 38, G = lgCalc(n / LGFN, hind, -Math.abs(Math.sin((n / LGFN) * TAU + 0.58 * Math.PI)) * 3); LGBB = [99, 99, -99, -99]; lgMesh(L, ox, G); const [a, b, c, d] = LGBB; LGBB = null; const x0 = Math.max(-74, a - 1), y0 = Math.max(-112, b - 1), x1 = Math.min(74, c + 1), y1 = Math.min(18, d + 1), o = mkC(Math.max(1, (x1 - x0) * LGZ), Math.max(1, (y1 - y0) * LGZ)), g = o.getContext('2d'), k = X; X = g; try { g.scale(LGZ, LGZ); g.translate(-x0, -y0); lgMesh(L, ox, G); } finally { X = k; }
+  return (E.f[n] = { c: o, x: x0, y: y0, w: o.width / LGZ, h: o.height / LGZ });
+};
+const lgWarm = (L) => { for (let i = 0; i < 4; i++) { if (!L[i][0]) return; const E = lgSet(L[i], i); for (let n = 0; n < LGFN; n++) if (!E.f[n]) { if (lgTm()) lgBake(E, L[i], n); return; } } };
+let LGT = null; /* 正在画的坐骑零件；只有真的零件图才弯，图标和宠物照旧 */
+{ const d0 = chDraw; chDraw = (T, t, mv, sq, k, v) => { const o = LGT; LGT = !v && mv && !RGK ? T : null; if (!v && !mv && !RGK && !LGDR && T.P.l3 && !LVM.force) lgWarm([0, 1, 2, 3].map((i) => [T.P['l' + i], T.o && T.Q && T.Q[i & 1 ? 'cf' : 'ch']])); try { d0(T, t, mv, sq, k, v); } finally { LGT = o; } }; }
+/* 大小：全部小一号；混沌和公会战坐骑一样最大 */
+{ const z0 = mtZ; mtZ = (id, n) => { if (!id || !'mk'.includes(id[0])) return z0(id, n); return id == 'mg0' || id == 'm99' ? z0('m99', n) * 0.94 : z0(id, n) * 0.87; }; }
+/* ---------- 别人骑的：第一次看到时把零件拼成 10 格跑步图，之后每一帧只贴一张 ---------- */
+const LRF = new Map(), LRQ = []; let lrAt = 0; const lrN = 10, lrKey = (id) => chKey(id) + '#' + clamp(MXN || 1, 1, 9), lrF = (t) => Math.floor((((t * 11) / TAU) % 1 + 1) % 1 * lrN) % lrN;
+const lrGet = (id) => {
+  const key = lrKey(id); let E = LRF.get(key); if (E && E.ok) { LRF.delete(key); LRF.set(key, E); return E; } if (LITE > 1 || document.hidden) return null; const now = performance.now(); if (now - lrAt < 90 && !LVM.force) return null; if (!E) { for (const q of LRF.values()) if (!q.ok && now - q.at < 4000) return null; const n = clamp(MXN || 1, 1, 9), S = chSpec(id), o = chO(id, n), P = chPt(S, 0), Q = o && chEq(o, 0); E = { ok: 0, S, o, id, n, P: {}, Q: o ? {} : null, i: 0, todo: [...CHN_2[0].filter((a) => P[a]).map((a) => ['P', a, P[a]]), ...(Q ? CHE[0].map((a) => ['Q', a, Q[a]]) : [])] }; LRF.set(key, E); if (LRF.size > 12) { const k0 = LRF.keys().next().value, e = LRF.get(k0); if (e.cv) e.cv.width = e.cv.height = 1; LRF.delete(k0); } }
+  lrAt = now; E.at = now; do { if (E.todo.length) { const [w, a, d] = E.todo.shift(); E[w][a] = chIn(...d, 1.3); continue; }
+    const B0 = E.S.qt == 'ql' ? CHBq[0] : E.S.sled ? [262, 292, 190, 16] : CHB[0], B = [B0[0] + 24, B0[1] + 36, B0[2] + 14, B0[3] + 10], Z = 0.92; if (!E.cv) { E.fw = Math.ceil((B[0] + B[2]) * chK0 * Z); E.fh = Math.ceil((B[1] + B[3]) * chK0 * Z); E.B = B; E.Z = Z; E.cv = mkC(E.fw * 5, E.fh * 2); }
+    const g = E.cv.getContext('2d'), b = X, K = RGK, R = R3B, i = E.i, m = MXN; X = g; RGK = null; R3B = 0; MXN = E.n; try { g.save(); g.beginPath(); g.rect((i % 5) * E.fw + 2, (i / 5 | 0) * E.fh + 2, E.fw - 4, E.fh - 4); g.clip(); g.translate((i % 5) * E.fw, (i / 5 | 0) * E.fh); g.scale(Z, Z); g.translate(B[0] * chK0, B[1] * chK0); LGDR = 1; chDraw(E, ((i + 0.5) / lrN) * TAU / 11, 1, 1, chK0, 0); g.restore(); } finally { LGDR = 0; X = b; RGK = K; R3B = R; MXN = m; } if (++E.i == lrN) { E.ok = 1; E.P = E.Q = E.todo = null; } } while (LVM.force && !E.ok); return E.ok ? E : null;
+};
+{ const d0 = rgDraw; rgDraw = (id, S1, t, mv, sq = 1) => { if (RGO && mv && !RGK && !Y3A && !rgOff && S1 && mxOf(id)) { const E = lrGet(id); if (E) { const i = lrF(t), k = chK0; X.drawImage(E.cv, (i % 5) * E.fw, (i / 5 | 0) * E.fh, E.fw, E.fh, -E.B[0] * k, -E.B[1] * k * sq, E.fw / E.Z, (E.fh / E.Z) * sq); return null; } } return d0(id, S1, t, mv, sq); }; }
+{ const s0 = rgSeat; rgSeat = (id, t, mv) => { if (RGO && mv && !RGK && !Y3A && mxOf(id)) { const E = LRF.get(lrKey(id)); if (E && E.ok) return [0, E.S.sled ? 0 : dgPose(((lrF(t) + 0.5) / lrN) * TAU / 11, 1).by * chK0, 0]; } return s0(id, t, mv); }; }
+/* 首领伙伴：腿往前迈的时候才抬起来 */
+let nbLf = 0; { const p0 = nbPose; nbPose = (t, mv) => { const S = p0(t, mv), l = S.l; if (S.w) S.l = (o) => { nbLf = Math.max(0, -Math.cos(t * 11 + o)) * 9; return l(o); }; return S; }; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
