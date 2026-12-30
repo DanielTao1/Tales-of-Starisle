@@ -832,7 +832,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.35 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.36 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.34.sql
  * ==========================================================================*/
@@ -3367,8 +3367,9 @@ function hero0(x, y, o) {
 /* ---- 缩略图：先量出实际大小，再缩放到刚好放得下，边上淡出，不会切断 ---- */
 const FBX = {};
 /** 量一量 draw 画出来的范围（人物脚下是原点）。th 以下的透明光晕不算 */
+let MSR = 640; // 量的范围有多宽
 function measure(key, draw, th = 80, y1 = 999) {
-  if (FBX[key]) return FBX[key]; const N = 190, z = N / 640, c = document.createElement('canvas'), bk = X; c.width = c.height = N; const g = (X = c.getContext('2d', { willReadFrequently: true })); X.setTransform(z, 0, 0, z, N / 2, N * 0.68); try { draw(); } finally { X = bk; }
+  if (FBX[key]) return FBX[key]; const N = MSR > 640 ? 260 : 190, z = N / MSR, c = document.createElement('canvas'), bk = X; c.width = c.height = N; const g = (X = c.getContext('2d', { willReadFrequently: true })); X.setTransform(z, 0, 0, z, N / 2, N * 0.68); try { draw(); } finally { X = bk; }
   const d = g.getImageData(0, 0, N, N).data; let a = N, b = N, e = -1, i = -1; const ym = Math.min(N, Math.round(N * 0.68 + y1 * z)); for (let y = 0; y < ym; y++) for (let x = 0; x < N; x++) if (d[(y * N + x) * 4 + 3] > th) { if (x < a) a = x; if (y < b) b = y; if (x > e) e = x; if (y > i) i = y; }
   if (e < 0) return (FBX[key] = [-40, -80, 40, 0]); return (FBX[key] = [(a - N / 2) / z, (b - N * 0.68) / z, (e + 1 - N / 2) / z, (i + 1 - N * 0.68) / z]);
 }
@@ -3376,10 +3377,10 @@ function measure(key, draw, th = 80, y1 = 999) {
 let fitK = 0;
 function fitB(o) {
   const c = o.cos || {}, key = 'z' + JSON.stringify([c.a, c.at, c.w, c.s, c.st, c.c, c.o, c.b, c.h, c.e, c.wd, o.anim == 'ride' ? [c.m, c.ms, c.mt] : 0, o.jt, o.hat, o.wk]); if (!FBX[key] && ++fitK > 400) { fitK = 0; Object.keys(FBX).forEach((k) => k[0] == 'z' && delete FBX[k]); }
-  return measure(key, () => hero(0, 0, { ...o, t: 1, cos: { ...c, p: [] } }));
+  MSR = 1300; try { return measure(key, () => hero(0, 0, { ...o, t: 1, cos: { ...c, p: [] } })); } finally { MSR = 640; }
 }
 /** 舞台 w×H：最多放大到 kz，px 是人物向右让出的距离，bot 是脚下至少留多少。返回 [缩放, 脚的高度] */
-function fitS(o, w, H, kz, px, bot, pad = 6) { const b0 = fitB(o), b = o.anim == 'ride' ? [b0[0], b0[1] - 9, b0[2], b0[3]] : b0, dn = Math.max(0, b[3]), k = Math.max(0.28, Math.min(kz, (w / 2 - pad) / (Math.max(-b[0], b[2], 30) * 1.04 + px), (H - pad - Math.max(bot, pad)) / Math.max(-b[1], 60), (H - pad - Math.max(pad, bot - 22)) / (Math.max(-b[1], 60) + dn))); return [k, Math.min(H - bot, H - Math.max(pad, bot - 22) - dn * k)]; }
+function fitS(o, w, H, kz, px, bot, pad = 6) { const b0 = fitB(o), b = o.anim == 'ride' ? [b0[0], b0[1] - 9, b0[2], b0[3]] : b0, dn = Math.max(0, b[3]), k = Math.max(0.2, Math.min(kz, (w / 2 - pad) / (Math.max(-b[0], b[2], 30) * 1.04 + px), (H - pad - Math.max(bot, pad)) / Math.max(-b[1], 60), (H - pad - Math.max(pad, bot - 22)) / (Math.max(-b[1], 60) + dn))); const g0 = Math.min(H - bot, H - Math.max(pad, bot - 22) - dn * k); return [k, o.anim == 'ride' ? Math.max(g0, Math.min(H - Math.max(pad, bot - 6), pad - b[1] * k)) : g0]; }
 function fitTh(id, k, sz, c) { const f0 = G3F; G3F = 1; try { fitTh0(id, k, sz, c); } finally { G3F = f0; } }
 function fitTh0(id, k, sz, c) {
   const big = sz > 200, o = { look: { ...me.look }, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: { [k]: id }, noShadow: 1 }, D = k == 'a' ? () => aura0(id, 0, 0, 2) : k == 's' ? () => { X.rotate(0.52); skinWeapon(id, 0.62, 0); } : () => drawChar(0, 0, o);
@@ -3817,7 +3818,7 @@ function rider(x, y, o) {
   const HQ = !(RGO && (LITE || W.others.size > 6)) && LITE < 2, wz = 0.92, WG = () => { if (!c.w) return; RT(); X.translate(rx, hy + 13); X.scale(wz * f, wz); X.translate(-30, -93); wings(c.w, c.wd, o.t, o.mv); X.restore(); X.globalAlpha = A; }; if (HQ && c.a) mvAura(c, x, y, o.t, R); X.globalAlpha = A; if (c.a && !HQ) aura(c.a, x, y, o.t, c.at);
   const oc = { ...o, noShadow: 1, cos: { ...c, w: null } }, pcl = R.pk ? bpCol(c.m) : 0, BP = () => { RT(); bpDraw(0, rx, cy, f, R.pz, pcl); pkClip(rx, cy + 1, 19 * R.pz, 4.6); drawChar(rx, hy + dn, { ...oc, part: 'body' }); X.restore(); RT(); bpDraw(1, rx, cy, f, R.pz, pcl); X.restore(); };
   if (R.pk == 2) BPB = () => { BP(); X.globalAlpha = A; }; // 背包背在身后，坐骑挡住一部分；拿武器的手最后画
-  mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt); X.globalAlpha = A; if (HQ && c.w) { mvWing(c, rx, hy, f, o, R, RT); X.globalAlpha = A; mvHead(c, x, y, f, o, R); } else WG(); X.globalAlpha = A; // 翅膀在坐骑前面、人后面；坐骑的脸还是看得到
+  mount(c.m, x, y, f, o.t, o.mv, R.z, c.mt); X.globalAlpha = A; if (HQ && c.w) { mvWing(c, rx, hy, f, o, R, RT); X.globalAlpha = A; mvHead(c, x, y, f, o, R); } else { WG(); if (c.w && !RGO) mvHead(c, x, y, f, o, R); } X.globalAlpha = A; // 翅膀在坐骑前面、人后面；坐骑的脸还是看得到
   if (HQ && c.a) { mvFoot(c, x, y, o.t, R); X.globalAlpha = A; }
   if (BPB) { BPB(); BPB = null; } if (R.pk) { if (spOk && !(c.mt > 1 && mtCan(c.m)) && !(RGO && (LITE || W.others.size > 6))) rhDraw(c.m, x, y, f, R.z, o.t, o.mv, R.sp ? R.sp.up || 0 : R.up || 0); if (R.pk == 1) BP(); else { const y1 = hy + dn - 35; RT(); X.beginPath(); X.rect(rx - 70, y1 - 170, 140, 170); X.clip(); drawChar(rx, hy + dn, { ...oc, part: 'body' }); X.restore(); } RT(); drawChar(rx, hy + dn, { ...oc, part: 'arm' }); X.restore(); X.globalAlpha = A; return; }
   RT(); if (!bk) { if (!R.lap && (R.s || R.sp)) pkBack(rx, cy, pw, ph, pc); pkClip(rx, cy, pw, ph); } // 腰以下都在坐骑里面
@@ -12336,7 +12337,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.35 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.36 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -15981,6 +15982,12 @@ async function evDiaGo(n) {
   if (me.diamonds < n * EVDC) return msg('钻石不够，需要 💎' + f(n * EVDC)); if (n > 50 && !await cfm(`花 ${f(n * EVDC)} 钻石，买 ${f(n)} 个圣诞碎片？`)) return; await evFlush();
   const r = await apiW('rpg_ev_dia', { p_n: n }); if (!r) return; me.ev.n = r.n; me.diamonds = r.diamonds; popX(); sfx('buy'); msg(`🧩 圣诞碎片 +${f(n)}`); hud(true); rp(); if (me.guest) saveSoon(1);
 }
+/* ============================ 4z40. v2.36：翅膀、坐骑、武器和宠物一样，按品质一级比一级大 ============================
+ * 普通不变 < 稀有 < 史诗 < 传说 < 神话 < 蓝粉 < 彩虹 < 太空 = 混沌（最大）。每一件都量过实际画出来多大，再对齐；猫世界的猫、公会战奖励不动 */
+const Z9M = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.819,0.771,0.768,0.782,0.819,0.803,0.779,0.791,0.763,0.742,0.782,0.779,0.803,0.73,0.73,0.774,0.819,0.782,0.779,0.899,0.962,0.926,0.881,0.858,0.922,0.872,0.858,0.878,0.866,0.896,0.929,0.858,0.878,0.926,0.912,0.869,0.866,0.842,0.891,0.917,0.977,0.975,0.98,0.992,0.963,0.989,0.955,0.919,0.977,0.977,0.947,0.977,0.952,0.989,1.059,1.124,1.09,1.03,1.099,1.07,1.177,1.096,1.038,1.23,1.175,1.193,1.236,1.202,1.187,1.184,1.202,1.253,1.253,1.373,1.273,1.307,1.282,1.296,1.538,1.452,1.445], Z9W = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.169,1.07,1,1.008,1.1,1.133,1.016,1.016,1.162,1.046,1,1.06,1.079,1.162,1.012,1,1.237,1.046,1.016,1.163,1.139,1.182,1.062,1.073,1.193,1.163,1.081,1.041,1.113,1.203,1,1.014,1.167,1.113,1.144,1.126,1.121,1.182,1.159,1.006,1.073,1.093,1.086,1.023,1.066,1.047,1.047,1,1.066,1.035,1.079,1.108,1.115,1.047,1.104,1.089,1.124,1.092,1.092,1.147,1.13,1.14,1.044,1.095,1.143,1.155,1.105,1.235,1.171,1.181,1.122,1.1,1.263,1.256,1.188,1.322,1.253,1.253,1.388,1.336,1.018], Z9S = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.08,1.232,1.08,1.046,1.08,1.201,1.08,1.08,1.046,1.059,1.08,1.08,1.08,1.08,1.08,1.08,1.059,1.08,1.08,1.1,1.1,1.088,1.071,1.017,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.01,1.07,1.14,1.14,1.01,1.14,1.14,1.14,1.14,1.14,1.14,1.14,1.14,1.14,1.14,1.282,1.427,1.2,1.2,1.2,1.2,1.2,1.2,1.152,1.528,1.138,1.27,1.361,1.27,1.27,1.27,1.27,1.27,1.258,1.2,1.2,1.2,1.2,1.2,1.2,1.387,1.222,1.404], z9N = (id, t) => (typeof id == 'string' && id.length == 3 && id[0] == t && /^\d\d$/.test(id.slice(1)) ? +id.slice(1) : -1);
+{ const z0 = mtZ; mtZ = (id, n) => { const i = z9N(id, 'm'), z = i < 0 ? 0 : Z9M[i]; return z ? z + (cosI(id).r < 3 ? 0 : (Math.max(1, n || 1) - 1) * 0.1) : z0(id, n); }; }
+{ const z0 = evoZ; evoZ = (id, n) => { const i = z9N(id, 's'), z = i < 0 ? 0 : Z9S[i]; if (!z) return z0(id, n); return z0(id, 1) * z * (1 + (cosI(id).r > 2 ? Math.max(1, n || 1) - 1 : 0) * (i == 98 ? 0.06 : 0.045)); }; }
+{ const w0 = wings; wings = (id, wd, t, fast) => { const i = z9N(id, 'w'), z = i < 0 ? 0 : Z9W[i]; if (!z) return w0(id, wd, t, fast); X.save(); X.translate(30, 48); X.scale(z, z); X.translate(-30, -48); try { w0(id, wd, t, fast); } finally { X.restore(); } }; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
