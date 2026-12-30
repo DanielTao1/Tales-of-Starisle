@@ -832,9 +832,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.36 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.40 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v2.34.sql
+ * 数据库：先在 Supabase 运行 starisle-v2.40.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -6707,7 +6707,7 @@ const vipGt = () => (me.vip_claimed ? me.vip_dn ?? me.vip : 0), vipCan = () => m
 async function vipDay() { const r = await api('rpg_vip_daily', {}); if (!r) return; me.vip_claimed = true; me.vip_dn = r.v || me.vip; rewGo(vn(me.vip) + ' 每日礼包', [['usd', r.usd, '美元', '#4ade80'], ['💎', r.dia, '钻石', '#22d3ee'], ...rwL({ scr: r.scr, scu: r.scu })], () => { me.diamonds = r.diamonds; if (r.cents != null) me.pay.usd = r.cents; me.pay.scr = (me.pay.scr || 0) + (r.scr || 0); me.pay.scu = (me.pay.scu || 0) + (r.scu || 0); hud(); rp(); }); }
 /** 首领每次掉几个碎片（和 SQL 的 rpg_vfr 一样）：VIP9 两个，SSVIP6 三个，SSVIP9 四个，SSSVIP3 五个，SSSVIP6 六个，SSSVIP9 九个 */
 const VFR = (v) => (v > 35 ? 9 : v > 32 ? 6 : v > 29 ? 5 : v > 26 ? 4 : v > 23 ? 3 : v > 8 ? 2 : 1);
-const VROW = [['美元首领每天次数', (v) => 2 + v + ' 次'], ['首领每次掉碎片', (v) => VFR(v) + ' 个' + (VFR(v) > 1 ? '（×' + VFR(v) + '）' : '')], ['每日钻石', (v) => (VDIA[v] ? '💎' + VDIA[v] : '—')], ['每日美元', (v) => (v ? '$' + v : '—')], ['每日卷轴', (v) => (v ? Math.floor((v + 1) / 2) + ' 张' + (v > 4 ? ' + 金色 ' + Math.floor(v / 5) : '') : '—')], ['签到多领', (v) => v + ' 次'], ['世界组队时间', (v) => hm(wtCapV(v))], ['攻击力', (v) => '+' + VB.atk(v) + '%'], ['打怪经验', (v) => '+' + VB.exp(v) + '%'], ['打怪金币', (v) => '+' + VB.coin(v) + '%'], ['背包格子', (v) => VB.bag(v)], ['每天点赞次数', (v) => VB.like(v)], ['同时挂单数', (v) => VB.list(v)], ['交易手续费', (v) => VB.fee(v) + '%']];
+const VROW = [['美元首领每天次数', (v) => 2 + v + ' 次'], ['首领每次掉碎片', (v) => VFR(v) + ' 个' + (VFR(v) > 1 ? '（×' + VFR(v) + '）' : '')], ['每日钻石', (v) => (VDIA[v] ? '💎' + VDIA[v] : '—')], ['每日美元', (v) => (v ? '$' + v : '—')], ['每日卷轴', (v) => (v ? Math.floor((v + 1) / 2) + ' 张' + (v > 4 ? ' + 金色 ' + Math.floor(v / 5) : '') : '—')], ['每个副本每天用卷轴', (v) => scMx(v) + ' 次'], ['签到多领', (v) => v + ' 次'], ['世界组队时间', (v) => hm(wtCapV(v))], ['攻击力', (v) => '+' + VB.atk(v) + '%'], ['打怪经验', (v) => '+' + VB.exp(v) + '%'], ['打怪金币', (v) => '+' + VB.coin(v) + '%'], ['背包格子', (v) => VB.bag(v)], ['每天点赞次数', (v) => VB.like(v)], ['同时挂单数', (v) => VB.list(v)], ['交易手续费', (v) => VB.fee(v) + '%']];
 VROW.push(['竞技场每天可多买', (v) => 5 + v + ' 次'], ['星域首领每天可多买', (v) => (v ? v + ' 次' : '—')], ['世界首领每天可多买', (v) => (wbBM(v) ? wbBM(v) + ' 次' : 'SVIP1 开始')]);
 const vipList = (v, n) => VROW.map(([t, fn]) => `<div class=kv><span>${t}</span><b>${fn(v)}${n != null && fn(n) != fn(v) ? ` <span style="color:#22c55e">→ ${fn(n)}</span>` : ''}</b></div>`).join('');
 PN.vip = () => {
@@ -7705,12 +7705,12 @@ const rwL = (r) => [...(r.tp ? [['tp', r.tp, '宠物突破丹', '#ff9a3c']] : []
 const pzL = (r, coin) => rwL(r).map(([i, n, m]) => tile([i, n, m]));
 
 /* ---- 副本次数 ---- */
-const dgGold = (k) => k == 'usd' || k == 'dia', scN = (k) => +(payI()[dgGold(k) ? 'scu' : 'scr'] || 0), dgBuyMax = (k) => (k == 'dia' ? 0 : k == 'usd' ? 3 : 5), dgBuyLeft = (k) => Math.max(0, dgBuyMax(k) - (dgI(k).buy || 0)), dgBuyC = (k) => (k == 'usd' ? 130 * Math.max(1, dgI(k).best) : 50 * ((dgI(k).buy || 0) + 1));
+const dgGold = (k) => k == 'usd' || k == 'dia', scN = (k) => +(payI()[dgGold(k) ? 'scu' : 'scr'] || 0), /* v2.40：每个副本每天最多用几张卷轴：9 张，VIP9、SVIP6、SVIP9、SSVIP6、SSVIP9、SSSVIP3、6、8、9 各多 1 张，最多 18。和 SQL 的 rpg_scx 一样 */ SCX = [9, 15, 18, 24, 27, 30, 33, 35, 36], scMx = (v = me.vip || 0) => 9 + SCX.filter((q) => v >= q).length, scUse = (k) => Math.max(0, (dgI(k).extra || 0) - (dgI(k).buy || 0)), scLeft = (k) => Math.max(0, scMx() - scUse(k)), dgBuyMax = (k) => (k == 'dia' ? 0 : k == 'usd' ? 3 : 5), dgBuyLeft = (k) => Math.max(0, dgBuyMax(k) - (dgI(k).buy || 0)), dgBuyC = (k) => (k == 'usd' ? 130 * Math.max(1, dgI(k).best) : 50 * ((dgI(k).buy || 0) + 1));
 async function dgMore(k, how) {
   if (how == 'buy') { const c = dgBuyC(k); if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c)); if (!await cfm(`花 ${f(c)} 钻石，给「${DGK[k].n}」加 1 次？`)) return; } else if (scN(k) < 1) return openP('shop', 'scr');
   const r = await apiW('rpg_dg_more', { p_k: k, p_how: how }); if (!r) return; me.dg.k[k] = r.d; paySet(r.pay); sfx('buy'); msg(DGK[k].n + ' 次数 +1'); rp();
 }
-const dgMoreH = (k) => { const s = scN(k), b = dgBuyLeft(k), g = dgGold(k); return `<div class=dgm><div><small>免费</small><b>${Math.max(0, DGN(k) - dgI(k).used)} / ${DGN(k)}</b></div><div><small>还能买</small><b>${dgBuyMax(k) ? b + ' / ' + dgBuyMax(k) + ' 次' : '不能买'}</b></div><div><small>${icH(g ? 'scu' : 'scr')}${g ? '金色卷轴' : '副本卷轴'}</small><b>${s} 张</b></div><button ${b ? '' : 'disabled'} onclick="dgMore('${k}','buy')">${b ? `买 1 次 💎${f(dgBuyC(k))}` : '买完了'}</button><button class="${s ? 'bu' : 'off'}" onclick="dgMore('${k}','scr')">${s ? '用卷轴 +1 次' : g ? '怎么获得' : '去买卷轴'}</button></div>`; };
+const dgMoreH = (k) => { const s = scN(k), b = dgBuyLeft(k), g = dgGold(k); return `<div class=dgm><div><small>免费</small><b>${Math.max(0, DGN(k) - dgI(k).used)} / ${DGN(k)}</b></div><div><small>还能买</small><b>${dgBuyMax(k) ? b + ' / ' + dgBuyMax(k) + ' 次' : '不能买'}</b></div><div><small>${icH(g ? 'scu' : 'scr')}${g ? '金色卷轴' : '副本卷轴'}</small><b>${s} 张</b><small>今天已用 ${scUse(k)} / ${scMx()}</small></div><button ${b ? '' : 'disabled'} onclick="dgMore('${k}','buy')">${b ? `买 1 次 💎${f(dgBuyC(k))}` : '买完了'}</button><button class="${s && scLeft(k) ? 'bu' : 'off'}" ${scLeft(k) ? '' : 'disabled'} onclick="dgMore('${k}','scr')">${!scLeft(k) ? '今天用满了' : s ? '用卷轴 +1 次' : g ? '怎么获得' : '去买卷轴'}</button></div>`; };
 /* 一键扫荡：所有通关过的副本，按最高难度打完今天剩下的次数 */
 const swK = () => (me.dg ? Object.keys(DGK).filter((k) => dgI(k).best > 0 && dgLeft(k) > 0 && dgTop(k) > 0) : []), swN = () => swK().reduce((n, k) => n + dgLeft(k), 0);
 async function swRun(k0, l0) {
@@ -7821,7 +7821,7 @@ function GPLUS(fn, a, no) {
   const give = (j, why) => { p.scr += j.scr || 0; p.scu += j.scu || 0; p.scb += j.scb || 0; p.sh[0] += j.s1 || 0; p.sh[1] += j.s2 || 0; p.usd += Math.round((j.usd || 0) * 100); void why; return { ...j, ...(j.frag ? { total: fragN(j.boss) + j.frag } : {}), pay: { ...p, vip_exp: me.vip_exp + (j.vip || 0), diamonds: me.diamonds + (j.dia || 0) } }; };
   if (fn == 'boss_x') return give(a);
   if (fn == 'rpg_task_claim') { gStI(); const G = me.gst[a.p_p]; if (a.p_k == 'all') { if (TSK[a.p_p].some((x) => !G.got.includes(x[0]))) return no('9 个任务都领完才有美元'); G.got.push(a.p_p + '_all9'); return { ...give(TSA[a.p_p]), k: a.p_p + '_all9' }; } const t = TSK[a.p_p].find((x) => x[0] == a.p_k); if ((G.n[t[3]] || 0) < t[4]) return no('还没有完成'); G.got.push(a.p_k); return { ...give({ dia: t[5] }), k: a.p_k }; }
-  if (fn == 'rpg_dg_more') { const k = a.p_k, d = (me.gdg.k[k] = me.gdg.k[k] || { used: 0, best: 0 }), g = dgGold(k) ? 'scu' : 'scr'; let c = 0; if (a.p_how == 'buy') { c = dgBuyC(k); if (me.diamonds < c || !dgBuyLeft(k)) return no('不能买了'); d.buy = (d.buy || 0) + 1; } else { if (!p[g]) return no('卷轴不够'); p[g]--; } d.extra = (d.extra || 0) + 1; return { k, d: { ...d }, ...give({ dia: -c }) }; }
+  if (fn == 'rpg_dg_more') { const k = a.p_k, d = (me.gdg.k[k] = me.gdg.k[k] || { used: 0, best: 0 }), g = dgGold(k) ? 'scu' : 'scr'; let c = 0; if (a.p_how == 'buy') { c = dgBuyC(k); if (me.diamonds < c || !dgBuyLeft(k)) return no('不能买了'); d.buy = (d.buy || 0) + 1; } else { if (!p[g]) return no('卷轴不够'); if (!scLeft(k)) return no('今天这个副本的卷轴用满了'); p[g]--; } d.extra = (d.extra || 0) + 1; return { k, d: { ...d }, ...give({ dia: -c }) }; }
   if (fn == 'rpg_dc_claim') { p.dc = p.dc || []; const T = {}; let n = 0; DCH.forEach((x, i) => { if ((p.di || 0) >= x[0] && !p.dc.includes(i + 1)) { p.dc.push(i + 1); n++; Object.entries(dcR(x)).forEach(([k, v]) => (T[k] = (T[k] || 0) + v)); } }); return n ? { ...give(T), c: n } : no('今天还没有可以领的充值礼包'); }
   if (fn == 'rpg_scb_buy') { const u = +(p.pk.scb1 || 0) + a.p_n; if (u > 20) return no('每天最多买 20 张'); p.pk.scb1 = u; return give({ dia: -300 * a.p_n, scb: a.p_n }); }
   if (fn == 'rpg_boss_revive') { if (!p.scb) return no('没有复活卷轴，去商店买'); p.scb--; return give({}); }
@@ -11675,8 +11675,7 @@ bpDraw = (i, x, cy, f, z, key) => { X.save(); X.translate(x, cy); X.scale(f * z,
 
 /* ---- 坐骑身上的背带 ---- 先按坐骑的轮廓剪好存成一张图，所以永远贴着身体，不会飘出来
  * 颜色 [边, 面, 亮线]；a = 自动：从座椅绕到胸前，再绕到肚子下面；不写 a 的按自己的线条画（原图像素） */
-const RHC = { crow: ['#4a2a05', '#fbbf24', '#fff3b0'], roc: ['#3b3f98', '#7cc4ff', '#ffffff'], rex: ['#381806', '#b06a34', '#ffe0b0'], nian: ['#5c0a0a', '#fbbf24', '#fff3c4'], angler: ['#4a2605', '#e0a030', '#ffe9a8'], lung: ['#5c0a0a', '#fbbf24', '#fff3c4'], panda: ['#1f3d08', '#84cc16', '#d9f99d'], corgi: ['#5c0a0a', '#ef4444', '#ffd0d0'], fox: ['#4a0808', '#ef4444', '#fff'], deer: ['#0a3318', '#22c55e', '#fff'], eagle: ['#22100a', '#8a5a34', '#f0c27a'], lion: ['#6b3a03', '#fbbf24', '#fff3c4'], neko: ['#4a0808', '#ef4444', '#ffd84d'], tanuki: ['#2f1705', '#a5672e', '#f0d090'], oni: ['#3a0508', '#f59e0b', '#ffe9a8'], bunny: ['#7a1538', '#fb7185', '#fff'], prince: ['#2e1065', '#8b5cf6', '#fde68a'], dragon: ['#6b3a03', '#fbbf24', '#fff3c4'], k05: ['#153e75', '#3b82f6', '#e0f2fe'], k07: ['#13221e', '#8a9a8f', '#99f6e4'], k08: ['#08030a', '#6b0f24', '#fbbf24'], k10: ['#0f1428', '#d9a441', '#fff3c4'], ma8: ['#070508', '#6b6572', '#ff8a3c'], mb7: ['#8a1f58', '#f9a8d4', '#fff'],
-  brawl: ['#0b0d12', '#f97316', '#ffd0a8'], champ: ['#5c0a0a', '#ef4444', '#ffd84d'] };
+const RHC = { crow: ['#4a2a05', '#fbbf24', '#fff3b0'], roc: ['#3b3f98', '#7cc4ff', '#ffffff'], rex: ['#381806', '#b06a34', '#ffe0b0'], nian: ['#5c0a0a', '#fbbf24', '#fff3c4'], angler: ['#4a2605', '#e0a030', '#ffe9a8'], lung: ['#5c0a0a', '#fbbf24', '#fff3c4'], panda: ['#1f3d08', '#84cc16', '#d9f99d'], corgi: ['#5c0a0a', '#ef4444', '#ffd0d0'], fox: ['#4a0808', '#ef4444', '#fff'], deer: ['#0a3318', '#22c55e', '#fff'], eagle: ['#22100a', '#8a5a34', '#f0c27a'], lion: ['#6b3a03', '#fbbf24', '#fff3c4'], neko: ['#4a0808', '#ef4444', '#ffd84d'], tanuki: ['#2f1705', '#a5672e', '#f0d090'], oni: ['#3a0508', '#f59e0b', '#ffe9a8'], bunny: ['#7a1538', '#fb7185', '#fff'], prince: ['#2e1065', '#8b5cf6', '#fde68a'], dragon: ['#6b3a03', '#fbbf24', '#fff3c4'], k05: ['#153e75', '#3b82f6', '#e0f2fe'], k07: ['#13221e', '#8a9a8f', '#99f6e4'], k08: ['#08030a', '#6b0f24', '#fbbf24'], k10: ['#0f1428', '#d9a441', '#fff3c4'], ma8: ['#070508', '#6b6572', '#ff8a3c'], mb7: ['#8a1f58', '#f9a8d4', '#fff'] };
 const RHP = { brawl: ['M99 140Q93 178 92 226', 'M166 140Q172 178 172 226', 'M88 190L178 190'], champ: ['M74 104Q68 145 82 184', 'M136 104Q142 145 134 184'] }, RHM = {};
 function rhGet(id) {
   const [k, kc] = bpKey(id).split('|'), C = RHC[k] && (kc != BPD[k].c && kc[0] == '#' ? [dk(kc, 0.4), kc, lit(kc, 0.65)] : RHC[k]); if (!C) return null; const S1 = spGet(id), key = k + kc; if (RHM[key]) return RHM[key]; const R = rdOf({ m: id }), z = R.z, u = Math.min(3, Math.max(1.5, 640 / S1.w)), W0 = Math.ceil(S1.w * u), H0 = Math.ceil(S1.h * u), c = mkC(W0, H0), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(S1.c, 0, 0, W0, H0); const D = g.getImageData(0, 0, W0, H0).data; g.clearRect(0, 0, W0, H0);
@@ -12337,7 +12336,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.36 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.40 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -16000,7 +15999,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.34.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.40.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
