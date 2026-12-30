@@ -888,6 +888,26 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 @media (orientation:landscape) and (max-height:520px){.p-home.half .stk #hmpv{height:calc(100vh - var(--nb) - 190px)!important;height:calc(100dvh - var(--nb) - 190px)!important;min-height:110px}}
 @media (orientation:landscape) and (max-height:520px){.hmr #ql{left:10px}}
 
+/* ============ v2.60：横屏装扮小屋：房间铺满左边整个高度，按钮和家具放右边 ============ */
+@media (orientation:landscape) and (max-height:520px){
+#hme{display:grid;grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr) 286px;padding:0 var(--sr) 0 var(--si);column-gap:0}
+#hme #hmc{grid-area:1/1/5/2;width:100%;height:100%}#hme .hh{grid-area:1/2;padding:7px 9px 5px;gap:6px}#hme .hh button{min-width:66px;padding:8px 10px}#hme .hh b{font-size:16px}
+#hme .ht{grid-area:2/2;min-height:46px;padding:4px 9px;gap:5px}#hme .ht b{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hme .ht span{font-size:13px;line-height:1.35}#hme .ht button{padding:9px 8px;font-size:13px;flex:none}
+#hme .hs{grid-area:3/2;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px 9px 0}#hme .hs button{padding:7px 2px}
+#hme .hl{grid-area:4/2;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;overflow:hidden auto;padding:8px 9px calc(10px + env(safe-area-inset-bottom,0px))}#hme .hi{min-width:0}#hme .hi img{height:58px}
+}
+
+/* v2.60：横屏的召唤、开箱、合成结果：框变宽，按钮排成一行，永远看得到 */
+@media (orientation:landscape) and (max-height:520px){
+#pp .sheet:has(>div>.ig):has(>div>.r,>div>.wide){max-width:min(760px,100%)!important;padding:10px 14px;box-sizing:border-box}
+#pp .sheet>div:has(>.ig):has(>.r,>.wide){display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center;justify-content:center}
+#pp .sheet>div:has(>.ig):has(>.r,>.wide)>*{flex:0 0 100%;margin:0!important;box-sizing:border-box}
+#pp .sheet>div:has(>.ig)>h3{font-size:19px;line-height:1.25}
+#pp .sheet>div:has(>.r,>.wide)>.ig{max-height:calc(94vh - 122px);max-height:calc(94dvh - 122px);overflow:auto;padding:6px 5px}#pp .sheet>div:has(>.r)>.ig.d1g{max-height:calc(94vh - 192px);max-height:calc(94dvh - 192px)}
+#pp .sheet>div:has(>.r,>.wide)>.ig:not([style*="max-width"]){grid-template-columns:repeat(auto-fit,minmax(78px,1fr))!important}#pp .sheet>div:has(>.r,>.wide)>.ig[style*="max-width"]{flex:0 0 130px;margin:0 calc(50% - 65px)!important}
+#pp .sheet>div:has(>.ig)>.r{flex:2 1 0!important;min-width:0}#pp .sheet>div:has(>.ig)>.r~.wide{flex:1.15 1 0!important;width:auto;min-width:0}#pp .sheet>div:has(>.ig)>:is(.r,.wide),#pp .sheet>div:has(>.ig)>.r>button{padding-top:0;padding-bottom:0}#pp .sheet>div:has(>.ig)>.r>button,#pp .sheet>div:has(>.ig)>.r~.wide{height:46px;font-size:15px}
+}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -983,7 +1003,7 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.59 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.61 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -9924,7 +9944,7 @@ function mansion(x, y, t) {
 }
 /* ---- 房间里的家具（只画一次） ---- */
 let VLC = null, VLIM = null, VLDG = null;
-const vWin = (x, y, w, h, n) => { vb(x - 5, y - 5, w + 10, h + 10, 5, '#a8683f'); X.save(); X.beginPath(); X.rect(x, y, w, h); X.clip(); X.fillStyle = lg(y, y + h, n ? '#1a2360' : '#8fd0f5', n ? '#5a4a9a' : '#e4f6ff'); X.fillRect(x, y, w, h); if (n) { for (let i = 0; i < 26; i++) star(X, x + ((i * 47) % w), y + ((i * 29) % h), 1.6 + (i % 4) * 0.7, 0.7, i % 5 ? '#fff' : '#ffe27a', 4); el(X, x + w * 0.76, y + h * 0.34, 15, 15, '#fff3c8'); el(X, x + w * 0.76 - 6, y + h * 0.34 - 4, 13, 13, '#2a2f70'); } else { el(X, x + w * 0.7, y + h * 0.3, 11, 11, '#fff3b0'); cloudD(x + w * 0.35, y + h * 0.45, 0.42); el(X, x + w * 0.2, y + h + 6, w * 0.5, 18, '#86c95e'); el(X, x + w * 0.85, y + h + 8, w * 0.5, 22, '#6cb648'); } X.restore(); X.strokeStyle = '#7a4527'; X.lineWidth = 3; X.beginPath(); X.moveTo(x + w / 2, y); X.lineTo(x + w / 2, y + h); if (!n) { X.moveTo(x, y + h / 2); X.lineTo(x + w, y + h / 2); } X.stroke(); };
+const vWin = (x, y, w, h, n) => { n = nt9Win(n); vb(x - 5, y - 5, w + 10, h + 10, 5, '#a8683f'); X.save(); X.beginPath(); X.rect(x, y, w, h); X.clip(); X.fillStyle = lg(y, y + h, n ? '#1a2360' : '#8fd0f5', n ? '#5a4a9a' : '#e4f6ff'); X.fillRect(x, y, w, h); if (n) { for (let i = 0; i < 26; i++) star(X, x + ((i * 47) % w), y + ((i * 29) % h), 1.6 + (i % 4) * 0.7, 0.7, i % 5 ? '#fff' : '#ffe27a', 4); el(X, x + w * 0.76, y + h * 0.34, 15, 15, '#fff3c8'); el(X, x + w * 0.76 - 6, y + h * 0.34 - 4, 13, 13, '#2a2f70'); } else { el(X, x + w * 0.7, y + h * 0.3, 11, 11, '#fff3b0'); cloudD(x + w * 0.35, y + h * 0.45, 0.42); el(X, x + w * 0.2, y + h + 6, w * 0.5, 18, '#86c95e'); el(X, x + w * 0.85, y + h + 8, w * 0.5, 22, '#6cb648'); } X.restore(); X.strokeStyle = '#7a4527'; X.lineWidth = 3; X.beginPath(); X.moveTo(x + w / 2, y); X.lineTo(x + w / 2, y + h); if (!n) { X.moveTo(x, y + h / 2); X.lineTo(x + w, y + h / 2); } X.stroke(); };
 const vCur = (x, y, w, h, c) => [-1, 1].forEach((s) => { const a = s < 0 ? x - 12 : x + w - 12; vb(a, y - 10, 24, h + 26, 5, c, INK, 2); X.strokeStyle = sh(c, 0.72); X.lineWidth = 2; X.beginPath(); [7, 13, 19].forEach((q) => { X.moveTo(a + q, y - 5); X.lineTo(a + q, y + h + 12); }); X.stroke(); });
 const vPic = (x, y, w, h, im = VLIM) => { X.fillStyle = '#0003'; X.fillRect(x - w / 2 - 4, y - h / 2 - 3, w + 16, h + 16); vb(x - w / 2 - 8, y - h / 2 - 8, w + 16, h + 16, 4, lg(y - h / 2 - 8, y + h / 2 + 8, '#ffe08a', '#b9791f'), INK, 2.4); vb(x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6, 2, '#7a4a12', 0); if (im) X.drawImage(im, x - w / 2, y - h / 2, w, h); };
 const vTv = (x, y, w, h, st) => { vb(x - w / 2 - 6, y - h / 2 - 6, w + 12, h + 12, 6, '#20242f', '#0b0d14', 2.4); X.fillStyle = '#0a0c12'; X.fillRect(x - w / 2, y - h / 2, w, h); if (st != null) { vb(x - w / 2 - 8, st - 30, w + 16, 30, 4, lg(st - 30, st, '#c98a58', '#8a5230')); [-1, 1].forEach((s) => { vb(x + (s < 0 ? -w / 2 - 2 : 4), st - 24, w / 2 - 2, 17, 3, '#a8683f', '#6b3d22', 1.6); el(X, x + s * 8, st - 15, 2, 2, '#ffd35c'); }); } };
@@ -9958,7 +9978,7 @@ function vlArt() {
   vTv(290, F2 - 128, 226, 127); [150, 430].forEach((a) => { vb(a - 19, F2 - 96, 38, 96, 5, lg(F2 - 96, F2, '#3a3148', '#1d1828')); [[-70, 9], [-34, 14]].forEach(([b, r]) => { el(X, a, F2 + b, r + 2, r + 2, '#0b0910'); el(X, a, F2 + b, r, r, '#5a4c70'); el(X, a, F2 + b, r * 0.4, r * 0.4, '#c18bff'); }); }); [[222, '#ff7fa8'], [290, '#ffd34d'], [358, '#5fd0c2']].forEach(([a, c]) => { el(X, a, F2 - 15, 33, 18, INK); el(X, a, F2 - 15.5, 31, 16, c); el(X, a - 6, F2 - 27, 22, 14, INK); el(X, a - 6, F2 - 27, 20.4, 12.4, lit(c, 0.25)); });
   vb(44, F2 - 96, 58, 96, 6, lg(F2 - 96, F2, '#e0554f', '#9c2b34')); vb(50, F2 - 88, 46, 44, 4, '#dff3ff'); for (let i = 0; i < 22; i++) el(X, 55 + ((i * 11) % 38), F2 - 50 - ((i * 7) % 16), 4.4, 4, i % 3 ? '#fff6d0' : '#ffe08a'); txt('爆米花', 73, F2 - 22, 13, '#ffe9b0', 0, 900); [[120, '#ff8fb0'], [470, '#7fd8ff']].forEach(([a, c]) => star(X, a, F2 - 178, 11, 5, c, 5));
   // 三楼右：星空卧室
-  vWin(700, F2 - 190, 176, 92, 1); vBed(775, F2, 160, '#4a3f7a'); vb(872, F2 - 36, 36, 36, 5, '#5a4c8c'); vLamp(890, F2 - 36); X.save(); X.translate(1022, F2 - 54); [-0.45, 0, 0.45].forEach((r) => { X.save(); X.rotate(r); X.fillStyle = INK; X.fillRect(-3, 0, 6, 58 / Math.cos(r)); X.restore(); }); X.rotate(-0.55); vb(-26, -11, 64, 20, 6, lg(-11, 9, '#ffd98a', '#c98a2c')); vb(34, -14, 12, 26, 4, '#8a5230'); vb(-36, -7, 12, 12, 3, '#8a5230'); X.restore(); vTv(1065, F2 - 140, 112, 63); vPlant(1118, F2, 0.8); X.strokeStyle = '#ffffff55'; X.lineWidth = 1.6; X.beginPath(); [[912, -172], [938, -190], [962, -168], [984, -184]].forEach(([a, b], i) => (i ? X.lineTo(a, F2 + b) : X.moveTo(a, F2 + b))); X.stroke(); [[912, -172], [938, -190], [962, -168], [984, -184]].forEach(([a, b]) => star(X, a, F2 + b, 6, 2.4, '#ffe27a', 5));
+  vWin(700, F2 - 190, 176, 92); vBed(775, F2, 160, '#4a3f7a'); vb(872, F2 - 36, 36, 36, 5, '#5a4c8c'); vLamp(890, F2 - 36); X.save(); X.translate(1022, F2 - 54); [-0.45, 0, 0.45].forEach((r) => { X.save(); X.rotate(r); X.fillStyle = INK; X.fillRect(-3, 0, 6, 58 / Math.cos(r)); X.restore(); }); X.rotate(-0.55); vb(-26, -11, 64, 20, 6, lg(-11, 9, '#ffd98a', '#c98a2c')); vb(34, -14, 12, 26, 4, '#8a5230'); vb(-36, -7, 12, 12, 3, '#8a5230'); X.restore(); vTv(1065, F2 - 140, 112, 63); vPlant(1118, F2, 0.8); X.strokeStyle = '#ffffff55'; X.lineWidth = 1.6; X.beginPath(); [[912, -172], [938, -190], [962, -168], [984, -184]].forEach(([a, b], i) => (i ? X.lineTo(a, F2 + b) : X.moveTo(a, F2 + b))); X.stroke(); [[912, -172], [938, -190], [962, -168], [984, -184]].forEach(([a, b]) => star(X, a, F2 + b, 6, 2.4, '#ffe27a', 5));
   // 楼板、天花板、墙、电梯井
   [F1, F2, F2 - VLH + 16].forEach((y, i) => { vb(-6, y, VLW + 12, 16, 0, lg(y, y + 16, i > 1 ? '#fff7e6' : '#d99a62', i > 1 ? '#d9c3a0' : '#8a5230')); X.strokeStyle = '#6b3d2266'; X.lineWidth = 1.6; X.beginPath(); for (let a = 30; a < VLW; a += 62) { X.moveTo(a, y + 1); X.lineTo(a, y + 7); } X.stroke(); });
   [0, 1, 2].forEach((f) => { const y = VLF(f), T = y - VLH + 16; [M1, M2].forEach((a) => { vb(a - 7, T, 14, 82, 2, '#fff7e6'); }); vb(M1 - 12, T + 76, M2 - M1 + 24, 12, 4, '#ffd98a'); txt(f + 1 + ' 楼', VLE, T + 58, 22, '#7a4527', '#fff', 900); [-34, 34].forEach((s) => { X.fillStyle = '#8d97a8'; X.fillRect(VLE + s - 2.5, T, 5, VLH); }); });
@@ -10219,8 +10239,8 @@ function heUI(q) {
   B(`<button class=off onclick="heQuit()">取消</button><div><b>舒适度 ${hmCf(L)}</b><small>${L.i.length} / ${HMMAX} 件</small></div><button class=b1 onclick="heSave()">保存</button>`, '.hh');
   B(s ? `<b>${F[0]}</b>${F[5] && F[5].bed ? '' : '<button class=off onclick="heDo(0)">翻转</button>'}<button class=off onclick="heDo(1)">放前面</button><button class=off onclick="heDo(2)">收起</button>` : '<span>点家具可以选中，按住拖动；拖空白处看别的地方</span>', '.ht');
   B(HMT.map(([n, k]) => `<button class="${HE.tab == k ? 'on' : ''}" onclick="HE.tab=${typeof k == 'string' ? `'${k}'` : k};heUI()">${n}</button>`).join(''), '.hs');
-  const ids = typeof HE.tab == 'string' ? Object.keys(HE.tab == 'w' ? HMWL : HMFL) : Object.keys(HMF).filter((k) => HMF[k][1] === HE.tab), l = e.querySelector('.hl'), x = l.scrollLeft;
-  B(ids.map((id) => { const wl = !hmIs(id), P1 = HMP[id], own = HE.own[id] || !P1[0], on = wl && (L.w == id || L.f == id), fr = wl ? 0 : heFree(id), pr = `${P1[0] == 'd' ? '💎' : '💰'}${f(P1[1])}`; return `<button class="hi${on ? ' on' : ''}" onclick="hePick('${id}')"><img src="${hTh(id)}" alt=""><b>${hmN(id)}</b><small class="${fr > 0 || (wl && own) ? 'ok' : ''}">${wl ? (on ? '使用中' : own ? '可以换' : pr) : fr > 0 ? '可放 ' + fr : P1[0] ? pr : '已摆出'}</small><i>+${P1[2]}</i></button>`; }).join(''), '.hl'); l.scrollLeft = q ? x : q === undefined && heUI.t == HE.tab ? x : 0; heUI.t = HE.tab;
+  const ids = typeof HE.tab == 'string' ? Object.keys(HE.tab == 'w' ? HMWL : HMFL) : Object.keys(HMF).filter((k) => HMF[k][1] === HE.tab), l = e.querySelector('.hl'), x = l.scrollLeft, y9 = l.scrollTop;
+  B(ids.map((id) => { const wl = !hmIs(id), P1 = HMP[id], own = HE.own[id] || !P1[0], on = wl && (L.w == id || L.f == id), fr = wl ? 0 : heFree(id), pr = `${P1[0] == 'd' ? '💎' : '💰'}${f(P1[1])}`; return `<button class="hi${on ? ' on' : ''}" onclick="hePick('${id}')"><img src="${hTh(id)}" alt=""><b>${hmN(id)}</b><small class="${fr > 0 || (wl && own) ? 'ok' : ''}">${wl ? (on ? '使用中' : own ? '可以换' : pr) : fr > 0 ? '可放 ' + fr : P1[0] ? pr : '已摆出'}</small><i>+${P1[2]}</i></button>`; }).join(''), '.hl'); if (y9) l.scrollTop = heUI.t == HE.tab ? y9 : 0; l.scrollLeft = q ? x : q === undefined && heUI.t == HE.tab ? x : 0; heUI.t = HE.tab;
 }
 function heDo(k) { const L = HE.L.i, q = L[HE.sel]; if (!q) return; if (k == 0) q[3] = q[3] ? 0 : 1; if (k == 1) { L.splice(HE.sel, 1); L.push(q); HE.sel = L.length - 1; } if (k == 2) { L.splice(HE.sel, 1); HE.sel = -1; } HE.dirty = 1; sfx('tap'); heUI(1); }
 async function hePick(id) {
@@ -11064,7 +11084,7 @@ const othN = () => W.others.size, othZ = () => { const n = othN(); return LITE ?
 function othRk() { const L = [...W.others.values()].map((o) => [Math.abs(o.x - P.x) + Math.abs(o.y - P.y), o]).sort((a, b) => a[0] - b[0]); L.forEach(([, o], i) => (o.rk = i)); }
 setInterval(() => { if (mode == 'play' && othN() > 4) othRk(); }, 800);
 /** 村里的房子不用每一帧重画：画成一张图，灯光和炊烟每秒更新 4 次 */
-{ const h0 = house; house = (x, z, rf, wl, ic, t) => actD('h' + W.id + x, x, GY, [190 * z, 360 * z, 30], '', 0.25, () => h0(x, z, rf, wl, ic, t)); }
+{ const h0 = house; house = (x, z, rf, wl, ic, t) => actD('h' + W.id + x, x, GY, [190 * z, 360 * z, 30], NT9.toFixed(1), 0.25, () => { h0(x, z, rf, wl, ic, t); nt9House(x, z); }); }
 
 
 /* ============================ 4x61. v1.60：七级强化石、突破丹、在线奖励、改名改性别、金币基金 ============================ */
@@ -12529,7 +12549,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.59 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.61 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -14421,7 +14441,7 @@ function twMk(id) {
   if (P.on && P.on.sl) P.y = pyAt(P.on, P.x);
 }; }
 /* ---- 画：平台、梯子都画在房子前面 ---- */
-const twPl = (p) => {
+let twPl = (p) => {
   const w = p.x2 - p.x1, H = 74;
   const T = gKey('tw' + p.k + w, w + 40, H, (g) => {
     const r = rng(hash(p.k + w)), y = 14, x0 = 20, x1 = 20 + w, I = '#4a2a16';
@@ -16835,6 +16855,41 @@ const hm9On = () => mode == 'play' && !!W && !!W.id && rmOn();
 function hm9Up() { const on = hm9On(), b = document.body; if (b.classList.contains('hmr') == on) return; b.classList.toggle('hmr', on); if (mode == 'play' && me) hud(); }
 { const g0 = goMap; goMap = (...a) => { const r = g0(...a); hm9Up(); return r; }; }
 setInterval(hm9Up, 300);
+
+/* ============================ 4z53. v2.61：星屿村有白天和晚上（按美东时间，和活动一样） ============================
+ * 5:45–6:15 天慢慢亮，17:45–18:15 天慢慢黑。只有星屿村、豪宅和小屋会变，其他地图不变。豪宅和小屋的窗户一起变 */
+let NT9 = 0, NT9F = null, NT9W = -1, NT9C = null;
+const nt9At = (h) => clamp((h < 12 ? 6.25 - h : h - 17.75) * 2, 0, 1);
+function nt9Up() {
+  NT9 = NT9F == null ? nt9At(nySec() / 3600) : NT9F; const w = NT9 > 0.5 ? 1 : 0; if (w == NT9W) return; const first = NT9W < 0; NT9W = w; if (first && !w) return;
+  VLC = null; delete HTH.q1; for (const k of [...HSP.keys()]) if (String(k).startsWith('q1')) HSP.delete(k); // 窗户换成白天或晚上
+}
+const nt9Town = () => mode == 'play' && W.id == 'town' && NT9 > 0 && X.canvas != null, nt9Win = (n) => (n == 1 ? 1 : NT9W > 0 ? 1 : 0);
+/** 夜里的山和树：把白天那两层染暗，存成图 */
+function nt9Lay() {
+  if (NT9C) return NT9C; const B = bgOf('isle'), mk = (im, a, c) => { const q = hzCv(BGW, BGH), g = q.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = a; g.fillStyle = c; g.fillRect(0, 0, BGW, BGH); return q; };
+  return (NT9C = { far: mk(B.far, 0.72, '#1b2768'), mid: mk(B.mid, 0.66, '#131c50'), cf: mixc(B.C[2], '#1b2768', 0.72), cm: mixc(B.C[3], '#131c50', 0.66) });
+}
+function nt9Sky(cx, cy, vw, vh, t) {
+  const a = NT9, L = nt9Lay(), g = X.createLinearGradient(0, 0, 0, vh); g.addColorStop(0, '#101a52'); g.addColorStop(0.5, '#2c3a86'); g.addColorStop(0.9, '#6a5fae'); X.save(); X.globalAlpha = a; X.fillStyle = g; X.fillRect(0, 0, vw, vh);
+  const n = LITE ? 30 : 60; for (let i = 0; i < n; i++) { const x = (i * 173.3 + 31) % vw, y = (i * 97.7) % (vh * 0.62), b = a * (0.35 + 0.65 * Math.abs(Math.sin(t * 0.8 + i * 1.7))); X.globalAlpha = b; if (i % 6) { X.fillStyle = i % 5 ? '#ffffff' : '#ffe9a0'; X.fillRect(x, y, i % 4 ? 1.8 : 2.8, i % 4 ? 1.8 : 2.8); } else star(X, x, y, 5.5, 1.5, '#fff8dc', 4); }
+  const mx = vw * 0.74, my = vh * 0.2; X.globalAlpha = a * 0.7; X.drawImage(vt('glow', '#ffeeb0'), mx - 105, my - 105, 210, 210); X.globalAlpha = a; X.fillStyle = '#fff3c8'; X.beginPath(); X.arc(mx, my, 36, 0.35 * Math.PI, 1.65 * Math.PI); X.arc(mx + 17, my, 32.2, 1.52 * Math.PI, 0.48 * Math.PI, true); X.closePath(); X.fill();
+  for (let i = 0; i < 3; i++) { const x = ((i * 430 + t * 7 - cx * 0.08) % (vw + 260) + vw + 260) % (vw + 260) - 130; X.globalAlpha = a * 0.22; cloudD(x, vh * (0.12 + (i % 3) * 0.1), 0.9 + i * 0.2); } X.globalAlpha = a;
+  const oy = vh - BGH + 170 - (cy - W.cyMax) * 0.18; [[L.far, 0.2, -30, L.cf], [L.mid, 0.42, 20, L.cm]].forEach(([im, k, d, c]) => { let x = -((cx * k) % BGW); if (x > 0) x -= BGW; for (; x < vw; x += BGW) X.drawImage(im, x, oy + d); X.fillStyle = c; const yb = oy + d + BGH; if (yb < vh) X.fillRect(0, yb - 1, vw, vh - yb + 1); }); X.restore();
+}
+{ const d0 = drawBg; drawBg = (th, cx, cy, vw, vh, t) => { const on = th == 'isle' && NT9 > 0 && X.canvas == cv && (W.id == 'town' || rmOn()); if (!on || NT9 < 1) d0(th, cx, cy, vw, vh, t); if (on) nt9Sky(cx, cy, vw, vh, t); }; }
+/** 把刚画好的东西染成夜色（只能在单独的小画布上用） */
+const nt9Dim = (x, y, w, h) => { X.save(); X.globalCompositeOperation = 'source-atop'; X.globalAlpha = 0.52 * NT9; X.fillStyle = '#141d58'; X.fillRect(x, y, w, h); X.restore(); };
+const nt9Lit = (L) => { X.save(); X.globalCompositeOperation = 'lighter'; L.forEach(([x, y, w, h]) => { X.globalAlpha = 0.62 * NT9; X.fillStyle = '#d98a2e'; X.fillRect(x, y, w, h); const r = Math.max(w, h) * 1.5; X.globalAlpha = 0.55 * NT9; X.drawImage(vt('glow', '#ffb84a'), x + w / 2 - r, y + h / 2 - r, r * 2, r * 2); }); X.restore(); };
+const NT9H = [[-65.5, -68.5, 25, 25], [40.5, -68.5, 25, 25], [-15.6, -139.6, 31.2, 31.2]], NT9M = [[-12, -364, 24, 26], ...[-306, -202].flatMap((b) => [[-138, b, 52, 48], [86, b, 52, 48], [-31, b, 62, 34]]), [-141, -88, 58, 42], [83, -88, 58, 42], [-31, -78, 23, 30], [8, -78, 23, 30]];
+function nt9House(x, z) { if (!nt9Town() || X.canvas == cv) return; nt9Dim(x - 260, GY - 420, 520, 480); X.save(); X.translate(x, GY); X.scale(z, z); nt9Lit(NT9H); X.restore(); }
+{ const m0 = mansion; mansion = (x, y, t) => { if (!nt9Town() || X.canvas != cv) return m0(x, y, t); actD('hnman', x, y, [236, 492, 26], NT9.toFixed(1), 0.25, () => { m0(x, y, t); if (X.canvas == cv) return; nt9Dim(x - 260, y - 520, 520, 580); X.save(); X.translate(x, y); nt9Lit(NT9M); X.restore(); txt('星屿豪宅', x, y - 111, 15, '#ffe9b0', 0, 900); }); }; }
+{ const p0 = twPl; twPl = (p) => { if (!nt9Town() || X.canvas != cv) return p0(p); const w = p.x2 - p.x1; actD('hnp' + p.x1 + '_' + Math.round(p.y), (p.x1 + p.x2) / 2, p.y, [w / 2 + 34, 90, 70], NT9.toFixed(1), 0.5, () => { p0(p); if (X.canvas != cv) nt9Dim(p.x1 - 60, p.y - 120, w + 120, 240); }); }; }
+{ const p0 = plat; plat = (p, C) => { p0(p, C); if (!p.g || !nt9Town() || X.canvas != cv) return; X.save(); X.globalAlpha = 0.5 * NT9; X.fillStyle = lg(GY - 13, GY - 3, '#141d5800', '#141d58'); X.fillRect(W.cx - 20, GY - 13, VW + 40, 10); X.fillStyle = '#141d58'; X.fillRect(W.cx - 20, GY - 3, VW + 40, Math.max(0, W.cy + VH - GY + 3)); X.restore(); }; }
+/** 夜里村子里的萤火虫 */
+{ const d0 = drawPools; drawPools = (t) => { d0(t); if (!nt9Town() || LITE > 1) return; const G = vt('glow', '#d8ff7a'); for (let i = 0; i < 26; i++) { const x = 60 + ((i * 397) % (W.w - 120)) + Math.sin(t * 0.5 + i * 2) * 34; if (!vis(x, 20)) continue; const y = GY - 34 - ((i * 53) % 120) + Math.sin(t * 0.9 + i) * 12; X.globalAlpha = NT9 * Math.max(0, Math.sin(t * 1.4 + i * 1.9)); X.drawImage(G, x - 9, y - 9, 18, 18); el(X, x, y, 1.7, 1.7, '#fbffd0'); } X.globalAlpha = 1; }; }
+{ const g0 = goMap; goMap = (...a) => { nt9Up(); const r = g0(...a); if (NT9C && W.id != 'town' && !rmOn()) NT9C = null; return r; }; }
+setInterval(nt9Up, 5000); nt9Up();
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
