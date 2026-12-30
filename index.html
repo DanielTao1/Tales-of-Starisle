@@ -882,10 +882,11 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 @media (orientation:landscape) and (max-height:520px){.p-home.half .stk>:is(canvas,img):first-child,.p-home.half .stk #hmc{max-height:calc(100vh - var(--nb) - 176px)}}
 
 /* v2.58：小屋和豪宅里只留红圈里的 */
-.hmr :is(.hd,#tmb,#bf,#sg,#hds,#ulb,#qt,#aut,#rb1,#skm,#ltw,.crw,.qx),body.hmr>:is(#fdw,#pty,#qk9),.hmr :is(#fdw,#pty,#qk9){display:none!important}
+.hmr :is(.hd,#tmb,#bf,#sg,#hds,#ulb,#qt,#aut,#rb1,#skm,#ltw,.crw),body.hmr>:is(#fdw,#pty,#qk9),.hmr :is(#fdw,#pty,#qk9){display:none!important}
 .hmr .qw,.hmr.hd-c .qw{display:flex!important;justify-content:flex-end}.hmr #jpb{width:52px;height:52px}
 @media (orientation:portrait){.hmr #hx{margin-top:calc(6px + env(safe-area-inset-top,0px))}}
 @media (orientation:landscape) and (max-height:520px){.p-home.half .stk #hmpv{height:calc(100vh - var(--nb) - 190px)!important;height:calc(100dvh - var(--nb) - 190px)!important;min-height:110px}}
+@media (orientation:landscape) and (max-height:520px){.hmr #ql{left:10px}}
 
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
@@ -982,7 +983,7 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.58 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.59 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -7143,7 +7144,7 @@ function hud(full) {
   $('av').innerHTML = charImg(me.look, { h: me.wear.h, f: me.wear.f, c: me.wear.c, e: me.wear.e }); { const e = $('avr'); if (e && e.dataset.v != me.vip) { e.dataset.v = me.vip; e.innerHTML = vRing(me.vip) || '<s class=vrt style="--b:#64748b">V0</s>'; } }
   $('c1').textContent = kf(me.coins); $('c2').textContent = kf(me.diamonds); $('c3').textContent = usdT(); $('pwv').textContent = kf(pwr());
   $('hn').className = me.vip ? 'vfh vf ' + (me.vip > 10 ? 'vfs ' : '') + 'vf' + me.vip : ''; $('hn').innerHTML = 'Lv.' + me.level + ' <span class=hnm>' + icz(nm(me.username, me.name_color)) + '</span>';
-  $('ql').innerHTML = icz(`${qlOff && !hm9On() ? '' : [['pay', icH('usd'), '充值', payDot()], ['shop', '🛒', '商店', RD.shop()], ['ck', '📅', '签到', !me.ck.claimed], ['onl', '⏰', '在线', onDot() || offCan()], ['bag', '🎁', '礼包', RD.gift(), 'gift'], ['vip', '👑', 'VIP', vipCan() || vgN(), vgN() && !vipCan() ? 'gift' : 'me']].map(([k, i, n, d, t]) => `<button onclick="openP('${k}'${t ? `,'${t}'` : ''})">${i}<b>${n}</b>${dotH(d)}</button>`).join('')}<button class=qx onclick="qlOff=qlOff?0:1;LS.s('r_ql',qlOff);hud()" aria-label="收起">${qlOff ? '›' : '‹'}</button>`);
+  $('ql').innerHTML = icz(`${qlOff ? '' : [['pay', icH('usd'), '充值', payDot()], ['shop', '🛒', '商店', RD.shop()], ['ck', '📅', '签到', !me.ck.claimed], ['onl', '⏰', '在线', onDot() || offCan()], ['bag', '🎁', '礼包', RD.gift(), 'gift'], ['vip', '👑', 'VIP', vipCan() || vgN(), vgN() && !vipCan() ? 'gift' : 'me']].map(([k, i, n, d, t]) => `<button onclick="openP('${k}'${t ? `,'${t}'` : ''})">${i}<b>${n}</b>${dotH(d)}</button>`).join('')}<button class=qx onclick="qlOff=qlOff?0:1;LS.s('r_ql',qlOff);hud()" aria-label="收起">${qlOff ? '›' : '‹'}</button>`);
   $('sg').innerHTML = icz([['friend', '👥', '好友', INB.fr], ['team', '⚔️', '组队', INB.ti], ['guild', '🛡️', '公会', INB.reqs], ['trade', '🤝', '交易', INB.offers], ['emo', '🤗', '互动'], ['more', '☰', '更多']].map(([k, i, n, d]) => `<button onclick="openP('${k}')">${i}<b>${n}</b>${dotH(d)}</button>`).join(''));
   const M = MAP[W.id], hide = M.bossMob || M.tower; $('hx').className = hide ? 'hid' : ''; qBar(); evBtn(); navUI(); chB();
   const h = $('hud').firstChild.getBoundingClientRect().height; TOPH = h + (hide ? 60 : 58); dgBar.k = tmBar.h = null; dgBar(); tmBar(); document.documentElement.style.setProperty('--tp', h + 'px'); hudTick.t = 0;
@@ -12528,7 +12529,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.58 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.59 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
