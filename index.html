@@ -868,6 +868,25 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 @media (orientation:landscape) and (max-height:520px){.p-wheel.half .whb{width:min(100%,calc(100vh - var(--nb) - 74px));margin:14px auto 0!important}}
 @media (orientation:landscape) and (max-height:520px){.p-wheel.half>.scr{padding-right:10px}}
 
+/* ============ v2.58：横屏其余页面 ============ */
+@media (orientation:landscape) and (max-height:520px){
+.pb.half:is(.p-job,.p-guild,.p-smith,.p-friend,.p-team,.p-trade,.p-set,.p-pet,.p-more,.p-home,.p-emo,.p-brl){font-size:15px}.pb.half .big{font-size:18px}.pb.half p{margin:5px 0}.pb.half .m{font-size:13px}.pb.half .c{margin-bottom:8px;border-radius:14px}.pb.half .li{padding:7px 2px}
+.p-job.half .stk #jc{height:calc(100vh - var(--nb) - 188px);height:calc(100dvh - var(--nb) - 188px);min-height:120px;display:block}.p-job.half .jn{font-size:15px;margin:7px 0 5px;white-space:nowrap}.p-job.half .stk .big3{padding:10px;font-size:18px;margin:0}.p-job.half .jt{gap:7px 14px}
+.p-guild.half .bi{font-size:44px}.p-brl.half .stk #brc{height:calc(100vh - var(--nb) - 190px)!important;height:calc(100dvh - var(--nb) - 190px)!important}
+.p-smith .kv>span:first-child{white-space:nowrap}.p-event .evm{grid-template-columns:repeat(3,minmax(0,1fr))}.p-event .evm .r{gap:4px}.p-event .evm .r button{padding:7px 3px;min-width:0}
+#pn.pg .p-smith.pb:not(.spl):has(.clh),#pn.pg .p-skin.pb:not(.spl){padding-left:max(14px,calc((100% - 880px)/2));padding-right:max(14px,calc((100% - 880px)/2))}
+.p-smith .clh{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px 12px}.p-smith .clh>:not(.clr){grid-column:1/-1;margin:0!important}.p-smith .clh>.clr{margin:0;min-width:0}
+.p-skin .g{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.p-guild.half .bi{font-size:27px!important}
+@media (orientation:landscape) and (max-height:520px){.p-home.half .stk>:is(canvas,img):first-child,.p-home.half .stk #hmc{max-height:calc(100vh - var(--nb) - 176px)}}
+
+/* v2.58：小屋和豪宅里只留红圈里的 */
+.hmr :is(.hd,#tmb,#bf,#sg,#hds,#ulb,#qt,#aut,#rb1,#skm,#ltw,.crw,.qx),body.hmr>:is(#fdw,#pty,#qk9),.hmr :is(#fdw,#pty,#qk9){display:none!important}
+.hmr .qw,.hmr.hd-c .qw{display:flex!important;justify-content:flex-end}.hmr #jpb{width:52px;height:52px}
+@media (orientation:portrait){.hmr #hx{margin-top:calc(6px + env(safe-area-inset-top,0px))}}
+@media (orientation:landscape) and (max-height:520px){.p-home.half .stk #hmpv{height:calc(100vh - var(--nb) - 190px)!important;height:calc(100dvh - var(--nb) - 190px)!important;min-height:110px}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -963,7 +982,7 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.57 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.58 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -7052,12 +7071,14 @@ function rp(keep = 1) {
   try { rp1(keep); } finally { TLZ = 0; }
 }
 /** 横屏的副本、首领页：左边横幅和次数，右边难度和按钮，不用一直往下翻 */
-const LSH4 = { quest: 1, map: 1, board: 1, arena: 1, draw: 1, off: 1, onl: 1, ck: 1, stat: 1, skill: 1, wheel: 1, pwup: 1, vip: 1, gem: 1, catx: 1, wl: 1, brl: 1, shop: 1 };
+const LSN4 = { battle: 1, chat: 1 }, LSH4 = { quest: 1, map: 1, board: 1, arena: 1, draw: 1, off: 1, onl: 1, ck: 1, stat: 1, skill: 1, wheel: 1, pwup: 1, vip: 1, gem: 1, catx: 1, wl: 1, brl: 1, shop: 1 };
 /** 任务、地图、排行、竞技：左边是自己的（当前任务、所在章节、奖励和名次、段位），右边是名单 */
 function lsTwo(h) {
   const t = document.createElement('template'); t.innerHTML = h; const K = [...t.content.childNodes].filter((n) => n.nodeType == 1 || n.textContent.trim()); if (K.length < 2) return h; const E = (n, s) => n.nodeType == 1 && n.matches(s), o = (L) => L.map((n) => (n.nodeType == 1 ? n.outerHTML : esc(n.textContent))).join('');
   if (pnl == 'map') { const R = K.filter((n) => E(n, 'details:not([open])')); return R.length ? o(K.filter((n) => !R.includes(n))) + SPL + o(R) : h; }
   if (pnl == 'draw') { const u = K[0], R = document.createElement('div'); if (!u.querySelector) return h; R.className = 'sum'; u.querySelectorAll('.pty,.sbt').forEach((n) => R.appendChild(n)); return u.outerHTML + SPL + R.outerHTML + o(K.slice(1)); }
+  if (pnl == 'job') { const L = K.filter((n) => E(n, '.jm,#jc,.jn,.big3') || n.nodeName == 'P'), Q = K.filter((n) => !L.includes(n)); return L.length && Q.length ? o(L) + SPL + o(Q) : h; }
+  if (K.length == 2 && E(K[0], '.kv')) return h; { const j = K.findIndex((n) => E(n, '.li')); if (j > 0 && pnl != 'shop' && K.slice(j).every((n) => E(n, '.li'))) return o(K.slice(0, j)) + SPL + o(K.slice(j)); if (!j || (K.length < 3 && t.content.textContent.length < 60 && !t.content.querySelector('canvas,img,button'))) return h; }
   const ty = pnl == 'wheel' && E(K[0], '.whb'); if (!ty && !['quest', 'board', 'arena', 'off'].includes(pnl)) { // 其他页：按高低分成两半
     const w = K.map((n) => (n.nodeType != 1 ? 20 : 30 + n.querySelectorAll('.kv').length * 27 + n.querySelectorAll('.li').length * 46 + n.querySelectorAll('button').length * 14 + n.querySelectorAll('canvas').length * 120 + n.textContent.length * 0.5)), all = w.reduce((a, b) => a + b, 0); let s = 0, bd = 1e9, z = 1; for (let j = 1; j < K.length; j++) { s += w[j - 1]; const d = Math.abs(all - 2 * s); if (d < bd) { bd = d; z = j; } } return o(K.slice(0, z)) + SPL + o(K.slice(z));
   }
@@ -7065,6 +7086,7 @@ function lsTwo(h) {
 }
 function lsHalf(h) {
   if (lsP() && LSH4[pnl] && !h.includes(SPL)) return lsTwo(h);
+  if (lsP() && !h.includes(SPL) && !LSN4[pnl] && !/class="?(dgh|pyb|swv)\b/.test(h.slice(0, 1500))) return lsTwo(h);
   if (!lsP() || h.includes(SPL) || !/class="?(dgh|pyb|swv)\b/.test(h.slice(0, 1500))) return h; const t = document.createElement('template'); t.innerHTML = h; const K = [...t.content.childNodes].filter((n) => n.nodeType == 1 || n.textContent.trim()); if (K.length < 3) return h;
   const w = K.map((n) => (n.nodeType != 1 ? 20 : n.matches('.dgh,.pyb,.swv') ? 110 : 34 + n.querySelectorAll('.kv').length * 27 + n.querySelectorAll('button').length * 22 + n.querySelectorAll('img').length * 18 + n.textContent.length * 0.55)), all = w.reduce((a, b) => a + b, 0);
   let i = K.findIndex((n, j) => j && n.nodeType == 1 && (n.matches('.dfb,.dgl') || n.querySelector('.dgl'))); if (i < 1) { let s = 0, bd = 1e9; i = 1; for (let j = 1; j < K.length; j++) { s += w[j - 1]; const d = Math.abs(all - 2 * s); if (d < bd) { bd = d; i = j; } } } i = Math.max(1, Math.min(K.length - 1, i));
@@ -7121,7 +7143,7 @@ function hud(full) {
   $('av').innerHTML = charImg(me.look, { h: me.wear.h, f: me.wear.f, c: me.wear.c, e: me.wear.e }); { const e = $('avr'); if (e && e.dataset.v != me.vip) { e.dataset.v = me.vip; e.innerHTML = vRing(me.vip) || '<s class=vrt style="--b:#64748b">V0</s>'; } }
   $('c1').textContent = kf(me.coins); $('c2').textContent = kf(me.diamonds); $('c3').textContent = usdT(); $('pwv').textContent = kf(pwr());
   $('hn').className = me.vip ? 'vfh vf ' + (me.vip > 10 ? 'vfs ' : '') + 'vf' + me.vip : ''; $('hn').innerHTML = 'Lv.' + me.level + ' <span class=hnm>' + icz(nm(me.username, me.name_color)) + '</span>';
-  $('ql').innerHTML = icz(`${qlOff ? '' : [['pay', icH('usd'), '充值', payDot()], ['shop', '🛒', '商店', RD.shop()], ['ck', '📅', '签到', !me.ck.claimed], ['onl', '⏰', '在线', onDot() || offCan()], ['bag', '🎁', '礼包', RD.gift(), 'gift'], ['vip', '👑', 'VIP', vipCan() || vgN(), vgN() && !vipCan() ? 'gift' : 'me']].map(([k, i, n, d, t]) => `<button onclick="openP('${k}'${t ? `,'${t}'` : ''})">${i}<b>${n}</b>${dotH(d)}</button>`).join('')}<button class=qx onclick="qlOff=qlOff?0:1;LS.s('r_ql',qlOff);hud()" aria-label="收起">${qlOff ? '›' : '‹'}</button>`);
+  $('ql').innerHTML = icz(`${qlOff && !hm9On() ? '' : [['pay', icH('usd'), '充值', payDot()], ['shop', '🛒', '商店', RD.shop()], ['ck', '📅', '签到', !me.ck.claimed], ['onl', '⏰', '在线', onDot() || offCan()], ['bag', '🎁', '礼包', RD.gift(), 'gift'], ['vip', '👑', 'VIP', vipCan() || vgN(), vgN() && !vipCan() ? 'gift' : 'me']].map(([k, i, n, d, t]) => `<button onclick="openP('${k}'${t ? `,'${t}'` : ''})">${i}<b>${n}</b>${dotH(d)}</button>`).join('')}<button class=qx onclick="qlOff=qlOff?0:1;LS.s('r_ql',qlOff);hud()" aria-label="收起">${qlOff ? '›' : '‹'}</button>`);
   $('sg').innerHTML = icz([['friend', '👥', '好友', INB.fr], ['team', '⚔️', '组队', INB.ti], ['guild', '🛡️', '公会', INB.reqs], ['trade', '🤝', '交易', INB.offers], ['emo', '🤗', '互动'], ['more', '☰', '更多']].map(([k, i, n, d]) => `<button onclick="openP('${k}')">${i}<b>${n}</b>${dotH(d)}</button>`).join(''));
   const M = MAP[W.id], hide = M.bossMob || M.tower; $('hx').className = hide ? 'hid' : ''; qBar(); evBtn(); navUI(); chB();
   const h = $('hud').firstChild.getBoundingClientRect().height; TOPH = h + (hide ? 60 : 58); dgBar.k = tmBar.h = null; dgBar(); tmBar(); document.documentElement.style.setProperty('--tp', h + 'px'); hudTick.t = 0;
@@ -12506,7 +12528,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.57 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.58 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -16806,6 +16828,12 @@ setInterval(() => {
   if (S.uid > QK9.u) { const N = S.inv.filter((i) => i.u >= QK9.u && betterIt(i)); QK9.u = S.uid; if (N.length) { const L = [...new Set([...QK9.L, ...N.map((i) => i.u)])].map(qk9Ok).filter(Boolean).sort((a, b) => ePow(withE(b, eqOf(b))) - ePow(withE(a, eqOf(a)))); const seen = new Set(); QK9.L = L.filter((i) => { const s = ETY[ety(i)][1]; return seen.has(s) ? 0 : seen.add(s); }).map((i) => i.u); QK9.t = 0; } } // 每个部位只留最好的一件
   if (QK9.L.length && !pnl && !document.hidden && (QK9.t += 0.4) > QK9T) { QK9.L.shift(); QK9.t = 0; QK9.h = ''; qk9Ui(); } if (QK9.L.length || QK9.h) qk9Ui();
 }, 400);
+
+/* ============================ 4z52. v2.58：在小屋和豪宅里只留菜单、活动图标和跳，其他先收起来，出来自动恢复 ============================ */
+const hm9On = () => mode == 'play' && !!W && !!W.id && rmOn();
+function hm9Up() { const on = hm9On(), b = document.body; if (b.classList.contains('hmr') == on) return; b.classList.toggle('hmr', on); if (mode == 'play' && me) hud(); }
+{ const g0 = goMap; goMap = (...a) => { const r = g0(...a); hm9Up(); return r; }; }
+setInterval(hm9Up, 300);
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
