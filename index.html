@@ -786,6 +786,16 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 @media (orientation:landscape) and (max-height:520px){:root{--nb:calc(46px + env(safe-area-inset-bottom,0px)*.62)}
 #nav{background:linear-gradient(#fff6cfe6,#ffeba6de);border-top:2.5px solid #f2b93b;box-shadow:0 -2px 8px #7a4a0026;padding-bottom:calc(env(safe-area-inset-bottom,0px)*.62)}}
 
+/* v2.51：蒂芙尼蓝（#0abab5 一系），带一点点透明 */
+.hd{background:linear-gradient(#8fe3dfeb,#5fd0cbeb);border-bottom:2.5px solid #fffdf2;box-shadow:0 2px 8px #064b4833}
+.cur button{background:#ffffffe0;color:#0b5552}.ex,.hb2 .gb{background:#0b6b67a6}.ex{border-color:#fff}.av{outline-color:#0abab5}.av em{background:#07908c}#hn{background:#fff}
+#nav{background:linear-gradient(#8fe3dfeb,#5fd0cbeb);border-top:2.5px solid #fffdf2;box-shadow:0 -2px 8px #064b4833}
+#nav b{text-shadow:0 0 2px #fff,0 1px 1px #fff,1px 0 1px #fff,-1px 0 1px #fff,0 -1px 1px #fff}
+#nav button:nth-child(1) b{color:#b03a08}#nav button:nth-child(2) b{color:#0f6b33}#nav button:nth-child(3) b{color:#b81f66}#nav button:nth-child(4) b{color:#8a4f05}#nav button:nth-child(5) b{color:#155a96}
+#nav .on::before{border-color:#fff}
+#tmb button:not(.on),#tmb .hdx,.ql .qx{background:#7fdcd8eb!important;color:#0b4f4c!important;box-shadow:inset 0 0 0 1.8px #fffdf2!important}
+@media (orientation:landscape) and (max-height:520px){#nav{background:linear-gradient(#8fe3dfeb,#5fd0cbeb);border-top:2.5px solid #fffdf2;box-shadow:0 -2px 8px #064b4833}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -880,7 +890,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.50 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.51 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -5980,8 +5990,9 @@ function fxD(q) {
 /* ---- 村里的小屋（原创：花瓣瓦、圆窗、星星屋顶） ---- */
 const TOWNH = [[480, 0.92, '#f0764f', '#fff1d6', '📜'], [690, 0.88, '#ec6aa0', '#fff6e4', '🛒'], [896, 0.88, '#6b8fd6', '#eef3f8', '🔨'], [1480, 0.95, '#9b7be0', '#f8efff', '🎁'], [1690, 0.88, '#3fae9a', '#effaf4', '🗼']];
 /* ---- 主循环 ---- */
+const RZ9 = { w: 0, h: 0, n: 0 };
 function resize() {
-  const w = innerWidth, h = innerHeight, port = h > w * 0.9;
+  const w = RZ9.w = cv.clientWidth || innerWidth, h = RZ9.h = cv.clientHeight || innerHeight, port = h > w * 0.9;
   DPR = Math.min(devicePixelRatio || 1, 2);
   CDP = LITE > 1 ? Math.min(DPR, 1.5) : DPR; cv.width = w * CDP; cv.height = h * CDP;
   PADB = mode == 'play' ? (port ? 156 : lsP() ? 92 : 120) : 0;
@@ -5999,7 +6010,7 @@ function liteT(dt) {
   if (LITE && FPS > 55) { if ((hiT += dt) > 10) { LITE--; hiT = 0; } } else hiT = 0;
 }
 function frame(ts) {
-  { const c = LITE > 1 ? Math.min(DPR, 1.5) : DPR; if (c != CDP) resize(); }
+  { const c = LITE > 1 ? Math.min(DPR, 1.5) : DPR; if (c != CDP || (++RZ9.n % 6 == 0 && (cv.clientWidth != RZ9.w || cv.clientHeight != RZ9.h))) resize(); }
   requestAnimationFrame(frame);
   if (document.hidden) { lastT = ts; return; }
   let dt = Math.min(0.1, (ts - lastT) / 1000 || 0); lastT = ts;
@@ -11224,7 +11235,7 @@ const bsImg = (i) => (i.length > 2 && i[0] == 'k' && i != 'k' ? `<img src="${thu
 function bsBar() {
   let e = $('bsb'); const m = W && W.boss, on = mode == 'play' && m && !m.dead && !pnl && !!BSK[bkOf(m)]; if (!e) { if (!on) return; e = document.createElement('button'); e.id = 'bsb'; e.setAttribute('aria-label', '首领技能和奖励'); e.onclick = bsPop; $('ctl').parentNode.appendChild(e); } if (!on) { if (e.style.display != 'none') e.style.display = 'none'; e.m = null; return; }
   if (e.m != m || e.df != (W.df || 0)) { e.m = m; e.df = W.df || 0; const L = [...new Set([...m.d.at])], R = bsRw(m); e.innerHTML = icz(`<span class=bsk>${L.map((p) => { const [i, n] = bsSk(m, p); return `<span data-p="${p}"><i style="--e:${p == 'e' ? EL[m.d.el || 0].c : m.d.c}">${icH(i)}<u></u><b></b></i><small>${n}</small></span>`; }).join('')}</span>`) + (0 ? `<span class=bsr><em>奖励</em>${R.map(([i, n]) => `<span>${bsImg(i)}${n ? `<b>${i == 'usd' ? '$' : '×'}${kf(n)}</b>` : ''}</span>`).join('')}</span>` : ''); }
-  e.style.display = ''; if (lsP()) LSR = Math.max(0, innerWidth - $('hud').getBoundingClientRect().right); e.style.top = Math.round(lsP() ? 47 + 42 * SCALE : (TOPH || 0) + 48 * SCALE) + 'px'; const rage = m.hp < m.hm * 0.5; e.classList.toggle('rg', rage);
+  e.style.display = ''; if (lsP()) LSR = Math.max(0, (cv.clientWidth || innerWidth) - $('hud').getBoundingClientRect().right); e.style.top = Math.round(lsP() ? 47 + 42 * SCALE : (TOPH || 0) + 48 * SCALE) + 'px'; const rage = m.hp < m.hm * 0.5; e.classList.toggle('rg', rage);
   e.querySelectorAll('[data-p]').forEach((q) => { const c = bsCd(m, q.dataset.p), mx = (rage ? 2.55 : 3.85) * 4, s = c == 0 ? '出招' : c < 0 ? '—' : c < 1 ? c.toFixed(1) : String(Math.ceil(c)); if (q.s != s) { q.s = s; q.querySelector('b').textContent = s; } q.classList.toggle('go', c == 0); q.classList.toggle('sn', c > 0 && c < 1.2); q.querySelector('u').style.setProperty('--p', (c <= 0 ? (c < 0 ? 1 : 0) : Math.min(1, c / mx)).toFixed(3)); });
 }
 setInterval(() => { if (W && (W.boss || $('bsb'))) bsBar(); }, 100);
@@ -12179,7 +12190,7 @@ async function tpMk() { const n = Math.floor(tpI()[1] / ZTF); if (n < 1) return;
 const FXR = (r, t = 0) => (r > 5 ? [`hsl(${(t * 140) % 360},95%,66%)`, '#ffffff', '#7b5cff'] : r > 4 ? [Math.sin(t * 7) > 0 ? '#ff5fc8' : '#5fb4ff', '#ffe3f7', '#ff5fc8'] : [COSR[r][1], ['#ffffff', '#d9ecff', '#f1dcff', '#fff2c0', '#ffd9c0'][r], COSR[r][1]]);
 function fxFull(dur, cut, fn) {
   return new Promise((ok) => {
-    const c = document.createElement('canvas'), d = Math.min(2, DPR || 1), w = innerWidth, h = innerHeight; c.id = 'cfx'; c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:70;touch-action:none'; c.width = w * d; c.height = h * d; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    const c = document.createElement('canvas'), d = Math.min(2, DPR || 1), w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight; c.id = 'cfx'; c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:70;touch-action:none'; c.width = w * d; c.height = h * d; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
     let t0 = performance.now(), on = 1, tm = 0; const end = () => { if (!on) return; on = 0; clearTimeout(tm); c.remove(); c.width = 0; ok(); }, arm = (s) => { clearTimeout(tm); tm = setTimeout(end, s * 1000 + 700); }; arm(dur);
     c.addEventListener('pointerdown', (e) => { e.preventDefault(); const t = (performance.now() - t0) / 1000; if (t < 0.25) return; if (t < cut) { t0 = performance.now() - cut * 1000; arm(dur - cut); } else if (t > cut + 0.5) setTimeout(end, 30); });
     const go = () => { if (!on) return; const t = (performance.now() - t0) / 1000; if (t >= dur) return end(); const b = X; X = c.getContext('2d'); try { X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, h); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; X.lineCap = X.lineJoin = 'round'; fn(w, h, t); } catch (e) { console.warn(e); end(); } finally { X = b; } requestAnimationFrame(go); }; go();
@@ -12387,7 +12398,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.50 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.51 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -15013,7 +15024,7 @@ async function wl6Make() {
 }
 /** 合成动画，约 9 秒：六把飞进来 → 绕圈注入能量 → 吸进中间 → 爆开 → 神器升起 */
 function w6Show(done) {
-  const old = $('w6'); if (old) old.remove(); const E1 = document.createElement('div'); E1.id = 'w6'; E1.innerHTML = '<canvas></canvas><button>跳过</button>'; document.body.appendChild(E1); const c = E1.firstChild, B1 = E1.lastChild, z = Math.min(2, window.devicePixelRatio || 1), w = innerWidth, h = innerHeight; c.width = w * z; c.height = h * z; const g = c.getContext('2d'), cx = w / 2, cy = h * 0.46, R0 = Math.min(w * 0.34, 170), im = [0, 1, 2, 3, 4, 5].map((i) => { const m = new Image(); m.src = wlImg(i); return m; });
+  const old = $('w6'); if (old) old.remove(); const E1 = document.createElement('div'); E1.id = 'w6'; E1.innerHTML = '<canvas></canvas><button>跳过</button>'; document.body.appendChild(E1); const c = E1.firstChild, B1 = E1.lastChild, z = Math.min(2, window.devicePixelRatio || 1), w = $('gc').clientWidth || innerWidth, h = $('gc').clientHeight || innerHeight; c.width = w * z; c.height = h * z; const g = c.getContext('2d'), cx = w / 2, cy = h * 0.46, R0 = Math.min(w * 0.34, 170), im = [0, 1, 2, 3, 4, 5].map((i) => { const m = new Image(); m.src = wlImg(i); return m; });
   let t = 0, l = performance.now(), end = 0; const hit = {}, on = (k, a, fn) => { if (!hit[k] && t >= a) { hit[k] = 1; fn(); } }, ez = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3), D2 = (c1, x, y, r, a) => { if (a <= 0 || r <= 0) return; g.globalAlpha = Math.min(1, a); const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c1); q.addColorStop(1, c1 + '00'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }, T1 = (s, y, sz, c1, a) => { g.save(); g.globalAlpha = a; g.font = `900 ${sz}px system-ui`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = sz * 0.24; g.strokeStyle = '#14083c'; g.strokeText(s, cx, y); g.fillStyle = c1; g.fillText(s, cx, y); g.restore(); };
   const S1 = Array.from({ length: 90 }, (_, i) => [(i * 0.618) % 1, (i * 0.382 + 0.13 * (i % 7)) % 1, 0.6 + (i % 5) * 0.4]), fin = () => { if (end) return; end = 1; B1.textContent = '收下'; B1.className = 'ok'; B1.onclick = () => { E1.classList.add('off'); setTimeout(() => E1.remove(), 260); rp(); done && done(); }; }; B1.onclick = () => { if (t < 6.6) t = 6.6; else { t = Math.max(t, 9); fin(); } };
   const fr = () => {
