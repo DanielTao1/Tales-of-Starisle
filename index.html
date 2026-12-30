@@ -838,6 +838,36 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 .dskr #ltw{right:246px;bottom:14px}
 }
 
+/* ============ v2.57：横屏的任务、竞技、地图、排行和副本一样左右两边；最上面那条补满左边 ============ */
+@media (orientation:landscape) and (max-height:520px){
+#pn.pg .gt{margin-left:calc(-1*var(--si));padding-left:calc(8px + var(--si))}#pn.pg .gts{padding-right:9px}
+.half:is(.p-quest,.p-map,.p-board,.p-arena,.p-off,.p-draw,.p-onl,.p-wheel,.p-pwup,.p-vip){font-size:15px}.half:is(.p-quest,.p-map,.p-board,.p-arena,.p-off,.p-draw,.p-onl,.p-wheel,.p-pwup,.p-vip) .big{font-size:18px}
+.half:is(.p-quest,.p-map,.p-board,.p-arena,.p-off,.p-draw,.p-onl,.p-wheel,.p-pwup,.p-vip) .c{margin-bottom:8px;border-radius:14px}.half:is(.p-quest,.p-map,.p-board,.p-arena,.p-off,.p-draw,.p-onl,.p-wheel,.p-pwup,.p-vip) p{margin:5px 0}.half:is(.p-quest,.p-map,.p-board,.p-arena,.p-off,.p-draw,.p-onl,.p-wheel,.p-pwup,.p-vip) .kv{padding:5px 0}
+.half:is(.p-quest,.p-map,.p-board,.p-arena,.p-off,.p-draw,.p-onl,.p-wheel,.p-pwup,.p-vip) .li{padding:7px 2px}.half:is(.p-quest,.p-map,.p-board,.p-arena,.p-off,.p-draw,.p-onl,.p-wheel,.p-pwup,.p-vip) .m{font-size:13px}.half:is(.p-quest,.p-map,.p-board,.p-arena,.p-off,.p-draw,.p-onl,.p-wheel,.p-pwup,.p-vip) .badge{font-size:12px}
+.p-arena.half .foe{padding:6px 9px;margin-bottom:7px}.p-map.half .chp summary>span{font-size:21px!important}.p-map.half .chp button,.p-board.half .li button{padding:8px 13px;font-size:14px}
+}
+
+/* v2.57：开箱领奖：底暗一点，奖励卡和按钮更清楚 */
+#pp:has(#gob){background:radial-gradient(circle at 50% 45%,#123a52f0,#061522f7)}.gow{text-align:center}
+.gow #gob{display:block;width:min(260px,70vw);min-height:50px;margin:8px auto 0;padding:9px 18px;border-radius:26px;border:3px solid #fff;background:linear-gradient(#ffc247,#ff8a1f 55%,#f26a0a)!important;color:#fff!important;font:900 21px/1.2 system-ui;letter-spacing:4px;text-indent:4px;text-shadow:0 0 2px #8a2f00,0 2px 0 #8a2f00,2px 0 0 #8a2f00,-2px 0 0 #8a2f00,0 -2px 0 #8a2f00!important;box-shadow:0 5px 0 #a8430a,0 0 22px #ffb84d99!important}
+.gow #gob:active{transform:translateY(3px);box-shadow:0 2px 0 #a8430a!important}
+@media (orientation:landscape) and (max-height:520px){.gow{max-width:min(860px,100%)}#go,#pp.qk #go{height:calc(100vh - 86px);height:calc(100dvh - 86px)}.gow #gob{margin-top:4px}}
+@media (orientation:landscape) and (max-height:520px){.p-arena.spl .stk #pvc{height:calc(100vh - var(--nb) - 112px)!important;height:calc(100dvh - var(--nb) - 112px)!important;max-height:240px}.p-quest.half .c .wide{padding:8px;margin-top:6px!important}}
+
+/* v2.57：快捷装备 */
+#qk9{position:fixed;z-index:9;display:none}.qkc{position:relative;width:132px;box-sizing:border-box;padding:7px 8px 9px;text-align:center;border-radius:18px;border:3px solid #fff;outline:2.5px solid var(--q);background:linear-gradient(#f2fffe,#c9f1ee);box-shadow:0 5px 14px #0006;color:#0b4f4c;animation:qkin .35s cubic-bezier(.3,1.6,.5,1)}@keyframes qkin{from{transform:translateX(-120%)}}
+.qkt{display:block;font:900 15px/20px system-ui;color:#0b5552}.qkc .it{width:66px;height:66px;margin:4px auto 5px;aspect-ratio:auto;box-shadow:0 0 14px var(--q)!important}.qkc .it svg{position:absolute;right:-9px;bottom:-5px;width:27px;height:27px;filter:drop-shadow(0 1px 2px #0008);animation:qkup .8s infinite alternate ease-in-out}@keyframes qkup{to{transform:translateY(-5px)}}
+.qkn b{display:block;font:900 14px/18px system-ui;color:color-mix(in srgb,var(--q) 55%,#10262a)}.qkn small{display:block;font:800 12.5px/17px system-ui;color:#128a35}
+.qkc .qkb{width:100%;min-height:38px;margin:6px 0 0;padding:4px;font:900 17px/1.2 system-ui;border-radius:13px;color:#fff!important;background:linear-gradient(#ffc247,#ff8a1f 60%,#f26a0a)!important;text-shadow:0 1px 2px #8a2f00,0 0 3px #8a2f00!important}
+.qkc .qkx{position:absolute;right:-12px;top:-12px;width:32px;height:32px;margin:0;padding:0;border-radius:50%;border:2.5px solid #fff;background:#0b6b67!important;color:#fff!important;font:900 19px/1 system-ui;display:grid;place-items:center;box-shadow:0 2px 5px #0005!important}
+@media (orientation:landscape) and (max-height:520px){.qkc{width:auto;display:grid;grid-template-columns:52px auto 62px;gap:0 10px;align-items:center;text-align:left;padding:6px 8px}.qkt{display:none}.qkc .it{width:48px;height:48px;margin:0}.qkc .it svg{width:22px;height:22px}.qkn b{white-space:nowrap}.qkc .qkb{margin:0;min-height:40px}}
+@media (prefers-reduced-motion:reduce){.qkc,.qkc .it svg{animation:none}}
+@media (orientation:landscape) and (max-height:520px){.p-draw.half .stk .sum{margin:0}.p-draw.half .stk #sc{height:calc(100vh - var(--nb) - 116px);height:calc(100dvh - var(--nb) - 116px);display:block}.p-draw.half .scr .sum{margin:0 0 8px;overflow:hidden}
+.p-draw.half .pty{padding:7px 12px 6px}.p-draw.half .pty b{font-size:15px}.p-draw.half .sbt{padding:4px 10px 9px}.p-draw.half .sbt button{padding:10px 4px}
+.p-off.half .c{margin-bottom:7px}.p-off.half .ofr{padding:5px 12px}.p-off.half .ofr :is(img,svg,canvas){width:32px!important;height:32px!important}.p-off.half .ofh{aspect-ratio:360/178}.p-off.half .wide{margin:0}}
+@media (orientation:landscape) and (max-height:520px){.p-wheel.half .whb{width:min(100%,calc(100vh - var(--nb) - 74px));margin:14px auto 0!important}}
+@media (orientation:landscape) and (max-height:520px){.p-wheel.half>.scr{padding-right:10px}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -875,7 +905,8 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 .sakc{background:linear-gradient(#fff,#fff)!important;box-shadow:0 2px 0 var(--k)!important}
 .svh{background:radial-gradient(80% 60% at 50% 22%,#0b1b2c,#0b1b2c 78%)}
 .svh.on{box-shadow:0 0 14px var(--c)}
-#svp{background:radial-gradient(80% 70% at 50% 25%,#0b1b2c,#0b1b2cf2 80%)}}
+#svp{background:radial-gradient(80% 70% at 50% 25%,#0b1b2c,#0b1b2cf2 80%)}
+.qkn b{color:var(--q)}}
 
 </style>
 </head>
@@ -932,7 +963,7 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.56 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.57 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -6525,22 +6556,33 @@ function goDraw() {
   const c = $('go'); if (!GO || GO.q) return; if (!c) { GO = null; return; }
   requestAnimationFrame(goDraw);
   const now = performance.now(); GO.t += Math.min(0.05, (now - GO.at) / 1000); GO.at = now;
-  const w = c.clientWidth, h = c.clientHeight, d = DPR, t = GO.t, B = X, cx = w / 2, cy = h * 0.6, op = Math.max(0, t - 1.5); if (c.width != Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+  const w = c.clientWidth, h = c.clientHeight, d = Math.min(3, devicePixelRatio || 1), t = GO.t, B = X, cx = w / 2, cy = h * 0.6, op = Math.max(0, t - 1.5), bxA = 1 - clamp((op - 0.35) / 0.4, 0, 1); if (c.width != Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
   if (op && !GO.b) { GO.b = 1; sfx('gift'); } if (op > 1.1 && GO.b < 2) { GO.b = 2; sfx('claim'); $('gob').style.visibility = 'visible'; }
   X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, h);
   try {
-    const glow = op ? 1 : t / 1.5, R = op ? Math.min(1, op * 3) * h * 0.62 : 50 + t * 34; X.globalCompositeOperation = 'lighter';
+    const glow = op ? 1 : t / 1.5, R = op ? Math.min(1, op * 3) * Math.min(h * 0.5, w * 0.6) : 50 + t * 34; X.globalCompositeOperation = 'lighter';
     X.save(); X.translate(cx, cy - (op ? 60 : 20)); X.rotate(t * 0.5); for (let i = 0; i < 16; i++) { X.rotate(TAU / 16); X.globalAlpha = glow * (i % 2 ? 0.16 : 0.34); const g = X.createLinearGradient(0, 0, 0, -R); g.addColorStop(0, `hsl(${(i * 45 + t * 60) % 360},100%,65%)`); g.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = g; X.beginPath(); X.moveTo(-5, 0); X.lineTo(5, 0); X.lineTo(R * 0.17, -R); X.lineTo(-R * 0.17, -R); X.fill(); } X.restore();
     const g0 = X.createRadialGradient(cx, cy - 20, 4, cx, cy - 20, R * 0.8); g0.addColorStop(0, '#fff3b0'); g0.addColorStop(0.4, '#f59e0b88'); g0.addColorStop(1, '#f59e0b00'); X.globalAlpha = glow * 0.9; X.fillStyle = g0; X.beginPath(); X.arc(cx, cy - 20, R * 0.8, 0, TAU); X.fill(); X.globalCompositeOperation = 'source-over'; X.globalAlpha = 1;
-    // 立体礼盒
-    const sk = op ? 0 : Math.sin(t * 46) * t * 0.055, z = op ? 1 - Math.min(0.16, op * 0.3) : 1 + t * 0.09, lid = op ? Math.min(1, op * 2.4) : 0; X.save(); X.translate(cx, cy + 44); X.rotate(sk); X.scale(z, z); X.globalAlpha = 0.35; el(X, 0, 4, 78, 13, '#000'); X.globalAlpha = 1;
+    // 立体礼盒：奖励出来以后慢慢淡掉，不挡卡片
+    if (bxA > 0) { const gA = (v) => (X.globalAlpha = v * bxA);
+    const sk = op ? 0 : Math.sin(t * 46) * t * 0.055, z = op ? 1 - Math.min(0.16, op * 0.3) : 1 + t * 0.09, lid = op ? Math.min(1, op * 2.4) : 0; X.save(); X.translate(cx, cy + 44); X.rotate(sk); X.scale(z, z); gA(0.35); el(X, 0, 4, 78, 13, '#000'); X.globalAlpha = 1;
     poly(X, [[0, -10], [66, -34], [62, -86], [0, -66]], '#b91c5c'); poly(X, [[0, -10], [-66, -34], [-62, -86], [0, -66]], '#ec4899'); poly(X, [[-24, -18.6], [-40, -24.5], [-38, -78.4], [-23, -73.6]], '#fde047'); poly(X, [[24, -18.6], [40, -24.5], [38, -78.4], [23, -73.6]], '#d9a406'); if (op) { poly(X, [[0, -66], [62, -86], [0, -106], [-62, -86]], '#fff7cc'); X.globalCompositeOperation = 'lighter'; const q = X.createLinearGradient(0, -86, 0, -240); q.addColorStop(0, '#fde68acc'); q.addColorStop(1, '#fde68a00'); poly(X, [[-58, -86], [58, -86], [104, -240], [-104, -240]], q); X.globalCompositeOperation = 'source-over'; }
-    X.save(); X.globalAlpha = 1 - Math.max(0, lid - 0.6) * 2.5; X.translate(lid * 70, -lid * 150 + lid * lid * 40); X.rotate(lid * 1.5); poly(X, [[0, -56], [72, -80], [72, -96], [0, -73]], '#db2777'); poly(X, [[0, -56], [-72, -80], [-72, -96], [0, -73]], '#f472b6'); poly(X, [[0, -73], [72, -96], [0, -119], [-72, -96]], '#fbcfe8'); poly(X, [[-44, -87], [-30, -82.6], [44, -105], [30, -109.6]], '#fde047'); poly(X, [[44, -87], [30, -82.6], [-44, -105], [-30, -109.6]], '#facc15'); X.lineWidth = 9; X.strokeStyle = '#f59e0b'; [-1, 1].forEach((s) => { X.beginPath(); X.ellipse(s * 19, -112, 18, 10, s * -0.5, 0, TAU); X.stroke(); }); el(X, 0, -102, 9, 8, '#fde047'); X.restore(); X.restore(); X.globalAlpha = 1;
+    X.save(); gA(Math.max(0, 1 - Math.max(0, lid - 0.6) * 2.5)); X.translate(lid * 70, -lid * 150 + lid * lid * 40); X.rotate(lid * 1.5); poly(X, [[0, -56], [72, -80], [72, -96], [0, -73]], '#db2777'); poly(X, [[0, -56], [-72, -80], [-72, -96], [0, -73]], '#f472b6'); poly(X, [[0, -73], [72, -96], [0, -119], [-72, -96]], '#fbcfe8'); poly(X, [[-44, -87], [-30, -82.6], [44, -105], [30, -109.6]], '#fde047'); poly(X, [[44, -87], [30, -82.6], [-44, -105], [-30, -109.6]], '#facc15'); X.lineWidth = 9; X.strokeStyle = '#f59e0b'; [-1, 1].forEach((s) => { X.beginPath(); X.ellipse(s * 19, -112, 18, 10, s * -0.5, 0, TAU); X.stroke(); }); el(X, 0, -102, 9, 8, '#fde047'); X.restore(); X.restore(); X.globalAlpha = 1; }
     // 彩带和星星
     if (op) for (let i = 0; i < 70; i++) { const a = (i * 2.399) % TAU, v = 130 + ((i * 53) % 190), q = Math.min(op, 3.2), px = cx + Math.cos(a) * v * (1 - Math.exp(-q * 2)), py = cy - 40 + Math.sin(a) * v * (1 - Math.exp(-q * 2)) + q * q * 34; X.globalAlpha = Math.max(0, 1 - q / 3.2); X.save(); X.translate(px, py); X.rotate(a + q * 5); if (i % 3) { X.fillStyle = `hsl(${(i * 47) % 360},95%,62%)`; X.fillRect(-4, -2, 8 * Math.abs(Math.cos(q * 6 + i)) + 1, 4.4); } else star(X, 0, 0, 7, 3, '#fde047'); X.restore(); }
-    X.globalAlpha = 1; if (op < 0.22 && op) { X.globalAlpha = 1 - op / 0.22; X.fillStyle = '#fff'; X.fillRect(0, 0, w, h); X.globalAlpha = 1; }
-    if (op) GO.L.forEach(([ic, n, nm1, col], i) => { const M = GO.L.length, rw = Math.ceil(M / 4), pr = Math.ceil(M / rw), ro = Math.floor(i / pr), N = Math.min(pr, M - ro * pr), zz = rw > 1 ? 0.78 : 1, q = clamp((op - 0.15 - i * Math.min(0.22, 0.9 / M)) / 0.5, 0, 1); if (!q) return; const e = 1 - (1 - q) ** 3, cw = Math.min(112, ((w - 24) / pr - 8) / zz), tx = cx + (i - ro * pr - (N - 1) / 2) * (cw * zz + 8), x = cx + (tx - cx) * e, y = cy - 40 + ((rw > 1 ? 108 + ro * 114 : h * 0.24) - cy + 40) * e + Math.sin(t * 2.4 + i) * 3, s = (0.3 + e * 0.7 + Math.sin(q * Math.PI) * 0.18) * zz, H = 136; X.save(); X.translate(x, y); X.scale(s, s); const g = X.createLinearGradient(0, -H / 2, 0, H / 2); g.addColorStop(0, '#334155'); g.addColorStop(1, '#0f172a'); rr(X, -cw / 2, -H / 2 + 5, cw, H, 16); X.fillStyle = '#0008'; X.fill(); rr(X, -cw / 2, -H / 2, cw, H, 16); X.fillStyle = g; X.fill(); X.strokeStyle = col; X.lineWidth = 3; X.stroke(); X.globalAlpha = 0.45; el(X, 0, -22, 34, 34, col); X.globalAlpha = 1; const im = ic[0] == 'k' ? GO.im[ic] : ico(icK(ic)); if (im && (im.width || im.complete)) X.drawImage(im, -34, -57, 68, 68); const v = Math.round(n * Math.min(1, Math.max(0, op - 0.4 - i * 0.22) / 0.9)); txt('+' + (n % 1 ? (v >= Math.round(n) ? n.toFixed(2).replace(/0$/, '') : v) : f(v)), 0, 34, 19, '#fff', '#000a', 900); txt(nm1, 0, 55, nm1.length > 5 ? 11.5 : 13, lit(col, 0.4), '#000a', 700); X.restore(); });
-    txt(op ? GO.n : '打开中…', cx, 30, 21, '#fff7cc', '#7c2d12', 900);
+    X.globalAlpha = 1; if (op < 0.22 && op) { X.globalAlpha = 1 - op / 0.22; const g = X.createRadialGradient(cx, cy - 30, 4, cx, cy - 30, h * 0.55); g.addColorStop(0, '#fff'); g.addColorStop(1, '#fff0'); X.fillStyle = g; X.fillRect(0, 0, w, h); X.globalAlpha = 1; }
+    if (op) {
+      const M = GO.L.length, mx = w > 520 ? Math.max(4, Math.floor((w - 20) / 112)) : 4, rows = Math.ceil(M / mx), per = Math.ceil(M / rows), H = 128, zz = Math.min(1.12, (h - 68) / (rows * (H + 12))), cw = Math.min(110, ((w - 16) / per - 9) / zz), my = 58 + (h - 62) / 2;
+      GO.L.forEach(([ic, n, nm1, col], i) => {
+        const q = clamp((op - 0.15 - i * Math.min(0.16, 0.8 / M)) / 0.45, 0, 1); if (!q) return; const ro = Math.floor(i / per), N = Math.min(per, M - ro * per), e = 1 - (1 - q) ** 3, x = cx + (i - ro * per - (N - 1) / 2) * (cw * zz + 9) * e, ty = my + (ro - (rows - 1) / 2) * (H + 12) * zz, y = cy - 40 + (ty - cy + 40) * e + (q < 1 ? 0 : Math.sin(t * 2.4 + i) * 2), s = (0.3 + e * 0.7 + Math.sin(q * Math.PI) * 0.18) * zz;
+        X.save(); X.translate(x, y); X.scale(s, s); X.save(); X.shadowColor = col; X.shadowBlur = 18; rr(X, -cw / 2, -H / 2 + 5, cw, H, 20); X.fillStyle = sh(col, 0.6); X.fill(); X.restore();
+        const g = X.createLinearGradient(0, -H / 2, 0, H / 2); g.addColorStop(0, '#ffffff'); g.addColorStop(1, lit(col, 0.75)); rr(X, -cw / 2, -H / 2, cw, H, 20); X.fillStyle = g; X.fill(); X.strokeStyle = col; X.lineWidth = 4; X.stroke(); X.globalAlpha = 0.28; el(X, 0, -22, 35, 35, col); X.globalAlpha = 1;
+        const im = ic[0] == 'k' ? GO.im[ic] : ico(icK(ic)); if (im && (im.width || im.complete)) X.drawImage(im, -36, -58, 72, 72);
+        const sw = (t * 0.55 + i * 0.13) % 1.6; if (q >= 1 && sw < 1) { X.save(); rr(X, -cw / 2 + 2, -H / 2 + 2, cw - 4, H - 4, 18); X.clip(); X.globalAlpha = 0.55; X.fillStyle = '#fff'; X.translate(-cw + sw * cw * 2, 0); X.rotate(0.35); X.fillRect(-7, -H, 14, H * 2); X.restore(); } // 一道亮光扫过
+        const v = Math.round(n * Math.min(1, Math.max(0, op - 0.4 - i * Math.min(0.16, 0.8 / M)) / 0.7)), tv = '+' + (n % 1 ? (v >= Math.round(n) ? n.toFixed(2).replace(/0$/, '') : v) : f(v)); txt(tv, 0, 36, Math.min(22, (cw - 10) / tv.length * 1.7), '#4a2200', '#fff', 900); txt(nm1, 0, 55, clamp((cw - 10) / nm1.length, 9, 14), sh(col, 0.42), '#fff', 900); X.restore(); });
+      const kt = clamp(op / 0.3, 0, 1), a = kt - 1, bk = 1 + 2.9 * a ** 3 + 1.9 * a ** 2; X.save(); X.translate(cx, 27); X.scale(bk, bk); X.font = '900 20px system-ui'; const fs = Math.min(20, (20 * (w - 90)) / X.measureText(GO.n).width), tw = (X.measureText(GO.n).width * fs) / 20 + 50; [-1, 1].forEach((s) => poly(X, [[s * (tw / 2 - 14), -10], [s * (tw / 2 + 18), -10], [s * (tw / 2 + 8), 8], [s * (tw / 2 + 18), 25], [s * (tw / 2 - 14), 25]], '#b84a00'));
+      rr(X, -tw / 2, -20, tw, 40, 14); const g = X.createLinearGradient(0, -20, 0, 20); g.addColorStop(0, '#ffc247'); g.addColorStop(1, '#ff7d1f'); X.fillStyle = g; X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 3; X.stroke(); txt(GO.n, 0, fs * 0.36, fs, '#fff', '#8a2f00', 900); X.restore();
+    } else txt('打开中…', cx, 34, 21, '#fff', '#7c2d12', 900);
   } finally { X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; X = B; }
 }
 /** 自动拾取 / 自动卖的开关，设置和背包里都有 */
@@ -7010,7 +7052,19 @@ function rp(keep = 1) {
   try { rp1(keep); } finally { TLZ = 0; }
 }
 /** 横屏的副本、首领页：左边横幅和次数，右边难度和按钮，不用一直往下翻 */
+const LSH4 = { quest: 1, map: 1, board: 1, arena: 1, draw: 1, off: 1, onl: 1, ck: 1, stat: 1, skill: 1, wheel: 1, pwup: 1, vip: 1, gem: 1, catx: 1, wl: 1, brl: 1, shop: 1 };
+/** 任务、地图、排行、竞技：左边是自己的（当前任务、所在章节、奖励和名次、段位），右边是名单 */
+function lsTwo(h) {
+  const t = document.createElement('template'); t.innerHTML = h; const K = [...t.content.childNodes].filter((n) => n.nodeType == 1 || n.textContent.trim()); if (K.length < 2) return h; const E = (n, s) => n.nodeType == 1 && n.matches(s), o = (L) => L.map((n) => (n.nodeType == 1 ? n.outerHTML : esc(n.textContent))).join('');
+  if (pnl == 'map') { const R = K.filter((n) => E(n, 'details:not([open])')); return R.length ? o(K.filter((n) => !R.includes(n))) + SPL + o(R) : h; }
+  if (pnl == 'draw') { const u = K[0], R = document.createElement('div'); if (!u.querySelector) return h; R.className = 'sum'; u.querySelectorAll('.pty,.sbt').forEach((n) => R.appendChild(n)); return u.outerHTML + SPL + R.outerHTML + o(K.slice(1)); }
+  const ty = pnl == 'wheel' && E(K[0], '.whb'); if (!ty && !['quest', 'board', 'arena', 'off'].includes(pnl)) { // 其他页：按高低分成两半
+    const w = K.map((n) => (n.nodeType != 1 ? 20 : 30 + n.querySelectorAll('.kv').length * 27 + n.querySelectorAll('.li').length * 46 + n.querySelectorAll('button').length * 14 + n.querySelectorAll('canvas').length * 120 + n.textContent.length * 0.5)), all = w.reduce((a, b) => a + b, 0); let s = 0, bd = 1e9, z = 1; for (let j = 1; j < K.length; j++) { s += w[j - 1]; const d = Math.abs(all - 2 * s); if (d < bd) { bd = d; z = j; } } return o(K.slice(0, z)) + SPL + o(K.slice(z));
+  }
+  let i = ty ? 1 : pnl == 'off' ? 2 : pnl == 'quest' ? 1 : K.findIndex((n) => E(n, '.foe,.li')); if (i < 0) i = pnl == 'board' ? K.length - 1 : 1; return i ? o(K.slice(0, i)) + SPL + o(K.slice(i)) : h;
+}
 function lsHalf(h) {
+  if (lsP() && LSH4[pnl] && !h.includes(SPL)) return lsTwo(h);
   if (!lsP() || h.includes(SPL) || !/class="?(dgh|pyb|swv)\b/.test(h.slice(0, 1500))) return h; const t = document.createElement('template'); t.innerHTML = h; const K = [...t.content.childNodes].filter((n) => n.nodeType == 1 || n.textContent.trim()); if (K.length < 3) return h;
   const w = K.map((n) => (n.nodeType != 1 ? 20 : n.matches('.dgh,.pyb,.swv') ? 110 : 34 + n.querySelectorAll('.kv').length * 27 + n.querySelectorAll('button').length * 22 + n.querySelectorAll('img').length * 18 + n.textContent.length * 0.55)), all = w.reduce((a, b) => a + b, 0);
   let i = K.findIndex((n, j) => j && n.nodeType == 1 && (n.matches('.dfb,.dgl') || n.querySelector('.dgl'))); if (i < 1) { let s = 0, bd = 1e9; i = 1; for (let j = 1; j < K.length; j++) { s += w[j - 1]; const d = Math.abs(all - 2 * s); if (d < bd) { bd = d; i = j; } } } i = Math.max(1, Math.min(K.length - 1, i));
@@ -8150,7 +8204,7 @@ function rwPaw(x, y, s, r) { X.save(); X.translate(x, y); X.rotate(r); X.scale(s
 function rwDraw() {
   const c = $('go'); if (!GO || !GO.q || !c) return; requestAnimationFrame(rwDraw);
   const now = performance.now(); GO.t += Math.min(0.05, (now - GO.at) / 1000); GO.at = now; const t = GO.t; if (t >= RWT) return giftEnd();
-  const w = c.clientWidth, h = c.clientHeight, d = DPR, B = X, cx = w / 2, cy = h * 0.52, st = GO.st, out = clamp((RWT - t) / 0.22, 0, 1), M = GO.L.length, per = M > 4 ? Math.ceil(M / Math.ceil(M / 4)) : M, rows = Math.ceil(M / per), z = rows > 2 ? 0.72 : rows > 1 ? 0.86 : 1, cw = Math.min(104, ((w - 16) / per - 8) / z), pop0 = st == 2 ? 0.3 : 0.24;
+  const w = c.clientWidth, h = c.clientHeight, d = Math.min(3, devicePixelRatio || 1), B = X, cx = w / 2, cy = h * 0.52, st = GO.st, out = clamp((RWT - t) / 0.22, 0, 1), M = GO.L.length, per = M > 4 ? Math.ceil(M / Math.ceil(M / 4)) : M, rows = Math.ceil(M / per), z = rows > 2 ? 0.72 : rows > 1 ? 0.86 : 1, cw = Math.min(104, ((w - 16) / per - 8) / z), pop0 = st == 2 ? 0.3 : 0.24;
   if (c.width != Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } if (!GO.b && t > pop0) { GO.b = 1; sfx('gift'); }
   X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, h);
   try {
@@ -12452,7 +12506,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.56 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.57 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -13882,8 +13936,8 @@ const jpF = (c) => { if (!c || !c.m || !spOk) return 0; const k = y3K(c.m); retu
 { const r0 = rider; rider = (x, y, o) => {
   const c = o.cos || {}; if (!o.jp || LITE > 1 || !jpF(c) || (o.at > 0 && o.at < 1)) return r0(x, y, o); const R = rdOf(c), S1 = spGet(c.m), up = ((R.sp && R.sp.up) || 0) * R.z, H = S1.h * R.z * 0.94, A = X.globalAlpha, t = o.t, hy = y - jpHy(c), oc = { ...o, face: 1, noShadow: 1, at: 0, cos: { ...c, w: null, m: null, a: null }, anim: 'idle', jp: 0 };
   if (c.w) mvWing(c, x, hy - 9, 1, { t, mv: 1 }, R, () => X.save()); X.globalAlpha = A; if (c.a) mvAura(c, x, y, t, R); X.globalAlpha = A; // 光环、翅膀在最后面
-  drawChar(x, hy, oc); X.globalAlpha = A; X.save(); X.beginPath(); X.rect(x - 600, y - 900, 1200, 940); X.clip(); const a0 = Y3A; Y3A = 1; try { mount0(c.m, x, y, 1, t, 0, R.z, c.mt || 1); } finally { Y3A = a0; X.restore(); } X.globalAlpha = A;
-  if (c.s) { drawChar(x, hy, { ...oc, cos: oc.cos, part: 'arm' }); X.globalAlpha = A; } // 武器永远看得到
+  drawChar(x, hy, { ...oc, part: 'body' }); X.globalAlpha = A; X.save(); X.beginPath(); X.rect(x - 600, y - 900, 1200, 940); X.clip(); const a0 = Y3A; Y3A = 1; try { mount0(c.m, x, y, 1, t, 0, R.z, c.mt || 1); } finally { Y3A = a0; X.restore(); } X.globalAlpha = A;
+  drawChar(x, hy, { ...oc, cos: oc.cos, part: 'arm' }); X.globalAlpha = A; // 武器永远看得到
 }; }
 { const u0 = tagUp; tagUp = (c, on, j) => { const v = u0(c, on); return on && j && LITE < 2 && jpF(mV(c)) ? Math.max(v, jpHy(mV(c)) + 92) : v; }; }
 /** 自己跳的时候也走上面这条；先把正面图准备好，第一次跳不会顿 */
@@ -16732,6 +16786,26 @@ setInterval(() => {
  * 普通坐骑比小怪大一点点，越稀有越大，混沌和公会战最大；普通宠物比小怪小一点。人物大小不变 */
 const MZ9K = [0.66, 0.66, 0.66, 0.67, 0.66, 0.66, 0.64, 0.62, 0.63, 0.78];
 { const z0 = mtZ; mtZ = (id, n) => { const z = z0(id, n); if (!id || !'mk'.includes(id[0])) return z; return z * MZ9K[id == 'mg0' || id == 'm99' ? 8 : id[0] == "k" ? 9 : cosI(id).r]; }; }
+
+/* ============================ 4z51. v2.57：捡到更好的装备，左边弹出“快捷装备”，点一下就穿上 ============================ */
+const QK9 = { L: [], S: null, u: 0, t: 0, h: '' }, QK9T = 14;
+const qk9Ok = (u) => { const it = S.inv.find((i) => i.u == u); return it && betterIt(it) ? it : null; };
+const qk9Up = (it) => { const o = eqOf(it), a = eStat(withE(it, o)), b = o ? eStat(o) : {}, L = Object.keys(a).map((k) => [k, a[k] - (b[k] || 0)]).filter((x) => x[1] > 0 && STN[x[0]]); return L.length ? STN[L[0][0]] + ' +' + f(L[0][1]) : '更强'; };
+function qk9No(s) { QK9.L.shift(); QK9.t = 0; QK9.h = ''; if (s) sfx('close'); qk9Ui(); }
+function qk9Go(u) { const it = qk9Ok(u); if (it) { const n = eName(it); wearIt(u); msg('穿上了 ' + n); fxA({ k: 'ring', x: P.x, y: P.y - 36, r: 80, c: RAR[it.r][1], d: 0.6 }); } qk9No(); }
+function qk9Ui() {
+  const on = mode == 'play' && me && S && !pnl && !P.dead && !GO, e = on || $('qk9') ? lay('qk9') : null; if (!e) return; let it = null;
+  if (on) { while (QK9.L.length && !(it = qk9Ok(QK9.L[0]))) { QK9.L.shift(); QK9.t = 0; } } if (!it) { if (e.style.display != 'none') e.style.display = 'none'; QK9.h = ''; return; }
+  const c = RAR[it.r][1], n = QK9.L.length - 1, h = `<div class=qkc style="--q:${c}"><button class=qkx onclick="qk9No(1)" aria-label="关掉">×</button><b class=qkt>快捷装备</b><span class="it ${it.r > 4 ? 'q' + it.r : ''}" style="--q:${c}">${eqI(it)}<svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 2 22 13h-5.500v9h-9v-9H2z" fill="#35d84a" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></svg></span><div class=qkn><b>${eName(it)}</b><small>${qk9Up(it)}${n ? ` · 还有 ${n} 件` : ''}</small></div><button class="bu qkb" onclick="qk9Go(${it.u})">穿上</button></div>`;
+  if (QK9.h != h) { QK9.h = h; e.innerHTML = icz(h); sfx('open'); } e.style.display = 'block';
+  // 放在聊天那一排上面；碎片提示在的时候排在它上面或右边
+  const r = $('chb') && $('chb').getBoundingClientRect(), w = $('fdw'), q = w && w.style.display != 'none' && w.offsetHeight ? w.getBoundingClientRect() : null, H = cv.clientHeight || innerHeight; if (!r || !r.height) return; const ls = lsP(), b = Math.round(H - (q && !ls ? q.top : r.top) + 8), l = Math.round(q && ls ? q.right + 8 : r.left), k = b + '|' + l; if (e.dataset.k != k) { e.dataset.k = k; e.style.bottom = b + 'px'; e.style.left = l + 'px'; }
+}
+setInterval(() => {
+  if (mode != 'play' || !me || !S) return; if (QK9.S != S || S.uid < QK9.u) { QK9.S = S; QK9.u = S.uid; QK9.L = []; QK9.t = 0; }
+  if (S.uid > QK9.u) { const N = S.inv.filter((i) => i.u >= QK9.u && betterIt(i)); QK9.u = S.uid; if (N.length) { const L = [...new Set([...QK9.L, ...N.map((i) => i.u)])].map(qk9Ok).filter(Boolean).sort((a, b) => ePow(withE(b, eqOf(b))) - ePow(withE(a, eqOf(a)))); const seen = new Set(); QK9.L = L.filter((i) => { const s = ETY[ety(i)][1]; return seen.has(s) ? 0 : seen.add(s); }).map((i) => i.u); QK9.t = 0; } } // 每个部位只留最好的一件
+  if (QK9.L.length && !pnl && !document.hidden && (QK9.t += 0.4) > QK9T) { QK9.L.shift(); QK9.t = 0; QK9.h = ''; qk9Ui(); } if (QK9.L.length || QK9.h) qk9Ui();
+}, 400);
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
