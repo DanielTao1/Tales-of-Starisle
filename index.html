@@ -832,9 +832,9 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.39 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.36 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
- * 数据库：先在 Supabase 运行 starisle-v2.39.sql
+ * 数据库：先在 Supabase 运行 starisle-v2.34.sql
  * ==========================================================================*/
 
 // ====== 只需要改这两行（Supabase → Project Settings → API）======
@@ -1330,14 +1330,12 @@ const MAXLV = 1e7;      // v2.16：等级没有上限（1000 万只是防止数�
 const mobx = (l) => Math.round(4 + 1.6 * Math.pow(l, 1.45));
 /* 升 1 级要打几只同级怪：一条平滑往上的线（NXT 是 [等级, 几只]，中间直线连起来）。「一天」= 6000 只（DAYX）。SQL 的 rpg_needx 要一样 */
 const DAYX = 6000;
-const NXT = [[1, 4], [10, 16], [15, 60], [25, 150], [35, 280], [45, 590], [55, 1100], [65, 1900], [75, 3100], [85, 4700], [95, 6400], [105, 8000], [115, 10000], [125, 12000], [135, 14000], [145, 16000], [155, 17000], [165, 19000], [175, 21000], [185, 23000], [195, 26000], [205, 27000], [215, 27000], [225, 28000], [235, 29000], [245, 30000], [255, 31000], [265, 33000], [275, 34000], [285, 35000], [295, 37000], [305, 37000], [315, 37000], [325, 37000], [335, 38000], [345, 38000], [355, 38000], [365, 38000], [375, 39000], [385, 39000], [395, 40000], [600, 56000], [1000, 80000], [1600, 120000]], needX = (l) => { for (let i = 1; i < NXT.length; i++) if (l <= NXT[i][0]) { const [a, b] = NXT[i - 1], [c, d] = NXT[i]; return Math.floor(b + ((l - a) * (d - b)) / (c - a) + 0.5); } return NXT[NXT.length - 1][1]; };
+const NXT = [[50, 241], [70, 420], [90, 680], [120, 900], [200, 1100], [275, 1700], [350, 2400], [600, 3000], [1200, 4000], [1600, 4600]], needX = (l) => { if (l <= 50) return 6 + 2.2 * l + 0.05 * l * l; for (let i = 1; i < NXT.length; i++) if (l <= NXT[i][0]) { const [a, b] = NXT[i - 1], [c, d] = NXT[i]; return Math.floor(b + ((l - a) * (d - b)) / (c - a) + 0.5); } return 4600; };
 const need = (l) => Math.floor(mobx(l) * needX(l));
-/** v2.37：所有「直接给经验」的奖励都用它：k 只同级怪的经验，但最多是升 1 级的 c 倍。这样等级越高，奖励占升级的比例越小。和 SQL 的 rpg_xpk 一样 */
-const xpK = (l, k, c) => Math.max(1, Math.floor(Math.min(k * mobx(l), need(l) * c)));
-/** 首领、副本的标准战斗力：第 1 个是 Lv.10，每 10 级一个。和 SQL 的 rpg_npw 一样 */
-const NPW = [3000, 12000, 30000, 65000, 130000, 240000, 420000, 720000, 1200000, 1900000, 2700000, 3700000, 5000000, 6500000, 8200000, 10200000, 12500000, 15000000, 18000000, 21000000, 24000000, 27000000, 30000000, 34000000, 38000000, 42000000, 47000000, 52000000, 58000000, 64000000, 70000000, 76000000, 83000000, 90000000, 98000000, 106000000, 114000000, 123000000, 132000000, 142000000], npw = (l) => NPW[clamp(Math.round(l / 10) - 1, 0, 39)];
+/** 200 级以后升级要打的怪变多，按「几只怪」给的经验奖励跟着乘 */
+const expF = (l) => Math.max(1, needX(l) / 1000);
 /** 经验花园一次给多少：L 级的人打难度 l */
-const dgXp = (L, l) => Math.max(1, Math.floor(Math.min((200 + 40 * l) * mobx(Math.max(L, 10 * l)), (need(L) * (10 + l)) / 100)));
+const dgXp = (L, l) => Math.max(mobx(DGL[l - 1]) * 150, mobx(L) * Math.floor(needX(L) * (0.6 + 0.04 * l) * (L <= 200 ? 0.35 : L <= 300 ? 0.35 - (L - 200) * 0.0007 : L <= 400 ? 0.28 - (L - 300) * 0.0006 : L <= 800 ? 0.22 - (L - 400) * 0.0001 : 0.18) + 0.5));
 /** 折线插值 */
 const lerpT = (T, l) => { let i = 1; while (i < T.length - 1 && l > T[i][0]) i++; const [a, b] = T[i - 1], [c, d] = T[i]; return b + (d - b) * Math.max(0, Math.min(1, (l - a) / (c - a))); };
 /* 难度曲线：怪物血量和攻击的倍数。前期 1~2 下一只，中期 3 下左右，后期 5~8 下，200 级后越来越硬 */
@@ -1346,13 +1344,9 @@ const HPX = [[1, 1], [20, 1.15], [40, 1.8], [100, 3.6], [200, 4.6], [300, 9.5]],
 const PWX = [[1, 5.0], [10, 6.8], [20, 8.0], [30, 8.8], [40, 9.43], [60, 10.37], [80, 11.11], [100, 11.6], [120, 11.95], [150, 12.38], [200, 13.0], [250, 13.82], [300, 14.44], [400, 15.0], [600, 15.8], [800, 16.45], [1000, 17.0], [1300, 17.7], [1600, 18.3]], DZX = [[1, 0.15], [40, 0.25], [100, 0.4], [200, 0.5], [300, 0.62]];
 const pwStd = (l) => Math.exp(lerpT(PWX, l));
 const dzM = (l, p, x = 0) => Math.max(0.5, Math.pow(Math.max(0.05, p / pwStd(l)), lerpT(DZX, l) + x));
-/** 1–9 级的成长：0 级攻击力正好 10，10 级起和以前一样。和 SQL 的 rpg_lvk 一样 */
-const lvK = (l) => (l >= 10 ? 1 : (1 + 0.55 * l) / 6.5);
-const mobHp = (l) => Math.round(lvK(l) * (((4 * (6 + 4.7 * l) + 10) * (8 + 2.1 * l)) / 100) * (2.9 + l * 0.06) * lerpT(HPX, l));
+const mobHp = (l) => Math.round((((4 * (6 + 4.7 * l) + 10) * (8 + 2.1 * l)) / 100) * (2.9 + l * 0.06) * lerpT(HPX, l));
 const mobAtk = (l) => (7 + 4.6 * l + 0.05 * l * l) * lerpT(ATX, l);
-/** 按等级给的金币、美元、碎片用的等级：v2.37 升级变慢后，同样玩了那么久的人拿到的和以前差不多。和 SQL 的 rpg_lve 一样 */
-const LVE = [[0, 0], [50, 50], [100, 180], [200, 700], [300, 1300], [400, 1600]], lvE = (l) => { for (let i = 1; i < 6; i++) if (l <= LVE[i][0]) { const [a, b] = LVE[i - 1], [c, d] = LVE[i]; return b + Math.floor(((l - a) * (d - b)) / (c - a)); } return Math.max(1600, l); };
-const mobCoin = (l) => 3 + 2.2 * lvE(l);
+const mobCoin = (l) => 3 + 2.2 * l;
 
 /* ---- 职业 ---- */
 const JOB = {
@@ -1367,7 +1361,7 @@ const JOB = {
 [['war', '裁决战神', '☄️', '所向无敌，一剑劈开大地'], ['mag', '星穹贤者', '🌠', '召来银河，瞬间清屏'], ['bow', '苍穹箭圣', '🔥', '一箭化凤，箭雨遮天'], ['thf', '永夜主宰', '🌙', '来去无影，星海为刃'], ['pir', '怒涛霸主', '🚢', '重炮齐鸣，轰平战场']].forEach(([k, n, ic, d]) => (JOB[k + '3'] = { ...JOB[k], n, ic, d, to: k + '4', base: k }));
 /* 四转 Lv.100、五转 Lv.150、六转 Lv.200 */
 [['war', ['破军武圣', '🐯', '一人一剑，踏破千军'], ['焚天战帝', '🔥', '剑起火海，战意焚天'], ['混沌战皇', '🐲', '混沌初开，万剑臣服']], ['mag', ['天启法尊', '🔮', '以星为眼，看透天机'], ['时空法皇', '⏳', '时间与空间，都听他的'], ['万象星主', '🌌', '举手之间，星河倒流']], ['bow', ['逐日神弓', '☀️', '箭比阳光更快'], ['穹天弓皇', '🦅', '九天之上，箭无虚发'], ['诸神猎星', '🌟', '连星星都躲不过他的箭']], ['thf', ['幽冥影帝', '👻', '黑夜是他的王座'], ['断空绝影', '⚡', '一步一杀，切开天空'], ['虚无之主', '🌑', '来自虚无，归于虚无']], ['pir', ['苍海炮圣', '🌊', '炮声一响，海浪都要让路'], ['雷狱船皇', '⛈️', '雷云为帆，万炮齐发'], ['深渊海神', '🔱', '深渊之下，唯他独尊']]].forEach(([k, ...L]) => L.forEach(([n, ic, d], i) => (JOB[k + (4 + i)] = { ...JOB[k], n, ic, d, to: k + (5 + i), base: k })));
-/* 七转 Lv.200、八转 Lv.250、九转 Lv.300 */
+/* 七转 Lv.200、八转 Lv.300、九转 Lv.500 */
 [['war', ['永恒剑神', '⚔️', '剑意不灭，一念斩星'], ['诸天武皇', '👑', '诸天万界，只认一把剑'], ['创世战尊', '🌟', '从他拔剑那天起，才有了天地']], ['mag', ['永恒星神', '🌠', '每颗星都是他的眼睛'], ['诸界法源', '🔮', '所有魔法，都从他这里来'], ['创世魔尊', '👑', '说一句话，就多一片星空']], ['bow', ['永恒日神', '☀️', '一箭射出，黑夜退去'], ['诸天神射', '🎯', '目标在哪个世界都一样'], ['创世弓尊', '👑', '第一缕光，是他射出来的']], ['thf', ['永恒夜神', '🌙', '夜有多长，他就有多强'], ['诸界影皇', '👻', '每个影子都听他的'], ['创世影尊', '👑', '光出现以前，只有他']], ['pir', ['永恒海神', '🌊', '七海同时起浪'], ['诸天炮皇', '💥', '一声令下，星河开炮'], ['创世舰尊', '👑', '开着第一艘船，驶过宇宙']]].forEach(([k, ...L]) => L.forEach(([n, ic, d], i) => (JOB[k + (7 + i)] = { ...JOB[k], n, ic, d, to: i < 2 ? k + (8 + i) : null, base: k })));
 const jb = (j) => (j == 'nov' ? 'nov' : j.slice(0, 3));
 const AP = { s: ['力量', '战士主属性'], d: ['敏捷', '弓手/炮手主属性'], i: ['智力', '法师主属性'], l: ['运气', '影侠主属性'] };
@@ -1448,7 +1442,7 @@ const ety = (it) => it.b.slice(0, -1), etr = (it) => +it.b.slice(-1);
 const eName = (it) => TIER[etr(it)][0] + ETY[ety(it)][0] + (it.k ? ' ' + rkN(it.k) : '') + (it.s ? ' +' + it.s : '');
 /** 强化倍率，必须和 SQL 的 rpg_em 一致 */
 const EM = (it) => (it.k > 0 ? 3.6 + (it.k - 1) * 1.7 + it.s * 0.016 : it.s <= 12 ? 1 + it.s * 0.06 : 1.72 + (it.s - 12) * 0.02);
-const eLv = (it) => etr(it) * 10;
+const eLv = (it) => Math.max(1, etr(it) * 10);
 function eStat(it) {
   const t = etr(it), k = RAR[it.r][2] * (it.q / 100) * EM(it), R = (v) => Math.max(1, Math.round(v * k));
   switch (ETY[ety(it)][1]) {
@@ -1546,18 +1540,14 @@ const BOSS = [
 /* 编号：章节 0–19；碎片、坐骑、复活时间用的编号里 10 是世界首领，所以第 11 章以后要加 1 */
 const CHL = [...'abcdefghijklmnopqrst', ...[...'abcdefghijklm'].map((c) => 'v' + c), 'u', 'ha', 'hb', 'hc', 'hd', 'he', 'hf'], LGI = 33; // 0–19 前 20 章，20–32 是 301–1600 级的 13 章，33 是最后的赤霄飞龙
 /** 章节 → 首领编号：10 是世界首领，21 是赤霄飞龙，22、23 是两只猫，24–36 是 13 章的坐骑首领。iB 反过来。SQL 的 rpg_bch 一样 */
-const bI = (ch) => (ch < 10 ? ch : ch < 20 ? ch + 1 : ch == LGI ? 21 : ch > LGI ? ch + 3 : ch + 4), iB = (i) => (i < 10 ? i : i < 21 ? i - 1 : i == 21 ? LGI : i > 36 ? i - 3 : i - 4), KBN = 43, MHL = [410, 510, 710, 910, 1210, 1560], bRc = (ch) => (ch > LGI ? [20, 21, 23, 25, 28, 32][ch - LGI - 1] : ch) /* 多首首领的奖励按差不多等级的那一章给，和 SQL 的 rpg_brc 一样 */, KBL = [...Array(KBN).keys()].filter((i) => i != 22 && i != 23);
-/** 等级 → 章节：每 10 级一章，331 级起都算最后一章。和 SQL 的 rpg_chb 一样 */
-const chOf = (l) => clamp(Math.floor((l - 1) / 10), 0, 32);
-/** 地图里的怪几级：噩梦高 200 级（201–530） */
-const dLm = (L, d) => L + (d ? 200 : 0);
+const bI = (ch) => (ch < 10 ? ch : ch < 20 ? ch + 1 : ch == LGI ? 21 : ch > LGI ? ch + 3 : ch + 4), iB = (i) => (i < 10 ? i : i < 21 ? i - 1 : i == 21 ? LGI : i > 36 ? i - 3 : i - 4), KBN = 43, MHL = [400, 500, 700, 900, 1200, 1550], bRc = (ch) => (ch > LGI ? [20, 21, 23, 25, 28, 32][ch - LGI - 1] : ch) /* 多首首领的奖励按差不多等级的那一章给，和 SQL 的 rpg_brc 一样 */, KBL = [...Array(KBN).keys()].filter((i) => i != 22 && i != 23);
+/** 等级 → 章节：200 级以前每 10 级一章，噩梦（201–300）每 5 级一章 */
+const chOf = (l) => (l <= 200 ? Math.max(0, Math.floor((l - 1) / 10)) : l <= 300 ? Math.min(19, Math.floor((l - 201) / 5)) : Math.min(32, 20 + Math.floor((l - 301) / 100)));
 /** 难度 d 时的怪物等级：噩梦把 1–200 压到 201–300 */
 const bL = (i) => (i > LGI ? MHL[i - LGI - 1] : i == LGI ? 1600 : i > 19 ? Math.min(1590, 400 + (i - 20) * 100) : (i + 1) * 10), dLv = (L, d) => (L > 300 ? L + 5 * d : d ? 200 + Math.ceil(L / 2) : L);
-/** 首领的需求等级：普通从 10 级开始，每只差 10 级；噩梦从 210 级开始，也是每只差 10 级。SQL 里的 rpg_brq 要一样 */
-const BRQ = Array.from({ length: 40 }, (_, i) => (i + 1) * 10);
-const bRq = (i, d) => (d ? 200 : 0) + BRQ[i], bOpen = (i, d) => me.level >= bRq(i, d);
-/** 首领实际按几级算（等级压制、经验）：不会比需求等级高 */
-const bEl = (m) => (m.d.boss && m.d.ch != null ? Math.min(m.d.lv, bRq(m.d.ch, W.df)) : m.d.lv);
+/** 首领的需求等级，提前 5 级开放。噩梦按 205、210… 但不会比普通还低。SQL 里的 rpg_brq 要一样 */
+const BRQ = [10, 30, 50, 75, 100, 130, 160, 200, 250, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1590, 1600, 300, 400, 600, 800, 1100, 1500];
+const bRq = (i, d) => (d ? Math.max(205 + 5 * i, BRQ[i]) : BRQ[i]), bOpen = (i, d) => me.level >= bRq(i, d) - 5;
 BOSS.forEach((b, i) => (MOB[b.k] = { ...b, i: bI(i), ch: i, boss: 1, lv: bL(i), fly: b.fl, hpx: 24 + i * 6, def: i * 3 }));
 
 /* ---- 地图：20 章 × 3 关 = 60 关，每章第 3 关有首领之门 ---- */
@@ -1589,18 +1579,18 @@ const MAP = { town: { n: '星屿村', sk: 'isle', w: 1900, r: 'aa', town: 1, em:
 const STG = []; // 60 关的编号，按顺序
 CHAP.forEach(([n, sk, ns, ms, c, em], i) => {
   const a = CHL[i];
-  ns.forEach((sn, k) => { const id = a + 'abc'[k], L = 1 + i * 10 + k * 3; STG.push(id); MAP[id] = { n: `${i + 1}-${k + 1} ${sn}`, ch: i, sk, em, w: 2400 + k * 150, mobs: ms[k].length > 1 ? ms[k] : [ms[k][0], ms[k][0]], L, lv: `Lv.${L}-${L + 2}`, c, l: k ? a + 'abc'[k - 1] : i ? CHL[i - 1] + 'c' : 'town', r: k < 2 ? a + 'abc'[k + 1] : i < 32 ? CHL[i + 1] + 'a' : null, boss: k == 2 ? a + 'boss' : null }; });
+  ns.forEach((sn, k) => { const id = a + 'abc'[k], L = i > 19 ? 301 + (i - 20) * 100 + (i == 32 ? [0, 49, 97][k] : k * 35) : 1 + i * 10 + k * 3; STG.push(id); MAP[id] = { n: `${i + 1}-${k + 1} ${sn}`, ch: i, sk, em, w: 2400 + k * 150, mobs: ms[k].length > 1 ? ms[k] : [ms[k][0], ms[k][0]], L, lv: `Lv.${L}-${L + 2}`, c, l: k ? a + 'abc'[k - 1] : i ? CHL[i - 1] + 'c' : 'town', r: k < 2 ? a + 'abc'[k + 1] : i < 32 ? CHL[i + 1] + 'a' : null, boss: k == 2 ? a + 'boss' : null }; });
   MAP[a + 'boss'] = { n: BOSS[i].room, ch: i, sk, em, w: 1400, l: a + 'c', mobs: [], bossMob: BOSS[i].k, L: bL(i), lv: '首领 Lv.' + BRQ[i], c };
 });
-MAP.uboss = { n: BOSS[LGI].room, ch: LGI, sk: 'sw1', em: '💧🐚🫧', w: 1400, l: 'town', mobs: [], bossMob: 'lung', L: 1600, lv: '首领 Lv.' + BRQ[LGI], c: ['#7fd0ff', '#2f4f9c', '#e3f8ff'] };
+MAP.uboss = { n: BOSS[LGI].room, ch: LGI, sk: 'sw1', em: '💧🐚🫧', w: 1400, l: 'town', mobs: [], bossMob: 'lung', L: 1600, lv: '首领 Lv.1600', c: ['#7fd0ff', '#2f4f9c', '#e3f8ff'] };
 ['sw20', 'sw3', 'sw17', 'sw21', 'sw12', 'sw22'].forEach((sk, j) => { const i = LGI + 1 + j, b = BOSS[i]; MAP[CHL[i] + 'boss'] = { n: b.room, ch: i, sk, em: ['🔥✨🌟', '🔮✨🌙', '❄️💎✨', '🔥🌟✨', '🦇🔮✨', '💀🔮✨'][j], w: 1400, l: 'town', mobs: [], bossMob: b.k, L: bL(i), lv: '首领 Lv.' + BRQ[i], c: [['#e86a4a', '#3a0c16', '#ffd0a0'], ['#a267d8', '#33205c', '#ffb8ec'], ['#e6fbff', '#2a6a86', '#a8ffd8'], ['#ffe08a', '#7a4a10', '#fffbe0'], ['#8a5ac0', '#2a1540', '#ffb35c'], ['#a87bff', '#120a30', '#ff9be8']][j] }; });
 MAP.wb = { n: '星屿祭坛', sk: 'cny', em: '🦴✨🌟', w: 1400, l: null, mobs: [], tower: 1, wb: 1, L: 15, lv: '世界首领', c: ['#c9742c', '#5c1414', '#fde047'] };
 MAP.dg = { n: '每日副本', sk: 'cny', em: '✨💎🌟', w: 1300, l: null, mobs: [], tower: 1, dg: 1, L: 10, lv: '', c: ['#7c5cbf', '#2b1b3d', '#fde047'] };
 MAP.tower = { n: '试炼塔', sk: 'hw', em: '🗼✨🔮', w: 1300, l: 'town', mobs: [], tower: 1, L: 10, lv: '每层 60 秒', c: ['#7c5cbf', '#2b1b3d', '#fde047'] };
 const mobsOf = (id) => [...new Set(MAP[id].mobs || [])];
 /** 现在最适合练级的关卡 */
-const bestStage = () => STG.filter((k) => dLm(MAP[k].L, dfBest()) <= me.level).pop() || 'aa';
-const mapLv = (id, d = (S && S.df) || 0) => { const m = MAP[id]; return m.ch == null ? m.lv : m.bossMob ? '首领 Lv.' + bRq(m.ch, d) : `Lv.${dLm(m.L, d)}–${dLm(m.L + 2, d)}`; };
+const bestStage = () => STG.filter((k) => dLv(MAP[k].L, dfBest()) <= me.level).pop() || 'aa';
+const mapLv = (id, d = (S && S.df) || 0) => { const m = MAP[id]; return m.ch == null ? m.lv : m.bossMob ? '首领 Lv.' + bRq(m.ch, d) : `Lv.${dLv(m.L, d)}–${dLv(m.L + 2, d)}`; };
 const NPC = [
   { id: 'chief', n: '陶村长', x: 480, look: { g: 'm', sk: '#f2c9a5', hs: 8, hc: '#e9e4f2', ts: 1, tc: '#b45309', bc: '#78350f' }, cos: { o: 'o23' }, acc: 'beard', wk: 'staff', wt: 3, tag: '任务' },
   { id: 'shop', n: '杂货店 小桃', x: 680, look: { g: 'f', sk: '#fde0c8', hs: 7, hc: '#c4633a', ts: 2, tc: '#ec4899', bc: '#334155' }, cos: { c: 'c27', o: 'o28' }, tag: '商店' },
@@ -1641,10 +1631,10 @@ const QT = [
 ];
 const QUEST = [];
 {
-  const add = (lv0, dia, mob, map, n, t, d, lv = lv0 > 1 ? lv0 : 0) => QUEST.push({ id: QUEST.length + 1, lv, dia, mob, map, n, t, d, exp: Math.floor(need(lv) * (lv > 10 ? 0.3 : 0.6)), coins: 200 + lv * 60 });
+  const add = (lv, dia, mob, map, n, t, d) => QUEST.push({ id: QUEST.length + 1, lv, dia, mob, map, n, t, d, exp: Math.floor(need(lv) * 0.6), coins: 200 + lv * 60 });
   CHAP.forEach((c, i) => {
     const a = CHL[i];
-    [0, 1, 2].forEach((k) => { const id = a + 'abc'[k], L = MAP[id].L; add(L, i > 19 ? 55 + Math.floor(((i - 20) * 100 + (i == 32 ? [0, 49, 97][k] : k * 35)) / 20) : 5 + Math.floor(L / 4), c[3][k][0], id, Math.min(60, 5 + i * 5 + k * 5), ...QT[i][k]); });
+    [0, 1, 2].forEach((k) => { const id = a + 'abc'[k], L = MAP[id].L; add(L, L > 300 ? 55 + Math.floor((L - 301) / 20) : 5 + Math.floor(L / 4), c[3][k][0], id, Math.min(60, 5 + i * 5 + k * 5), ...QT[i][k]); });
     if (i == 0) add(10, 30, '@job', 'town', 1, '选择你的路', '你已经不是新手了，找转职导师云止选一个职业。');
     if (i == 2) add(30, 40, '@job2', 'town', 1, '更高的山', '云止说，你可以二次转职了。');
     if (i > 9) return add(BRQ[i], 30 + i * 10, BOSS[i].k, a + 'boss', 1, ...QT[i][3]);
@@ -1692,13 +1682,9 @@ const BND2 = [3e3, 3e4, 1e5, 3e5, 9e5, 18e5, 36e5, 7e6, 12e6, 19e6, 29e6, 43e6, 
 /** v1.98 每只首领需要的战斗力。噩梦至少是同一只普通首领的 2 倍 */
 /** 301–1600 级的 13 只坐骑首领：普通要多少战斗力，噩梦是 2 倍 */
 const BND3 = [33e6, 5e7, 72e6, 1e8, 14e7, 185e6, 24e7, 3e8, 37e7, 46e7, 54e7, 64e7, 72e7], b3N = (lv) => BND3[clamp(Math.round((lv - 400) / 100), 0, 12)] * (lv % 10 == 5 ? 2 : 1);
-/** v2.37：每只首领要的战斗力，按需求等级算。lv 是首领自己的编号等级（bL、dLv 给的），噩梦比同等级的普通首领高一半 */
-const BNK = {}, bNk = (lv) => { if (!BNK.n) { BNK.n = 1; for (let i = 0; i < 40; i++) [0, 1].forEach((d) => (BNK[dLv(bL(i), d)] = [i, d])); } return BNK[lv] || [clamp(Math.round(lv / 10) - 1, 0, 39), 0]; };
-const bNeed = (lv) => { const [i, d] = bNk(lv); return d ? sig2(1.5 * (i < 20 ? NPW[i + 20] : NPW[39] * Math.pow(1.06, i - 19))) : NPW[i]; };
+const bNeed = (lv) => (lv > 1600 ? 16e8 : lv > 1595 ? 8e8 : lv > 300 ? b3N(lv) : lv <= 200 ? BND2[clamp(Math.round(lv / 10) - 1, 0, 19)] : Math.max(bNeed0(lv), 2 * BND2[clamp(Math.round((lv - 205) / 5), 0, 19)]));
 /** 以前的数字，只用来算首领的攻击力 */
-const bOld = (lv) => (lv > 1600 ? 16e8 : lv > 1595 ? 8e8 : lv > 300 ? b3N(lv) : lv <= 200 ? BND2[clamp(Math.round(lv / 10) - 1, 0, 19)] : Math.max(bOld0(lv), 2 * BND2[clamp(Math.round((lv - 205) / 5), 0, 19)])), bOld0 = (lv) => (lv > 300 && lv < 1596 ? b3N(lv) / 18 : lv > 1500 ? (lv > 1600 ? 9e7 : 45e6) : lv <= 200 ? BND[clamp(Math.round(lv / 10) - 1, 0, 19)] : Math.round(24 * Math.pow(3.5, clamp((lv - 205) / 95, 0, 1))) * 1e6);
-/** 攻击力用的数字：普通首领按战斗力在旧表里找对应的，噩梦保持和战斗力的比例 */
-const bNeed0 = (lv) => { const [i, d] = bNk(lv), n = bNeed(lv); return d || i > 19 ? (n * bOld0(lv)) / bOld(lv) : lgT(BND2.map((x, j) => [x, BND[j]]), n); }, bHp = (lv) => Math.round(bNeed(lv) * lerpT(BHX, lv) * (BWD.includes(lv) ? 0.8 : 1)); // 木属性首领会回血，血量少一些
+const bNeed0 = (lv) => (lv > 300 && lv < 1596 ? b3N(lv) / 18 : lv > 1500 ? (lv > 1600 ? 9e7 : 45e6) : lv <= 200 ? BND[clamp(Math.round(lv / 10) - 1, 0, 19)] : Math.round(24 * Math.pow(3.5, clamp((lv - 205) / 95, 0, 1))) * 1e6), bHp = (lv) => Math.round(bNeed(lv) * lerpT(BHX, lv) * (BWD.includes(lv) ? 0.8 : 1)); // 木属性首领会回血，血量少一些
 const BATX = [[10, 0.6], [20, 1.2], [30, 2.2], [60, 3], [200, 3.1], [300, 2.5]];
 /** 战斗力压制：不够推荐值时，首领打得更痛；超过了就轻一些 */
 const bHard = (lv, p) => Math.max(0.6, Math.min(2.4, Math.pow(bNeed(lv) / Math.max(1, p), 0.8)));
@@ -2935,7 +2921,7 @@ const isTs = (id) => typeof id == 'string' && /^[mwphfcobeas]\d\d$/.test(id), TS
 const crO = (c) => COSR[c && c.ts == 100 ? 8 : c.r];
 const FXT = [0, 0, 0, 1, 4, 5, 6, 6, 6], TSF = ['', '', '', '微光特效', '神话特效', '蓝粉特效', '彩虹特效', '太空特效', '混沌特效'];
 /** 每件加多少（百分之一 %）：攻击、生命（翅膀）、暴击（光环）。每升 1 级多三成 */
-const COSA = [20, 40, 60, 100, 210, 420, 1330, 4830, 6930], COSH = [30, 70, 100, 170, 350, 700, 2100, 6930, 6930], COSC = [10, 30, 60, 90, 150, 300, 600, 1000, 1000];
+const COSA = [30, 60, 90, 150, 300, 600, 1900, 6900, 9900], COSH = [50, 100, 150, 250, 500, 1000, 3000, 9900, 9900], COSC = [10, 30, 60, 90, 150, 300, 600, 1000, 1000];
 /** 套装：同一套穿 3 / 6 / 11 件，[攻击 %, 生命 %] */
 const TSS = [[1, 2, 3], [2, 3, 6], [2, 4, 9], [4, 8, 15], [6, 12, 24], [10, 20, 40], [19, 38, 76], [69, 138, 207]], tsSt = (r, n) => (n > 10 ? TSS[r][2] : n > 5 ? TSS[r][1] : n > 2 ? TSS[r][0] : 0);
 const tsCnt = (w) => { const o = {}; TSO.forEach((k) => (k == 'p' ? [...new Set(w.p || [])] : [w[k]]).forEach((id, j, L) => { if (isTs(id)) { const n = +id.slice(1); o[n] = o[n] || new Set(); o[n].add(k); } void j; void L; })); return Object.entries(o).map(([n, s]) => [+n, s.size]); };
@@ -3120,7 +3106,7 @@ const fxr = (id) => FXT[cosI(id).r];
 const COSALL = () => Object.keys(COS).reduce((a, k) => a + cosTot(k), 0);
 const COSR = [['普通', '#7f93a3'], ['稀有', '#3b8df0'], ['史诗', '#a457ec'], ['传说', '#f09a1a'], ['神话', '#ef2b2d'], ['蓝粉', '#ff5fc8'], ['彩虹', '#12b5a0'], ['太空', '#6a4cff'], ['混沌', '#2a1458']];
 // 外观攻击加成：只要拥有就加，全部叠加（不用穿在身上）。每 10 件再 +0.05%
-const cosV = (T, id) => Math.round((T[cosI(id).r] * (10 + 3 * cosL(id))) / 10), cosA10 = (id) => 200 * ztN(id) + (id[0] == 'k' ? 70 + 7 * cosI(id).i + 14 * starN(cosI(id).i) : id[0] == 'w' || id[0] == 'a' ? 0 : cosV(COSA, id)), cosA = (id) => cosA10(id) / 100; // 每升 1 级多 30%
+const cosV = (T, id) => Math.round((T[cosI(id).r] * (10 + 3 * cosL(id))) / 10), cosA10 = (id) => 200 * ztN(id) + (id[0] == 'k' ? 100 + 10 * cosI(id).i + 20 * starN(cosI(id).i) : id[0] == 'w' || id[0] == 'a' ? 0 : cosV(COSA, id)), cosA = (id) => cosA10(id) / 100; // 每升 1 级多 30%
 // // 首领伙伴 +1% ~ +2%，每升 1 星再 +0.2%
 /** 翅膀加生命、光环加暴击：拥有就算，单位 % */
 const cosHp = () => me.cos.reduce((a, id) => a + (id[0] == 'w' ? cosV(COSH, id) : 0), 0) / 100, cosCr = () => me.cos.reduce((a, id) => a + (id[0] == 'a' ? cosV(COSC, id) : 0), 0) / 100;
@@ -4107,7 +4093,7 @@ MD.dog = (t, m) => {
 
 
 /* ============================ 2j. 六次转职的光效：绿 → 紫 → 金 → 青 → 红 → 彩虹，越高越华丽 ============================ */
-const jTier = (j) => (!j || j == 'nov' ? 0 : /[2-9]$/.test(j) ? +j.slice(-1) : 1), JLV = [0, 10, 30, 60, 100, 150, 200, 200, 250, 300], JTA = [0, 0, 0, 0, 8, 18, 30, 45, 65, 90], JTC = ['#ffffff', '#4ade80', '#c084fc', '#fbbf24', '#22d3ee', '#fb4b5f', '#f0abfc', '#5ad1ff', '#ff9a3c', '#ffe27a'], JTD = ['#94a3b8', '#16a34a', '#7c3aed', '#f59e0b', '#0891b2', '#dc2626', '#d946ef', '#1d6fe0', '#e0560c', '#c98a00'];
+const jTier = (j) => (!j || j == 'nov' ? 0 : /[2-9]$/.test(j) ? +j.slice(-1) : 1), JLV = [0, 10, 30, 60, 100, 150, 200, 200, 300, 500], JTA = [0, 0, 0, 0, 8, 18, 30, 45, 65, 90], JTC = ['#ffffff', '#4ade80', '#c084fc', '#fbbf24', '#22d3ee', '#fb4b5f', '#f0abfc', '#5ad1ff', '#ff9a3c', '#ffe27a'], JTD = ['#94a3b8', '#16a34a', '#7c3aed', '#f59e0b', '#0891b2', '#dc2626', '#d946ef', '#1d6fe0', '#e0560c', '#c98a00'];
 const JCN = ['', '绿色', '紫色', '金黄色', '青蓝色', '赤红色', '彩虹', '星神蓝', '天火', '创世金'], JZN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 /** back=1 画在人物后面。y 是地面 */
 function jobFx(k, x, y, t, back, up = 0) {
@@ -5140,7 +5126,7 @@ let LSR = 0, VW = 0, VH = 0, SCALE = 1, PADB = 0, DPR = 1, mode = 'login';
 const R1 = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick1 = (a) => a[Math.floor(Math.random() * a.length)];
 
 function newState() {
-  return { ap: { s: 0, d: 0, i: 0, l: 0 }, sk: { nov1: 1 }, slot: ['nov1', null, null, null], inv: [], eq: { weapon: { u: 1, b: 'sword0', r: 0, s: 0, q: 100 }, hat: null, top: null, shoe: null, cape: null, ring: null, glove: null, neck: null }, pet: {}, tower: 0, uid: 2, use: { hp1: 15, mp1: 10, home: 3 }, pot: ['hp1', 'mp1'], q: { id: 1, on: 0, n: 0 }, vis: ['town'], hp: 100, mp: 30, auto: 1, kills: 0 };
+  return { ap: { s: 0, d: 0, i: 0, l: 0 }, sk: { nov1: 1 }, slot: ['nov1', null, null, null], inv: [], eq: { weapon: { u: 1, b: 'sword0', r: 0, s: 0, q: 100 }, hat: null, top: null, shoe: null, cape: null, ring: null, glove: null, neck: null }, pet: {}, tower: 0, uid: 2, use: { hp1: 15, mp1: 10, home: 3 }, pot: ['hp1', 'mp1'], q: { id: 1, on: 0, n: 0 }, vis: ['town'], hp: 68, mp: 40, auto: 1, kills: 0 };
 }
 /** 旧存档或缺字段时补齐，避免版本更新后报错 */
 function fixState(s) {
@@ -5153,9 +5139,9 @@ function fixState(s) {
   s.slot = [0, 1, 2, 3, 4, 5].map((i) => (SKILL[s.slot[i]] ? s.slot[i] : null));
   return s;
 }
-const apTotal = () => Math.max(0, me.level - 1) * 5;
+const apTotal = () => (me.level - 1) * 5;
 const apLeft = () => apTotal() - Object.values(S.ap).reduce((a, b) => a + b, 0);
-const spTotal = () => (me.job == 'nov' ? Math.max(1, me.level) : 3 + Math.max(0, Math.min(me.level, 30) - 10) * 2 + Math.max(0, me.level - 30) + Math.max(0, jTier(me.job) - 2) * 10);
+const spTotal = () => (me.job == 'nov' ? me.level : 3 + Math.max(0, Math.min(me.level, 30) - 10) * 2 + Math.max(0, me.level - 30) + Math.max(0, jTier(me.job) - 2) * 10);
 const spLeft = () => spTotal() - Object.entries(S.sk).reduce((a, [k, v]) => a + (!SKILL[k] ? 0 : isFl(k) ? Math.max(0, v - 1) : me.job == 'nov' || SKILL[k].j != 'nov' ? v : 0), 0);
 
 function calc() {
@@ -5169,14 +5155,14 @@ function calc() {
   const cq = clB(), hx = (1 + (cosHp() + setP(me.wear)[1] + cardB()[1] + Math.floor(petB()[1] / 100)) / 100) * (1 + cq[1] / 100); // cq：蓝粉、黑色、彩色套装
   ST = {
     a, main, atk,
-    dmg: ((main * 4 + sec) * atk) / 100 * lvK(me.level) * (1 + bv('atk')) * (1 + (cosAll100() + (VB.atk(me.vip) + gLv() + cardB()[0]) * 100 + petB()[0]) / 100 / 100) * (1 + sb.a / 100) * (1 + ja / 100) * (1 + cq[0] / 100),
+    dmg: ((main * 4 + sec) * atk) / 100 * (1 + bv('atk')) * (1 + (cosAll100() + (VB.atk(me.vip) + gLv() + cardB()[0]) * 100 + petB()[0]) / 100 / 100) * (1 + sb.a / 100) * (1 + ja / 100) * (1 + cq[0] / 100),
     def: Math.round((4 + me.level * 0.8 + g.def) * (1 + bv('def')) * (1 + sb.h / 100)),
-    hpM: Math.round((100 + j.hp * me.level + g.hp) * (1 + pv('hp')) * hx * (1 + sb.h / 100)), hx,
+    hpM: Math.round((50 + j.hp * me.level + g.hp) * (1 + pv('hp')) * hx * (1 + sb.h / 100)), hx,
     mpM: Math.round((30 + j.mp * me.level) * (1 + pv('mp'))),
     mpR: 1 + pv('mp') * 2,
     crit: Math.min(1, cr0), gm,
     g, base: ((main * 4 + sec) * atk) / 100,
-    cd: 1 + pv('cd') + (sb.d + g.crit) / 100 + gmCd(gm.c), sb, ja,
+    cd: 1.5 + pv('cd') + (sb.d + g.crit) / 100 + gmCd(gm.c), sb, ja,
     spd: 205 * (1 + g.spd / 100 + bv('spd')),
     as: (1 + bv('spd') * 0.8) * (1 + Math.min(1, gm.s / 100)),
     shield: Math.min(0.8, bv('shield')), dup: bv('dup'),
@@ -5189,9 +5175,9 @@ const atkAll = () => Math.round(ST.dmg * 10); // 名字下面显示的总攻击�
 /** 战斗力（v1.51）：五个职业用同一把尺子。暴击按影侠和弓手里高的那个算，生命按战士算，看的都是自己第 5 个技能的等级，
  *  所以换职业不会变。只影响显示、排行和门槛，不影响真正的伤害和生命。和 SQL 的 rpg_pow 一样 */
 const power = () => {
-  const L = Math.min(20, S.sk[jb(me.job) + '5'] || 0), c0 = 0.03 + (cosCr() + ST.sb.c) / 100 + (P.buffs.crit ? P.buffs.crit.v : 0), d0 = 1 + (ST.sb.d + ST.g.crit) / 100 + gmCd(ST.gm.c);
+  const L = Math.min(20, S.sk[jb(me.job) + '5'] || 0), c0 = 0.03 + (cosCr() + ST.sb.c) / 100 + (P.buffs.crit ? P.buffs.crit.v : 0), d0 = 1.5 + (ST.sb.d + ST.g.crit) / 100 + gmCd(ST.gm.c);
   const e = (c, d) => 1 + Math.min(1, c) * (d - 1), k = Math.max(e(c0 + (L ? skv('thf5', L) : 0), d0), e(c0, d0 + (L ? skv('bow5', L) : 0)));
-  const hp = Math.round((100 + JOB.war.hp * me.level + ST.g.hp) * (1 + (L ? skv('war5', L) : 0)) * ST.hx * (1 + ST.sb.h / 100)); return Math.max(1, Math.round(ST.dmg * k * 3 + hp * 0.4 + ST.def * 4 - 58 * Math.max(0, 1 - me.level / 10))); // 0 级从 1 开始
+  const hp = Math.round((50 + JOB.war.hp * me.level + ST.g.hp) * (1 + (L ? skv('war5', L) : 0)) * ST.hx * (1 + ST.sb.h / 100)); return Math.round(ST.dmg * k * 3 + hp * 0.4 + ST.def * 4);
 };
 /** 职业自己的真实强度（以前的算法）：决定怪物有多硬、打人多痛，难度跟以前一样 */
 const powR = () => Math.round(ST.dmg * (1 + ST.crit * (ST.cd - 1)) * 3 + ST.hpM * 0.4 + ST.def * 4);
@@ -5233,7 +5219,7 @@ const bossLeft = (i) => Math.max(0, Math.ceil((((me && me.bcd && me.bcd[i]) || 0
 const mmss = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
 function mob(k, x, pl, mul = 1, lv = 0) {
   const M = MAP[W.id], d = { ...MOB[k] };
-  if (!d.boss) d.lv = lv || dLm((M.L || 1) + (Math.random() < 0.5 ? 0 : 2), M.ch != null ? W.df : 0);
+  if (!d.boss) d.lv = lv || dLv((M.L || 1) + (Math.random() < 0.5 ? 0 : 2), W.df || 0);
   else { d.w *= 1.12; if (d.ch != null) d.lv = dLv(d.lv, W.df || 0); }
   const hp = d.boss && d.ch != null ? bHpN(d.ch, d.lv > 300 ? (d.lv % 10 == 5 ? 1 : 0) : d.lv > 200 ? 1 : 0, d.lv) : Math.round(mobHp(d.lv) * (d.hpx || 1) * mul * dzM(d.lv, W.pw || 1, M.tower ? 0.12 : 0)); if (d.boss && d.ch != null) { W.bt = BLIM; W.bout = 0; W.bh = bHard(d.lv, pwO()) * lerpT(BATX, d.lv) * (d.lv > 1500 ? mobAtk(d.lv > 1600 ? 270 : 245) / mobAtk(d.lv) : 1); }
   const o = { mul, k, d, x, y: pl.y, pl, hp, hm: hp, vx: 0, face: Math.random() < 0.5 ? -1 : 1, t: Math.random() * 9, aggro: 0, hurt: 0, dead: 0, think: 0, kb: 0, born: W.t, sp: 3, fy: d.fly || 0 };
@@ -5254,7 +5240,7 @@ function spawn() {
 }
 function goMap(id, from) {
   if (!MAP[id]) id = 'town';
-  if (MAP[id].bossMob && mode == 'play' && !bOpen(MAP[id].ch, S.df)) { msg(`Lv.${bRq(MAP[id].ch, S.df)} 才能挑战 ${BOSS[MAP[id].ch].n}`); if (from) { P.x = clamp(P.x - 90, 40, W.w - 40); P.go = null; } return; }
+  if (MAP[id].bossMob && mode == 'play' && !bOpen(MAP[id].ch, S.df)) { msg(`Lv.${bRq(MAP[id].ch, S.df) - 5} 才能挑战 ${BOSS[MAP[id].ch].n}`); if (from) { P.x = clamp(P.x - 90, 40, W.w - 40); P.go = null; } return; }
   build(id);
   me.map = MAP[id].tower || MAP[id].spa || MAP[id].vl ? 'town' : id;
   W.tw = null; if (MAP[id].wb) wbInit(); else if (MAP[id].sw != null) swInit(); else if (MAP[id].gw) gwInit(); else if (MAP[id].wt) wtInit(); else if (MAP[id].dg) dgWave(); else if (MAP[id].tower) towerNext(); if (!AQ) AUTO = MAP[id].town || S.ab === 0 ? 0 : 1; P.ai = null; P.go = null; P.tgt = null; P.hold = 0; P.pets = null; P.st = null; W.es = []; { const q = P.ride; P.ride = me.wear.m && S.ride !== 0 && !noRide() ? 1 : 0; if (q && !P.ride && me.wear.m && S.ride !== 0) setTimeout(() => noRide() && !MAP[W.id].spa && !MAP[W.id].vl && msg('打首领和副本要下坐骑，出来后自动骑上'), 1500); if ($('ctl')) rideBtn(); } if ($('aut')) $('aut').classList.toggle('autoOn', !!AUTO);
@@ -5280,7 +5266,7 @@ const banner = (a, b) => (bnT = { a, b, t: 0 });
 /* ---- 伤害 ---- */
 function hit(m, mult, c, kb = 90, quiet) {
   if (m.dead) return;
-  const crit = Math.random() < ST.crit, df = bEl(m) - me.level;
+  const crit = Math.random() < ST.crit, df = m.d.lv - me.level;
   let v = ST.dmg * mult * R1(0.88, 1.12) * (crit ? ST.cd : 1) * (df > 0 ? Math.max(0.25, 1 - df * 0.035) : 1);
   const ea = elA(), em = wl6On() ? 1.3 : elMul(ea, m.d.el); v *= em * elRes(ea < 0 ? 0 : elCnt(ea)) * (wl6On() ? 2.8 : wlOn() >= 0 ? 1.3 : 1) * (m.vul > 0 ? 1.15 : 1) * (P.st && P.st.e == 4 ? 0.75 : 1);
   v *= dfK(m);
@@ -5296,9 +5282,9 @@ function hit(m, mult, c, kb = 90, quiet) {
 }
 function kill(m) {
   m.dead = 0.001; m.hp = 0; sfx(m.d.boss ? 'bossdie' : 'kill');
-  const bs = m.d.boss, l = bs && m.d.ch != null ? Math.max(m.d.lv, Math.min(me.level, bRq(m.d.ch, W.df))) : m.d.lv, lx = bs && m.d.ch != null ? bRq(m.d.ch, W.df) : l, gap = Math.min(me.level, bs ? 600 : 529) - lx; // 比最高级的怪还高的人，经验不打折
+  const bs = m.d.boss, l = bs && m.d.ch != null ? Math.max(m.d.lv, Math.min(me.level, bRq(m.d.ch, W.df))) : m.d.lv, gap = !bs && l > 300 ? Math.min(me.level, 1600) - l - 40 : Math.min(me.level, bs ? 1600 : 300) - l; // 301 级以上的地图隔得远，高 50 级以内经验不打折
   S.kills++; if (!bs && MAP[W.id].ch != null) fdKill(MAP[W.id].ch);
-  if (W.id != 'tower' && !(W.tw && (W.tw.dg || W.tw.sw != null))) gainExp(Math.max(1, Math.round(mobx(lx) * (bs ? 45 : 1) * xMul(m) * (gap > 10 ? Math.max(0.2, 1 - (gap - 10) * 0.08) : 1))), m);
+  if (W.id != 'tower' && !(W.tw && (W.tw.dg || W.tw.sw != null))) gainExp(Math.max(1, Math.round(mobx(l) * (bs ? 45 : 1) * xMul(m) * (gap > 10 ? Math.max(0.2, 1 - (gap - 10) * 0.08) : 1))), m);
   if (m.d.boss) { W.dim = { t: 0, d: 1, a: 0.5 }; [0, 0.18, 0.36, 0.6].forEach((dl, i) => vFx('blast', { x: m.x + (i - 1.5) * 50, y: m.y - 60 - (i % 2) * 60, r: i == 3 ? 240 : 130, c: m.d.c, c2: '#fff3b0', d: 0.8, dl })); } else if (!ulKill) vFx('blast', { x: m.x, y: m.y - 26, r: 40, c: '#ffb11e', c2: '#ffffff', d: 0.34 });
   cmb(0, 1);
   const q = QUEST[S.q.id - 1];
@@ -5379,10 +5365,10 @@ function die() {
   if (AQ && W.boss && !W.boss.wb && W.boss.d.ch != null) aqLose(W.boss.d.lv);
   S.hp = 0; P.dead = 1; P.lad = null; P.buffs = {};
   if (W.tw && W.tw.wb) { sfx('die'); hud(); return banner('你倒下了', '2 秒后站起来继续打'); }
-  const l = Math.min(me.exp, xpK(me.level, 100, 0.05)); // 最多掉 100 只怪的经验
+  const l = Math.min(me.exp, Math.floor(need(me.level) * 0.05));
   me.exp -= l;
   sfx('die'); hud();
-  openRaw(`<div class=sheet style="text-align:center"><div style="font-size:54px">💫</div><h3>你倒下了</h3><p class=m>${W.tw ? (W.tw.dg || W.tw.sw != null ? '次数没有扣。' : '这次爬到第 ' + W.tw.f + ' 层。') : ''}掉了 ${f(l)} 点经验。装备和金币都还在。</p><button class="bu wide" onclick="revive()">回到星屿村</button></div>`, 1);
+  openRaw(`<div class=sheet style="text-align:center"><div style="font-size:54px">💫</div><h3>你倒下了</h3><p class=m>${W.tw ? (W.tw.dg || W.tw.sw != null ? '次数没有扣。' : '这次爬到第 ' + W.tw.f + ' 层。') : ''}掉了 ${f(l)} 点经验（5%）。装备和金币都还在。</p><button class="bu wide" onclick="revive()">回到星屿村</button></div>`, 1);
   if (AQ) { const w = W; setTimeout(() => { if (AQ && P.dead && W === w && mode == 'play') { revive(); msg('🤖 自动任务继续，先练级，3 分钟后再去打首领'); } }, 3000); }
 }
 function revive() { P.cb = 0; P.dead = 0; calc(); S.hp = Math.round(ST.hpM * 0.6); S.mp = Math.round(ST.mpM * 0.6); closeP(1); goMap('town'); }
@@ -6576,10 +6562,10 @@ async function qDone() {
 }
 PN.quest = () => { const q = QUEST[S.q.id - 1]; return { h: (q ? `<div class=c><b class=big>${q.t}</b> <span class=badge>Lv.${q.lv}</span>${MAP[q.map].bossMob ? ' <span class=badge style="background:#dc2626">首领</span>' : q.mob == '@tower' ? ' <span class=badge style="background:#7c3aed">副本</span>' : ''}<p>${q.d}</p><div class=kv><span>目标</span><b>${qGoal(q)}</b></div><div class=kv><span>地点</span><b>${MAP[q.map].n}</b></div><div class=kv><span>奖励</span><b>${f(q.exp)} 经验 · 💰${f(q.coins)} · 💎${q.dia}</b></div>${questReady() ? '<button class="bu wide" style="margin-top:10px" onclick="qDone()">领取奖励</button>' : S.q.on ? '' : me.level < q.lv ? `<p class=m>升到 Lv.${q.lv} 后可以接。开自动任务会先带你去合适的地方练级。</p>` : '<button class=wide style="margin-top:10px" onclick="qTake()">接受任务</button>'}<button class="${AQ ? 'off' : 'bu'} wide" onclick="autoQuest()">${AQ ? '停止自动任务' : '🤖 自动前往并完成'}</button></div>` : `<div class=c><b>主线全部完成！</b><p class=m>去打首领攒碎片，或者挑战试炼塔更高层吧。</p><button class="${AQ ? 'off' : 'bu'} wide" onclick="autoQuest()">${AQ ? '停止' : '🤖 自动练级'}</button></div>`) + CHAP.map((c, i) => { const L = QUEST.filter((x) => MAP[x.map].ch == i); return `<details class=c ${q && L.includes(q) ? 'open' : ''}><summary style="cursor:pointer"><b>第 ${i + 1} 章 ${c[0]}</b> <span class=m>${L.filter((x) => x.id < S.q.id).length}/${L.length}</span></summary>${L.map((x) => `<div class=kv><span>${x.id < S.q.id ? '✅' : x.id == S.q.id ? '▶️' : '🔒'} ${x.t}</span><span class=m>Lv.${x.lv}</span></div>`).join('')}</details>`; }).join('') }; };
 /** 等级到了，或者亲自去过，就能传送 */
-const canTp = (id, d = (S.df || 0)) => id == 'town' || (dLm(MAP[id].L, d) <= me.level || (!d && S.vis.includes(id))) && !MAP[id].bossMob;
+const canTp = (id, d = (S.df || 0)) => id == 'town' || (dLv(MAP[id].L, d) <= me.level || (!d && S.vis.includes(id))) && !MAP[id].bossMob;
 function twGo() { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap('tower'); }
 function tp(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); const d = MAP[id].ch != null ? mDf() : S.df || 0; if (id != W.id || d != (S.df || 0)) { S.df = d; goMap(id); } }
-PN.map = () => { const tw = MAP[W.id].town, row = (k) => { const m = MAP[k], v = canTp(k, MAP[k].ch != null ? mDf() : 0); return `<div class=li><div class=x><b>${v ? m.n : m.n.split(' ')[0] + ' ？？？'}</b> ${k == W.id && (MAP[k].ch == null || mDf() == (S.df || 0)) ? '<span class=badge>你在这里</span>' : ''}<br><span class=m>${mapLv(k, mDf())}${v && m.mobs ? ' · ' + mobsOf(k).map((q) => MOB[q].n).join('、') : ''}</span></div>${(k == W.id && mDf() == (S.df || 0)) || !v ? '' : `<button onclick="tp('${k}')">${k == 'town' ? '回村' : '传送'}</button>`}</div>`; }; const cur = MAP[W.id].ch != null ? MAP[W.id].ch : MAP[bestStage()].ch; if (!document.querySelector('details.chp')) setTimeout(() => { const d = document.querySelector('details.chp[open]'); if (d && cur > 3) d.scrollIntoView({ block: 'center' }); }, 60); /* 一打开就翻到自己的章节 */ return { h: `<p class=m>${tw ? '等级够了的关卡都能直接传送，免费。' : '可以直接去任何开放的关卡。'}</p>${row('town')}${dfM(mDf(), 'setMDf')}${CHAP.map((c, i) => { const a = CHL[i], b = BOSS[i], j = bI(i), bl = bRq(i, mDf()); return `<details class="c chp" ${i == cur ? 'open' : ''}><summary style="display:flex;align-items:center;gap:10px;cursor:pointer"><span style="font-size:25px">${emos(c[5])[0]}</span><div style="flex:1"><b>第 ${i + 1} 章 ${c[0]}</b><br><span class=m>Lv.${dLm(MAP[a + 'a'].L, mDf())}–${bl}</span></div></summary>${['a', 'b', 'c'].map((k) => row(a + k)).join('')}<div class=li><div style="width:64px;flex:none"><div class=it style="--q:${b.c}"><img src="${thumb(kId(j))}" alt=""></div></div><div class=x><b>👑 ${b.n}</b><br><span class=m>Lv.${bl} · ${b.room} · 碎片 ${fragN(j)}/${fragNeed(j)}<br>${bossLeft(j) ? '⏳ ' + mmss(bossLeft(j)) + ' 后复活' : `可以挑战`}</span></div><button class=bu ${me.level < bl ? 'disabled' : ''} onclick="bsInfo(${i})">挑战</button></div></details>`; }).join('')}` }; };
+PN.map = () => { const tw = MAP[W.id].town, row = (k) => { const m = MAP[k], v = canTp(k, MAP[k].ch != null ? mDf() : 0); return `<div class=li><div class=x><b>${v ? m.n : m.n.split(' ')[0] + ' ？？？'}</b> ${k == W.id && (MAP[k].ch == null || mDf() == (S.df || 0)) ? '<span class=badge>你在这里</span>' : ''}<br><span class=m>${mapLv(k, mDf())}${v && m.mobs ? ' · ' + mobsOf(k).map((q) => MOB[q].n).join('、') : ''}</span></div>${(k == W.id && mDf() == (S.df || 0)) || !v ? '' : `<button onclick="tp('${k}')">${k == 'town' ? '回村' : '传送'}</button>`}</div>`; }; const cur = MAP[W.id].ch != null ? MAP[W.id].ch : MAP[bestStage()].ch; if (!document.querySelector('details.chp')) setTimeout(() => { const d = document.querySelector('details.chp[open]'); if (d && cur > 3) d.scrollIntoView({ block: 'center' }); }, 60); /* 一打开就翻到自己的章节 */ return { h: `<p class=m>${tw ? '等级够了的关卡都能直接传送，免费。' : '可以直接去任何开放的关卡。'}</p>${row('town')}${dfM(mDf(), 'setMDf')}${CHAP.map((c, i) => { const a = CHL[i], b = BOSS[i], j = bI(i), bl = dLv(bL(i), mDf()); return `<details class="c chp" ${i == cur ? 'open' : ''}><summary style="display:flex;align-items:center;gap:10px;cursor:pointer"><span style="font-size:25px">${emos(c[5])[0]}</span><div style="flex:1"><b>第 ${i + 1} 章 ${c[0]}</b><br><span class=m>Lv.${dLv(MAP[a + 'a'].L, mDf())}–${i > 19 ? dLv(MAP[a + 'c'].L + 2, mDf()) : bl}</span></div></summary>${['a', 'b', 'c'].map((k) => row(a + k)).join('')}<div class=li><div style="width:64px;flex:none"><div class=it style="--q:${b.c}"><img src="${thumb(kId(j))}" alt=""></div></div><div class=x><b>👑 ${b.n}</b><br><span class=m>Lv.${bl} · ${b.room} · 碎片 ${fragN(j)}/${fragNeed(j)}<br>${bossLeft(j) ? '⏳ ' + mmss(bossLeft(j)) + ' 后复活' : `可以挑战`}</span></div><button class=bu ${me.level < bl - 5 ? 'disabled' : ''} onclick="bsInfo(${i})">挑战</button></div></details>`; }).join('')}` }; };
 
 /* ---- 外观：衣柜 / 图鉴 / 抽取 ---- */
 let cosRAF = 0;
@@ -6641,7 +6627,7 @@ PN.cos = () => {
     if (!selC || selC[0] != 'k') selC = me.wear.ms || 'k00';
     const i = kNo(selC), b = BX(i), id = selC, o = own.has(id), n = fragN(i), nd = fragNeed(i), st = starN(i), cd = bossLeft(i), mx = o && st > 9;
     return { t: T, f: run, h: pv + `<div class="c kcd" style="--k:${b.c}"><div class=r><b class=big style="flex:1;color:${b.c}">${b.n}</b><b class=atk>⚔️ +${cosA(id)}%</b></div><div class=stars>${Array.from({ length: 10 }, (_, k) => `<u class="${o && k < st ? 'on' : ''}">★</u>`).join('')}</div>
-<div class=bar><i style="width:${Math.min(100, (n / nd) * 100)}%;background:linear-gradient(#fff6,#fff0),${b.c}"></i></div><div class=kv style="border:0"><span class=m>碎片 ${n} / ${nd}</span><span class=m>${mx ? '已满星' : o ? `升到 ${st + 1} 星，攻击再 +0.14%` : '集齐就能合成'}</span></div>
+<div class=bar><i style="width:${Math.min(100, (n / nd) * 100)}%;background:linear-gradient(#fff6,#fff0),${b.c}"></i></div><div class=kv style="border:0"><span class=m>碎片 ${n} / ${nd}</span><span class=m>${mx ? '已满星' : o ? `升到 ${st + 1} 星，攻击再 +0.2%` : '集齐就能合成'}</span></div>
 <button class="${n >= nd ? 'bu big3' : 'off'} wide" style="--k:${b.c}" ${n >= nd ? '' : 'disabled'} onclick="fragMake(${i})">${mx ? '60 碎片换 300 星尘' : o ? '升星' : '合成'}</button>
 ${o ? `<div class=r style="margin-top:8px"><button class="${me.wear.ms == id ? 'off' : ''}" onclick="msTap('${id}')">${me.wear.ms == id ? '取下坐骑皮肤' : '🐎 当坐骑皮肤'}</button><button class="${skPet(id) ? 'off' : ''}" onclick="skTap('${id}')">${skPet(id) ? '取下宠物皮肤' : '🎨 当宠物皮肤'}</button></div><button class="wide b1" style="margin-top:8px" onclick="const e=document.querySelector('.ztb');e&&e.scrollIntoView({block:'center',behavior:'smooth'})">${ztN(id) ? '真·' + ZTH[ztN(id)] + '阶 · ' + ZTN[ztN(id)] : '真·阶突破'} ›</button><p class=m style="margin:8px 0 0;text-align:center">${[me.wear.ms == id ? '坐骑「' + cosI(me.wear.m).n + '」' : '', skPet(id) ? '宠物「' + cosI(skPet(id)).n + '」' : ''].filter(Boolean).join('、') || ''}${me.wear.ms == id || skPet(id) ? '正在用这个皮肤' : '只换样子。速度看普通坐骑，宠物等级和加成也不变'}</p>` : ''}</div>` + SPL + `<div class=pkg>${[...Array(KBN).keys()].map((k) => { const q = BX(k); const kd = kId(k), ow = own.has(kd); return `<button class="it ${kd == selC ? 'on' : ''} ${ow ? '' : 'lock'}" style="--q:${q.c}" onclick="selC='${kd}';mtP=0;rp()" aria-label="${q.n}"><img src="${thumb(kd)}" alt="">${ow && starN(k) ? `<i style="color:#fde047">★${starN(k)}</i>` : ''}${fragN(k) >= fragNeed(k) && starN(k) < 10 ? '<em class=dot></em>' : ''}</button>`; }).join('')}</div>
 ${mtH(id)}<p class=m style="text-align:center">${i == 22 || i == 23 ? `用通用猫碎片，100 个合成，之后升星<br><button class=bu style="margin-top:8px" onclick="openP('${i == 22 ? 'bcat' : 'zb'}')">去打${b.n}</button> <button style="margin-top:8px" onclick="openP('catx')">猫碎片换别的猫</button></p>` : `${i == 10 ? '世界首领' : `${i == 21 ? '最终首领' : i > 36 ? '多首首领' : `第 ${iB(i) + 1} 章首领`} · Lv.${BRQ[iB(i)]}`} · ${cd ? '⏳ ' + mmss(cd) + ' 后复活' : '✅ 现在可以挑战'}<br>每次击败掉 ${VFR(me.vip)} 个碎片（${vn(me.vip)}），第一次打倒给 3 个，噩梦是普通的 2 倍</p>`}` };
@@ -7050,13 +7036,13 @@ const artI = (L) => () => L.forEach(([i, x, y, s]) => drawEmo(i, x, y, s));
 /** 直接进首领房间 */
 async function fight(i) {
   if (lockRoom()) return;
-  const df = mDf(), lv = dLv(bL(i), df), j = bI(i), rq = bRq(i, df); if (me.level < rq) return msg('Lv.' + rq + ' 才能挑战 ' + BOSS[i].n); const cd = bossLeft(j); if (cd) return bsAsk(j);
+  const df = mDf(), lv = dLv(bL(i), df), j = bI(i), rq = bRq(i, df); if (me.level < rq - 5) return msg('Lv.' + (rq - 5) + ' 才能挑战 ' + BOSS[i].n); const cd = bossLeft(j); if (cd) return bsAsk(j);
   { const n = bNeed(lv), p = pwr(); if (p < n && !await cfm(`${BOSS[i].n} 推荐战斗力 ${f(n)}，你现在 ${f(p)}（${Math.floor((p / n) * 100)}%）。\n首领的防御和攻击会比你高：${p < n * 0.75 ? '差太多了，很难打赢' : '有机会，但不一定赢'}。还是要去吗？`)) return; if (lockRoom() || P.dead || bossLeft(j)) return; }
   if (AQ) stopAQ(); closeP(); S.df = df; goMap(CHL[i] + 'boss');
 }
 PN.battle = () => {
   const t = tabOf('battle', 'day'), T = [['day', '日常', !me.ck.claimed || vipCan() || dtDot()], ['dgs', '副本', dgDot()], ['boss', '首领'], ['lim', '限时', evDot() || wbDot() || zbDot() || wtDot() || swDot() || bcDot()], ['guild', '公会', INB.reqs || gwDot()]], pick = '#1e6f8a';
-  const wp = t == 'boss' ? pwr() : 0; if (t == 'boss') return { t: T, f: btTick, h: `<div class="c r" style="align-items:center;padding:8px 12px"><span style="flex:1">${icH('scb')} 复活卷轴 <b>${scbN()}</b> 张</span><button style="flex:none;margin:0" onclick="openP('shop','scr')">购买</button></div>` + `<button class="b1 wide" style="margin-bottom:9px" onclick="openP('pwup')">怎么提升战斗力</button>` + dfM(mDf(), 'setMDf').replace('Lv.1–330', 'Lv.10 起').replace('Lv.201–530', 'Lv.210 起') + BOSS.map((_, i) => i).sort((x, y) => bRq(x, mDf()) - bRq(y, mDf()) || x - y).map((i) => { const b = BOSS[i], lv = dLv(bL(i), mDf()), rq = bRq(i, mDf()), lk = me.level < rq, cd = bossLeft(bI(i)); return bn(banner1('b' + i + '_' + mDf(), b.n, 'Lv.' + rq + '　' + b.room + '　' + EL[b.el == null ? MOBEL[b.k] : b.el].n + '属性', i >= LGI ? MAP[CHL[i] + 'boss'].sk : CHAP[i][1], [b.c, sh(b.c, 0.32)], artM(b.k, i == LGI ? 0.52 : 100 / b.h)), lk ? `Lv.${rq} 开放 · ⚔️${kf(bNeed(lv))}` : cd ? `<span data-cd=${bI(i)}>⏳ ${mmss(cd)}</span>` : `⚔️ 推荐 ${kf(bNeed(lv))}`, lk ? '#64748b' : cd ? '#475569' : wp >= bNeed(lv) ? '#16a34a' : wp >= bNeed(lv) * 0.6 ? '#e08a00' : '#dc2626', `bsInfo(${i})`, { n: b.n }); }).join('') + `<p class=m style="text-align:center">绿色 = 战斗力够了，橙色 = 有点难，红色 = 先去提升<br>限时 3 分钟。你的战斗力 ${f(wp)}。打倒后 1 小时复活，每次必掉 ${1 + me.vip + mDf()} 个碎片。点首领看全部奖励</p>` };
+  const wp = t == 'boss' ? pwr() : 0; if (t == 'boss') return { t: T, f: btTick, h: `<div class="c r" style="align-items:center;padding:8px 12px"><span style="flex:1">${icH('scb')} 复活卷轴 <b>${scbN()}</b> 张</span><button style="flex:none;margin:0" onclick="openP('shop','scr')">购买</button></div>` + `<button class="b1 wide" style="margin-bottom:9px" onclick="openP('pwup')">怎么提升战斗力</button>` + dfM(mDf(), 'setMDf').replace('1–1600', 'Lv.10 起').replace('201 起', 'Lv.205 起') + BOSS.map((_, i) => i).sort((x, y) => bRq(x, mDf()) - bRq(y, mDf()) || x - y).map((i) => { const b = BOSS[i], lv = dLv(bL(i), mDf()), rq = bRq(i, mDf()), lk = me.level < rq - 5, cd = bossLeft(bI(i)); return bn(banner1('b' + i + '_' + mDf(), b.n, 'Lv.' + rq + '　' + b.room + '　' + EL[b.el == null ? MOBEL[b.k] : b.el].n + '属性', i >= LGI ? MAP[CHL[i] + 'boss'].sk : CHAP[i][1], [b.c, sh(b.c, 0.32)], artM(b.k, i == LGI ? 0.52 : 100 / b.h)), lk ? `Lv.${rq - 5} 开放 · ⚔️${kf(bNeed(lv))}` : cd ? `<span data-cd=${bI(i)}>⏳ ${mmss(cd)}</span>` : `⚔️ 推荐 ${kf(bNeed(lv))}`, lk ? '#64748b' : cd ? '#475569' : wp >= bNeed(lv) ? '#16a34a' : wp >= bNeed(lv) * 0.6 ? '#e08a00' : '#dc2626', `bsInfo(${i})`, { n: b.n }); }).join('') + `<p class=m style="text-align:center">绿色 = 战斗力够了，橙色 = 有点难，红色 = 先去提升<br>限时 3 分钟。你的战斗力 ${f(wp)}。打倒后 1 小时复活，每次必掉 ${1 + me.vip + mDf()} 个碎片。点首领看全部奖励</p>` };
   dgFresh();
   if (t == 'dgs') return { t: T, h: swH() + Object.entries(DGK).map(([k, D]) => bn(banner1('dg' + k, D.n, D.d, D.sk, D.c, artI(D.art)), me.level < dgO(1, k) ? 'Lv.' + dgO(1, k) + ' 开放' : dgLeft(k) ? `今天还能打 ${dgLeft(k)} 次` : '今天打完了', dgLeft(k) && me.level >= dgO(1, k) ? D.q : '#64748b', `openP('dg','${k}')`, { d: me.dg && dgTop(k) && dgLeft(k), n: D.n })).join('') + `<p class=m style="text-align:center">你的战斗力 ${f(pwr())}，最高可打难度 ${dgTop('coin') || '—'}</p>` };
   const wbB = () => bn(wbBan(), wbOpen() ? '开放中 ' + hms(wbLeft()) : hms(wbLeft()) + ' 后开', wbOpen() ? '#c2410c' : '#475569', "openP('wb')", { d: wbDot(), n: WB.n });
@@ -7135,10 +7121,10 @@ const noBf = (fn) => { const b = P.buffs; if (!b || !Object.keys(b).length) retu
 const DGK = {
   cat: { n: '猫世界', d: '三只猫首领，单人、组队都能打', ic: 'cth1', sk: 'cat', c: ['#ffd1e4', '#7a2f8a'], q: '#c02672', art: [['cth2', -58, -34, 74], ['cth3', 62, -34, 74], ['cth1', 2, -46, 98]] },
   luck: { n: '幸运副本', d: '七种奖励一次拿齐，每天 3 次', ic: 'lkcl', sk: 'luck', c: ['#fde68a', '#15803d'], q: '#16a34a', art: [['lkcat', -10, -46, 96], ['lkcl', 56, -56, 40], ['lkbag', 62, -14, 40], ['💎', -66, -14, 30], ['💰', -66, -66, 28]] },
-  usd: { n: '美元首领', d: '难度越高美元越多，三成机会翻倍', ic: 'usd', sk: 'cny', c: ['#86efac', '#14532d'], q: '#15803d', art: [['ubill', -6, -50, 92], ['usd', 58, -28, 44], ['✨', -60, -78, 30]] },
+  usd: { n: '美元首领', d: '难度 n 掉 n 美元，三成机会翻倍', ic: 'usd', sk: 'cny', c: ['#86efac', '#14532d'], q: '#15803d', art: [['ubill', -6, -50, 92], ['usd', 58, -28, 44], ['✨', -60, -78, 30]] },
   dia: { n: '钻石副本', d: '每天稳定拿钻石', ic: '💎', sk: 'xm', c: ['#a5f3fc', '#1e3a8a'], q: '#1d4ed8', art: [['💎', -6, -50, 86], ['💎', 58, -24, 36], ['✨', -60, -78, 30]] },
   coin: { n: '金币矿洞', d: '大量金币', ic: '💰', sk: 'cny', c: ['#fde047', '#7c2d12'], q: '#b45309', art: [['💰', -8, -46, 80], ['💎', 58, -30, 34], ['✨', -62, -82, 28]] },
-  exp: { n: '经验花园', d: '只看战斗力，战斗力越高经验越多', ic: '🌟', sk: 'hea', c: ['#f9a8d4', '#86198f'], q: '#be185d', art: [['🌟', -4, -50, 84], ['🌸', 56, -22, 34], ['🌷', -60, -22, 34]] },
+  exp: { n: '经验花园', d: '大量经验，等级越高、难度越高给得越多', ic: '🌟', sk: 'hea', c: ['#f9a8d4', '#86198f'], q: '#be185d', art: [['🌟', -4, -50, 84], ['🌸', 56, -22, 34], ['🌷', -60, -22, 34]] },
   stone: { n: '石头副本', d: '大量强化石，每天 5 次', ic: '🪨', sk: 'dino', c: ['#86efac', '#14532d'], q: '#15803d', art: [['🔨', -4, -52, 82], ['🪨', 56, -20, 36], ['🪨', -60, -18, 28]] },
   frag: { n: '碎片秘境', d: '指定首领的碎片', ic: '🧩', sk: 'bl', c: ['#c4b5fd', '#4c1d95'], q: '#6d28d9', art: [['🧩', -6, -50, 82], ['🔮', 58, -26, 36], ['✨', -60, -78, 28]] },
   pfood: { n: '宠物乐园', d: '大量宠物粮，给宠物升级', ic: 'pfood', sk: 'hea', c: ['#fed7aa', '#c2410c'], q: '#ea580c', art: [['🐾', -6, -48, 84], ['pfood', 58, -26, 44], ['✨', -60, -78, 28]] },
@@ -7149,13 +7135,13 @@ Object.assign(DGK, {
   ball: { n: '时间球副本', d: '掉麻痹时间升级球，升级手环', ic: 'pball', sk: 'bl', c: ['#fde047', '#3b0764'], q: '#6d28d9', art: [['pball', -4, -50, 86], ['⚡', 58, -28, 40], ['✨', -60, -78, 28]] },
 });
 const DGN = (k) => (k == 'usd' ? 2 + (me.vip || 0) + cardB()[4] : k == 'stone' ? 5 : k == 'luck' || k == 'bcat' ? 3 : 2), DGP = [300, 1500, 3600, 8000, 20000, 34000, 60000, 110000, 170000, 250000, 360000, 520000, 750000, 1100000, 1500000, 2000000, 2800000, 3800000, 5200000, 7000000, 9500000, 12500000, 16000000, 21000000, 27000000, 39000000, 56000000, 78000000, 110000000, 155000000];
-/** v2.37：30 个难度，每个差 10 级（开放等级见 4z41.js）。DGLO 是以前的表，只用来算金币 */
-const DGLO = [10, 30, 50, 75, 100, 120, 140, 160, 180, 200, 225, 250, 275, 300, 330, 360, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900, 1000, 1100, 1200, 1300], DGL = Array.from({ length: 30 }, (_, i) => (i + 1) * 10), DGMN = { exp: 15, gem: 50, cat: 36, ball: 50 }, DGBL = [50, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250, 275, 300, 330, 360, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 1000, 1100, 1200, 1300], DGBP = [25000, 40000, 64000, 100000, 160000, 260000, 420000, 650000, 910000, 1200000, 1600000, 2200000, 3100000, 3500000, 3900000, 4400000, 4900000, 5500000, 6200000, 6900000, 7700000, 8600000, 9600000, 11000000, 12000000, 13000000, 15000000, 17000000, 19000000, 21000000]; let dgO = (l, k) => Math.max(DGMN[k] || 20, DGL[l - 1] - 5), dgP = (k, l) => DGP[l - 1]; // 每个副本的开放等级，和 SQL 的 rpg_dg_min 一样
+/** 30 个难度的需求等级（提前 5 级开放），和首领、升级速度配套。SQL 里的 rpg_dgl、rpg_dg_need 要一样 */
+const DGL = [10, 30, 50, 75, 100, 120, 140, 160, 180, 200, 225, 250, 275, 300, 330, 360, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900, 1000, 1100, 1200, 1300], DGMN = { exp: 15, gem: 50, cat: 36, ball: 50 }, DGBL = [50, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250, 275, 300, 330, 360, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 1000, 1100, 1200, 1300], DGBP = [25000, 40000, 64000, 100000, 160000, 260000, 420000, 650000, 910000, 1200000, 1600000, 2200000, 3100000, 3500000, 3900000, 4400000, 4900000, 5500000, 6200000, 6900000, 7700000, 8600000, 9600000, 11000000, 12000000, 13000000, 15000000, 17000000, 19000000, 21000000]; let dgO = (l, k) => Math.max(DGMN[k] || 20, DGL[l - 1] - 5), dgP = (k, l) => DGP[l - 1]; // 每个副本的开放等级，和 SQL 的 rpg_dg_min 一样
 /** 怪物血量倍数：按需要的战斗力实测，前中期 30–45 秒清完，后期 60 秒以上 */
 const DGH = [[1, 0.6], [2, 0.42], [3, 0.5], [5, 1], [10, 1.35], [14, 1.7], [17, 2.1], [20, 2.4], [24, 2.3], [27, 1.75], [30, 1.15]], DGU = [[1, 0.6], [2, 0.5], [3, 0.6], [5, 1], [7, 1.1], [10, 2], [14, 2.4], [17, 3.4], [20, 4], [24, 3.9], [27, 4.4], [30, 4.6]];
 /** 奖励表，和数据库里的一样 */
-const dgU = (l) => Math.floor((3 * l + 2) / 4), dgRew = (k, l) => ({ coin: 5000 * l, exp: dgXp(me.level, l), stone: 20 + 10 * l, frag: 4 + 2 * Math.floor((l - 1) / 10), dia: 20 + 6 * l, usd: dgU(l), pfood: 20 + 6 * l, pgear: 2, gem: gmCnt(l), ball: 2 + l + Math.floor((l * l) / 10), bcat: l }[k]);
-const dgTx = (k, l) => (k == 'bcat' ? `${icH('cfrag')}猫碎片 ×${l}` : k == 'cat' ? '7 种奖励一起拿' : k == 'luck' ? '7 种奖励一起拿' : k == 'gem' ? `${icH('gma' + gmLv(l))}${gmLv(l)} 级宝石 ×${dgRew(k, l)}` : k == 'ball' ? `${icH('pball')}时间球 ×${dgRew(k, l)}` : k == 'pfood' ? `${icH('pfood')}宠物粮 ×${dgRew(k, l)}` : k == 'pgear' ? `${icH('pg1')}宠物装备 ×2（${PGR[Math.min(4, Math.floor((l - 1) / 6))]}为主）` : k == 'usd' ? `${icH('usd')}$${dgU(l)}（70%）或 $${2 * dgU(l)}（30%）` : k == 'dia' ? `💎${dgRew(k, l)} 钻石` : k == 'coin' ? `💰${kf(dgRew(k, l))} 金币` : k == 'exp' ? `🌟 ${kf(dgRew(k, l))} 经验` : k == 'stone' ? `${icH(stIc(stDg(l)))}${SZN[stDg(l) - 1]} ×${dgRew(k, l)}　${icH('bpill')}突破丹 ×${bpDg(l)}` : `🧩 ${BX(chB1(l * 10)).n}碎片 ×${dgRew(k, l)}`);
+const dgRew = (k, l) => ({ coin: 5000 * l, exp: dgXp(me.level, l), stone: 20 + 10 * l, frag: 4 + 2 * Math.floor((l - 1) / 10), dia: 20 + 8 * l, usd: l, pfood: 20 + 6 * l, pgear: 2, gem: gmCnt(l), ball: 2 + l + Math.floor((l * l) / 10), bcat: l }[k]);
+const dgTx = (k, l) => (k == 'bcat' ? `${icH('cfrag')}猫碎片 ×${l}` : k == 'cat' ? '7 种奖励一起拿' : k == 'luck' ? '7 种奖励一起拿' : k == 'gem' ? `${icH('gma' + gmLv(l))}${gmLv(l)} 级宝石 ×${dgRew(k, l)}` : k == 'ball' ? `${icH('pball')}时间球 ×${dgRew(k, l)}` : k == 'pfood' ? `${icH('pfood')}宠物粮 ×${dgRew(k, l)}` : k == 'pgear' ? `${icH('pg1')}宠物装备 ×2（${PGR[Math.min(4, Math.floor((l - 1) / 6))]}为主）` : k == 'usd' ? `${icH('usd')}$${l}（70%）或 $${2 * l}（30%）` : k == 'dia' ? `💎${dgRew(k, l)} 钻石` : k == 'coin' ? `💰${kf(dgRew(k, l))} 金币` : k == 'exp' ? `🌟 ${kf(dgRew(k, l))} 经验` : k == 'stone' ? `${icH(stIc(stDg(l)))}${SZN[stDg(l) - 1]} ×${dgRew(k, l)}　${icH('bpill')}突破丹 ×${bpDg(l)}` : `🧩 ${BX(chB1(l * 10)).n}碎片 ×${dgRew(k, l)}`);
 let dgTm = (k) => (k == 'cat' ? 150 : k == 'luck' ? 120 : 90);
 const dgI = (k) => (me.dg && me.dg.k && me.dg.k[k]) || { used: 0, best: 0 };
 const dgLeft = (k) => Math.max(0, DGN(k) + (dgI(k).extra || 0) - dgI(k).used), dgOk = (l, k) => me.level >= dgO(l, k) && pwr() >= dgP(k, l);
@@ -7168,11 +7154,11 @@ async function ldDg() {
 const dgFresh = () => { if (!me.dg || me.dgd != tday()) { if (!dgFresh.b) { dgFresh.b = 1; ldDg().finally(() => (dgFresh.b = 0)); } } };
 let dgS = 0; const dgDf = (i) => { dgS = i * 10 + 1; rp(); };
 PN.dg = () => {
-  dgFresh(); const k = tabOf('dg', 'luck'), D = DGK[k], w = pwr(), top = dgTop(k), I1 = dgI(k), left = dgLeft(k), l = dgS || Math.max(1, top), need1 = dgP(k, l), lvOk = me.level >= dgO(l, k), pOk = w >= need1, op = true, ok = lvOk && pOk && left, ok1 = lvOk && left && (pOk || k != 'exp');
+  dgFresh(); const k = tabOf('dg', 'luck'), D = DGK[k], w = pwr(), top = dgTop(k), I1 = dgI(k), left = dgLeft(k), l = dgS || Math.max(1, top), need1 = dgP(k, l), lvOk = me.level >= dgO(l, k), pOk = w >= need1, op = true, ok = lvOk && pOk && left, ok1 = lvOk && left;
   return { t: Object.entries(DGK).map(([q, x]) => [q, x.n, op && me.dg && dgTop(q) && dgLeft(q)]), h: `<div class=dgh><img src="${banner1('dg' + k, D.n, D.d, D.sk, D.c, artI(D.art))}" alt="${D.n}"><span>${me.level < dgO(1, k) ? 'Lv.' + dgO(1, k) + ' 开放' : `今天还能打 ${left} 次`}</span></div>${k == 'luck' ? '' : dgMoreH(k)}${sw1H(k, l)}${swH()}
-${k == 'exp' ? dfH(Math.floor((l - 1) / 10), 'dgDf').replace(/<small>.*?<\/small>/g, () => `<small>⚔️${kf(dgP('exp', 10 * (dfH.n = ((dfH.n || 0) % 3) + 1) - 9))} 起</small>`) : dfH(Math.floor((l - 1) / 10), 'dgDf')}<div class=dgl>${DGP.slice(Math.floor((l - 1) / 10) * 10, Math.floor((l - 1) / 10) * 10 + 10).map((p0, i0) => { const n = Math.floor((l - 1) / 10) * 10 + i0 + 1, lk = me.level < dgO(n, k), p = dgP(k, n); return `<button class="${l == n ? 'on' : ''} ${lk || w < p ? 'no' : ''}" onclick="dgS=${n};rp()"><b>难度 ${n}</b><small>${lk ? 'Lv.' + dgO(n, k) : '⚔️' + kf(p)}</small>${I1.best >= n ? '<i class=ck1></i>' : ''}</button>`; }).join('')}</div>
-<div class=c><div class=dgp><div><small>${k == 'exp' ? '需要战斗力' : '建议战斗力'}</small><b>${f(need1)}</b></div><div class="${pOk ? 'u' : 'dgx'}"><small>你的战斗力</small><b>${f(w)}</b></div></div>${k == 'luck' ? `<b style="display:block;margin-top:9px">通关一次全部拿到，两成机会翻倍</b>${lkGrid(l)}` : k == 'cat' ? `<b style="display:block;margin-top:9px">打倒三只猫，全部拿到</b>${ctGrid(l)}` : `<div class=kv><span>通关奖励</span><b>${dgTx(k, l)}</b></div>`}<div class=kv><span>怪物</span><b>${k == 'luck' ? 'Lv.' + DGL[l - 1] + ' · 2 波小怪 + 招财猫猫王' : k == 'cat' ? 'Lv.' + dgLv(k, l) + ' · 3 关猫首领（' + grNm('ct1', l) + '等）' : k == 'usd' ? 'Lv.' + DGL[l - 1] + ' ' + grNm('usd', l) + '·' + UB.n : 'Lv.' + dgLv(k, l) + ' · 3 关，每关 15 只 + ' + fzN[k]}</b></div><div class=kv><span>⏳ 限时</span><b>${dgTm(k)} 秒</b></div><div class=kv><span>开放时间</span><b>全天</b></div><div class=kv><span>次数刷新</span><b>${hms(86400 - nySec())} 后</b></div>
-<div class=r style="margin-top:11px">${I1.best >= l ? `<button class=b1 ${ok ? '' : 'disabled'} onclick="dgSweep('${k}',${l})">扫荡</button>` : ''}<button class=bu style="flex:1.6" ${ok1 ? '' : 'disabled'} onclick="dgGo('${k}',${l})">${!left ? '明天再来' : !lvOk ? 'Lv.' + dgO(l, k) + ' 开放' : !pOk ? (k == 'exp' ? '战斗力不够' : '挑战（战力偏低）') : '挑战'}</button><button ${ok1 ? '' : 'disabled'} onclick="tmMk('${k}',${l})">组队</button></div><button class="b1 wide" style="margin-top:8px" ${ok1 ? '' : 'disabled'} onclick="tmAuto('${k}',${l})">自动组队（匹配玩家和机器人）</button>${pOk ? '' : '<button class="off wide" style="margin-top:8px" onclick="openP(\'smith\')">去强化装备</button>'}<p class=m style="margin:9px 0 0">${k == 'luck' ? '幸运副本每天只有 3 次，不能买次数。翻倍的是金币、钻石、强化石和宠物粮。' : ''}失败不扣次数。通关过的难度可以直接扫荡，一键扫荡会打完所有副本剩下的次数。每天纽约时间 0 点刷新。</p></div>${k == 'usd' ? `<div class=c><b>美元能做什么</b><p class=m>去充值页换钻石、买月卡和成长基金，都会涨 VIP。每升 1 级 VIP，美元首领每天多打 1 次。</p><button class="bu wide" onclick="openP('pay','up')">去充值页（有 ${$m(usdN())}）</button></div>` : ''}` };
+${dfH(Math.floor((l - 1) / 10), 'dgDf')}<div class=dgl>${DGP.slice(Math.floor((l - 1) / 10) * 10, Math.floor((l - 1) / 10) * 10 + 10).map((p0, i0) => { const n = Math.floor((l - 1) / 10) * 10 + i0 + 1, lk = me.level < dgO(n, k), p = dgP(k, n); return `<button class="${l == n ? 'on' : ''} ${lk || w < p ? 'no' : ''}" onclick="dgS=${n};rp()"><b>难度 ${n}</b><small>${lk ? 'Lv.' + dgO(n, k) : '⚔️' + kf(p)}</small>${I1.best >= n ? '<i class=ck1></i>' : ''}</button>`; }).join('')}</div>
+<div class=c><div class=dgp><div><small>建议战斗力</small><b>${f(need1)}</b></div><div class="${pOk ? 'u' : 'dgx'}"><small>你的战斗力</small><b>${f(w)}</b></div></div>${k == 'luck' ? `<b style="display:block;margin-top:9px">通关一次全部拿到，两成机会翻倍</b>${lkGrid(l)}` : k == 'cat' ? `<b style="display:block;margin-top:9px">打倒三只猫，全部拿到</b>${ctGrid(l)}` : `<div class=kv><span>通关奖励</span><b>${dgTx(k, l)}</b></div>`}<div class=kv><span>怪物</span><b>${k == 'luck' ? 'Lv.' + DGL[l - 1] + ' · 2 波小怪 + 招财猫猫王' : k == 'cat' ? 'Lv.' + DGL[l - 1] + ' · 3 关猫首领（' + grNm('ct1', l) + '等）' : k == 'usd' ? 'Lv.' + DGL[l - 1] + ' ' + grNm('usd', l) + '·' + UB.n : 'Lv.' + dgLv(k, l) + ' · 3 关，每关 15 只 + ' + fzN[k]}</b></div><div class=kv><span>⏳ 限时</span><b>${dgTm(k)} 秒</b></div><div class=kv><span>开放时间</span><b>全天</b></div><div class=kv><span>次数刷新</span><b>${hms(86400 - nySec())} 后</b></div>
+<div class=r style="margin-top:11px">${I1.best >= l ? `<button class=b1 ${ok ? '' : 'disabled'} onclick="dgSweep('${k}',${l})">扫荡</button>` : ''}<button class=bu style="flex:1.6" ${ok1 ? '' : 'disabled'} onclick="dgGo('${k}',${l})">${!left ? '明天再来' : !lvOk ? 'Lv.' + dgO(l, k) + ' 开放' : !pOk ? '挑战（战力偏低）' : '挑战'}</button><button ${ok1 ? '' : 'disabled'} onclick="tmMk('${k}',${l})">组队</button></div><button class="b1 wide" style="margin-top:8px" ${ok1 ? '' : 'disabled'} onclick="tmAuto('${k}',${l})">自动组队（匹配玩家和机器人）</button>${pOk ? '' : '<button class="off wide" style="margin-top:8px" onclick="openP(\'smith\')">去强化装备</button>'}<p class=m style="margin:9px 0 0">${k == 'luck' ? '幸运副本每天只有 3 次，不能买次数。翻倍的是金币、钻石、强化石和宠物粮。' : ''}失败不扣次数。通关过的难度可以直接扫荡，一键扫荡会打完所有副本剩下的次数。每天纽约时间 0 点刷新。</p></div>${k == 'usd' ? `<div class=c><b>美元能做什么</b><p class=m>去充值页换钻石、买月卡和成长基金，都会涨 VIP。每升 1 级 VIP，美元首领每天多打 1 次。</p><button class="bu wide" onclick="openP('pay','up')">去充值页（有 ${$m(usdN())}）</button></div>` : ''}` };
 };
 function dgGet(k, l, r) { if (r.cft != null) me.frags[22] = r.cft;
   me.dg.k[k] = { ...dgI(k), used: r.used, best: r.best }; ['d', 'w', 'm'].forEach((p) => { const q = me.dg.st && me.dg.st[p]; if (q) { q.dg = (q.dg || 0) + 1; if (k == 'usd') q.usd = (q.usd || 0) + 1; } }); if (r.dia) me.diamonds = r.diamonds; if (r.usd) { me.pay.usd = r.cents; } if (r.pet) { me.pet = r.pet; calc(); } if (r.gem) gemSet(r.gem);
@@ -7196,14 +7182,14 @@ async function bossOut() {
 }
 async function dgSweep(k, l) { if (lockRoom()) return; const r = await apiW('rpg_dg_sweep', { p_k: k, p_lv: l }, 1); if (!r) return; dgGet(k, l, r); rp(); dgWin(k, l, '扫荡完成', r); }
 /** 战力没达到要求也能进，先问一声 */
-const dgAsk = (k, l) => (pwr() >= dgP(k, l) ? Promise.resolve(true) : k == 'exp' ? (msg(`经验花园难度 ${l} 要 ${f(dgP(k, l))} 战斗力`), Promise.resolve(false)) : cfm(`战力过低，确定进入副本吗？\n需要 ${f(dgP(k, l))}，你有 ${f(Math.floor(pwr()))}\n可能打不过，失败不扣次数`));
+const dgAsk = (k, l) => (pwr() >= dgP(k, l) ? Promise.resolve(true) : cfm(`战力过低，确定进入副本吗？\n需要 ${f(dgP(k, l))}，你有 ${f(Math.floor(pwr()))}\n可能打不过，失败不扣次数`));
 async function dgGo(k, l, tm) {
   if (lockRoom()) return; if (!tm && me.level < dgO(l, k)) return msg('等级不够，需要 Lv.' + dgO(l, k)); if (!tm && !(await dgAsk(k, l))) return; if (lockRoom()) return; roomB = 1; let r; try { r = await apiW('rpg_dg_start', { p_k: k, p_lv: l, ...(tm ? { p_team: tm.id } : {}) }, 1); } finally { roomB = 0; } if (!r || mode != 'play' || P.dead || inRoom()) return;
   if (AQ) stopAQ(); closeP(); Object.assign(MAP.dg, { n: DGK[k].n, sk: DGK[k].sk, lv: k == 'bcat' ? 'Lv.' + l + ' · 180 秒，4 人一起' : '难度 ' + l + (k == 'usd' ? ' · 120 秒内打倒它' : k == 'luck' ? ' · 120 秒打倒猫猫王' : k == 'cat' ? ' · 150 秒打倒三只猫' : ' · 180 秒清完 3 关'), L: dgLv(k, l) }); MAP.dg.c = MAP[CHL[Math.max(0, CHAP.findIndex((c) => c[1] == DGK[k].sk))] + 'a'].c; if (k == 'luck') MAP.dg.c = LKC; if (k == 'cat') MAP.dg.c = CTG; if (k == 'bcat') MAP.dg.c = BCM; MAP.dg.em = k == 'cat' || k == 'bcat' ? '🐾✨🐟' : k == 'luck' ? '🍀✨💰' : '✨💎🌟'; P.buffs = {}; calc(); S.hp = ST.hpM; S.mp = ST.mpM; dgGo.p = { k, l, tm }; goMap('dg'); if (tm) { tmEnter(tm); banner('组队副本', tmIn().length + ' 人一起 · ' + DGK[k].n); }
 }
 function dgWave() {
-  const o = dgGo.p || { k: 'coin', l: 1 }, T = (W.tw = W.tw || { dg: o, f: 0, t: dgTm(o.k), gap: 0, s: 0 }), ks = CHAP[chOf(o.l * 10)][3][1], n = [6, 8, 5][T.f], tn = o.tm ? o.tm.m.filter((x) => x.st == 'in').length : 1, tz = 1 + 0.35 * (tn - 1), tk = (m, i) => { if (!o.tm) return m; m.tk = T.f * 100 + i; if (W.tm && W.tm.q[m.tk]) { m.hp = Math.max(1, m.hp - m.hm * W.tm.q[m.tk]); delete W.tm.q[m.tk]; } return m; }; if (o.k == 'cat') return ctWave(o, T, tz, tk); const lkB = o.k == 'luck' && T.f == 2; if (o.k == 'usd' || lkB) { T.f = 3; const lv = DGL[o.l - 1], nd = dgP('usd', o.l), m = mob(lkB ? 'luck' : 'usd', 860, W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.18 * lerpT(DGU, dgQ(o.k, o.l)) * dgHx(2, dgQ(o.k, o.l)) * tz * (lkB ? 0.6 : 1)); tk(m, 0); W.bh = lerpT(BATX, lv) * 0.8 * Math.max(0.6, Math.min(2, Math.pow(dgP0('usd', o.l) / Math.max(1, pwO()), 0.8))); m.born = W.t + 0.5; if (lkB) { banner('招财猫猫王出现！', '打倒它，幸运袋就装满'); W.shake = 8; } return; } T.f++;
-  for (let i = 0; i < n; i++) { const el1 = T.f == 3 && !i, p = el1 || i > 1 ? W.plats[0] : pick1(W.plats), m = mob(DGM[o.k] ? DGM[o.k][(T.f * 7 + i * 3) % DGM[o.k].length] : o.tm ? ks[(T.f * 7 + i * 3) % ks.length] : pick1(ks), el1 ? 860 : R1(Math.max(p.x1 + 40, p.g ? 260 : 0), p.x2 - 40), p, (el1 ? 6 : 0.8) * dgHx(0, dgQ(o.k, o.l)) * tz * lerpT(DGH, dgQ(o.k, o.l)), DGL[o.l - 1]); m.born = W.t + 0.5; if (el1) m.el = 1; tk(m, i); }
+  const o = dgGo.p || { k: 'coin', l: 1 }, T = (W.tw = W.tw || { dg: o, f: 0, t: dgTm(o.k), gap: 0, s: 0 }), ks = CHAP[chOf(o.l * 10)][3][1], n = [6, 8, 5][T.f], tn = o.tm ? o.tm.m.filter((x) => x.st == 'in').length : 1, tz = 1 + 0.35 * (tn - 1), tk = (m, i) => { if (!o.tm) return m; m.tk = T.f * 100 + i; if (W.tm && W.tm.q[m.tk]) { m.hp = Math.max(1, m.hp - m.hm * W.tm.q[m.tk]); delete W.tm.q[m.tk]; } return m; }; if (o.k == 'cat') return ctWave(o, T, tz, tk); const lkB = o.k == 'luck' && T.f == 2; if (o.k == 'usd' || lkB) { T.f = 3; const lv = DGL[o.l - 1], nd = dgP('usd', o.l), m = mob(lkB ? 'luck' : 'usd', 860, W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.18 * lerpT(DGU, o.l) * dgHx(2, o.l) * tz * (lkB ? 0.6 : 1)); tk(m, 0); W.bh = lerpT(BATX, lv) * 0.8 * Math.max(0.6, Math.min(2, Math.pow(dgP0('usd', o.l) / Math.max(1, pwO()), 0.8))); m.born = W.t + 0.5; if (lkB) { banner('招财猫猫王出现！', '打倒它，幸运袋就装满'); W.shake = 8; } return; } T.f++;
+  for (let i = 0; i < n; i++) { const el1 = T.f == 3 && !i, p = el1 || i > 1 ? W.plats[0] : pick1(W.plats), m = mob(DGM[o.k] ? DGM[o.k][(T.f * 7 + i * 3) % DGM[o.k].length] : o.tm ? ks[(T.f * 7 + i * 3) % ks.length] : pick1(ks), el1 ? 860 : R1(Math.max(p.x1 + 40, p.g ? 260 : 0), p.x2 - 40), p, (el1 ? 6 : 0.8) * dgHx(0, o.l) * tz * lerpT(DGH, o.l), DGL[o.l - 1]); m.born = W.t + 0.5; if (el1) m.el = 1; tk(m, i); }
   if (T.f > 1) banner(T.f == 3 ? '守关怪物出现！' : '第 ' + T.f + ' 波', DGK[o.k].n);
 }
 function stepDg(dt) {
@@ -7222,7 +7208,7 @@ const GDG = (fn, a, no) => {
   const d = (me.gdg = me.gdg && me.gdg.d == tday() ? me.gdg : { d: tday(), k: Object.fromEntries(Object.keys(DGK).map((k) => [k, { used: 0, best: (me.gdg && me.gdg.k[k] && me.gdg.k[k].best) || 0 }])), got: [], boss: 0 });
   if (fn == 'rpg_dg_info') return JSON.parse(JSON.stringify({ ...d, ...gStI(), boss: me.bk && me.bk.d == tday() ? Object.keys(me.bk).reduce((n, k) => n + (k == 'd' ? 0 : me.bk[k]), 0) : 0 }));
   if (fn == 'rpg_dg_start') { d.st = [a.p_k, a.p_lv]; return { ok: true }; }
-  const k = a.p_k, l = fn == 'rpg_dg_end' ? d.st[1] : a.p_lv, q = (d.k[k] = d.k[k] || { used: 0, best: 0 }); if (q.used >= DGN(k) + (q.extra || 0)) return no('今天的次数用完了'); q.used++; q.best = Math.max(q.best, l); gSt('dg'); if (k == 'cat') return ctGst(l, q); if (k == 'luck') return lkGst(l, q); if (k == 'usd') gSt('usd'); const n = k == 'usd' ? dgU(l) * (Math.random() < 0.7 ? 1 : 2) : dgRew(k, l), o = { used: q.used, best: q.best, done: 1, [k == 'pfood' ? 'pf' : k]: n }; if (k == 'pfood' || k == 'pgear') { const p = (o.pet = JSON.parse(JSON.stringify(petD()))); if (k == 'pfood') p.pf += n; else { delete o.pgear; o.gear = [0, 1].map(() => [Math.floor(Math.random() * 4), gRoll(l)]); o.gear.forEach(([s, r]) => p.pg.push({ i: gPid(p), s, r, p: null })); p.pg.sort((x, y) => y.r - x.r); } } if (k == 'gem') { delete o.gem; const G = JSON.parse(JSON.stringify(gemD())), q1 = {}; for (let i = 0; i < n; i++) { const g = gmRoll() + gmLv(l); q1[g] = (q1[g] || 0) + 1; G.b[g] = (G.b[g] || 0) + 1; } o.gems = Object.entries(q1); o.gem = G; } if (k == 'ball') { const G = JSON.parse(JSON.stringify(gemD())); G.balls += n; o.gem = G; } if (k == 'frag') { o.boss = (l - 1) % 10; o.total = fragN((l - 1) % 10) + n; } if (k == 'dia') o.diamonds = me.diamonds + n; if (k == 'usd') { o.cents = usdN() + n * 100; } return o;
+  const k = a.p_k, l = fn == 'rpg_dg_end' ? d.st[1] : a.p_lv, q = (d.k[k] = d.k[k] || { used: 0, best: 0 }); if (q.used >= DGN(k) + (q.extra || 0)) return no('今天的次数用完了'); q.used++; q.best = Math.max(q.best, l); gSt('dg'); if (k == 'cat') return ctGst(l, q); if (k == 'luck') return lkGst(l, q); if (k == 'usd') gSt('usd'); const n = k == 'usd' ? l * (Math.random() < 0.7 ? 1 : 2) : dgRew(k, l), o = { used: q.used, best: q.best, done: 1, [k == 'pfood' ? 'pf' : k]: n }; if (k == 'pfood' || k == 'pgear') { const p = (o.pet = JSON.parse(JSON.stringify(petD()))); if (k == 'pfood') p.pf += n; else { delete o.pgear; o.gear = [0, 1].map(() => [Math.floor(Math.random() * 4), gRoll(l)]); o.gear.forEach(([s, r]) => p.pg.push({ i: gPid(p), s, r, p: null })); p.pg.sort((x, y) => y.r - x.r); } } if (k == 'gem') { delete o.gem; const G = JSON.parse(JSON.stringify(gemD())), q1 = {}; for (let i = 0; i < n; i++) { const g = gmRoll() + gmLv(l); q1[g] = (q1[g] || 0) + 1; G.b[g] = (G.b[g] || 0) + 1; } o.gems = Object.entries(q1); o.gem = G; } if (k == 'ball') { const G = JSON.parse(JSON.stringify(gemD())); G.balls += n; o.gem = G; } if (k == 'frag') { o.boss = (l - 1) % 10; o.total = fragN((l - 1) % 10) + n; } if (k == 'dia') o.diamonds = me.diamonds + n; if (k == 'usd') { o.cents = usdN() + n * 100; } return o;
 };
 
 
@@ -7338,8 +7324,8 @@ async function apiW(fn, a, s) { if (apiW[fn]) return null; apiW[fn] = 1; try { f
 
 
 /* ============================ 4f. 世界首领、难度档、副本计时、退出 ============================ */
-/* 副本难度 1–30 分三档；地图和首领只有两档：普通 Lv.1–330，噩梦 Lv.201–530 */
-const DFN = ['普通', '困难', '噩梦'], dfBest = () => (me.level > 330 ? 1 : 0) /* 普通关卡到 330 级，之后去噩梦 */, dfM = (v, fn) => `<div class=dfb style="grid-template-columns:1fr 1fr">${[['普通', 1, 'Lv.1–330'], ['噩梦', 201, 'Lv.201–530']].map(([n, l, s], i) => `<button class="${v == i ? 'on' : ''} ${me.level < l ? 'no' : ''}" onclick="${fn}(${i})">${n}<small>${s}</small></button>`).join('')}</div>`, dfH = (v, fn) => `<div class=dfb>${DFN.map((n, i) => `<button class="${v == i ? 'on' : ''} ${me.level < dgO(i * 10 + 1) ? 'no' : ''}" onclick="${fn}(${i})">${n}<small>Lv.${DGL[i * 10]}–${DGL[i * 10 + 9]}</small></button>`).join('')}</div>`;
+/* 副本难度 1–30 分三档；地图和首领只有两档：普通 Lv.1–200（60 关、20 首领），噩梦 Lv.201–300 */
+const DFN = ['普通', '困难', '噩梦'], dfBest = () => (me.level > 200 && me.level < 301 ? 1 : 0) /* 301 级以后普通关卡就有同级的怪 */, dfM = (v, fn) => `<div class=dfb style="grid-template-columns:1fr 1fr">${[['普通', 1, '1–1600'], ['噩梦', 201, '201 起']].map(([n, l, s], i) => `<button class="${v == i ? 'on' : ''} ${me.level < l ? 'no' : ''}" onclick="${fn}(${i})">${n}<small>${s}</small></button>`).join('')}</div>`, dfH = (v, fn) => `<div class=dfb>${DFN.map((n, i) => `<button class="${v == i ? 'on' : ''} ${me.level < dgO(i * 10 + 1) ? 'no' : ''}" onclick="${fn}(${i})">${n}<small>Lv.${DGL[i * 10]}–${DGL[i * 10 + 9]}</small></button>`).join('')}</div>`;
 let mapDf = null; const mDf = () => (mapDf == null ? dfBest() : mapDf), setMDf = (i) => { mapDf = i; rp(0); };
 /* 美东时间：今天过了几秒 */
 const nySec = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':'); return +p[0] * 3600 + +p[1] * 60 + +p[2]; };
@@ -7378,7 +7364,7 @@ PN.wb = () => {
   if (me.guest) return needAcc('世界首领'); if (!WBI || Date.now() - WBI.at > 12000) { if (WBI) WBI.at = Date.now(); ldWb(); }
   const w = WBI, t = tabOf('wb', 'go'), T = [['go', '挑战', wbDot()], ['top', '今日伤害榜'], ['gift', '奖励说明']]; if (!w) return { t: T, h: '<p class=m>加载中…</p>' };
   if (t == 'top') return { t: T, h: w.top.map((x, i) => `<div class=li onclick="who(WBI.top[${i}].id)" style="cursor:pointer"><b style="width:30px;text-align:center;flex:none">${i < 3 ? '🥇🥈🥉'.match(/./gu)[i] : i + 1}</b><div style="flex:none;margin:0 5px">${avF(clook(x.look), cv10(x.v), 40)}</div><div class=x>${nmV(x.username, ncol(x.name_color), cv10(x.v))}<br><span class=m>Lv.${+x.level} ${JOB[x.job] ? JOB[x.job].n : ''}</span></div><b>${kf(+x.dmg)}</b></div>`).join('') || '<p class=m style="text-align:center;margin-top:30px">今天还没有人出手。</p>' };
-  if (t == 'gift') return { t: T, h: `<div class=c><b>每次挑战</b><div class=kv><span>钻石</span><b>💎20–40，看伤害</b></div><div class=kv><span>金币</span><b>💰${kf(2000 + lvE(me.level) * 300)}</b></div><div class=kv><span>神犬坐骑碎片</span><b>3–4 个</b></div><div class=kv><span>美元</span><b>${icH('usd')}$${1 + Math.floor(lvE(me.level) / 40)}</b></div><div class=kv><span>最后一击（现在是 Lv.${w.n}）</span><b>${icH('usd')}$${5 * Math.min(20, w.n)}</b></div><div class=kv><span>当前章首领碎片</span><b>${3 + Math.floor(lvE(me.level) / 50)} 个</b></div><div class=kv><span>强化石、宠物粮</span><b>${15 + Math.floor(lvE(me.level) / 5)}、${5 + Math.floor(lvE(me.level) / 10)}</b></div><div class=kv><span>蓝粉碎片</span><b>三成机会</b></div></div><div class=c><b>伤害怎么算</b><p class=m>首领每天从 Lv.1、5 万血开始，对所有人都一样，全服一起扣同一条血。伤害和打其他首领是同一条公式。首领每升一级，血、防御和攻击都更高，越往上越难。</p></div><div class=c><b>打倒奖励</b><p class=m>参加后，全服每打倒一只，都能领 💎50、美元、4 个神犬碎片和 1 个蓝粉碎片。Lv.1 给 $3，Lv.2 给 $6，Lv.n 给 $3×n，最多算到 20；最后一击另外给 $5×n。倒下后马上升一级，血翻倍。</p></div><div class=c><b>每日伤害名次</b> <span class=m>第二天领</span>${[['第 1 名', 300, 15, 20], ['第 2 名', 200, 10, 10], ['第 3 名', 150, 8, 5], ['第 4–10 名', 80, 5, 3], ['其他参加的人', 30, 2, 1]].map(([n, d, g, u]) => `<div class=kv><span>${n}</span><b>💎${d} · $${u} · 碎片 ×${g}</b></div>`).join('')}</div><div class=c><b>首领属性</b><div class=kv><span>生命</span><b>全服共用，按最强玩家的 30 次挑战来定</b></div><div class=kv><span>攻击</span><b>${f(Math.round(mobAtk(me.level) * 1.25))}（跟着你的等级走）</b></div><div class=kv><span>防御</span><b>45（减少 31% 伤害）</b></div><div class=kv><span>元素</span><b>${elBd(MOBEL.dog)} 用暗属性打，伤害 +30%</b></div><div class=kv><span>招式</span><b>圣光裁决、冲撞、骨头弹幕、震地</b></div></div>` };
+  if (t == 'gift') return { t: T, h: `<div class=c><b>每次挑战</b><div class=kv><span>钻石</span><b>💎20–40，看伤害</b></div><div class=kv><span>金币</span><b>💰${kf(2000 + me.level * 300)}</b></div><div class=kv><span>神犬坐骑碎片</span><b>3–4 个</b></div><div class=kv><span>美元</span><b>${icH('usd')}$${1 + Math.floor(me.level / 40)}</b></div><div class=kv><span>最后一击（现在是 Lv.${w.n}）</span><b>${icH('usd')}$${5 * Math.min(20, w.n)}</b></div><div class=kv><span>当前章首领碎片</span><b>${3 + Math.floor(me.level / 50)} 个</b></div><div class=kv><span>强化石、宠物粮</span><b>${15 + Math.floor(me.level / 5)}、${5 + Math.floor(me.level / 10)}</b></div><div class=kv><span>蓝粉碎片</span><b>三成机会</b></div></div><div class=c><b>伤害怎么算</b><p class=m>首领每天从 Lv.1、5 万血开始，对所有人都一样，全服一起扣同一条血。伤害和打其他首领是同一条公式。首领每升一级，血、防御和攻击都更高，越往上越难。</p></div><div class=c><b>打倒奖励</b><p class=m>参加后，全服每打倒一只，都能领 💎50、美元、4 个神犬碎片和 1 个蓝粉碎片。Lv.1 给 $3，Lv.2 给 $6，Lv.n 给 $3×n，最多算到 20；最后一击另外给 $5×n。倒下后马上升一级，血翻倍。</p></div><div class=c><b>每日伤害名次</b> <span class=m>第二天领</span>${[['第 1 名', 300, 15, 20], ['第 2 名', 200, 10, 10], ['第 3 名', 150, 8, 5], ['第 4–10 名', 80, 5, 3], ['其他参加的人', 30, 2, 1]].map(([n, d, g, u]) => `<div class=kv><span>${n}</span><b>💎${d} · $${u} · 碎片 ×${g}</b></div>`).join('')}</div><div class=c><b>首领属性</b><div class=kv><span>生命</span><b>全服共用，按最强玩家的 30 次挑战来定</b></div><div class=kv><span>攻击</span><b>${f(Math.round(mobAtk(me.level) * 1.25))}（跟着你的等级走）</b></div><div class=kv><span>防御</span><b>45（减少 31% 伤害）</b></div><div class=kv><span>元素</span><b>${elBd(MOBEL.dog)} 用暗属性打，伤害 +30%</b></div><div class=kv><span>招式</span><b>圣光裁决、冲撞、骨头弹幕、震地</b></div></div>` };
   const op = wbOpen(), n = fragN(10), nd = fragNeed(10), own = me.cos.includes('k10');
   return { t: T, f: wbTick, h: `<div class=dgh><img src="${wbBan()}" alt="${WB.n}"><span>Lv.${w.n}</span></div>
 <div class=wbh><i style="width:${(w.hp / w.hpm) * 100}%"></i><span>${kf(+w.hp)} / ${kf(+w.hpm)}</span></div>
@@ -7393,7 +7379,7 @@ function wbTick() { clearTimeout(wbTick.t); const e = document.querySelector('[d
 /* ---- 副本里的大倒计时和退出 ---- */
 function dgBar() {
   const e = $('dgt'); if (!e) return; const T = W.tw, M = MAP[W.id], on = mode == 'play' && (T || M.bossMob) && !P.dead; e.style.display = on ? 'flex' : 'none'; if (!on) return;
-  const lv0 = !T && W.boss ? W.boss.d.lv : 0, out = !T && W.bout > 0, clr = T && T.dg && T.f >= 3 && (T.gap > 0 || T.end), cd = !T && !W.boss && !out ? bossLeft(bI(M.ch)) : 0, s = clr ? Math.ceil(T.gap) : T ? Math.max(0, Math.ceil(T.t)) : out ? Math.ceil(W.bout) : lv0 ? Math.max(0, Math.ceil(W.bt)) : cd, a = clr ? '通关！领完奖励自动离开' : T ? (T.wt ? '世界组队' : T.gw ? '公会战' : T.sw != null ? '星域首领 第 ' + (T.sw + 1) + ' 关' : T.zb ? ZBN : T.wb ? '世界首领' : T.dg ? DGK[T.dg.k].n + (T.dg.k == 'bcat' ? ' Lv.' + T.dg.l : T.dg.k == 'usd' ? ' $' + dgU(T.dg.l) : ' ' + Math.min(3, T.f) + '/3 波') : '试炼塔 ' + T.f + ' 层') : out ? '打倒了！' : W.boss ? '首领战' : '复活倒计时', b = clr ? '' : T && T.wt ? T.n + ' 人 · 经验 +' + wtBon(T.n) + '%' : T && T.gw ? '伤害 ' + kf(Math.floor(T.dmg)) + ' · 皇冠 ' + T.c : T && T.wb ? '伤害 ' + kf(Math.floor(T.dmg)) : T && T.sw != null ? '推荐 ' + kf(SWP[T.sw]) : T ? '剩 ' + W.mobs.filter((m) => !m.dead).length + ' 只' : lv0 && !out ? '推荐 ' + kf(bNeed(lv0)) : '', tm = T && s > 3599 ? hms(s) : T || cd || out || lv0 ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : '不限时', k = a + b + tm;
+  const lv0 = !T && W.boss ? W.boss.d.lv : 0, out = !T && W.bout > 0, clr = T && T.dg && T.f >= 3 && (T.gap > 0 || T.end), cd = !T && !W.boss && !out ? bossLeft(bI(M.ch)) : 0, s = clr ? Math.ceil(T.gap) : T ? Math.max(0, Math.ceil(T.t)) : out ? Math.ceil(W.bout) : lv0 ? Math.max(0, Math.ceil(W.bt)) : cd, a = clr ? '通关！领完奖励自动离开' : T ? (T.wt ? '世界组队' : T.gw ? '公会战' : T.sw != null ? '星域首领 第 ' + (T.sw + 1) + ' 关' : T.zb ? ZBN : T.wb ? '世界首领' : T.dg ? DGK[T.dg.k].n + (T.dg.k == 'bcat' ? ' Lv.' + T.dg.l : T.dg.k == 'usd' ? ' $' + T.dg.l : ' ' + Math.min(3, T.f) + '/3 波') : '试炼塔 ' + T.f + ' 层') : out ? '打倒了！' : W.boss ? '首领战' : '复活倒计时', b = clr ? '' : T && T.wt ? T.n + ' 人 · 经验 +' + wtBon(T.n) + '%' : T && T.gw ? '伤害 ' + kf(Math.floor(T.dmg)) + ' · 皇冠 ' + T.c : T && T.wb ? '伤害 ' + kf(Math.floor(T.dmg)) : T && T.sw != null ? '推荐 ' + kf(SWP[T.sw]) : T ? '剩 ' + W.mobs.filter((m) => !m.dead).length + ' 只' : lv0 && !out ? '推荐 ' + kf(bNeed(lv0)) : '', tm = T && s > 3599 ? hms(s) : T || cd || out || lv0 ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : '不限时', k = a + b + tm;
   if (dgBar.k == k) return; dgBar.k = k; $('dgtT').textContent = tm; $('dgtA').textContent = a; $('dgtB').textContent = b; $('dgtW').className = 'dgtw' + (T && s <= 10 ? ' hot' : '');
 }
 async function dgQuit() {
@@ -7463,26 +7449,25 @@ const payL = (k) => Math.max(0, (+payI()[k] || 0) - (Date.now() - (payI().at || 
 const cardB = () => { const m = payL('cm') > 0, s = payL('cs') > 0, F = payI().cf, z = (a, b, c) => (m ? a : 0) + (s ? b : 0) + (F ? c : 0); return [z(2, 5, 3), z(0, 5, 5), z(10, 20, 5), z(30, 60, 20), z(0, 1, 1)]; };
 /* 充值档位：[税前美分, 钻石, 赠送] */
 const TUP = [[99, 100, 0, '一小把钻石'], [499, 500, 25, '小袋钻石'], [999, 1000, 80, '大袋钻石'], [1499, 1500, 150, '一盒钻石'], [2599, 2600, 300, '一箱钻石'], [4999, 5000, 800, '豪华钻石箱'], [9999, 10000, 2000, '钻石宝库'], [19999, 20000, 5000, '星屿钻石山']];
-const FND = [[499, 500, 'Lv.10–50', [[10, 200], [20, 400], [30, 700], [40, 1100], [50, 1600]]], [999, 1000, 'Lv.60–100', [[60, 800], [70, 1200], [80, 1700], [90, 2300], [100, 3000]]], [1999, 2000, 'Lv.120–200', [[120, 1500], [140, 2200], [160, 3000], [180, 4000], [200, 5300]]], [3999, 4000, 'Lv.220–300', [[220, 2500], [240, 3600], [260, 5000], [280, 6900], [300, 10000]]], [7999, 8000, 'Lv.350–550', [[350, 5000], [400, 6500], [450, 8000], [500, 9500], [550, 11000]]], [15999, 16000, 'Lv.600–800', [[600, 7500], [650, 9000], [700, 10500], [750, 12500], [800, 14500]]], [31999, 32000, 'Lv.850–1050', [[850, 11000], [900, 13500], [950, 16000], [1000, 18500], [1050, 21000]]], [63999, 64000, 'Lv.1100–1300', [[1100, 15000], [1150, 18000], [1200, 21500], [1250, 25500], [1300, 30000]]]], FNR = 'ⅠⅡⅢⅣⅤⅥⅦⅧ', FNL = (l) => { const i = FND.findIndex((x) => x[3].some((q) => q[0] == l)); return i * 50 + (FND[i][3].findIndex((q) => q[0] == l) + 1) * 10; }, FNE = FND.map((x) => FNL(x[3][4][0]));
-FND.forEach((x, i) => (x[2] = `Lv.${i * 50 + 10}–${i * 50 + 50}`)); // v2.37：每一期 50 级，每 10 级领一次。表里的等级只当编号用，和 SQL 的 rpg_fund_lv 一样
+const FND = [[499, 500, 'Lv.10–50', [[10, 200], [20, 400], [30, 700], [40, 1100], [50, 1600]]], [999, 1000, 'Lv.60–100', [[60, 800], [70, 1200], [80, 1700], [90, 2300], [100, 3000]]], [1999, 2000, 'Lv.120–200', [[120, 1500], [140, 2200], [160, 3000], [180, 4000], [200, 5300]]], [3999, 4000, 'Lv.220–300', [[220, 2500], [240, 3600], [260, 5000], [280, 6900], [300, 10000]]], [7999, 8000, 'Lv.350–550', [[350, 5000], [400, 6500], [450, 8000], [500, 9500], [550, 11000]]], [15999, 16000, 'Lv.600–800', [[600, 7500], [650, 9000], [700, 10500], [750, 12500], [800, 14500]]], [31999, 32000, 'Lv.850–1050', [[850, 11000], [900, 13500], [950, 16000], [1000, 18500], [1050, 21000]]], [63999, 64000, 'Lv.1100–1300', [[1100, 15000], [1150, 18000], [1200, 21500], [1250, 25500], [1300, 30000]]]], FNR = 'ⅠⅡⅢⅣⅤⅥⅦⅧ', FNE = FND.map((x) => x[3][4][0]);
 const CRD = { m: { n: '月卡', c: 499, d: 300, dd: 60, col: '#35b6e8', b: ['打怪经验 +10%', '打怪金币 +30%', '攻击 +2%', '每天领 60 钻石'] }, s: { n: '至尊月卡', c: 999, d: 680, dd: 150, col: '#f0a021', b: ['打怪经验 +20%', '打怪金币 +60%', '攻击 +5%、生命 +5%', '美元首领每天多打 1 次', '每天领 150 钻石'] }, f: { n: '永久卡', c: 4999, d: 3280, dd: 100, col: '#9b5cf0', b: ['永久有效，只买一次', '打怪经验 +5%、金币 +20%', '攻击 +3%、生命 +5%', '美元首领每天多打 1 次', '每天领 100 钻石'] } };
 /* 钻石礼包：[编号, 名字, 价格, 限几次, 周期, 内容, 主色, 大图, 角标] */
 const PKS = () => { const L = me.level, b = mbB(); return [
   ['scr', '卷轴礼包', 500, 3, '本周', [['scr', 12, '副本卷轴']], '#a9713a', 'ma0', '省钱'],
   ['gold', '黄金卷轴礼包', 2680, 1, '本周', [['scu', 3, '金色卷轴'], ['scr', 10, '副本卷轴']], '#c98a00', 'mr0', '稀有'],
-  ['blue', '蓝粉宝箱', 980, 5, '本周', [['shq', 10, '蓝粉碎片'], ['🪨', 100, '强化石'], ['💰', lvE(L) * 1000, '金币']], '#ff62c4', 'wq0', '推荐'],
+  ['blue', '蓝粉宝箱', 980, 5, '本周', [['shq', 10, '蓝粉碎片'], ['🪨', 100, '强化石'], ['💰', L * 1000, '金币']], '#ff62c4', 'wq0', '推荐'],
   ['space', '星空宝箱', 2280, 3, '本周', [['shq', 22, '蓝粉碎片'], ['🪨', 200, '强化石']], '#7b5cff', 'wz2', '稀有'],
   ['myth', '神话之选', 3880, 3, '永久', [['🎁', 1, '随机神话外观'], ['shq', 9, '蓝粉碎片']], '#e5393f', 's68', '必得神话'],
-  ['grow', '飞速成长包', 680, 3, '本周', [['🌟', xpK(L, 3000, 1), '经验'], ['💰', lvE(L) * 3000, '金币']], '#19a974', 'mb7', '升级快'],
+  ['grow', '飞速成长包', 680, 3, '本周', [['🌟', Math.round(mobx(L)) * Math.floor(900 * expF(L) + 0.5), '经验'], ['💰', L * 3000, '金币']], '#19a974', 'mb7', '升级快'],
   ['frag', '首领碎片包', 500, 5, '本周', [[kId(b), 25, BX(b).n + '碎片'], ['🪨', 50, '强化石']], '#d9822b', kId(b), '每月换首领'],
   ['mega', '星屿全能包', 5880, 1, '本周', [['shq', 50, '蓝粉碎片'], ['scr', 10, '副本卷轴'], ['scu', 3, '金色卷轴'], ['scb', 10, '复活卷轴'], ['🪨', 500, '强化石'], ['pfood', 500, '宠物粮']], '#b4367a', 'mz0', '最划算'],
   ['lgd', '传说之选', 1580, 2, '本周', [['🎁', 1, '随机传说外观'], ['shq', 3, '蓝粉碎片']], '#e08a00', 's38', '必得传说'],
   ['hunt', '首领猎人包', 980, 3, '本周', [[kId(b), 40, BX(b).n + '碎片'], ['scb', 5, '复活卷轴'], ['🪨', 100, '强化石']], '#c2410c', 'mg0', '升星快'],
   ['rev', '首领复活包', 480, 3, '本周', [['scb', 10, '复活卷轴']], '#db2777', 'mb8', '省 120'],
   ['pf', '宠物口粮包', 240, 3, '今天', [['pfood', 150, '宠物粮'], ['🪨', 20, '强化石']], '#ea7a1c', 'mb4', '每日'],
-  ['bank', '金币宝库', 260, 3, '今天', [['💰', lvE(L) * 6000, '金币']], '#b7791f', 'mz0', '每日'],
-  ['stone', '强化大礼包', 300, 3, '今天', [['🪨', 260, '强化石'], ['💰', lvE(L) * 1000, '金币']], '#5b7f95', 's69', '每日'],
-  ['day', '每日补给', 60, 2, '今天', [['🪨', 40, '强化石'], ['💰', 3000 + lvE(L) * 400, '金币'], ['shq', 1, '蓝粉碎片']], '#2f9fd0', 'ma6', '每日'],
+  ['bank', '金币宝库', 260, 3, '今天', [['💰', L * 6000, '金币']], '#b7791f', 'mz0', '每日'],
+  ['stone', '强化大礼包', 300, 3, '今天', [['🪨', 260, '强化石'], ['💰', L * 1000, '金币']], '#5b7f95', 's69', '每日'],
+  ['day', '每日补给', 60, 2, '今天', [['🪨', 40, '强化石'], ['💰', 3000 + L * 400, '金币'], ['shq', 1, '蓝粉碎片']], '#2f9fd0', 'ma6', '每日'],
 ]; };
 const pkN = (k) => +((payI().pk || {})[k] || 0);
 const cardOn = () => payL('cm') > 0 || payL('cs') > 0 || payI().cf, cdLf = () => { const p = payI(), g = p.cg || (p.cd ? ['m', 's', 'f'] : []); return (payL('cm') > 0 && !g.includes('m') ? 60 : 0) + (payL('cs') > 0 && !g.includes('s') ? 150 : 0) + (p.cf && !g.includes('f') ? 100 : 0); }, cardCan = () => cdLf() > 0, fcCan = () => !payI().first && payI().usd_in >= 99;
@@ -7720,7 +7705,7 @@ const rwL = (r) => [...(r.tp ? [['tp', r.tp, '宠物突破丹', '#ff9a3c']] : []
 const pzL = (r, coin) => rwL(r).map(([i, n, m]) => tile([i, n, m]));
 
 /* ---- 副本次数 ---- */
-const dgGold = (k) => k == 'usd' || k == 'dia', scN = (k) => +(payI()[dgGold(k) ? 'scu' : 'scr'] || 0), dgBuyMax = (k) => (k == 'dia' ? 0 : k == 'usd' ? 3 : 5), dgBuyLeft = (k) => Math.max(0, dgBuyMax(k) - (dgI(k).buy || 0)), dgBuyC = (k) => (k == 'usd' ? 100 * Math.max(1, dgI(k).best) : 50 * ((dgI(k).buy || 0) + 1));
+const dgGold = (k) => k == 'usd' || k == 'dia', scN = (k) => +(payI()[dgGold(k) ? 'scu' : 'scr'] || 0), dgBuyMax = (k) => (k == 'dia' ? 0 : k == 'usd' ? 3 : 5), dgBuyLeft = (k) => Math.max(0, dgBuyMax(k) - (dgI(k).buy || 0)), dgBuyC = (k) => (k == 'usd' ? 130 * Math.max(1, dgI(k).best) : 50 * ((dgI(k).buy || 0) + 1));
 async function dgMore(k, how) {
   if (how == 'buy') { const c = dgBuyC(k); if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c)); if (!await cfm(`花 ${f(c)} 钻石，给「${DGK[k].n}」加 1 次？`)) return; } else if (scN(k) < 1) return openP('shop', 'scr');
   const r = await apiW('rpg_dg_more', { p_k: k, p_how: how }); if (!r) return; me.dg.k[k] = r.d; paySet(r.pay); sfx('buy'); msg(DGK[k].n + ' 次数 +1'); rp();
@@ -7748,7 +7733,7 @@ function swShow(r, ti) {
   if (T.coin) me.coins += T.coin; if (T.stone) S.use.stone = (S.use.stone || 0) + T.stone; stGet(T); if (r.pet) me.pet = r.pet; if (r.gem) gemSet(r.gem); paySet(r.pay); if (T.exp) gainExp(T.exp); calc(); saveSoon(1); rp();
   rewBox(`${ti} ${r.r.length} 次`, [...rwL({ ...T, frag: 0 }), ...sfL(T), ...Object.entries(T.fr).map(([b, n2]) => [kId(+b), n2, BX(+b).n + '碎片', BX(+b).c]), ...Object.entries(T.gear).map(([q, n2]) => ['pg1', n2, PGR[q] + '宠物装备', PGC[q][1]]), ...gmRw(Object.entries(T.gem)), ...(T.ball ? [['pball', T.ball, '麻痹时间球', '#fde047']] : [])], ldDg);
 }
-const swH = () => { const n = swN(); return `<button class="${n ? 'b1' : 'off'} wide swb" ${n ? '' : 'disabled'} onclick="swAll()">全部副本一键扫荡${n ? `（${n} 次）` : me.level < 10 ? '：副本 Lv.10 开放' : me.dg && Object.keys(DGK).some((k) => dgLeft(k)) ? '：先通关一次才能用' : '：今天没有次数了'}</button>`; };
+const swH = () => { const n = swN(); return `<button class="${n ? 'b1' : 'off'} wide swb" ${n ? '' : 'disabled'} onclick="swAll()">全部副本一键扫荡${n ? `（${n} 次）` : me.level < 15 ? '：经验副本 Lv.15 开放' : me.dg && Object.keys(DGK).some((k) => dgLeft(k)) ? '：先通关一次才能用' : '：今天没有次数了'}</button>`; };
 async function scrBuy(n) { if (me.diamonds < 60 * n) return msg('钻石不够'); const r = await apiW('rpg_scr_buy', { p_n: n }); if (!r) return; paySet(r.pay); sfx('buy'); msg('副本卷轴 +' + n); rp(); }
 const scrH = () => { const u = pkN('scr1'), l = 10 - u; return `<div class=c><div class=li><div class=bi>${icH('scr')}</div><div class=x><b>副本卷轴</b> <span class=m>有 ${payI().scr || 0} 张</span><br><span class=m>除美元首领和钻石副本外，任意副本 +1 次。今天还能买 ${l} 张</span></div></div><div class=r><button ${l > 0 ? '' : 'disabled'} onclick="scrBuy(1)">买 1 张 💎60</button><button class=bu ${l > 1 ? '' : 'disabled'} onclick="scrBuy(${Math.max(1, l)})">买 ${Math.max(1, l)} 张 💎${60 * Math.max(1, l)}</button></div></div><div class=c><div class=li><div class=bi>${icH('scu')}</div><div class=x><b>金色卷轴</b> <span class=m>有 ${payI().scu || 0} 张</span><br><span class=m>美元首领、钻石副本 +1 次</span></div></div><p class=m>从 VIP 礼包、VIP5 以上每日福利、美元礼包、钻石礼包、30 天礼包和每月任务获得。</p><button class=wide onclick="openP('pay','pk')">看礼包</button></div>`; };
 /* 美元礼包 */
@@ -7801,7 +7786,7 @@ const chB1 = (l) => bI(chOf(l));
 const mbCnt = () => poolAll('k').length, mbOf = (k = 0) => { const [y, m] = tday().split('-').map(Number); return (y * 12 + m - 24324 + 8 + k) % mbCnt(); }, mbB = () => { const p = me && me.pay && me.pay.mb; return p != null ? +p : mbOf(); };
 const mbCard = () => { const b = mbB(), n = (b + 1) % mbCnt(); return `<div class="c mbc"><img src="${thumb(kId(b))}" alt=""><div class=x><span class=m>本月礼包首领碎片</span><br><b class=big>${BX(b).n}</b><br><span class=m>每月 1 号换一个首领，轮着来</span></div><div class=mbn><img src="${thumb(kId(n))}" alt=""><span class=m>下个月<br>${BX(n).n}</span></div></div>`; };
 /** 第 d 天的奖励，和 SQL 的 rpg_mp_prize 一样 */
-const mpP = (d, paid, l = me.level) => { const k = d % 10, B = { boss: mbB() }; if (paid == 2) return { dia: d == 30 ? 1888 : d == 20 ? 888 : d == 10 ? 588 : 200, ...[{ s1: d == 10 ? 30 : d == 20 ? 50 : 90, scu: d == 10 ? 3 : d == 20 ? 5 : 8 }, { stone: 200 }, { coin: lvE(l) * 4000 }, { s1: 16 }, { frag: 30, ...B }, { scr: 10 }, { stone: 400 }, { s1: 24 }, { frag: 40, ...B }, { coin: lvE(l) * 8000 }][k] }; if (paid) return { dia: d == 30 ? 888 : d == 20 ? 388 : d == 10 ? 288 : 100, ...[{ s1: d == 10 ? 12 : d == 20 ? 20 : 40, scu: d / 10 }, { stone: 100 }, { coin: lvE(l) * 2000 }, { s1: 8 }, { frag: 15, ...B }, { scr: 5 }, { stone: 200 }, { s1: 12 }, { frag: 20, ...B }, { coin: lvE(l) * 4000 }][k] }; return [{ s1: d == 10 ? 2 : d == 20 ? 4 : 10, dia: d == 30 ? 200 : 60 }, { dia: 20 }, { coin: lvE(l) * 1000 }, { stone: 20 }, { frag: 3, ...B }, { s1: 2 }, { coin: lvE(l) * 2000 }, { dia: 40 }, { stone: 30 }, { scr: 1 }][k]; };
+const mpP = (d, paid, l = me.level) => { const k = d % 10, B = { boss: mbB() }; if (paid == 2) return { dia: d == 30 ? 1888 : d == 20 ? 888 : d == 10 ? 588 : 200, ...[{ s1: d == 10 ? 30 : d == 20 ? 50 : 90, scu: d == 10 ? 3 : d == 20 ? 5 : 8 }, { stone: 200 }, { coin: l * 4000 }, { s1: 16 }, { frag: 30, ...B }, { scr: 10 }, { stone: 400 }, { s1: 24 }, { frag: 40, ...B }, { coin: l * 8000 }][k] }; if (paid) return { dia: d == 30 ? 888 : d == 20 ? 388 : d == 10 ? 288 : 100, ...[{ s1: d == 10 ? 12 : d == 20 ? 20 : 40, scu: d / 10 }, { stone: 100 }, { coin: l * 2000 }, { s1: 8 }, { frag: 15, ...B }, { scr: 5 }, { stone: 200 }, { s1: 12 }, { frag: 20, ...B }, { coin: l * 4000 }][k] }; return [{ s1: d == 10 ? 2 : d == 20 ? 4 : 10, dia: d == 30 ? 200 : 60 }, { dia: 20 }, { coin: l * 1000 }, { stone: 20 }, { frag: 3, ...B }, { s1: 2 }, { coin: l * 2000 }, { dia: 40 }, { stone: 30 }, { scr: 1 }][k]; };
 const mpI = () => { const M = payI().mp || []; return [false, 0, false, 0, false, false, 0, false, null].map((v, i) => (M[i] == null ? v : M[i])); }, MPN = ['免费', '豪华', '至尊'], MPC1 = [0, 1999, 2999];
 /** 某一档现在的状态：开了没、领到第几天、今天领了没 */
 /** 今天是这一期的第几天（数据库还没更新到 v2.23 时是 0，按以前的规则一天领一份） */
@@ -8084,14 +8069,14 @@ const bRw = (ch, df, day1, nw) => { ch = bRc(ch);
   if (nw && !df) { r.usd = ch + 1; r.dia = 50 * (ch + 1); r.scb = 1; if (ch > 9) { r.s1 = (r.s1 || 0) + 5; r.scu = 1; } if (ch > 14) r.s1 += 6; } return r;
 };
 function bsInfo(i) {
-  const b = BOSS[i], j = bI(i), df = mDf(), lv = dLv(bL(i), df), n = bNeed(lv), w = pwr(), cd = bossLeft(j), rq = bRq(i, df), lk = me.level < rq, nw = !me.killed.includes(j), T = (L) => `<div class=pyi style="justify-content:flex-start">${L.map((x) => tile(x)).join('')}</div>`, own = me.cos.includes(kId(j)), first = bRw(i, 0, 0, 1), base = bRw(i, df, 0, 0), day = bRw(i, df, 1, 0); delete first.stone; delete day.stone;
+  const b = BOSS[i], j = bI(i), df = mDf(), lv = dLv(bL(i), df), n = bNeed(lv), w = pwr(), cd = bossLeft(j), rq = bRq(i, df), lk = me.level < rq - 5, nw = !me.killed.includes(j), T = (L) => `<div class=pyi style="justify-content:flex-start">${L.map((x) => tile(x)).join('')}</div>`, own = me.cos.includes(kId(j)), first = bRw(i, 0, 0, 1), base = bRw(i, df, 0, 0), day = bRw(i, df, 1, 0); delete first.stone; delete day.stone;
   pop(`<div class=bsi style="--k:${b.c}"><div class=bsp><img src="${thumb(kId(j))}" alt=""><div><h3>${b.n}</h3><span class=m>需求 Lv.${rq} · ${b.room}<br>${EL[MOBEL[b.k]].ic} ${EL[MOBEL[b.k]].n}属性 · 限时 3 分钟</span></div></div>
 <div class=dgp><div><small>推荐战斗力</small><b>${f(n)}</b></div><div class="${w >= n ? 'u' : 'dgx'}"><small>你的战斗力</small><b>${f(w)}</b></div></div><div class=bsl>
 ${nw && !df ? `<b>第一次打倒 <span class=badge style="background:#dc2626">只有一次</span></b>${T(rwL(first))}<p class=m>称号「${TITLE['b' + j][0]}」永久获得</p>` : ''}
 <b>每次打倒</b>${T([[kId(j), VFR(me.vip) * (1 + df), '碎片'], ['🪨', 15 + base.stone, '强化石'], ['⚔️', 3, '稀有以上装备'], ['💰', Math.round(lv * 900), '金币（约）']])}<p class=m>${df ? 8 : 3}% 机会掉 1 件神话装备。碎片倍数看 VIP：VIP9 起 2 倍，最高 SSSVIP9 的 9 倍。${nw ? '第一次打倒至少 3 个。' : ''}</p>
 <b>每天第一次再加</b>${T([['💎', 10 + 5 * i + 50 * df, '钻石'], ...rwL(day)])}<p class=m>第 2–10 次每次 1–3 钻石。</p>
-<b>${own ? '首领伙伴（已拥有）' : '60 个碎片合成伙伴'}</b><p class=m>攻击 +${(70 + 7 * j) / 100}%，每升 1 星再 +0.14%，可以骑，也可以给宠物当皮肤。现在有 ${fragN(j)} / ${fragNeed(j)} 个碎片。</p></div>
-<button class="bu wide" ${lk ? 'disabled' : ''} onclick="popX();fight(${i})">${lk ? 'Lv.' + rq + ' 开放' : cd ? '⏳ ' + mmss(cd) + ' 后复活' : '挑战'}</button>${w < n && !lk ? '<button class="b1 wide" onclick="popX();openP(\'pwup\')">怎么提升战斗力</button>' : ''}<button class="off wide" onclick="popX()">关闭</button></div>`);
+<b>${own ? '首领伙伴（已拥有）' : '60 个碎片合成伙伴'}</b><p class=m>攻击 +${(100 + 10 * j) / 100}%，每升 1 星再 +0.2%，可以骑，也可以给宠物当皮肤。现在有 ${fragN(j)} / ${fragNeed(j)} 个碎片。</p></div>
+<button class="bu wide" ${lk ? 'disabled' : ''} onclick="popX();fight(${i})">${lk ? 'Lv.' + (rq - 5) + ' 开放' : cd ? '⏳ ' + mmss(cd) + ' 后复活' : '挑战'}</button>${w < n && !lk ? '<button class="b1 wide" onclick="popX();openP(\'pwup\')">怎么提升战斗力</button>' : ''}<button class="off wide" onclick="popX()">关闭</button></div>`);
 }
 /* ---- 职业搭配 ---- */
 const jsBest = (ids) => ids.filter((x) => me.cos.includes(x));
@@ -8106,8 +8091,8 @@ function jsH(all) {
 PN.pwup = () => {
   const w = pwr(), nb = BOSS.findIndex((_, i) => !me.killed.includes(bI(i))), nx = nb < 0 ? 0 : bNeed(bL(nb)), en = Object.entries(S.eq).filter(([k, v]) => v && k != 'x'), avg = en.length ? Math.round(en.reduce((a, [, v]) => a + (v.s || 0), 0) / en.length) : 0, J = setJ(me.wear, me.job), own = me.cos.length, R1 = (ic, n, now, tip, go) => `<div class=li><div class=bi>${icH(ic)}</div><div class=x><b>${n}</b> <span class=badge>${now}</span><br><span class=m>${tip}</span></div><button style="flex:none" onclick="${go}">去提升</button></div>`;
   return { h: `<div class=c><div class=dgp><div class=u><small>你的战斗力</small><b>${f(w)}</b></div><div class="${w >= nx ? 'u' : 'dgx'}"><small>${nb < 0 ? '首领全部打过' : '下一个首领 ' + BOSS[nb].n}</small><b>${nx ? f(nx) : '✓'}</b></div></div>${nx ? `<div class=pb1><i style="width:${Math.min(100, (w / nx) * 100)}%"></i><span>${Math.min(100, Math.floor((w / nx) * 100))}%</span></div>` : ''}</div>
-<div class=c><b>装饰加成</b>${R1('👗', '外观收集', `+${cosAll()}%`, `有 ${own} 件。拥有就加，不用穿。普通 0.2%、稀有 0.4%、史诗 0.6%、传说 1%、神话 2.1%、蓝粉 4.2%、彩虹 13.3%、太空 48.3%；重复的拿去升级，每级多三成。`, "openP('draw','s')")}${R1('💎', '100 套套装', `+${setAtk()}%`, '同一套穿 3、6、11 件，攻击和生命一起加，越稀有加越多。', "openP('cos','q')")}${R1('🌟', '光环', `暴击 +${f(cosCr(), 1)}%`, '暴击率从 3% 开始，靠收集光环提高。', "openP('cos','a')")}${R1('🪽', '翅膀', `生命 +${f(cosHp(), 1)}%`, '每件翅膀都加生命，拥有就算。', "openP('cos','w')")}${R1('🐲', '首领伙伴', `${me.cos.filter((x) => x[0] == 'k').length} / ${KBN}`, '每只攻击 +0.7% 到 +3.6%，升星再加 0.14%。', "openP('cos','k')")}</div>
-<div class=c><b>其他</b>${R1('🔨', '强化装备', `平均 +${avg}`, '8 件一起升到 10、20、30……会触发强化套装，加得最多。', "openP('smith')")}${R1('🐾', '宠物', `+${(petB()[0] / 100).toFixed(1)}%`, '喂宠物粮升级，穿上宠物装备。', "openP('pet')")}${R1('🌈', '转职', JOB[me.job].n, '10、30、60、100、150、200、250、300 级可以转职，新技能伤害更高。', "openP('job')")}${R1('👑', 'VIP', me.vip ? vn(me.vip) : '无', `现在攻击 +${VB.atk(me.vip)}%。`, "openP('vip')")}${R1('🛡️', '公会', gLv() ? gLv() + ' 级' : '没加入', '公会每升 1 级，全员攻击 +1%。', "openP('guild')")}</div>` };
+<div class=c><b>装饰加成</b>${R1('👗', '外观收集', `+${cosAll()}%`, `有 ${own} 件。拥有就加，不用穿。普通 0.3%、稀有 0.6%、史诗 0.9%、传说 1.5%、神话 3%、蓝粉 6%、彩虹 19%、太空 69%；重复的拿去升级，每级多三成。`, "openP('draw','s')")}${R1('💎', '100 套套装', `+${setAtk()}%`, '同一套穿 3、6、11 件，攻击和生命一起加，越稀有加越多。', "openP('cos','q')")}${R1('🌟', '光环', `暴击 +${f(cosCr(), 1)}%`, '暴击率从 3% 开始，靠收集光环提高。', "openP('cos','a')")}${R1('🪽', '翅膀', `生命 +${f(cosHp(), 1)}%`, '每件翅膀都加生命，拥有就算。', "openP('cos','w')")}${R1('🐲', '首领伙伴', `${me.cos.filter((x) => x[0] == 'k').length} / ${KBN}`, '每只攻击 +1% 到 +3%，升星再加 0.2%。', "openP('cos','k')")}</div>
+<div class=c><b>其他</b>${R1('🔨', '强化装备', `平均 +${avg}`, '8 件一起升到 10、20、30……会触发强化套装，加得最多。', "openP('smith')")}${R1('🐾', '宠物', `+${(petB()[0] / 100).toFixed(1)}%`, '喂宠物粮升级，穿上宠物装备。', "openP('pet')")}${R1('🌈', '转职', JOB[me.job].n, '10、30、60、100、150、200、300、500 级可以转职，新技能伤害更高。', "openP('job')")}${R1('👑', 'VIP', me.vip ? vn(me.vip) : '无', `现在攻击 +${VB.atk(me.vip)}%。`, "openP('vip')")}${R1('🛡️', '公会', gLv() ? gLv() + ' 级' : '没加入', '公会每升 1 级，全员攻击 +1%。', "openP('guild')")}</div>` };
 };
 /* ---- 名字下面的公会牌：职位 · 公会名，公会 1–10 级十种相框 ---- */
 const GPC = [['#8b5a2b', '#5b3517', '#e7c9a0'], ['#b87333', '#6b3a12', '#ffd9b0'], ['#9fb0c3', '#48586b', '#ffffff'], ['#22b573', '#0b5d3b', '#d9ffe9'], ['#2f8cff', '#123f9c', '#d8ecff'], ['#9a4dff', '#43108f', '#efdcff'], ['#ff5fa8', '#8f1150', '#ffe3f1'], ['#ffc21a', '#a35a00', '#fff6cf'], ['#ff4b2b', '#8f0d0d', '#ffe9a8'], ['#b46bff', '#1d1a6e', '#ffffff']], GPS = {};
@@ -8291,7 +8276,7 @@ setInterval(() => {
 /* ---- 圣诞碎片换材料。和 SQL 的 rpg_ev_mat 一样：[编号, 名字, 图标, 几个碎片换 1 份, 每天几份, 1 份有多少] ---- */
 const EVM = () => { const L = me.level, b = chB1(L); return [
   ['dia', '钻石', '💎', 20, 20, 50], ['coin', '金币', '💰', 10, 30, 50000], ['usd', '美元', 'usd', 30, 10, 1], ['stone', '强化石', '🪨', 15, 20, 50],
-  ['exp', '经验药水', '🌟', 25, 10, xpK(L, 100, 0.1)], ['pot', '烤鸡和特调', '🍗', 10, 10, 20], ['pf', '宠物粮', 'pfood', 15, 20, 50], ['pg', '宠物装备', 'pg3', 30, 5, 1],
+  ['exp', '经验药水', '🌟', 25, 10, Math.round(mobx(L)) * Math.floor(100 * expF(L) + 0.5)], ['pot', '烤鸡和特调', '🍗', 10, 10, 20], ['pf', '宠物粮', 'pfood', 15, 20, 50], ['pg', '宠物装备', 'pg3', 30, 5, 1],
   ['frag', BX(b).n + '碎片', kId(b), 20, 10, 5], ['scr', '副本卷轴', 'scr', 15, 10, 1], ['scu', '金色卷轴', 'scu', 40, 3, 1], ['scb', '复活卷轴', 'scb', 15, 10, 1],
   ['s1', '蓝粉碎片', 'shq', 25, 10, 1], ['ep', '随机史诗外观', '🎁', 80, 3, 1], ['lg', '随机传说外观', '👑', 400, 1, 1],
 ]; };
@@ -8582,7 +8567,7 @@ function dxAdd(n) {
   if (a < n && !q[2]) { q[2] = 1; msg('今天的满额经验拿完了，之后打怪经验是 10%，明天恢复'); }
   return Math.max(1, Math.round(a + (n - a) * 0.1));
 }
-const dxH = () => { if (me.level < 200) return ''; const p = Math.min(100, (dxI()[1] / dxCap()) * 100); return `<div class=c><div class=kv style="border:0"><span>今天的满额经验</span><b>${f(p, 1)}%</b></div><div class=pb1><i style="width:${p}%"></i></div><p class=m style="margin:6px 0 0">200 级以后，每天打怪的满额经验有上限，拿完以后打怪经验是 10%。拿满大约是升 1 级的 ${f((DAYX / needX(me.level)) * 100)}%。</p></div>`; };
+const dxH = () => { if (me.level < 200) return ''; const p = Math.min(100, (dxI()[1] / dxCap()) * 100); return `<div class=c><div class=kv style="border:0"><span>今天的满额经验</span><b>${f(p, 1)}%</b></div><div class=pb1><i style="width:${p}%"></i></div><p class=m style="margin:6px 0 0">200 级以后，每天打怪的满额经验有上限，拿完以后打怪经验是 10%。拿满大约升 ${f(DAYX / needX(me.level), 1).replace(/\.0$/, '')} 级。</p></div>`; };
 
 /* ============================ 4o. v1.28：新特效层、立体上光、伤害数字 ============================
  * 特效都用预先画好的发光小图叠加出来，不在每一帧里算渐变，所以又亮又不卡。全部是原创画法 */
@@ -8802,7 +8787,7 @@ setInterval(() => { if (mode == 'play' && !document.hidden) ulBtn(); }, 250);
 /* ============================ 4q. 星域世界首领：30 张地图、30 关、30 只首领 ============================
  * 每关每天免费 1 次，打赢才算次数，第几关就得几个蓝粉碎片；VIP 每天能买「VIP 等级」次，每次 300 钻石，哪一关都能用。
  * 等级、战斗力要和 SQL 的 rpg_sw_lv、rpg_sw_pw 一致 */
-const SWL = Array.from({ length: 30 }, (_, i) => (i + 1) * 10), SWP = [4800, 20000, 54000, 120000, 260000, 520000, 960000, 1800000, 3100000, 5200000, 7900000, 11000000, 16000000, 23000000, 30000000, 40000000, 52000000, 67000000, 85000000, 100000000, 130000000, 160000000, 180000000, 220000000, 270000000, 320000000, 380000000, 450000000, 540000000, 640000000], SWO = [19998, 39996, 79992, 159984, 319968, 639936, 1279872, 2559744, 5119488, 10238976, 20477952, 40955904, 77816218, 147850814, 280916546, 533741438, 1014108732, 1926806590, 3660932520, 6955771788, 13215966398, 25110336156, 47709638696, 90648313522, 172231795692, 327240411815, 621756782448, 1181337886651, 2244541984637, 4264629770810], SWC = 300, swGain = (i) => ({ s1: i + 1 }); // 第几关就给几个
+const SWL = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 250, 300, 350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1600, 1600, 1600, 1600, 1600, 1600, 1600], SWP = [19998, 39996, 79992, 159984, 319968, 639936, 1279872, 2559744, 5119488, 10238976, 20477952, 40955904, 77816218, 147850814, 280916546, 533741438, 1014108732, 1926806590, 3660932520, 6955771788, 13215966398, 25110336156, 47709638696, 90648313522, 172231795692, 327240411815, 621756782448, 1181337886651, 2244541984637, 4264629770810], SWC = 300, swGain = (i) => ({ s1: i + 1 }); // 第几关就给几个
 const SWB = [
   { n: '心梦甜心熊', room: '心梦花园', sp: ['bear', ['#ff4fb0', 0.62]], w: 76, h: 205, fl: 0, mv: 95, c: '#ff5fb4', e: '💖', el: 4, es: '心动圣光', ps: ['jump', 'hammer', 'breath', 'roar'], g: ['#ff9fd6', '#fff0f8', '#ffc2e2', '#f58cc4'], p: ['#ff8fcb', '#b8568f', '#ffe3f3'], em: '💖🌸✨' },
   { n: '幻海蛟龙', room: '幻海龙宫', sp: ['dragon', ['bp', 0.8]], w: 88, h: 225, fl: 20, mv: 110, c: '#4f9bff', e: '💧', el: 1, es: '沧海寒潮', ps: ['breath', 'charge', 'spin', 'fly'], g: ['#1b4fb8', '#7fd8ff', '#4a8fe0', '#2f62bd'], p: ['#7fd0ff', '#2f4f9c', '#e3f8ff'], em: '💧🐚🫧' },
@@ -8900,7 +8885,7 @@ async function swGo(i) {
   const p = pwr(); if (p < SWP[i] * 0.6) return msg(`战斗力至少要 ${f(SWP[i] * 0.6)}`); if (p < SWP[i] * 0.85 && !await cfm(`推荐战斗力 ${f(SWP[i])}，你现在 ${f(p)}，会比较难打。输了不扣次数，要去吗？`)) return; if (lockRoom() || P.dead) return;
   roomB = 1; let r; try { r = await apiW('rpg_sw_start', { p_b: i }, 1); } finally { roomB = 0; } if (!r || mode != 'play' || P.dead || inRoom()) return; if (AQ) stopAQ(); closeP(); P.buffs = {}; calc(); S.hp = ST.hpM; S.mp = ST.mpM; goMap('sw' + i);
 }
-function swInit() { const i = MAP[W.id].sw, lv = SWL[i]; W.tw = { sw: i, f: 1, t: BLIM, gap: 0, s: 0 }; const m = mob('sw' + i, 960, W.plats[0]); m.d.lv = lv; m.hp = m.hm = swHp(i); m.born = W.t + 0.5; m.face = -1; pvSet(m, SWP[i]); W.bh *= 0.55; }
+function swInit() { const i = MAP[W.id].sw, lv = (i + 2) * 10; W.tw = { sw: i, f: 1, t: BLIM, gap: 0, s: 0 }; const m = mob('sw' + i, 960, W.plats[0]); m.d.lv = lv; m.hp = m.hm = swHp(i); m.born = W.t + 0.5; m.face = -1; pvSet(m, SWP[i]); W.bh *= 0.55; }
 function stepSw(dt) {
   const T = W.tw, i = T.sw; if (T.end || P.dead) return; T.s += dt;
   if (T.gap) { if ((T.gap -= dt) <= 0) { T.end = 1; swEnd(T); } return; }
@@ -8920,7 +8905,7 @@ function swDraw() {
   cancelAnimationFrame(swDraw.r); const c = $('swc'); if (!c || pnl != 'sbw') return; swDraw.r = requestAnimationFrame(swDraw); const now = performance.now(); if (now - (swDraw.at || 0) < 33) return; swDraw.at = now; const w = c.clientWidth, h = c.clientHeight, d = DPR, b = X; if (!w) return; if (c.width != Math.round(w * d) || c.height != Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
   X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); try { swArt(swC, w, h, (h * 0.68) / SWB[swC].h, now / 1000); } finally { X = b; }
 }
-const swB = () => { swFresh(); const lk = me.level < SWL[0], n = SWI ? SWL.filter((_, i) => swCan(i) && swFree(i)).length : 0; return bn(banner1('swb', '星域世界首领', '30 关 · 第几关就给几个碎片', 'sw6', ['#ffb3e6', '#4a1f9c'], () => { X.translate(6, 0); X.scale(-0.44, 0.44); MD.sw6(1.2, null); }), lk ? 'Lv.' + SWL[0] + ' 开放' : !SWI ? '去看看' : n ? '今天还能打 ' + n + ' 关' : '今天打完了', lk || (SWI && !n) ? '#64748b' : '#8b35e0', "openP('sbw')", { d: swDot(), off: lk, n: '星域世界首领' }); };
+const swB = () => { swFresh(); const lk = me.level < SWL[0], n = SWI ? SWL.filter((_, i) => swCan(i) && swFree(i)).length : 0; return bn(banner1('swb', '星域世界首领', '30 关 · 第几关就给几个碎片', 'sw6', ['#ffb3e6', '#4a1f9c'], () => { X.translate(6, 0); X.scale(-0.44, 0.44); MD.sw6(1.2, null); }), lk ? 'Lv.20 开放' : !SWI ? '去看看' : n ? '今天还能打 ' + n + ' 关' : '今天打完了', lk || (SWI && !n) ? '#64748b' : '#8b35e0', "openP('sbw')", { d: swDot(), off: lk, n: '星域世界首领' }); };
 PN.sbw = () => {
   if (me.guest) return needAcc('星域世界首领'); swFresh(); if (!SWI) return { h: '<p class=m>加载中…</p>' }; if (swSel == null) { const L = SWL.map((_, i) => i); swSel = L.find((i) => swCan(i) && swFree(i)); if (swSel == null) swSel = Math.max(0, ...L.filter(swOk)); }
   const i = (swC = swSel), b = SWB[i], s = swSh(i), p = pwr(), ok = swOk(i), can = swCan(i), pw = p >= SWP[i] * 0.6, bl = swBL(), own = payI().sh[0];
@@ -9302,8 +9287,8 @@ function GSPA(fn, a, no) {
 /* ============================ 4x. 幸运副本：四叶草乐园 ============================
  * 每天 3 次，不能加次数。两波幸运小怪 + 招财猫猫王，一次拿齐 7 种奖励，两成机会翻倍。
  * 打怪时按比例掉到「幸运袋」，通关后服务器结算入账，数值和 SQL 的 rpg_dg_pay 'luck' 一样 */
-const dgCo = (l) => Math.max(1000 * l, Math.floor(((30 + 22 * DGLO[l - 1]) * l) / 4)); /* 副本金币的底数 */
-const lkRw = (l, tn = 1) => { const q = (n) => Math.floor((n * (9 + tn)) / 10); return { coin: q(Math.floor((dgCo(l) * 5) / 2)), dia: q(10 + 3 * l), stone: q(10 + 5 * l), pf: q(10 + 3 * l), gem: Math.floor(gmCnt(l) / 2), gear: 1, ball: 1 + Math.floor(l / 3) }; };
+const dgCo = (l) => Math.max(1000 * l, Math.floor(((30 + 22 * DGL[l - 1]) * l) / 4)); /* 副本金币的底数 */
+const lkRw = (l, tn = 1) => { const q = (n) => Math.floor((n * (9 + tn)) / 10); return { coin: q(Math.floor((dgCo(l) * 5) / 2)), dia: q(10 + 4 * l), stone: q(10 + 5 * l), pf: q(10 + 3 * l), gem: Math.floor(gmCnt(l) / 2), gear: 1, ball: 1 + Math.floor(l / 3) }; };
 const LKI = [['coin', '💰', '金币', '#fbbf24'], ['dia', '💎', '钻石', '#22d3ee'], ['stone', '🪨', '强化石', '#94a3b8'], ['pf', 'pfood', '宠物粮', '#fb923c'], ['gem', 'gma5', '宝石', '#ff9ce8'], ['gear', 'pg1', '宠物装备', '#a78bfa'], ['ball', 'pball', '时间球', '#fde047']];
 const lkIc = (k, ic, l) => (k == 'gem' ? 'gma' + gmLv(l) : ic), lkGrid = (l) => { const r = lkRw(l); return `<div class=lkg>${LKI.map(([k, ic, n, c]) => `<span style="--k:${c}">${icH(lkIc(k, ic, l))}<b>×${kf(r[k])}</b><small>${k == 'gem' ? gmLv(l) + ' 级宝石' : n}</small></span>`).join('')}</div>`; };
 const lkWin = (r) => [...rwL({ ...r, gem: 0 }), ...gmRw(r.gems || []), ...(r.gear || []).map(([s, q]) => [PGI[s], 1, PGR[q] + PGN[s], PGC[q][1]]), ...(r.ball ? [['pball', r.ball, '时间球', '#fde047']] : [])];
@@ -9457,7 +9442,7 @@ setInterval(async () => {
 /* ============================ 5a. 猫世界副本（v1.45）：三只猫首领，单人、组队都能打 ============================
  * 三关，每关一只猫首领带两只小怪：橘白大王 → 圆眼虎斑 → 眯眼虎斑。150 秒内全部打倒就通关。
  * 奖励由服务器发：金币、钻石、强化石、宠物粮、首领碎片、宠物装备，数值和 SQL 的 rpg_dg_pay 'cat' 一样 */
-const ctRw = (l, tn = 1) => { const q = (n) => Math.floor((n * (9 + tn)) / 10); return { coin: q(3 * dgCo(l)), dia: q(12 + 4 * l), stone: q(10 + 6 * l), pf: q(15 + 4 * l), frag: 3 + 2 * Math.floor((l - 1) / 10) + tn - 1, boss: chB1(l * 10), gear: 1 }; };
+const ctRw = (l, tn = 1) => { const q = (n) => Math.floor((n * (9 + tn)) / 10); return { coin: q(3 * dgCo(l)), dia: q(12 + 5 * l), stone: q(10 + 6 * l), pf: q(15 + 4 * l), frag: 3 + 2 * Math.floor((l - 1) / 10) + tn - 1, boss: chB1(l * 10), gear: 1 }; };
 const ctWin = (r) => [...rwL(r), ...sfL(r), ...(r.gear || []).map(([s, q]) => [PGI[s], 1, PGR[q] + PGN[s], PGC[q][1]])];
 const ctGrid = (l) => { const r = ctRw(l); return `<div class=lkg>${[['💰', r.coin, '金币', '#fbbf24'], ['💎', r.dia, '钻石', '#22d3ee'], ['🪨', r.stone, '强化石', '#94a3b8'], ['pfood', r.pf, '宠物粮', '#fb923c'], [kId(r.boss), r.frag, BX(r.boss).n + '碎片', BX(r.boss).c], ['cfrag', 2, '猫碎片', '#ffb21f'], ['pg1', 1, '宠物装备', '#a78bfa']].map(([ic, n, t, c]) => `<span style="--k:${c}">${ic[0] == 'k' ? `<img src="${thumb(ic)}" alt="" style="width:34px;height:34px;object-fit:contain">` : icH(ic)}<b>×${kf(n)}</b><small>${t}</small></span>`).join('')}</div>`; };
 /* ---- 画猫：墨线 + 三层毛色 ---- */
@@ -9562,8 +9547,8 @@ const CTN = [['ct1', '第 1 关：橘白大王'], ['ct2', '第 2 关：圆眼虎
 /** 三只猫的血量倍数：实测每只大约打 10–20 秒 */
 const CTH = [[1, 10], [3, 10], [5, 5], [7, 4.6], [10, 2.2], [14, 1.6], [20, 1.4], [30, 1.3]];
 function ctWave(o, T, tz, tk) {
-  const i = T.f++, lv = DGL[o.l - 1], nd = dgP('cat', o.l), m = mob(CTN[i][0], 860, W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.18 * lerpT(DGU, dgQ(o.k, o.l)) * tz * dgHx(3, dgQ(o.k, o.l)) * [0.24, 0.27, 0.31][i] * lerpT(CTH, dgQ(o.k, o.l))); tk(m, 0); m.born = W.t + 0.5; W.bh = lerpT(BATX, lv) * 0.72 * Math.max(0.6, Math.min(2, Math.pow(dgP0('cat', o.l) / Math.max(1, pwO()), 0.8)));
-  for (let j = 1; j < 3; j++) { const p = pick1(W.plats), q = mob(DGM.cat[(i + j) % 3], R1(Math.max(p.x1 + 40, p.g ? 260 : 0), p.x2 - 40), p, 0.6 * dgHx(0, dgQ(o.k, o.l)) * tz * lerpT(DGH, dgQ(o.k, o.l)), lv); q.born = W.t + 0.5; tk(q, j); } W.boss = m;
+  const i = T.f++, lv = DGL[o.l - 1], nd = dgP('cat', o.l), m = mob(CTN[i][0], 860, W.plats[0]); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.18 * lerpT(DGU, o.l) * tz * dgHx(3, o.l) * [0.24, 0.27, 0.31][i] * lerpT(CTH, o.l)); tk(m, 0); m.born = W.t + 0.5; W.bh = lerpT(BATX, lv) * 0.72 * Math.max(0.6, Math.min(2, Math.pow(dgP0('cat', o.l) / Math.max(1, pwO()), 0.8)));
+  for (let j = 1; j < 3; j++) { const p = pick1(W.plats), q = mob(DGM.cat[(i + j) % 3], R1(Math.max(p.x1 + 40, p.g ? 260 : 0), p.x2 - 40), p, 0.6 * dgHx(0, o.l) * tz * lerpT(DGH, o.l), lv); q.born = W.t + 0.5; tk(q, j); } W.boss = m;
   banner(CTN[i][1], ['它最爱玩毛线球', '小心它左右猛扑', '打倒它就通关'][i]); W.shake = 6;
 }
 function ctKill(m) { const bs = m.d.boss; burst(m.x, m.y - 26, m.d.c, bs ? 40 : 10, bs ? 420 : 220); if (!bs) return; W.shake = 14; W.zones = []; W.warn = []; W.es = []; W.beam = []; W.todo = []; W.mobs.forEach((q) => !q.dead && !q.d.boss && kill(q)); S.hp = Math.min(ST.hpM, S.hp + ST.hpM * 0.3); if (W.tw.f < 3) num(P.x, P.y - 90, '+30%', 'heal'); }
@@ -10581,7 +10566,7 @@ function fdDraw(fr) { const L = W.fld; if (!L || !L.length) return; for (const F
 let flW = ''; function flWarm() { const j = jb(me.job); if (flW == j || !FLN[j]) return; flW = j; [1, 2].forEach((n) => [0, 1].forEach((fr) => setTimeout(() => { if (mode != 'play') { flW = ''; return; } const c = mkC(8, 8), b = X; X = c.getContext('2d'); try { FLDW[j + n]({ cx: 0, cy: 0, t: 2, n, j }, 2, 1, 1, fr); ['blast', 'pillar', 'slash', 'wisp', 'ice', 'vort'].forEach((k) => VXF['V' + k] && VXF['V' + k]({ x: 0, y: 0, r: 20, s: 1, c: SKILL[j + 'f' + n].c, c2: '#ffd34d', n: 2, h: 100 }, 0.3, 0.7)); } finally { X = b; } }, 1500 + n * 500 + fr * 250))); }
 /* ---- 技能页：没到九转也能看介绍，在村里可以预览 ---- */
 function flDemo(id) { if (!MAP[W.id].town) return msg('回到星屿村才能预览'); if (!P.on || P.fly || (W.fld && W.fld.length)) return msg('等上一个放完再看'); if (P.ride) { P.ride = 0; rideBtn(); } closeP(1); P.go = null; P.at = 0; useSkill(id, 1); }
-const flCard = () => { if (me.job == 'nov') return ''; const j = jb(me.job), ok = jTier(me.job) >= 9; return `<div class=c><div class=r><b class=big>九转绝技</b><span class=m style="margin-left:auto">${ok ? '已学会' : 'Lv.300 九转后学会'}</span></div>${[2, 1].map((n) => { const k = j + 'f' + n, s = SKILL[k]; return `<div class=li><div class=bi>${s.ic}</div><div class=x><b>${s.n}</b><br><span class=m>${s.d}，冷却 30 秒</span></div><button class=on onclick="flDemo('${k}')">预览</button></div>`; }).join('')}</div>`; };
+const flCard = () => { if (me.job == 'nov') return ''; const j = jb(me.job), ok = jTier(me.job) >= 9; return `<div class=c><div class=r><b class=big>九转绝技</b><span class=m style="margin-left:auto">${ok ? '已学会' : 'Lv.500 九转后学会'}</span></div>${[2, 1].map((n) => { const k = j + 'f' + n, s = SKILL[k]; return `<div class=li><div class=bi>${s.ic}</div><div class=x><b>${s.n}</b><br><span class=m>${s.d}，冷却 30 秒</span></div><button class=on onclick="flDemo('${k}')">预览</button></div>`; }).join('')}</div>`; };
 /* ---- 别的玩家放九转绝技：只看特效，不算伤害 ---- */
 function flShow(o, n) { if (LITE > 1 || (W.flg && W.flg.length > 2)) return; const j = o.job || 'nov'; if (!FLN[j]) return; const f1 = o.face, q = W.mobs.filter((m) => !m.dead && Math.abs(m.x - o.x) < 330 && Math.abs(m.y - o.ty) < 330).sort((a, b) => Math.abs(a.x - o.x) - Math.abs(b.x - o.x))[0], F = flNew(j, n, o.x, Math.min(GY, o.ty), f1, q ? q.x : o.x + f1 * 110, o.ty - 34, 9); (W.flg = W.flg || []).push(F); fdNew(j, n, F.tx, Math.min(GY, o.ty), F.T, { m: q || null }); }
 { const s0 = step; step = (dt) => { s0(dt); const L = W.flg; if (!L || !L.length) return; const dm = W.dim, sk = W.shake; for (let i = L.length; i--; ) { const F = L[i]; F.t += dt; F.x = flX(F); F.h = Math.max(0, flH(F)); while (F.i < FLS[F.n].length && F.t >= FLS[F.n][F.i][0]) { flBeat(F); F.i++; } if (F.t > FLD[F.n]) L.splice(i, 1); } W.dim = dm; W.shake = sk; }; }
@@ -10961,7 +10946,7 @@ const stH = () => `<div class=c><b>石头合成</b><p class=m style="margin:4px 
 <div class=c><div class=r style="align-items:center"><div class=bi>${icH('bpill')}</div><div class=x style="flex:1"><b>突破丹 ×${f(bpHas())}</b><br><span class=m>每满 100 级突破一次，成功升 1 颗星。失败不掉级</span></div><button onclick="openP('shop','use')">去买</button></div><div class=kv><span>第 1 颗星</span><b>90%</b></div><div class=kv><span>第 3 颗星（1 个月亮）</span><b>${bpRate({ k: 2 })}%</b></div><div class=kv><span>第 9 颗星（1 个太阳）</span><b>${bpRate({ k: 8 })}%</b></div><div class=kv><span>最低</span><b>10%</b></div><p class=m style="margin:8px 0 0">石头副本每次给 1–4 颗，首领每次给 1 颗，在线奖励也有。石头副本难度越高，掉的石头等级越高。</p></div>`;
 /* ---- 在线奖励 ---- 数值要和 SQL 的 rpg_on_rw 一样。每天纽约时间 0 点重新开始；总时间一直累计 */
 const ONM = [10, 30, 60, 120, 180, 240, 360, 480], ONR = [[20, 20, 1, 50], [40, 40, 2, 100], [60, 60, 3, 150], [100, 80, 6, 200], [150, 100, 6, 300], [200, 150, 6, 400], [300, 200, 12, 600], [500, 300, 12, 1000]];
-const onRw = (i) => { const [d, s, m, p] = ONR[i]; return { dia: d, coin: d * 1000, stone: s, exp: xpK(me.level, 8 * m, 0.02 * m), px: p, bp: 1 + Math.floor(i / 3), box: 3 }; };
+const onRw = (i) => { const [d, s, m, p] = ONR[i]; return { dia: d, coin: d * 1000, stone: s, exp: Math.floor(Math.round(mobx(me.level)) * m * 3.75 * expF(me.level) + 0.5), px: p, bp: 1 + Math.floor(i / 3), box: 3 }; };
 const onI = () => (me && me.on) || { sec: 0, day: 0, got: [], bn: 0 }, onX = () => (me && me.on && me.on.at ? Math.min(90, (Date.now() - me.on.at) / 1000) : 0), onDay = () => onI().day + onX(), onSec = () => onI().sec + onX(), onCan = (i) => onDay() >= ONM[i] * 60 && !onI().got.includes(i + 1), onDot = () => !!(me && me.on) && ONM.some((_, i) => onCan(i));
 const onSet = (r) => { const w = onDot(); me.on = { ...r, at: Date.now() }; if (r.wl) me.wl = r.wl; if (onDot() != w) hud(); };
 async function onTick() { if (onTick.b || mode != 'play' || !me) return; onTick.b = 1; const id = me.id; try { const r = me.guest ? GON('rpg_on_tick') : (await sb.rpc('rpg_on_tick', {})).data; if (r && me && me.id == id) { onSet(r); if (pnl == 'onl' || pnl == 'wl') rpA(); } } catch (e) {} finally { onTick.b = 0; } }
@@ -10994,13 +10979,13 @@ async function gdGo(g) { if (g == me.look.g) return popX(); const r = await apiW
 const rnH = () => `<div class=r style="margin-top:8px"><button onclick="rnUI()">✏️ 改名字</button><button onclick="gdUI()">🚻 改性别</button></div>`;
 /* ---- 成长基金：钻石和金币两种，同一档价格一样，金币 = 钻石 ×1000。金币基金的编号是 101–108 ---- */
 const fdG = () => (payI.fg ? 1 : 0), fdI = (i, g) => i + 1 + (g ? 100 : 0), fdX = (d, g) => (g ? ['💰', d * 1000, '金币'] : ['💎', d, '钻石']);
-const fdCan = (i, g = 0) => payI().fund.includes(fdI(i, g)) && FND[i][3].some(([l]) => me.level >= FNL(l) && !payI().got.includes(fdI(i, g) + '_' + l)), fdAny = (g) => FND.some((_, i) => fdCan(i, g));
+const fdCan = (i, g = 0) => payI().fund.includes(fdI(i, g)) && FND[i][3].some(([l]) => me.level >= l && !payI().got.includes(fdI(i, g) + '_' + l)), fdAny = (g) => FND.some((_, i) => fdCan(i, g));
 const fdAsk = (i, g = 0) => payAsk((g ? '金币' : '') + '成长基金 ' + FNR[i], FND[i][0], [[...fdX(FND[i][1], g).slice(0, 2), '马上得到'], [...fdX(FND[i][3].reduce((a, x) => a + x[1], 0), g).slice(0, 2), '升级后领'], ['👑', FND[i][0] + 1, 'VIP 经验']], () => payDo('rpg_fund_buy', { p_i: fdI(i, g) }, '基金已开启', (r) => { fdIn(r); return [...rwL({ dia: r.dia, coin: r.coins }), ['👑', r.vip, 'VIP 经验', '#fbbf24']]; }));
 const fdIn = (r) => { if (r.coins) { me.coins += +r.coins; if (r.rev != null) me.rev = r.rev; saveSoon(1); } };
-async function fdGet(i, l, g = 0) { const r = await apiW('rpg_fund_claim', { p_i: fdI(i, g), p_lv: l }, 1); if (!r) return; fdIn(r); rewGo('Lv.' + FNL(l) + ' 基金奖励', rwL({ dia: r.dia, coin: r.coins }), () => { paySet(r.pay); rp(); }); }
+async function fdGet(i, l, g = 0) { const r = await apiW('rpg_fund_claim', { p_i: fdI(i, g), p_lv: l }, 1); if (!r) return; fdIn(r); rewGo('Lv.' + l + ' 基金奖励', rwL({ dia: r.dia, coin: r.coins }), () => { paySet(r.pay); rp(); }); }
 const fdH = () => {
   const g = fdG(), I1 = payI(), i = payI.fd == null ? Math.min(FNE.length - 1, (FNE.findIndex((x, j) => me.level <= x || fdCan(j, g)) + 9) % 9) : payI.fd, F = FND[i], id = fdI(i, g), own = I1.fund.includes(id), tot = F[1] + F[3].reduce((q, x) => q + x[1], 0), ic = g ? '💰' : '💎', k = g ? 1000 : 1, nm1 = g ? '金币' : '钻石';
-  return `<div class=r style="margin-bottom:8px">${['💎 钻石基金', '💰 金币基金'].map((n, j) => `<button class="${g == j ? 'on' : 'off'}" style="flex:1;position:relative" onclick="payI.fg=${j};payI.fd=null;rp()">${n}${dotH(fdAny(j))}</button>`).join('')}</div><div class=dfb style="display:grid;grid-template-columns:repeat(4,1fr)">${FND.map((x, j) => `<button style="position:relative" class="${i == j ? 'on' : ''}" onclick="payI.fd=${j};rp()">${FNR[j]}<small>${x[2]}</small>${dotH(fdCan(j, g))}</button>`).join('')}</div><img class=pyb src="${banner1('pfd' + g + i, (g ? '金币' : '') + '成长基金 ' + FNR[i], '一共能拿 ' + kf(tot * k) + ' ' + nm1, g ? 'cny' : 'hea', g ? ['#fde68a', '#b45309'] : ['#a5f3fc', '#1d4ed8'], artI([[ic, -8, -50, 88], ['🌟', 58, -30, 40], ['📈', -62, -26, 32]].filter((x) => hasI(x[0]))))}" alt="成长基金"><div class="c r" style="align-items:center"><div style="flex:1">马上得 ${ic}<b>${kf(F[1] * k)}</b><br><span class=m>升级后再领 ${kf((tot - F[1]) * k)}，永久有效</span></div>${own ? '<b style="color:#16a34a">已购买</b>' : `<button class=bu style="flex:none" onclick="fdAsk(${i},${g})">${$m(F[0])}</button>`}</div>${F[3].map(([l, d]) => { const gt = I1.got.includes(id + '_' + l), ok = me.level >= FNL(l); return `<div class=fdr>${tile([ic, d * k, ''])}<b>达到 Lv.${FNL(l)} <span style="color:${ok ? '#16a34a' : '#94a3b8'}">(${Math.min(me.level, FNL(l))}/${FNL(l)})</span></b>${gt ? '<span class=m>已领取</span>' : `<button class="${ok && own ? 'bu' : 'off'}" style="position:relative" ${ok && own ? '' : 'disabled'} onclick="fdGet(${i},${l},${g})">领取${dotH(ok && own)}</button>`}</div>`; }).join('')}<p class=m>两种基金分开买，价格一样。金币按 1 钻石 = 1,000 金币算。</p>`;
+  return `<div class=r style="margin-bottom:8px">${['💎 钻石基金', '💰 金币基金'].map((n, j) => `<button class="${g == j ? 'on' : 'off'}" style="flex:1;position:relative" onclick="payI.fg=${j};payI.fd=null;rp()">${n}${dotH(fdAny(j))}</button>`).join('')}</div><div class=dfb style="display:grid;grid-template-columns:repeat(4,1fr)">${FND.map((x, j) => `<button style="position:relative" class="${i == j ? 'on' : ''}" onclick="payI.fd=${j};rp()">${FNR[j]}<small>${x[2]}</small>${dotH(fdCan(j, g))}</button>`).join('')}</div><img class=pyb src="${banner1('pfd' + g + i, (g ? '金币' : '') + '成长基金 ' + FNR[i], '一共能拿 ' + kf(tot * k) + ' ' + nm1, g ? 'cny' : 'hea', g ? ['#fde68a', '#b45309'] : ['#a5f3fc', '#1d4ed8'], artI([[ic, -8, -50, 88], ['🌟', 58, -30, 40], ['📈', -62, -26, 32]].filter((x) => hasI(x[0]))))}" alt="成长基金"><div class="c r" style="align-items:center"><div style="flex:1">马上得 ${ic}<b>${kf(F[1] * k)}</b><br><span class=m>升级后再领 ${kf((tot - F[1]) * k)}，永久有效</span></div>${own ? '<b style="color:#16a34a">已购买</b>' : `<button class=bu style="flex:none" onclick="fdAsk(${i},${g})">${$m(F[0])}</button>`}</div>${F[3].map(([l, d]) => { const gt = I1.got.includes(id + '_' + l), ok = me.level >= l; return `<div class=fdr>${tile([ic, d * k, ''])}<b>达到 Lv.${l} <span style="color:${ok ? '#16a34a' : '#94a3b8'}">(${Math.min(me.level, l)}/${l})</span></b>${gt ? '<span class=m>已领取</span>' : `<button class="${ok && own ? 'bu' : 'off'}" style="position:relative" ${ok && own ? '' : 'disabled'} onclick="fdGet(${i},${l},${g})">领取${dotH(ok && own)}</button>`}</div>`; }).join('')}<p class=m>两种基金分开买，价格一样。金币按 1 钻石 = 1,000 金币算。</p>`;
 };
 /* ---- 试玩模式 ---- */
 function GON(fn, a, no) {
@@ -11065,7 +11050,7 @@ const WLX = [
 ];
 /* ---- 获得方式：每把都不一样 ---- */
 const WLQ = [
-  { t: '等级到 400 免费领', v: () => [me.level, 400], b: '免费领取' }, { t: '999,999 钻石购买', v: () => [me.diamonds, 999999], b: '💎999,999' }, { t: '$9,999 购买', v: () => [Math.floor(usdN()), Math.ceil(utax(999900) / 100)], b: '$9,999' },
+  { t: '等级到 999 免费领', v: () => [me.level, 999], b: '免费领取' }, { t: '999,999 钻石购买', v: () => [me.diamonds, 999999], b: '💎999,999' }, { t: '$9,999 购买', v: () => [Math.floor(usdN()), Math.ceil(utax(999900) / 100)], b: '$9,999' },
   { t: '真实在线满 6,480 小时（约 9 个月）', v: () => [Math.floor(onSec() / 3600), WLNT], b: '免费领取' }, { t: 'SSSVIP9 免费领', v: () => [me.vip, 36], b: '免费领取', tx: () => vn(me.vip) + ' / SSSVIP9' }, { t: '打倒 9,999 只首领免费领', v: () => [Math.max(onI().bn || 0, krN('b')), WLNB], b: '免费领取' },
 ];
 const wlHas = (i) => (me.wl || []).includes(i), wlOk = (i) => { const [a, b] = WLQ[i].v(); return a >= b; }, wlOn = () => (me && me.wear && me.wear.wl != null ? me.wear.wl : -1), wlDot0 = () => !!me && !!me.on && WLQ.some((q, i) => i != 1 && i != 2 && !wlHas(i) && wlOk(i)), WLO = [2, 0, 1, 4, 5, 3];
@@ -11181,7 +11166,7 @@ function bsCd(m, p) {
 function bsRw(m) {
   const T = W.tw, M = MAP[W.id], n1 = (a, b, c) => [a, b, c];
   if (!T && M.ch != null) { const ch = M.ch, df = W.df || 0, j = bI(ch), r = bRw(ch, df, 0, !me.killed.includes(j)), t = stBs(ch); return [n1(kId(j), VFR(me.vip) * (1 + df), '碎片'), n1(stIc(t), r.stone, SZN[t - 1]), n1('bpill', 1, '突破丹'), n1('⚔️', 3, '装备'), n1('💎', 1 + (r.dia || 0), '钻石'), ...(r.usd ? [n1('usd', r.usd, '首次')] : [])]; }
-  if (T && T.dg) { const { k, l } = T.dg; if (k == 'usd') return [n1('usd', dgU(l), '美元')]; const L = k == 'luck' ? [['💰', 0, '金币'], ['💎', 0, '钻石'], ['pfood', 0, '宠物粮'], ['🪨', 0, '石头'], ['pball', 0, '时间球']] : [['💰', 0, '金币'], ['💎', 0, '钻石'], ['🌟', 0, '经验'], ['pfood', 0, '宠物粮'], ['pg1', 0, '宠物装备']]; return L; }
+  if (T && T.dg) { const { k, l } = T.dg; if (k == 'usd') return [n1('usd', l, '美元')]; const L = k == 'luck' ? [['💰', 0, '金币'], ['💎', 0, '钻石'], ['pfood', 0, '宠物粮'], ['🪨', 0, '石头'], ['pball', 0, '时间球']] : [['💰', 0, '金币'], ['💎', 0, '钻石'], ['🌟', 0, '经验'], ['pfood', 0, '宠物粮'], ['pg1', 0, '宠物装备']]; return L; }
   if (T && T.wb) return [['💎', 0, '钻石'], ['💰', 0, '金币'], T.zb ? ['cfrag', 0, '猫碎片'] : ['k10', 0, '神犬碎片'], ['shq', 0, '蓝粉碎片'], ['🪨', 0, '石头']]; if (T && T.gw) return [['👑', 5, '皇冠'], ['💎', 0, '钻石'], ['usd', 0, '美元']]; if (T && T.sw != null) return [['💎', 0, '钻石'], ['💰', 0, '金币'], ['shq', 0, '蓝粉碎片']]; return [];
 }
 const bsImg = (i) => (i.length > 2 && i[0] == 'k' && i != 'k' ? `<img src="${thumb(i)}" alt="">` : icH(i));
@@ -11199,7 +11184,7 @@ POSE.lung = POSE.lung || ['breath', 'roar', 'spin', 'fly'];
 /* ---- 试炼塔（v1.61 重做）----
  * 每一层的难度只看层数，不再跟着玩家等级走：第 1 层谁都能过，一共 3000 层，每层有固定的需要战斗力。
  * 一键扫荡：战斗力够的层全部直接算通过，金币、石头和美元一起到账，不用一层一层打。TWP 要和 SQL 的 rpg_tower_need 一样 */
-const TWX = 3000, TWP = [[1, 300], [10, 1200], [30, 7500], [50, 2e4], [100, 13e4], [200, 9e5], [400, 8e6], [700, 5e7], [1000, 15e7], [1500, 6e8], [2000, 2e9], [2500, 7e9], [3000, 2e10]], TWQ = TWP.map(([a, b]) => [a, Math.log(b)]), TWD = [[1, 4], [10, 12], [30, 32], [50, 50], [100, 100], [200, 150], [400, 200], [700, 250], [1000, 300], [1500, 360], [3000, 500]];
+const TWX = 3000, TWP = [[1, 300], [10, 1200], [30, 7500], [50, 2e4], [100, 13e4], [200, 9e5], [400, 8e6], [700, 5e7], [1000, 15e7], [1500, 6e8], [2000, 2e9], [2500, 7e9], [3000, 2e10]], TWQ = TWP.map(([a, b]) => [a, Math.log(b)]), TWD = [[1, 4], [10, 12], [30, 32], [50, 50], [100, 100], [200, 215], [400, 440], [700, 960], [1000, 1300], [1500, 1600]];
 const twNeed = (n) => Math.exp(lerpT(TWQ, n)), twLv = (n) => Math.round(lerpT(TWD, n)), twC = (n) => 60 + n * Math.min(100, me.level) * 6;
 /** 战斗力够打到第几层；0 = 第 1 层都不够 */
 const twFit = () => { const p = Math.log(Math.max(1, pwr())); let n = 0; for (let a = 1, b = TWX; a <= b; ) { const m = (a + b) >> 1; if (lerpT(TWQ, m) <= p) { n = m; a = m + 1; } else b = m - 1; } return n; };
@@ -11326,9 +11311,7 @@ const lgT = (T, n) => { const x = Math.log(Math.max(1, n)); let i = 1; while (i 
 const mbDef = (n) => lgT(DFT, n), mbAtk = (n) => lgT(AKT, n);
 /** 首领血量 = 强度 × 倍数。倍数是让五个职业都打一遍量出来的：强度刚好时大约 1 分钟打完（v1.80 血量减半） */
 const BHC = [106, 180, 290, 620, 890, 890, 1700, 4306, 4537, 6534, 7487, 7514, 6800, 7700, 9264, 9080, 8700, 9656, 9737, 9396, 9400, 9400, 9400, 9400, 9400, 9400, 9400, 9400, 9400, 9400, 9400, 9400, 9400, 9298], BHD = [4288, 4132, 3900, 4317, 3434, 3773, 4900, 4512, 4404, 6272, 7239, 7236, 6658, 7500, 9255, 8699, 8600, 9055, 9656, 9100, 9300, 9300, 9300, 9300, 9300, 9300, 9300, 9300, 9300, 9300, 9300, 9300, 9300, 7380], BHS = [530, 540, 800, 1110, 2060, 2000, 2290, 3620, 3750, 7380, 9500, 11620, 12380, 12380, 13250, 14750, 15500, 16500, 18500, 21000, 24000, 25500, 28000, 28500, 29500, 30500, 31500, 32500, 33500, 35000], BHZ = 0.425;
-/* v2.37：战斗力改了，倍数按新的战斗力去旧表里找对应的 */
-const BHQ = {}, bhQ = (df, n) => lgT((BHQ[df] = BHQ[df] || (df ? BHD.slice(0, 20).map((x, i) => [bOld(205 + 5 * i), x]) : BHC.slice(0, 20).map((x, i) => [BND2[i], x]))), n);
-const bHpN = (ch, df, lv) => { const n = bNeed(lv); return Math.round(n * bhQ(df ? 1 : 0, n) * BHZ); }, swHp = (i) => Math.round(SWP[i] * lgT(SWO.map((x, j) => [x, BHS[j]]), SWP[i]) * BHZ);
+const bHpN = (ch, df, lv) => Math.round(bNeed(lv) * (df ? BHD : BHC)[bRc(ch)] * BHZ), swHp = (i) => Math.round(SWP[i] * BHS[i] * BHZ);
 /** 刚出场时定好防御。n = 这只怪的强度 */
 function mfSet(m, n, c = 1) { m.nd = n; m.da = mbDef(n); m.dc = c; }
 function mfInit(m) {
@@ -12354,13 +12337,13 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.39 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.36 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
  * 9 个材料副本：每关 15 只小怪，第 3 关多一只融合怪首领。小怪血 ×1.6。时间球副本自己一张等级和战斗力表（和 SQL 的 rpg_dg_lv、rpg_dg_need 一样） */
 const FDK = ['ball', 'exp', 'coin', 'dia', 'stone', 'frag', 'pfood', 'pgear', 'gem'], isFd = (k) => FDK.includes(k);
-const dgLv = (k, l) => (k == 'bcat' ? l : k == 'exp' ? Math.min(10 * l, Math.max(10, me.level)) : dgO(l, k));
+const dgLv = (k, l) => (k == 'bcat' ? l : k == 'ball' ? DGBL[l - 1] : DGL[l - 1]);
 const DGX = { usd: 3.45, cat: 3 };
 dgP = (k, l) => (k == 'ball' ? DGBP[l - 1] : Math.floor(DGP[l - 1] * (DGX[k] || 1) + 1e-6));
 dgO = (l, k) => (k == 'ball' ? DGBL[l - 1] : Math.max(DGMN[k] || 20, DGL[l - 1] - 5));
@@ -12432,8 +12415,8 @@ const y3Clr = (k) => { [...Y3C.keys()].forEach((q) => q.startsWith('g_' + k) && 
   const T = (W.tw = W.tw || { dg: o, f: 0, t: dgTm(o.k), gap: 0, s: 0 }), lv = dgLv(o.k, o.l), nd = dgP(o.k, o.l), L = DGM[o.k] || CHAP[chOf(o.l * 10)][3][1], tn = o.tm ? o.tm.m.filter((x) => x.st == 'in').length : 1, tz = 1 + 0.35 * (tn - 1);
   const tk = (m, i) => { if (!o.tm) return m; m.tk = T.f * 100 + i; if (W.tm && W.tm.q[m.tk]) { m.hp = Math.max(1, m.hp - m.hm * W.tm.q[m.tk]); delete W.tm.q[m.tk]; } return m; };
   T.f++; const G = W.plats[0], hi = W.plats.slice(1);
-  for (let i = 0; i < 15; i++) { const p = i % 3 == 2 && hi.length ? hi[(i / 3 | 0) % hi.length] : G, x = p.g ? 270 + ((i * 0.618 + T.f * 0.31) % 1) * (p.x2 - 330) : p.x1 + 40 + ((i * 0.618) % 1) * Math.max(10, p.x2 - p.x1 - 80), m = mob(L[(T.f + i) % L.length], x, p, 0.8 * 1.6 * dgHx(0, dgQ(o.k, o.l)) * tz * lerpT(DGH, dgQ(o.k, o.l)), lv); m.born = W.t + 0.35 + i * 0.05; tk(m, i); }
-  if (T.f == 3) { const id = 'fz_' + o.k, H = DGF(o).slice(0, 2); if (H.join() != FZH.join()) { FZH = H; y3Clr(id); } const m = mob(id, 860, G); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.18 * lerpT(DGU, dgQ(o.k, o.l)) * tz * 0.62 * dgHx(1, dgQ(o.k, o.l))); m.born = W.t + 0.6; tk(m, 50); W.boss = m; W.bh = lerpT(BATX, lv) * 0.8 * Math.max(0.6, Math.min(2, Math.pow(dgP0(o.k, o.l) / Math.max(1, pwO()), 0.8))); W.shake = 8; sfx('bossup'); }
+  for (let i = 0; i < 15; i++) { const p = i % 3 == 2 && hi.length ? hi[(i / 3 | 0) % hi.length] : G, x = p.g ? 270 + ((i * 0.618 + T.f * 0.31) % 1) * (p.x2 - 330) : p.x1 + 40 + ((i * 0.618) % 1) * Math.max(10, p.x2 - p.x1 - 80), m = mob(L[(T.f + i) % L.length], x, p, 0.8 * 1.6 * dgHx(0, o.l) * tz * lerpT(DGH, o.l), lv); m.born = W.t + 0.35 + i * 0.05; tk(m, i); }
+  if (T.f == 3) { const id = 'fz_' + o.k, H = DGF(o).slice(0, 2); if (H.join() != FZH.join()) { FZH = H; y3Clr(id); } const m = mob(id, 860, G); m.d.lv = lv; m.hp = m.hm = Math.round(nd * lerpT(BHX, lv) * 0.18 * lerpT(DGU, o.l) * tz * 0.62 * dgHx(1, o.l)); m.born = W.t + 0.6; tk(m, 50); W.boss = m; W.bh = lerpT(BATX, lv) * 0.8 * Math.max(0.6, Math.min(2, Math.pow(dgP0(o.k, o.l) / Math.max(1, pwO()), 0.8))); W.shake = 8; sfx('bossup'); }
   if (T.f > 1) banner(T.f == 3 ? fzN[o.k] + '出现！' : '第 ' + T.f + ' 关', T.f == 3 ? (o.k == 'exp' ? L.slice(0, 3).map((k) => MOB[k].n).join(' + ') + ' 合体' : DGK[o.k].n + '守关首领') : '15 只' + DGK[o.k].n + '怪物');
 }; }
 
@@ -12836,7 +12819,7 @@ document.head.insertAdjacentHTML('beforeend', '<style>.ptb *{pointer-events:none
 /* ============================ 4x96. v1.92：离线挂机 ============================
  * 下线（或者切到后台 5 分钟以上）后，角色自动打怪，回来领经验和金币，最多累计 12 小时。
  * 时间由服务器算（SQL 的 rpg_off）。画面只在打开时画一张图，平时不占任何性能 */
-const OFC = 43200, offR = (l) => [l >= MAXLV ? 0 : xpK(l, 100, 0.08), Math.floor(150 * mobCoin(l))];
+const OFC = 43200, offR = (l) => [l >= MAXLV ? 0 : Math.floor(Math.min(150 * mobx(l) * expF(l), need(l) / 4)), Math.floor(150 * mobCoin(l))];
 const offI = () => (me && me.off) || { sec: 0, exp: 0, coin: 0, xb: 0, cb: 0, eh: offR(me.level)[0], ch: offR(me.level)[1] }, offCan = () => !!(me && me.off) && me.off.sec >= 300, offT = (s) => { const m = Math.floor(s / 60), h = Math.floor(m / 60); return h ? h + ' 小时' + (m % 60 ? ' ' + (m % 60) + ' 分' : '') : m + ' 分钟'; };
 /** 试玩：时间记在这台设备上 */
 function GOFF(fn, a, no) {
@@ -13026,7 +13009,7 @@ BPD.bcat = { c: '#e5383b', b(A) { bP('M-30 2Q-38 -48 0 -54Q38 -48 30 2Z', lg(-54
 /* ============================ 4x98. v1.93：组队世界首领「克洛伊」 ============================
  * 必须 4 人组队（真人、机器人都算），每天美东 9:00–次日 6:00 开放，每天 3 次。Lv.n 的强度和血量是世界首领神犬的 3 倍。
  * 打赢 Lv.n 给 n 个猫碎片，100 个合成首领伙伴 k22。数值和 SQL 的 rpg_dg_need、rpg_dg_pay 'bcat' 一样 */
-const BCN = (l) => 4 * dgP('bcat', l), bcQ = (l) => 1 + Math.log(BCN(l) / 900) / Math.log(1.9), BCH = (l) => Math.round(150000 * Math.pow(2, bcQ(l) - 1)), BCX = 4, BCG = 100;
+const BCN = (l) => 3 * wbNeed(l), BCH = (l) => 150000 * Math.pow(2, l - 1), BCX = 4, BCG = 100;
 /* 不放进普通副本的列表：扫荡、买次数、副本页都看不到它 */
 Object.defineProperty(DGK, 'bcat', { enumerable: false, value: { n: '克洛伊的猫界', d: '4 人组队世界首领', ic: 'bcat', sk: 'bcat', c: ['#ffe08a', '#7a2a12'], q: '#c2410c', art: [['bcat', 0, -46, 96]] } });
 { const o0 = dgO, p0 = dgP, t0 = dgTm; dgO = (l, k) => (k == 'bcat' ? 20 : o0(l, k)); dgP = (k, l) => (k == 'bcat' ? Math.ceil(BCN(l) / BCX - 1e-6) : p0(k, l)); dgTm = (k) => (k == 'bcat' ? 180 : t0(k)); }
@@ -13081,7 +13064,7 @@ function bcSet(t) { if (vis(150, 120)) { nbGl(150, GY - 150, 150, '#ffb21f', 0.4
   const o = dgGo.p; if (!o || o.k != 'bcat') { return w0(); } const l = o.l; bcGear(l); const T = (W.tw = W.tw || { dg: o, f: 0, t: dgTm('bcat'), gap: 0, s: 0 }), G = W.plats[0], hi = W.plats.slice(1), hp = BCH(l), L = DGM.bcat;
   const tk = (m, i) => { if (!o.tm) return m; m.tk = T.f * 100 + i; if (W.tm && W.tm.q[m.tk]) { m.hp = Math.max(1, m.hp - m.hm * W.tm.q[m.tk]); delete W.tm.q[m.tk]; } return m; }, sm = (n, z) => { for (let i = 0; i < n; i++) { const p = i % 3 == 2 && hi.length ? hi[(i / 3 | 0) % hi.length] : G, x = p.g ? 330 + ((i * 0.618 + T.f * 0.31) % 1) * (p.x2 - 390) : p.x1 + 40 + ((i * 0.618) % 1) * Math.max(10, p.x2 - p.x1 - 80), m = mob(L[(T.f + i) % 3], x, p, 1, l); m.hp = m.hm = Math.round(hp * z); m.born = W.t + 0.35 + i * 0.05; tk(m, i); } };
   if (!T.f) { T.f = 1; sm(12, 0.006); return; }
-  T.f = 3; sm(4, 0.006); const m = mob('bcat', 860, G); m.d.lv = l; m.d.n = bcNm(l) + '·克洛伊'; m.hp = m.hm = Math.round(hp); m.da = mbDef(BCN(l)); m.born = W.t + 0.6; tk(m, 50); W.boss = m; W.bh = (3 * wbAtk(bcQ(l))) / mobAtk(l); W.shake = 10; sfx('bossup'); banner('Lv.' + l + ' 克洛伊出现！', bcNm(l) + ' · 四个人一起上');
+  T.f = 3; sm(4, 0.006); const m = mob('bcat', 860, G); m.d.lv = l; m.d.n = bcNm(l) + '·克洛伊'; m.hp = m.hm = Math.round(hp); m.da = mbDef(BCN(l)); m.born = W.t + 0.6; tk(m, 50); W.boss = m; W.bh = (3 * wbAtk(l)) / mobAtk(l); W.shake = 10; sfx('bossup'); banner('Lv.' + l + ' 克洛伊出现！', bcNm(l) + ' · 四个人一起上');
 }; }
 { const w0 = y3Warm; y3Warm = (m) => { if (m.k != 'bcat') return w0(m); [[1, 1], [1, 0], [2, 0]].forEach(([v, c], j) => [0, 1, 2, 3].forEach((f) => setTimeout(() => { if (!W.mobs.includes(m)) return; const b = X, g = G3O; X = mkC(8, 8).getContext('2d'); G3O = 0; try { CTV.bcat({ t: f * 0.13 + 0.01, cast: c, pt: null }, v); } catch (e) { erN('克洛伊', e); } finally { X = b; G3O = g; } }, 260 + (j * 4 + f) * 95))); }; }
 
@@ -13098,7 +13081,7 @@ PN.bcat = () => {
   return { t: [], f: wbTick, h: `<div class=dgh><img src="${bcBan()}" alt="克洛伊"><span>${lvK ? `今天还能打 ${left} 次` : 'Lv.20 开放'}</span></div><div class="tmr ${op ? 'on' : ''}">⏳<div><small>${op ? '开放中，离关闭还有' : '每天美东 ' + OPT + ' 开放，离开放还有'}</small><b data-wbt>${hms(opL())}</b></div></div>
 <div class=c><div class=bcv>${[1, 0, 2].map((v) => `<img src="${bcImg(l, v)}" alt="">`).join('')}</div><b class=big style="display:block;text-align:center">Lv.${l} ${bcNm(l)}</b>
 <div class=dfb style="margin-top:8px">${['青铜', '白银', '黄金'].map((q, i) => `<button class="${g == i ? 'on' : ''}" ${tm && !tmLead() ? 'disabled' : ''} onclick="bcPk(${i * 10 + 1})">${q}<small>Lv.${i * 10 + 1}–${i * 10 + 10}</small></button>`).join('')}</div><div class=dgl>${Array.from({ length: 10 }, (_, i) => g * 10 + i + 1).map((x) => `<button class="${x == l ? 'on' : ''} ${w < dgP('bcat', x) ? 'no' : ''}" ${tm && !tmLead() ? 'disabled' : ''} onclick="bcPk(${x})"><b>Lv.${x}</b><small>⚔️${kf(dgP('bcat', x))}</small>${dgI('bcat').best >= x ? '<i class=ck1></i>' : ''}</button>`).join('')}</div>
-<div class=dgp><div><small>每人建议战斗力</small><b>${f(nd)}</b></div><div class="${w >= nd ? 'u' : 'dgx'}"><small>你的战斗力</small><b>${f(w)}</b></div></div><div class=kv><span>克洛伊战斗力（4 个人一起打）</span><b>${f(Math.round(BCN(l)))}</b></div><div class=kv><span>血量</span><b>${kf(BCH(l))}</b></div><div class=kv><span>打赢奖励</span><b>${icH('cfrag')}猫碎片 ×${l}</b></div><div class=kv><span>限时</span><b>180 秒</b></div>
+<div class=dgp><div><small>每人建议战斗力</small><b>${f(nd)}</b></div><div class="${w >= nd ? 'u' : 'dgx'}"><small>你的战斗力</small><b>${f(w)}</b></div></div><div class=kv><span>克洛伊战斗力（同级神犬 3 倍）</span><b>${f(Math.round(BCN(l)))}</b></div><div class=kv><span>血量</span><b>${kf(BCH(l))}</b></div><div class=kv><span>打赢奖励</span><b>${icH('cfrag')}猫碎片 ×${l}</b></div><div class=kv><span>限时</span><b>180 秒</b></div>
 ${tm ? `<div class=tmm>${[0, 1, 2, 3].map((i) => { const x = tm.m[i]; return x ? `<div class="tms ${x.st == 'in' ? '' : 'wt'}">${avF(clook(x.k), cv10(x.v), 54, cwear(x.w))}<b>${nm(x.n, ncol(x.c))}</b><small>${x.st == 'in' ? '⚔️' + kf(+x.p || 0) : '等待接受'}</small>${x.id == tm.lead ? '<em>队长</em>' : ''}</div>` : `<div class="tms em">${tmLead() ? '<button onclick="tmQuick()">＋</button><b>邀请</b>' : '<b>空位</b>'}</div>`; }).join('')}</div><p class=m style="text-align:center">队伍 ${n} / 4 · 合计战斗力 ${kf(tot)}</p>${tmLead() ? `${n < 4 ? '<button class="b1 wide" onclick="tmFill()">用机器人补满 4 人</button>' : ''}<button class="bu wide" ${ok && n > 3 ? '' : 'disabled'} onclick="tmAct('go')">${why || (n < 4 ? '要 4 个人才能开始' : '开始挑战')}</button>` : '<p class=m style="text-align:center">等队长开始，会自动进入。</p>'}<button class="off wide" onclick="tmAct('leave')">${tmLead() ? '解散队伍' : '离开队伍'}</button>` : `<button class="bu wide" ${ok ? '' : 'disabled'} onclick="tmAuto('bcat',${l})">${why || '自动组队开打'}</button><button class="b1 wide" ${ok ? '' : 'disabled'} onclick="bcMk(${l})">自己创建队伍，邀请好友</button>`}</div>
 ${cfCard('k22')}
 <p class=m>必须 4 人一起，自动组队先找玩家，5 秒后用机器人补满。Lv.几就掉几个碎片，猫碎片能换克洛伊、Ziggy 和猫世界三只猫。每人每天 3 次，失败不扣次数。</p>` };
@@ -13684,9 +13667,8 @@ const dmGet = (o) => { let L = DMC.get(o.k); if (!L) { DMC.set(o.k, (L = [])); i
 
 /* ============================ 每日副本：第 n 难度要的战斗力 = 第 n 个首领的一半 ============================
  * 只加小怪和首领的血，攻击和防御照旧（dgP0 是以前的数值）。和 SQL 的 rpg_dg_need 一样 */
-const DGB2 = [1500, 15000, 50000, 150000, 450000, 900000, 1800000, 3500000, 6000000, 9500000, 14500000, 21500000, 31000000, 43500000, 60000000, 80000000, 105000000, 135000000, 170000000, 210000000, 240000000, 275000000, 315000000, 360000000, 410000000, 470000000, 540000000, 620000000, 700000000, 800000000], dgP0 = (k, l) => (k == 'bcat' ? dgP(k, l) : lerpT(DGP.map((x, i) => [i + 1, x]), dgQ(k, l)) * (DGX[k] || 1));
-/** v2.37：现在的难度 l，相当于以前的第几个难度（按战斗力找，可以是小数）。血量、攻击的倍数都用它 */
-const dgQ = (k, l) => { const n = Math.log(dgP(k, l)); let i = 1; while (i < 29 && n > Math.log(DGB2[i])) i++; const a = Math.log(DGB2[i - 1]), b = Math.log(DGB2[i]); return clamp(i + (n - a) / (b - a), 1, 30); };
+const DGB2 = [1500, 15000, 50000, 150000, 450000, 900000, 1800000, 3500000, 6000000, 9500000, 14500000, 21500000, 31000000, 43500000, 60000000, 80000000, 105000000, 135000000, 170000000, 210000000, 240000000, 275000000, 315000000, 360000000, 410000000, 470000000, 540000000, 620000000, 700000000, 800000000], dgP0 = dgP;
+dgP = (k, l) => (k == 'bcat' ? dgP0(k, l) : Math.max(DGB2[l - 1], k == 'ball' ? [25000, 40000, 64000][l - 1] || 0 : 0));
 
 /* ============================ 神犬的新造型：小蜜蜂、恐龙宝宝换掉青铜和熔岩，再加一套星际宇航装（第 10 套，只给银河神犬） ============================ */
 DWN[0] = '小蜜蜂'; DWN[7] = '恐龙宝宝'; DWN[10] = '星际宇航员'; DWM[0] = ['#ffd84a', '#f0a010', '#fff6c0']; DWM[7] = ['#a8ec7a', '#3fa53a', '#f0ffd8']; DWM[10] = ['#ffffff', '#9fb4ea', '#ffffff'];
@@ -13903,7 +13885,7 @@ PN.sack = () => {
  * 以前建议战力提高了，首领的防御和攻击还按旧的低标准算，所以战力不够也能轻松打过。现在三样都按「建议战力」来：
  *   血 = 建议战力 × DGBD（战力刚好时每秒能打掉几倍，五个职业量出来的平均）× 想要打多久（秒）
  *   防御 = 建议战力对应的防御；挨一下掉的血：战力刚好 5%，战力越低越痛（八成半约 7%，六成半约 13%），战力越高越轻 */
-const DGBD = [[1, 0.38], [2, 0.95], [3, 1.35], [5, 2.6], [8, 8.3], [12, 21], [16, 32.5], [20, 60], [25, 88], [30, 96]], DGBS = { usd: 55, luck: 50, cat: 30 }, dgBs = (k) => DGBS[k] || 45, dgBh = (k, l) => Math.round(dgP(k, l) * lerpT(DGBD, dgQ(k, l)) * dgBs(k));
+const DGBD = [[1, 0.38], [2, 0.95], [3, 1.35], [5, 2.6], [8, 8.3], [12, 21], [16, 32.5], [20, 60], [25, 88], [30, 96]], DGBS = { usd: 55, luck: 50, cat: 30 }, dgBs = (k) => DGBS[k] || 45, dgBh = (k, l) => Math.round(dgP(k, l) * lerpT(DGBD, l) * dgBs(k));
 const dgBoss = () => { const T = W.tw; return T && (T.sw != null || (T.dg && T.dg.k != 'bcat')) ? W.mobs.find((m) => m.d.boss && !m.dead) : null; };
 { const w0 = dgWave; dgWave = () => { const o = dgGo.p || { k: 'coin', l: 1 }, had = new Set(W.mobs); w0(); if (o.k == 'bcat') return; const n = o.tm ? o.tm.m.filter((x) => x.st == 'in').length : 1, tz = 1 + 0.35 * (n - 1); W.mobs.forEach((m) => { if (had.has(m) || !m.d.boss) return; const k = m.hm > 0 ? m.hp / m.hm : 1; m.hm = Math.round(dgBh(o.k, o.l) * tz); m.hp = Math.max(1, Math.round(m.hm * k)); m.nd = dgP(o.k, o.l); m.da = mbDef(m.nd); m.dc = 1; }); }; }
 { const g0 = gtT; gtT = (m) => { const T = W.tw; return m.d.boss && T && T.dg && T.dg.k != 'bcat' ? dgBs(T.dg.k) : g0(m); }; const h0 = gtH; gtH = (v) => { const m = dgBoss(); if (!m) return h0(v); if (!W.gp) W.gp = pwr(); const r = Math.max(0.2, W.gp / m.nd), H = ST.hpM; return r >= 0.97 ? Math.max(1, Math.round(clamp(v, (H * 0.036) / r, (H * 0.05) / r))) : Math.max(1, Math.round(Math.min(H * 0.35, Math.max(v, (H * 0.05) / Math.pow(r, 2.2))))); }; }
@@ -14268,7 +14250,7 @@ const twLad = (l) => { const h = l.y2 - l.y1, T = gKey('twl' + h, 40, h + 14, (g
 
 /* ============================ 4z11. v2.12：双手拿武器——枪口朝前、弓身朝前、书和盾捧在胸前、拳套爪子一手一只 ============================ */
 let ARS = 1; // 手臂长短：让手刚好碰到握的地方
-const twK = (id) => { if (!isTs(id) || wpId(id)) return ''; const w = wskOf(id), n = w.n9; return n == 97 || n == 99 ? 'g' : 'gbuf'.includes(w.mo || '-') ? w.mo : ''; };
+const twK = (id) => { if (!isTs(id)) return ''; const w = wskOf(id), n = w.n9; return n == 97 || n == 99 ? 'g' : 'gbuf'.includes(w.mo || '-') ? w.mo : ''; };
 /** 每把枪、弓：[握点 x, y, 角度, 大小, 骑坐骑时的角度]，算好不挡脸 */
 const TWP_2 = {s06:[34,68,-0.08,1,-0.3],s07:[54,62,0.52,0.95,0.42000000000000004],s11:[34,68,-0.08,1,-0.3],s17:[34,72,-0.08,1,-0.3],s20:[34,72,-0.08,1,-0.3],s24:[34,68,-0.08,1,-0.3],s33:[54,62,0.5,0.85,0.4],s36:[34,72,-0.08,1,-0.3],s41:[34,76,-0.08,0.6,-0.3],s45:[54,62,0.48,0.82,0.38],s47:[30,76,-0.08,0.6,-0.3],s63:[36,79,-0.08,1.0,-0.3],s69:[80,66,0.3,1.1,0.26],s70:[38,81,-0.08,0.95,-0.3],s72:[36,79,-0.08,1.12,-0.3],s81:[37,82,-0.08,1.4,-0.3],s87:[42,90,-0.14,0.9,-0.32],s89:[46,93,-0.14,0.82,-0.32],s93:[42,82,-0.14,0.98,-0.32],s97:[41,88,-0.1,0.84,-0.3],s99:[41,88,-0.1,0.84,-0.3]};
 /** 拳套和爪子：图里每只手的那一半 [[多边形], 手腕 x, y, 转多少]，单只的就左右各戴一只 */
@@ -14858,7 +14840,7 @@ PN.zb = () => {
   const w = ZBI, t = tabOf('zb', 'go'), T = [['go', '挑战', zbDot()], ['top', '今日伤害榜'], ['cat', '猫碎片'], ['gift', '奖励说明']]; if (t == 'cat') return { t: T, h: cfH() }; if (!w) return { t: T, h: '<p class=m>加载中…（要先更新数据库）</p>' };
   if (t == 'top') return { t: T, h: w.top.map((x, i) => `<div class=li onclick="who(ZBI.top[${i}].id)" style="cursor:pointer"><b style="width:30px;text-align:center;flex:none">${i < 3 ? '🥇🥈🥉'.match(/./gu)[i] : i + 1}</b><div style="flex:none;margin:0 5px">${avF(clook(x.look), cv10(x.v), 40)}</div><div class=x>${nmV(x.username, ncol(x.name_color), cv10(x.v))}<br><span class=m>Lv.${+x.level} ${JOB[x.job] ? JOB[x.job].n : ''}</span></div><b>${kf(+x.dmg)}</b></div>`).join('') || '<p class=m style="text-align:center;margin-top:30px">今天还没有人出手。</p>' };
   const kv = (a, b) => `<div class=kv><span>${a}</span><b>${b}</b></div>`;
-  if (t == 'gift') return { t: T, h: `<div class=c><b>每次挑战</b>${kv('钻石', '💎20–40，看伤害')}${kv('金币', '💰' + kf(2000 + lvE(me.level) * 300))}${kv('猫碎片', '3–4 个')}${kv('美元', icH('usd') + '$' + (1 + Math.floor(lvE(me.level) / 40)))}${kv(`最后一击（现在是 Lv.${w.n}）`, icH('usd') + '$' + 5 * Math.min(20, w.n))}${kv('当前章首领碎片', 3 + Math.floor(lvE(me.level) / 50) + ' 个')}${kv('强化石、宠物粮', `${15 + Math.floor(lvE(me.level) / 5)}、${5 + Math.floor(lvE(me.level) / 10)}`)}${kv('蓝粉碎片', '三成机会')}</div><div class=c><b>难度</b><p class=m>每天从 Lv.1、10 万血开始，全服一起扣同一条血。战斗力要求和血量都是同级神犬的 2 倍，每升一级血翻倍。</p></div><div class=c><b>打倒奖励</b><p class=m>参加后，全服每打倒一只，都能领 💎50、美元、4 个猫碎片和 1 个蓝粉碎片。Lv.n 给 $3×n，最多算到 20。</p></div><div class=c><b>每日伤害名次</b> <span class=m>第二天领</span>${[['第 1 名', 300, 15, 20], ['第 2 名', 200, 10, 10], ['第 3 名', 150, 8, 5], ['第 4–10 名', 80, 5, 3], ['其他参加者', 30, 2, 1]].map(([a, b, c, d]) => kv(a, `💎${b} · ${icH('cfrag')}${c} · $${d}`)).join('')}</div>` };
+  if (t == 'gift') return { t: T, h: `<div class=c><b>每次挑战</b>${kv('钻石', '💎20–40，看伤害')}${kv('金币', '💰' + kf(2000 + me.level * 300))}${kv('猫碎片', '3–4 个')}${kv('美元', icH('usd') + '$' + (1 + Math.floor(me.level / 40)))}${kv(`最后一击（现在是 Lv.${w.n}）`, icH('usd') + '$' + 5 * Math.min(20, w.n))}${kv('当前章首领碎片', 3 + Math.floor(me.level / 50) + ' 个')}${kv('强化石、宠物粮', `${15 + Math.floor(me.level / 5)}、${5 + Math.floor(me.level / 10)}`)}${kv('蓝粉碎片', '三成机会')}</div><div class=c><b>难度</b><p class=m>每天从 Lv.1、10 万血开始，全服一起扣同一条血。战斗力要求和血量都是同级神犬的 2 倍，每升一级血翻倍。</p></div><div class=c><b>打倒奖励</b><p class=m>参加后，全服每打倒一只，都能领 💎50、美元、4 个猫碎片和 1 个蓝粉碎片。Lv.n 给 $3×n，最多算到 20。</p></div><div class=c><b>每日伤害名次</b> <span class=m>第二天领</span>${[['第 1 名', 300, 15, 20], ['第 2 名', 200, 10, 10], ['第 3 名', 150, 8, 5], ['第 4–10 名', 80, 5, 3], ['其他参加者', 30, 2, 1]].map(([a, b, c, d]) => kv(a, `💎${b} · ${icH('cfrag')}${c} · $${d}`)).join('')}</div>` };
   const op = wbOpen(), n = +w.n || 1, s = Math.floor((n - 1) / 3) * 3 + 1;
   return { t: T, f: wbTick, h: `<div class=dgh><img src="${zbBan()}" alt="${ZBN}"><span>Lv.${n}</span></div><div class=wbh><i style="width:${(w.hp / w.hpm) * 100}%"></i><span>${kf(+w.hp)} / ${kf(+w.hpm)}</span></div>
 <div class=c><div class="bcv zgv">${[1, 0, 2].map((v) => `<img src="${zgImg(n, v)}" alt="">`).join('')}</div><b class=big style="display:block;text-align:center">Lv.${n} ${zgNm(n)}·Ziggy</b><p class=m style="text-align:center;margin:2px 0 8px">每 3 级变一次样子</p><div class="dwn zgn">${[s + 3, s + 6, s + 9].map((x) => `<span><img src="${zgImg(x, 0)}" alt=""><b>Lv.${x}–${x + 2}</b><small>${zgNm(x)}</small></span>`).join('')}</div></div>
@@ -16007,38 +15989,6 @@ const Z9M = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.819,0.771,0.768,0.782,0.819
 { const z0 = evoZ; evoZ = (id, n) => { const i = z9N(id, 's'), z = i < 0 ? 0 : Z9S[i]; if (!z) return z0(id, n); return z0(id, 1) * z * (1 + (cosI(id).r > 2 ? Math.max(1, n || 1) - 1 : 0) * (i == 98 ? 0.06 : 0.045)); }; }
 { const w0 = wings; wings = (id, wd, t, fast) => { const i = z9N(id, 'w'), z = i < 0 ? 0 : Z9W[i]; if (!z) return w0(id, wd, t, fast); X.save(); X.translate(30, 48); X.scale(z, z); X.translate(-30, -48); try { w0(id, wd, t, fast); } finally { X.restore(); } }; }
 
-/* ============================ 4z41. v2.37：副本开放等级 ============================
- * 每个难度都差 10 级，不提前开放。DGS1 是第 1 个难度的等级，没写的从 10 级开始。和 SQL 的 rpg_dg_lv 一样
- * 经验花园只看战斗力，10 级以后所有难度都能打，战斗力不够进不去（和 SQL 的 rpg_dg_need 一样）
- * 别的副本：战斗力是同等级首领的一半；克洛伊是每个人要的战斗力，也一样 */
-const DGS1 = { bcat: 20, cat: 40, gem: 40, ball: 50 };
-dgO = (l, k) => (k == 'exp' ? 10 : (DGS1[k] || 10) + 10 * (l - 1)); dgP = (k, l) => (k == 'exp' ? DGB2[l - 1] : npw(dgO(l, k)) / 2);
-
-/* ============================ 4z42. v2.39：枪、弓、爪子装上长柄，像剑和长枪那样握，不挡脸 ============================
- * WPL = 编号: [转正多少, 图中间 x, 最上 y, 最下 y, 大小]，都是量出来的；图、特效、颜色不变 */
-const WPL = { 6: [-0.12, -6, -60, 15, 1], 7: [0.06, 3, -13, 20, 0.86], 11: [0.05, -1, -67, 15, 0.92], 17: [0, -4, -60, 40, 0.82], 20: [0, -11, -60, 26, 0.9], 21: [0.38, 1, -26, 13, 1.02], 24: [-0.15, -8, -60, 11, 1], 33: [0, 2, -24, 25, 0.88], 34: [-0.35, -16, -52, 8, 0.95], 36: [0.05, 1, -60, 20, 0.92], 41: [-0.05, -12, -65, 25, 0.84], 45: [0.03, 0, -20, 22, 0.86], 46: [0, -2, -40, 26, 1], 47: [-0.12, -12, -61, 74, 0.66], 63: [-0.2, -13, -61, 19, 0.94], 69: [0, -3, -21, 60, 0.92], 70: [-0.15, -12, -66, 35, 0.8], 72: [-0.28, -12, -59, 24, 0.94], 73: [0, 0, -58, 26, 0.94], 81: [0, -5, -61, 6, 1.12], 84: [-0.2, -5, -58, 17, 1.02], 87: [-0.55, -19, -66, 54, 0.72], 89: [-0.42, -26, -62, 68, 0.68], 93: [-0.62, -13, -59, 17, 1], 97: [0, -15, -78, 46, 0.72], 99: [0, -18, -86, 51, 0.7] };
-const WPH = 27, wpId = (id) => (isTs(id) ? WPL[+id.slice(1)] : 0); // 握的地方到武器底下有多长
-/** 长柄：缠绳的握把、金箍、宝石底托，颜色跟着武器 */
-const wPoleX = (L, D, top, r) => {
-  const O = dk(D, 0.68), w = r > 3 ? 7 : 6, y1 = 40, g = X.createLinearGradient(-w / 2, 0, w / 2, 0); [[0, dk(D, 0.45)], [0.3, lit(L, 0.35)], [0.55, D], [1, dk(D, 0.55)]].forEach(([p, c]) => g.addColorStop(p, c));
-  X.fillStyle = O; rr(X, -w / 2 - 1.7, top - 1.5, w + 3.4, y1 - top + 3, 3.5); X.fill(); X.fillStyle = g; rr(X, -w / 2, top, w, y1 - top, 2.6); X.fill();
-  X.strokeStyle = dk(D, 0.62); X.lineWidth = 1.5; X.beginPath(); for (let y = -13; y < 14; y += 5) { X.moveTo(-w / 2, y); X.lineTo(w / 2, y + 3.4); } X.stroke();
-  const G = X.createLinearGradient(-6, 0, 6, 0); [[0, '#a85a06'], [0.35, '#fff3b8'], [0.6, '#ffc93a'], [1, '#8a4404']].forEach(([p, c]) => G.addColorStop(p, c)); const ring = (y, q, h) => { X.fillStyle = '#4a2503'; rr(X, -q - 1.3, y - h / 2 - 1.3, q * 2 + 2.6, h + 2.6, 2.4); X.fill(); X.fillStyle = G; rr(X, -q, y - h / 2, q * 2, h, 1.8); X.fill(); };
-  ring(-17, w / 2 + 1, 3.6); ring(18, w / 2 + 1, 3.6); X.fillStyle = O; X.beginPath(); X.moveTo(-6.6, y1 - 1); X.lineTo(6.6, y1 - 1); X.lineTo(0, y1 + 15); X.closePath(); X.fill(); X.fillStyle = G; X.beginPath(); X.moveTo(-4.6, y1 + 0.6); X.lineTo(4.6, y1 + 0.6); X.lineTo(0, y1 + 11.5); X.closePath(); X.fill(); ring(y1 - 2, w / 2 + 1.8, 4.6);
-};
-/** 武器底下的托：两片小翼夹一颗宝石 */
-const wCup = (y, L, D) => { const O = dk(D, 0.68); [-1, 1].forEach((s) => { X.save(); X.scale(s, 1); X.fillStyle = O; X.beginPath(); X.moveTo(0, y + 7.5); X.quadraticCurveTo(13, y + 6, 16.5, y - 9); X.quadraticCurveTo(9, y - 4.500, 0, y - 4); X.closePath(); X.fill(); X.fillStyle = '#ffc93a'; X.beginPath(); X.moveTo(0, y + 5.6); X.quadraticCurveTo(11, y + 4.400, 14.2, y - 5.6); X.quadraticCurveTo(8, y - 2.600, 0, y - 2.4); X.closePath(); X.fill(); X.restore(); }); el(X, 0, y + 1.4, 5.4, 6, O); el(X, 0, y + 1.4, 4, 4.6, D); el(X, -1.1, y - 0.2, 1.6, 1.8, lit(L, 0.7)); };
-{ const w0 = tsW; tsW = (n) => { const o = w0(n), P2 = WPL[n]; if (!P2 || o.v42) return o; o.v42 = 1; const [a, cx, y0, y1, z] = P2, m = WXE[n][6], [L, D] = TS[n].col, d0 = o.d, bow = m == 'b', top = -WPH - (y1 - y0) * z;
-  o.mo = ''; o.both = 0; o.L = WPH + (y1 - y0) * z; o.len = o.L;
-  const art = (t) => { X.save(); X.translate(0, -WPH); X.scale(z, z); X.translate(-cx, -y1); X.rotate(a); if (bow) { const v = WXE[n], I = WEI[n], k = 104 / Math.hypot(v[0], v[1]); if (I) { X.rotate(-(Math.atan2(v[5] - v[3], v[4] - v[2]) + Math.PI / 2)); X.scale(k, k); X.drawImage(I, -v[2], -v[3], v[0], v[1]); } } else d0(t); X.restore(); };
-  o.d = (t) => { const k = Math.min(1, Math.pow((WPT[n == 99 ? 8 : TS[n].r] || 100) / o.L, -0.6)), ps = (f) => { X.save(); X.scale(k, k); f(); X.restore(); }; ps(() => wPoleX(L, D, (bow ? top + 9 * z : top * 0.62) / k, TS[n].r)); art(t); ps(() => wCup((-WPH + 2) / k, L, D)); };
-  return o; }; }
-/** 大小：和同品质的剑一样长；升阶变大的比例不变 */
-const WPT = [88, 98, 112, 126, 146, 170, 192, 206, 206], wpZ = (id) => ((WPT[cosI(id).r] || 100) / wskOf(id).L) * ([7, 21, 33, 45].includes(+id.slice(1)) ? 0.85 : 1);
-{ const z0 = evoZ; evoZ = (id, n) => (id && id[0] == 's' && wpId(id) ? (wpZ(id) * z0(id, n)) / z0(id, 1) : z0(id, n)); }
-/** 往外斜多少：[站着, 骑着] */
-Object.keys(WPL).forEach((n) => { const m = WXE[n][6]; WTL['s' + String(n).padStart(2, '0')] = [m == 'b' ? 0.86 : [21, 34, 46].includes(+n) ? 0.8 : 0.66, m == 'b' ? 0.6 : 0.5, 0, 0]; });
-
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -16050,7 +16000,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.39.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.34.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -16073,7 +16023,7 @@ async function start(name) {
   const r = await sb.rpc('rpg_ensure', { p_name: name || await myNm() });
   if (r.error || !r.data) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); authUI(); return msg(er2(r.error)); }
   epSet(r.data);
-  const isNew = r.data.level < 2 && !(r.data.state && r.data.state.ap);
+  const isNew = r.data.level == 1 && !(r.data.state && r.data.state.ap);
   enter(r.data, isNew);
   if (isNew) { const c = await sb.rpc('rpg_make_code'); if (c.data) showCode(c.data); }
 }
@@ -16172,7 +16122,7 @@ const WELG = { code: 'welcome', name: '星屿新手大礼包', dia: 8888, coin: 
 const tday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 function guest() {
   let g = LS.g('rpg_guest', null); const isNew = !g || !g.state;
-  if (isNew) g = { id: 'guest', guest: 1, username: '小旅人', look: DEFLOOK, skin: 'd', skins: ['d'], name_color: '', name_colors: [], diamonds: 300, level: 0, exp: 0, coins: 500, job: 'nov', map: 'town', state: {}, rev: 0, wear: {}, dust: 0, pity: 0, free: true, cos: [], cos_claimed: [], ck: { day: 0, total: 0, claimed: false }, quests: [], bosses: [], last_week: { rank: null, claimed: false }, vv: 2 };
+  if (isNew) g = { id: 'guest', guest: 1, username: '小旅人', look: DEFLOOK, skin: 'd', skins: ['d'], name_color: '', name_colors: [], diamonds: 300, level: 1, exp: 0, coins: 500, job: 'nov', map: 'town', state: {}, rev: 0, wear: {}, dust: 0, pity: 0, free: true, cos: [], cos_claimed: [], ck: { day: 0, total: 0, claimed: false }, quests: [], bosses: [], last_week: { rank: null, claimed: false }, vv: 2 };
   if (g.day != tday()) { g.day = tday(); g.free = true; g.vip_claimed = false; g.bosses = []; if (g.ck.lt) g.ck.miss = Math.min(14, (g.ck.miss || 0) + Math.max(0, Math.round((Date.parse(g.day) - Date.parse(g.ck.lt)) / 864e5) - 1)); g.ck.claimed = false; }
   enter(g, isNew);
 }
