@@ -817,6 +817,27 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 .pb.spl.half>.scr>.c:has(>.dgp)>.r{position:sticky;bottom:-1px;z-index:2;background:#fff;margin:6px -4px 0!important;padding:5px 4px}}
 @media (orientation:landscape) and (max-height:520px){.pb.spl.half>.stk.stk.stk{overflow-x:hidden;padding:4px 4px 12px}.pb.spl.half>.scr{overflow-x:hidden;border-top:0!important;box-shadow:none;padding-top:4px}}
 
+/* ============ v2.56：横着打首领、进副本：技能围着必杀，头像栏变小，首领血条在正中间，经验在最下面 ============ */
+#xb9{display:none}
+@media (orientation:landscape) and (max-height:520px){
+body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr #nav{padding-bottom:max(13px,calc(env(safe-area-inset-bottom,0px)*.62))}
+.dskr #xb9{display:block;position:fixed;left:0;right:0;bottom:0;height:12px;z-index:25;pointer-events:none;background:#0b4b48;overflow:hidden}#xb9 i{position:absolute;inset:0;transform-origin:0 0;background:linear-gradient(#c9f27a,#5fbf3a)}#xb9 b{position:absolute;left:calc(12px + var(--si));top:0;font:800 10.5px/12px system-ui;color:#fff;text-shadow:0 0 2px #063b2a,0 1px 1px #063b2a,1px 0 1px #063b2a,-1px 0 1px #063b2a}
+.dskr .hd{width:214px;transform:none;margin:0;padding:6px 8px 7px;gap:9px;align-items:center}.dskr .hd .av{width:52px;height:52px;margin:0 0 5px 2px}.dskr .hd .cur,.dskr .hd .ex,.dskr .hd .hnm{display:none}
+.dskr .hd .hr{display:grid;grid-template-columns:auto 1fr;gap:4px 5px;align-items:center;min-width:0;flex:1}.dskr .hd .hn2,.dskr .hd .hn3{display:contents}.dskr .hn2 #hn{max-width:none;font-size:13px;white-space:nowrap}.dskr .hd .pw{min-width:0;padding:0 6px 0 3px;height:22px;font-size:13px;justify-self:start}
+.dskr .hd .hb2{grid-column:1/-1;grid-template-columns:1fr;gap:3px}.dskr .hb2 .gb{height:14px}.dskr .hb2 .gb>span{font-size:11px;line-height:14px}
+.dskr #hx .ql,.dskr #hx .sg,.dskr #hds,.dskr #whb,.dskr #evb{display:none!important}
+.dskr #dgt{width:186px;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;padding:3px 5px 3px 4px}.dskr #dgt .x{order:3;flex:0 0 100%;display:flex;gap:6px;justify-content:center;line-height:15px}.dskr #dgt .x b,.dskr #dgt .x span{font-size:11.5px;flex:0 1 auto;min-width:0}.dskr #dgt .dgtw{flex:1;justify-content:center}
+.dskr #bsb{left:50%;right:auto;transform:translateX(-50%);width:min(300px,calc(100vw - 2*max(var(--si) + 224px,var(--sr) + 204px)))}
+.dskr .crw,.dskr.hd-c .crw{bottom:2px}
+.dskr .qw{left:auto;right:0;width:0;height:0;padding:0;overflow:visible;display:block}.dskr #dsk{display:contents}
+.dskr .qw #jpb,.dskr .qw #aut,.dskr #dsk button{position:absolute!important;margin:0!important;right:var(--x);bottom:var(--y);left:auto;top:auto;width:var(--z);height:var(--z);flex:none}
+.dskr #dsk button{--z:50px;box-shadow:0 3px 8px #0006!important}.dskr #dsk span ic-n,.dskr #dsk span img,.dskr #dsk span canvas{width:33px;height:33px}
+.dskr #dsk button:nth-child(1){--x:129px;--y:17px}.dskr #dsk button:nth-child(2){--x:115px;--y:71px}.dskr #dsk button:nth-child(3){--x:77px;--y:110px}.dskr #dsk button:nth-child(4){--x:25px;--y:125px}
+.dskr #dsk #flb{--z:46px;--x:173px;--y:76px}.dskr .qw #jpb{--z:50px;--x:187px;--y:14px}.dskr .qw #aut{--z:46px;--x:27px;--y:183px}
+.dskr #ulb{right:10px;bottom:2px;width:80px;height:80px}.dskr #ulb span ic-n,.dskr #ulb span img,.dskr #ulb span canvas{width:48px;height:48px}.dskr #ulb i{bottom:7px;font-size:17px}
+.dskr #ltw{right:246px;bottom:14px}
+}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -911,7 +932,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.55 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.56 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -5988,10 +6009,10 @@ function draw() {
   if (evOn() && !M.vl) { X.fillStyle = '#fff'; for (let i = 0; i < 34; i++) { const z = 1 + (i % 3) * 0.7, x = ((((i * 83.7 + Math.sin(t * 0.8 + i) * 20 - W.cx * 0.3 * z) % (VW + 20)) + VW + 20) % (VW + 20)) - 10, y = ((i * 61.3 + t * 34 * z) % (VH + 20)) - 10; X.globalAlpha = 0.75; X.beginPath(); X.arc(x, y, z * 1.25, 0, TAU); X.fill(); } X.globalAlpha = 1; }
   // 屏幕固定：首领血条、地图名
   const LR = lsP(), top = (TOPH || 0) / SCALE + 8;
-  if (W.boss && mode == 'play') { const b = W.boss, w = LR ? Math.min(300, VW * SCALE - LSX * SCALE - LSR - 338) / SCALE : Math.min(420, VW - 40), x = LR ? VW - w - (8 + LSR) / SCALE : VW / 2 - w / 2, top = LR ? 47 / SCALE : (TOPH || 0) / SCALE + 8; // 横屏：放右上角
+  if (W.boss && mode == 'play') { const b = W.boss, w = LR ? Math.min(300, VW * SCALE - 2 * Math.max(LSX * SCALE + 224, LSR + 204)) / SCALE : Math.min(420, VW - 40), x = VW / 2 - w / 2, top = LR ? 2 / SCALE : (TOPH || 0) / SCALE + 8; // 横屏：放右上角
     txt(EL[b.d.el || 0].ic + ' Lv.' + (b.d.sw ? SWL[b.d.sw - 1] : b.d.ch == null ? b.d.lv : bRq(b.d.ch, W.df)) + ' ' + b.d.n + (b.hp < b.hm / 2 && b.hp > 0 ? ' · 狂暴' : ''), x + w / 2, top + 15, 15, '#fff', '#000b'); X.fillStyle = '#000b'; rr(X, x, top + 22, w, 15, 7); X.fill(); const g = X.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#fb923c'); g.addColorStop(1, '#dc2626'); X.fillStyle = g; if (b.hp > 0) { rr(X, x + 2, top + 24, (w - 4) * (b.hp / b.hm), 11, 5); X.fill(); } }
   cmbD(top); ulD();
-  if (bnT && mode == 'play') { const k = bnT.t, a = k < 0.25 ? k / 0.25 : k > 2.2 ? (2.8 - k) / 0.6 : 1; X.globalAlpha = Math.max(0, a); const y = top + (W.boss && !W.boss.dead && !LR ? 190 : 74); X.fillStyle = '#0007'; const g = X.createLinearGradient(0, 0, VW, 0); g.addColorStop(0, '#0000'); g.addColorStop(0.5, '#000a'); g.addColorStop(1, '#0000'); X.fillStyle = g; X.fillRect(0, y - 32, VW, 66); txt(bnT.a, VW / 2, y, 27, '#fff7d6', '#0009', 900); txt(bnT.b, VW / 2, y + 23, 14, '#fff', '#0009', 600); X.globalAlpha = 1; }
+  if (bnT && mode == 'play') { const k = bnT.t, a = k < 0.25 ? k / 0.25 : k > 2.2 ? (2.8 - k) / 0.6 : 1; X.globalAlpha = Math.max(0, a); const y = top + (W.boss && !W.boss.dead ? (LR ? 104 : 190) : 74); X.fillStyle = '#0007'; const g = X.createLinearGradient(0, 0, VW, 0); g.addColorStop(0, '#0000'); g.addColorStop(0.5, '#000a'); g.addColorStop(1, '#0000'); X.fillStyle = g; X.fillRect(0, y - 32, VW, 66); txt(bnT.a, VW / 2, y, 27, '#fff7d6', '#0009', 900); txt(bnT.b, VW / 2, y + 23, 14, '#fff', '#0009', 600); X.globalAlpha = 1; }
 }
 function fxD(q) {
   if (q.t < 0) return; if (VXF[q.k]) { const k1 = Math.min(1, q.t / q.d); X.save(); VXF[q.k](q, k1, 1 - k1); X.restore(); X.globalAlpha = 1; return; }
@@ -7045,7 +7066,7 @@ function hud(full) {
   }
   $('av').innerHTML = charImg(me.look, { h: me.wear.h, f: me.wear.f, c: me.wear.c, e: me.wear.e }); { const e = $('avr'); if (e && e.dataset.v != me.vip) { e.dataset.v = me.vip; e.innerHTML = vRing(me.vip) || '<s class=vrt style="--b:#64748b">V0</s>'; } }
   $('c1').textContent = kf(me.coins); $('c2').textContent = kf(me.diamonds); $('c3').textContent = usdT(); $('pwv').textContent = kf(pwr());
-  $('hn').className = me.vip ? 'vfh vf ' + (me.vip > 10 ? 'vfs ' : '') + 'vf' + me.vip : ''; $('hn').innerHTML = 'Lv.' + me.level + ' ' + icz(nm(me.username, me.name_color));
+  $('hn').className = me.vip ? 'vfh vf ' + (me.vip > 10 ? 'vfs ' : '') + 'vf' + me.vip : ''; $('hn').innerHTML = 'Lv.' + me.level + ' <span class=hnm>' + icz(nm(me.username, me.name_color)) + '</span>';
   $('ql').innerHTML = icz(`${qlOff ? '' : [['pay', icH('usd'), '充值', payDot()], ['shop', '🛒', '商店', RD.shop()], ['ck', '📅', '签到', !me.ck.claimed], ['onl', '⏰', '在线', onDot() || offCan()], ['bag', '🎁', '礼包', RD.gift(), 'gift'], ['vip', '👑', 'VIP', vipCan() || vgN(), vgN() && !vipCan() ? 'gift' : 'me']].map(([k, i, n, d, t]) => `<button onclick="openP('${k}'${t ? `,'${t}'` : ''})">${i}<b>${n}</b>${dotH(d)}</button>`).join('')}<button class=qx onclick="qlOff=qlOff?0:1;LS.s('r_ql',qlOff);hud()" aria-label="收起">${qlOff ? '›' : '‹'}</button>`);
   $('sg').innerHTML = icz([['friend', '👥', '好友', INB.fr], ['team', '⚔️', '组队', INB.ti], ['guild', '🛡️', '公会', INB.reqs], ['trade', '🤝', '交易', INB.offers], ['emo', '🤗', '互动'], ['more', '☰', '更多']].map(([k, i, n, d]) => `<button onclick="openP('${k}')">${i}<b>${n}</b>${dotH(d)}</button>`).join(''));
   const M = MAP[W.id], hide = M.bossMob || M.tower; $('hx').className = hide ? 'hid' : ''; qBar(); evBtn(); navUI(); chB();
@@ -10952,7 +10973,7 @@ function skmSet(i, k) { const o = S.slot[i], j = S.slot.slice(0, 4).indexOf(k); 
   c.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-q]'); if (!b || skmC) return; e.preventDefault(); const q = (skmC = { p: e.pointerId, i: +b.dataset.q, b, h: 0 }); b.classList.add('dn'); try { b.setPointerCapture(e.pointerId); } catch (x) {} q.tm = setTimeout(() => { if (skmC == q) { q.h = 1; b.classList.remove('dn'); skmPick(q.i); } }, 430); });
   c.addEventListener('pointerup', (e) => end(e, 1)); c.addEventListener('pointercancel', (e) => end(e, 0)); c.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-q]')) e.preventDefault(); });
   c.addEventListener('keydown', (e) => { const b = e.target.closest('[data-q]'); if (b && (e.key == 'Enter' || e.key == ' ')) { e.preventDefault(); e.stopPropagation(); skmTap(+b.dataset.q); } }); }
-{ const t0 = tgAuto; tgAuto = () => { t0(); if (S.ab === 0) msg('自动战斗：关。点怪物就会打；打首领、进副本时最下面有技能条'); skmUp(); }; }
+{ const t0 = tgAuto; tgAuto = () => { t0(); if (S.ab === 0) msg('自动战斗：关。点怪物就会打；打首领、进副本时有技能按钮'); skmUp(); }; }
 
 /* ---- 赤霄飞龙（Lv.1600）---- */
 Object.assign(BSK, { lung: [
@@ -11268,7 +11289,7 @@ const bsImg = (i) => (i.length > 2 && i[0] == 'k' && i != 'k' ? `<img src="${thu
 function bsBar() {
   let e = $('bsb'); const m = W && W.boss, on = mode == 'play' && m && !m.dead && !pnl && !!BSK[bkOf(m)]; if (!e) { if (!on) return; e = document.createElement('button'); e.id = 'bsb'; e.setAttribute('aria-label', '首领技能和奖励'); e.onclick = bsPop; $('ctl').parentNode.appendChild(e); } if (!on) { if (e.style.display != 'none') e.style.display = 'none'; e.m = null; return; }
   if (e.m != m || e.df != (W.df || 0)) { e.m = m; e.df = W.df || 0; const L = [...new Set([...m.d.at])], R = bsRw(m); e.innerHTML = icz(`<span class=bsk>${L.map((p) => { const [i, n] = bsSk(m, p); return `<span data-p="${p}"><i style="--e:${p == 'e' ? EL[m.d.el || 0].c : m.d.c}">${icH(i)}<u></u><b></b></i><small>${n}</small></span>`; }).join('')}</span>`) + (0 ? `<span class=bsr><em>奖励</em>${R.map(([i, n]) => `<span>${bsImg(i)}${n ? `<b>${i == 'usd' ? '$' : '×'}${kf(n)}</b>` : ''}</span>`).join('')}</span>` : ''); }
-  e.style.display = ''; if (lsP()) LSR = Math.max(0, (cv.clientWidth || innerWidth) - $('hud').getBoundingClientRect().right); e.style.top = Math.round(lsP() ? 47 + 42 * SCALE : (TOPH || 0) + 48 * SCALE) + 'px'; const rage = m.hp < m.hm * 0.5; e.classList.toggle('rg', rage);
+  e.style.display = ''; if (lsP()) LSR = Math.max(0, (cv.clientWidth || innerWidth) - $('hud').getBoundingClientRect().right); e.style.top = Math.round(lsP() ? 2 + 42 * SCALE : (TOPH || 0) + 48 * SCALE) + 'px'; const rage = m.hp < m.hm * 0.5; e.classList.toggle('rg', rage);
   e.querySelectorAll('[data-p]').forEach((q) => { const c = bsCd(m, q.dataset.p), mx = (rage ? 2.55 : 3.85) * 4, s = c == 0 ? '出招' : c < 0 ? '—' : c < 1 ? c.toFixed(1) : String(Math.ceil(c)); if (q.s != s) { q.s = s; q.querySelector('b').textContent = s; } q.classList.toggle('go', c == 0); q.classList.toggle('sn', c > 0 && c < 1.2); q.querySelector('u').style.setProperty('--p', (c <= 0 ? (c < 0 ? 1 : 0) : Math.min(1, c / mx)).toFixed(3)); });
 }
 setInterval(() => { if (W && (W.boss || $('bsb'))) bsBar(); }, 100);
@@ -12431,7 +12452,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.55 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.56 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -12729,8 +12750,10 @@ const nbLC = {}, nbLit = (k) => { if (MGN > 1 && nbCf[k]) return nbCg(k); if (nb
 /* ---- 打首领、进副本时：最下面的任务条换成 4 个技能和闪现，出来以后再换回来 ---- */
 const FLCD = 4, FLDq = 230;
 const dskOn = () => { if (mode != 'play' || !me || !S || !W || !W.id) return false; const M = MAP[W.id] || {}; if (M.town || W.id == 'home') return false; return !!(W.tw || M.wb || M.gw || M.dg || M.wt || M.sw != null || M.tower || (M.bossMob && (W.boss || W.bout > 0))); };
+/** 横着打首领时，经验条放在屏幕最下面 */
+function xb9Up() { let e = $('xb9'); if (!e) { e = document.createElement('div'); e.id = 'xb9'; e.innerHTML = '<i></i><b></b>'; document.body.appendChild(e); } const k = me.level >= MAXLV ? 1 : clamp(me.exp / need(me.level), 0, 1), s = '经验 ' + (k * 100).toFixed(1) + '%'; if (e.s != s) { e.s = s; e.firstChild.style.transform = `scaleX(${k})`; e.lastChild.textContent = s; } }
 function dskUp() {
-  const on = dskOn(), b0 = document.body; if (b0.classList.contains('dskr') != on) { b0.classList.toggle('dskr', on); if (!on) { const e = $('dsk'); if (e) e.remove(); qBar(); } } if (!on) return;
+  const on = dskOn(), b0 = document.body; if (b0.classList.contains('dskr') != on) { b0.classList.toggle('dskr', on); if (lsP()) hud(); if (!on) { const e = $('dsk'); if (e) e.remove(); qBar(); } } if (!on) return; if (lsP()) xb9Up();
   let e = $('dsk'); const q = $('qt'); if (!q) return; if (!e) { e = document.createElement('div'); e.id = 'dsk'; e.innerHTML = [0, 1, 2, 3].map((i) => `<button data-q=${i}><span></span><i></i></button>`).join('') + '<button id=flb aria-label="闪现"><span><svg viewBox="0 0 32 32" aria-hidden=true><path d="M19 2 7 18h7l-3 12 14-18h-8z" fill="#fff27a" stroke="#5e3a00" stroke-width="2" stroke-linejoin="round"/></svg></span><i></i><b>闪现</b></button>'; q.after(e); }
   [...e.children].forEach((b, i) => {
     if (i > 3) { const l = Math.max(0, (P.flT || 0) - W.t), k = l > 0 ? (l < 1 ? l.toFixed(1) : String(Math.ceil(l))) : ''; b.style.setProperty('--p', (1 - l / FLCD) * 360 + 'deg'); if (b.dataset.s != k) { b.dataset.s = k; b.className = l > 0 ? 'wt' : 'ok'; b.children[1].textContent = k; } return; }
