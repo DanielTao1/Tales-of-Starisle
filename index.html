@@ -796,6 +796,27 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 #tmb button:not(.on),#tmb .hdx,.ql .qx{background:#7fdcd8eb!important;color:#0b4f4c!important;box-shadow:inset 0 0 0 1.8px #fffdf2!important}
 @media (orientation:landscape) and (max-height:520px){#nav{background:linear-gradient(#8fe3dfeb,#5fd0cbeb);border-top:2.5px solid #fffdf2;box-shadow:0 -2px 8px #064b4833}}
 
+/* v2.52：横屏的活动提示和竖屏一样竖着排；小喇叭、队伍排在提示下面，不再压住 */
+#tmb button{white-space:nowrap}#bf{top:calc(72px + var(--tmh,0px))}#hx.hid #bf{top:calc(40px + var(--tmh,0px))}#pty{top:calc(var(--tp,110px) + 76px + var(--tmh,0px))}
+@media (orientation:landscape) and (max-height:520px){
+#tmb{top:4px;left:8px;flex-direction:column;align-items:flex-start;gap:4px}#tmb.two{display:grid;grid-template-columns:auto auto;justify-items:start;column-gap:6px}#tmb button{padding:2px 10px 2px 4px}
+#bf,#hx.hid #bf{top:calc(6px + var(--tmh,0px));left:8px;flex-direction:row}#pty{top:calc(var(--tp,80px) + 10px + var(--tmh,0px))}}
+#hx>#tmb{pointer-events:none}#tmb>button{pointer-events:auto}
+
+/* ============ v2.55：选中的标签一眼看得出；横屏的副本、首领横幅两只一排，副本页左右分开 ============ */
+.pt button.on,.gts button.on{background:linear-gradient(#ffb93d,#ff7d1f)!important;color:#fff!important;text-shadow:0 1px 2px #8a3200,0 0 3px #8a3200!important;box-shadow:inset 0 0 0 2px #fff6d8,inset 0 -4px 0 #d95d08,0 0 9px #ff9a3e99!important}
+@media (orientation:landscape) and (max-height:520px){
+#pn.pg .pt{padding:9px 12px 3px;gap:9px}.pt button{height:36px;padding:0 19px;font-size:16px;font-weight:800;border-radius:14px;background:#fff;color:#1f5f69;box-shadow:inset 0 0 0 2px #7fcfd4,inset 0 -3px 0 #a9d5d4!important}.pt .dot{right:-6px;top:-8px;width:19px;height:19px}
+#pn.pg .pb:has(>.bnr){display:grid;grid-template-columns:1fr 1fr;gap:11px;align-content:start;padding:10px max(14px,calc((100% - 860px)/2)) 12px}
+.pb:has(>.bnr)>*{grid-column:1/-1;margin:0!important}.pb:has(>.bnr)>.bnr{grid-column:auto}.pb:has(>.bnr)>.c:first-child:has(+.wide),.pb:has(>.bnr)>.c:first-child+.wide{grid-column:auto;width:100%}
+.pb:has(>.bnr)>.c{padding:7px 12px}.pb:has(>.bnr) .dfb button{padding:4px 2px}.pb:has(>.bnr)>.wide{padding:9px}
+.bnr .tg{font-size:12.5px;padding:3px 10px 4px 12px}
+.pb.spl.half>.stk.stk.stk{flex:0 0 46%}.pb.spl.half .dgh,.pb.spl.half .pyb{margin-bottom:8px}.pb.spl.half .c{padding:10px 12px}.pb.spl.half .wide{padding:10px;font-size:15px}.pb.spl.half>.scr{padding-right:6px}
+}
+@media (orientation:landscape) and (max-height:520px){.pb.spl.half .dfb button{padding:3px 2px;font-size:14px}.pb.spl.half .dfb{margin-bottom:7px}.pb.spl.half .dgl{gap:5px;margin-bottom:8px}.pb.spl.half .dgl button{padding:4px 1px}.pb.spl.half .dgp>div{padding:4px}.pb.spl.half .dgp b{font-size:18px;line-height:1.2}
+.pb.spl.half>.scr>.c:has(>.dgp)>.r{position:sticky;bottom:-1px;z-index:2;background:#fff;margin:6px -4px 0!important;padding:5px 4px}}
+@media (orientation:landscape) and (max-height:520px){.pb.spl.half>.stk.stk.stk{overflow-x:hidden;padding:4px 4px 12px}.pb.spl.half>.scr{overflow-x:hidden;border-top:0!important;box-shadow:none;padding-top:4px}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -890,7 +911,7 @@ button:not(.it):not(.cb) { box-shadow: inset 0 2px 0 #ffffff66, inset 0 -3px 0 #
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.51 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.55 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -5050,7 +5071,7 @@ function petSp(id, lv, g, fr) {
   const g1 = pgSk(id) ? null : g, G0 = PTG; if (pgSk(id)) PTG = g; try { if (g1) petGear(A, g1, 0, t); const a = X.globalAlpha; drawPetV(id, 0, 0, 1, t, ev); X.globalAlpha = a; if (g1) petGear(A, g1, 1, t); } finally { X = bk; PTG = G0; }
   return (PSP[key] = { c: sp3d(spLit(spInk(c, c.width, c.height, 1.3), 0.6), 1, 0.24), x: -56, y: -76, w: W0, h: H0 });
 }
-const PZS = [1, 1.06, 1.5, 1.7, 1.95, 2.2, 2.5], PRC = ['', '#ffc94a', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'], ptBig = (id) => (id[0] == 'k' ? 1 : [1, 1, 1, 1, 1, 1, 1.4, 1.8, 1.8][petRar(id)]), petZ = (id, lv) => ptUni(id, lv) * ptBig(id);
+const PZS = [1, 1.06, 1.5, 1.7, 1.95, 2.2, 2.5], PRC = ['', '#ffc94a', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'], ptBig = (id) => (id[0] == 'k' ? 1.28 : [1.15, 1.18, 1.21, 1.24, 1.28, 1.32, 1.58, 2, 2][petRar(id)]), petZ = (id, lv) => ptUni(id, lv) * ptBig(id);
 function drawPet(id, x, y, f, t, lv = 1, g = null) {
   const r = FXT[petRar(id)], z = petZ(id, lv), A = X.globalAlpha, H = (PTH + 4) * ptBig(id), m = X.globalCompositeOperation, fx = r > 0 && LITE < 2;
   if (fx) { // 脚下法阵 + 身后的光
@@ -5769,7 +5790,7 @@ function travel(dt) {
   if (!p) return goMap(hop.to, W.id);
   if (P.on && P.on.g) { const dx = p.x - P.x; if (Math.abs(dx) > 24) { K[dx > 0 ? 'r' : 'l'] = 1; const b = W.mobs.find((q) => !q.dead && q.pl == P.on && (q.x - P.x) * dx > 0 && Math.abs(q.x - P.x) < 80 && !calm(q)); if (b) K.jp = P.on ? 1 : 0; } else { goMap(p.to, W.id); P.ai = { w: 0, go: 0.6 }; } return; }
   if (!P.on) return;
-  if (!A.l || A.from != P.on) { const l = W.lads.filter((q) => q.y1 == P.on.y && q.x >= P.on.x1 && q.x <= P.on.x2).sort((a, b) => Math.abs(a.x - P.x) - Math.abs(b.x - P.x))[0]; if (!l) return; A.l = l; A.v = 1; A.from = P.on; }
+  if (!A.l || A.from != P.on) { const l = W.lads.filter((q) => q.y1 == P.on.y && q.x >= P.on.x1 && q.x <= P.on.x2).sort((a, b) => Math.abs(a.x - P.x) - Math.abs(b.x - P.x))[0]; if (!l) return void twOff(); A.l = l; A.v = 1; A.from = P.on; }
   goLad(A);
 }
 function goLad(A) { const dx = A.l.x - P.x; if (Math.abs(dx) < 90) P.slow = 1; if (Math.abs(dx) > 9) K[dx > 0 ? 'r' : 'l'] = 1; else { P.vx *= 0.5; K[A.v > 0 ? 'd' : 'u'] = 1; } }
@@ -5889,11 +5910,13 @@ function gpY(y, ay, o) {
 }
 /** 名字 → 攻击力相框 → 公会，从上往下排，都在正中间；称号在头顶 */
 function tags(x, y, o) {
+  const L9 = lsP() && mode == 'play', in9 = () => { if (L9) { X.save(); X.translate(x, y); X.scale(0.87, 0.87); X.translate(-x, -y); } }, ou9 = () => L9 && X.restore(); in9();
   plate(x, y, o.n, o.c, o.l, o.v);
   let q = y + (o.v > 3 ? 27 : 24);
   if (o.atk) q += afTag(x, q - 1, o.atk, o.fr || 0, W.t, 1, o.fr ? o.sv || svSt(AFR[o.fr - 1]) : 0);
+  ou9();
   { let h = y - (o.up || 96); [o.t, o.t2, o.t3].forEach((k, i) => { if (!k || !TITLE[k]) return; const z = i ? 0.8 : 0.92, H = titleSp(k).ph * z + (titleSp(k).bl > 6 ? 9 : 3); h -= H; titleTag(x, h, k, z); }); }
-  if (o.g) guildTag(x, o.atk ? gpY(y, y + (o.v > 3 ? 26 : 23), o) : q + 2, o.g, o.gp);
+  in9(); if (o.g) guildTag(x, o.atk ? gpY(y, y + (o.v > 3 ? 26 : 23), o) : q + 2, o.g, o.gp); ou9();
 }
 function bubble(x, y, t) {
   X.font = '600 13px system-ui, sans-serif';
@@ -5998,7 +6021,7 @@ function resize() {
   PADB = mode == 'play' ? (port ? 156 : lsP() ? 92 : 120) : 0;
   SCALE = clamp(lsP() ? h / 470 : Math.min((h - PADB) / 640, w / 470), 0.62, 1.5); // 横屏用短边算，和竖着玩一样大
   VW = w / SCALE; VH = h / SCALE; LSX = mode == 'play' && lsP() ? Math.max(0, $('hud').getBoundingClientRect().left) / SCALE : 0;
-  W.cyMax = GY + (lsP() ? 44 : 70) + PADB / SCALE - VH;
+  W.cyMax = GY + (lsP() ? 24 : 70) + PADB / SCALE - VH;
 }
 let lastT = 0, camT = 0, FPS = 60, LITE = 0, loT = 0, hiT = 0; // LITE：手机跟不上时，先减少别的玩家的特效
 let FRN = 0, LTR = null, LOFF = 0, CDP = 1; // CDP：主画面的清晰度，很卡时降到 1.5 倍
@@ -6965,13 +6988,20 @@ function rp(keep = 1) {
   if (!pnl || !PN[pnl]) return;
   try { rp1(keep); } finally { TLZ = 0; }
 }
+/** 横屏的副本、首领页：左边横幅和次数，右边难度和按钮，不用一直往下翻 */
+function lsHalf(h) {
+  if (!lsP() || h.includes(SPL) || !/class="?(dgh|pyb|swv)\b/.test(h.slice(0, 1500))) return h; const t = document.createElement('template'); t.innerHTML = h; const K = [...t.content.childNodes].filter((n) => n.nodeType == 1 || n.textContent.trim()); if (K.length < 3) return h;
+  const w = K.map((n) => (n.nodeType != 1 ? 20 : n.matches('.dgh,.pyb,.swv') ? 110 : 34 + n.querySelectorAll('.kv').length * 27 + n.querySelectorAll('button').length * 22 + n.querySelectorAll('img').length * 18 + n.textContent.length * 0.55)), all = w.reduce((a, b) => a + b, 0);
+  let i = K.findIndex((n, j) => j && n.nodeType == 1 && (n.matches('.dfb,.dgl') || n.querySelector('.dgl'))); if (i < 1) { let s = 0, bd = 1e9; i = 1; for (let j = 1; j < K.length; j++) { s += w[j - 1]; const d = Math.abs(all - 2 * s); if (d < bd) { bd = d; i = j; } } } i = Math.max(1, Math.min(K.length - 1, i));
+  const o = (L) => L.map((n) => (n.nodeType == 1 ? n.outerHTML : esc(n.textContent))).join(''); return o(K.slice(0, i)) + SPL + o(K.slice(i));
+}
 function rp1(keep) {
   const b = $('pb'), y0 = $('scb'), y = y0 ? y0.scrollTop : b.scrollTop, r = ((TLZ = 1), PN[pnl]()), T = r.t || [], G = grpOf(), cur = tabs[pnl] || (T[0] && T[0][0]); b.className = 'pb p-' + pnl;
   const tb = ([k, n, dt]) => `<button class="${cur == k ? 'on' : ''}" onclick="if(pnl=='cos')clrC(tabOf('cos','k'));tabs['${pnl}']='${k}';selU=null;selC=null;rp(0)">${n}${dotH(dt)}</button>`;
   const own = G == 'battle' || G == 'char', top = own ? T : [], bot = own ? GRP[G].map(([k, n]) => `<button class="${(['tower', 'event', 'dg', 'daily', 'wb', 'zb', 'bcat', 'sbw', 'gw', 'wt', 'spa'].includes(pnl) ? 'battle' : pnl) == k ? 'on' : ''}" onclick="openP('${k}')">${n}${dotH(DOTS[k]())}</button>`).join('') : (pnl == 'cos' ? GRP[G].map((k) => T.find((x) => x[0] == k)).filter(Boolean) : T).map(tb).join('');
   const pt = $('pt'), gt = $('gt'), a = pt.scrollLeft, c = gt.scrollLeft; pt.style.display = top.length ? 'flex' : 'none'; pt.innerHTML = icz(top.map(tb).join('')); gt.innerHTML = icz(bot); pt.scrollLeft = a; gt.scrollLeft = c; keepOn(pt); keepOn(gt);
   $('ptt').textContent = pnl == 'cos' ? (T.find(([k]) => k == cur) || ['', '外观'])[1].replace(/^\S+\s/, '') : PNN[pnl].replace(/^\S+\s/, '');
-  { const q = r.h.split(SPL), sp = q.length > 1 && (lsP() || b.clientHeight > 360); b.classList.toggle('spl', sp); TLZ = 0; const h1 = thHole(icz(sp ? `<div class=stk>${q[0]}</div><div class=scr id=scb>${q[1]}</div>` : q.join(''))), k1 = pnl + '|' + cur + '|' + sp; if (keep && rp.k == k1 && b.firstChild) mphSet(b, h1); else b.innerHTML = h1; rp.k = k1; thRun(); (sp ? $('scb') : b).scrollTop = keep ? y : 0; }
+  { const hf = lsHalf(r.h), q = hf.split(SPL), sp = q.length > 1 && (lsP() || b.clientHeight > 360); b.classList.toggle('spl', sp); b.classList.toggle('half', sp && hf != r.h); TLZ = 0; const h1 = thHole(icz(sp ? `<div class=stk>${q[0]}</div><div class=scr id=scb>${q[1]}</div>` : q.join(''))), k1 = pnl + '|' + cur + '|' + sp; if (keep && rp.k == k1 && b.firstChild) mphSet(b, h1); else b.innerHTML = h1; rp.k = k1; thRun(); (sp ? $('scb') : b).scrollTop = keep ? y : 0; }
   if (r.f) r.f();
 }
 function closeP(force) {
@@ -7049,6 +7079,7 @@ function ladTo(a, b) {
   while (Q.length) { const p = Q.shift(); if (p == b) break; for (const l of W.lads) { const up = l.y2 == p.y && l.x >= p.x1 && l.x <= p.x2, dn = l.y1 == p.y && l.x >= p.x1 && l.x <= p.x2; if (!up && !dn) continue; const y = up ? l.y1 : l.y2, q = W.plats.find((k) => k.y == y && k.x1 <= l.x && k.x2 >= l.x); if (q && !pr.has(q)) { pr.set(q, { p, l, v: up ? -1 : 1 }); Q.push(q); } } }
   let n = b, s = null; while (pr.get(n)) { s = pr.get(n); if (s.p == a) return s; n = s.p; } return s;
 }
+const twOff = () => (!W.lads.length && P.on && !P.on.g ? ((K.d = K.jp = 1), 1) : 0);
 function goStep(dt) {
   const G = P.go; if ((G.t += dt) > 25) return (P.go = null);
   if (G.mob) { if (G.mob.dead || !W.mobs.includes(G.mob)) return (P.go = null); G.pl = G.mob.pl; G.x = G.mob.x; }
@@ -7060,7 +7091,7 @@ function goStep(dt) {
     const dx = G.x - P.x; if (Math.abs(dx) < 110) P.slow = 1; if (Math.abs(dx) > 11) { K[dx > 0 ? 'r' : 'l'] = 1; return; }
     P.vx *= 0.4; const a = G.act; P.go = null; P.hold = 2.2; if (a) a(); return;
   }
-  if (!G.l || G.from != P.on) { const s = ladTo(P.on, G.pl); if (!s) return (P.go = null); G.l = s.l; G.v = s.v; G.from = P.on; }
+  if (!G.l || G.from != P.on) { const s = ladTo(P.on, G.pl); if (!s) { if (!G.pl || (G.pl.g && twOff())) return; return (P.go = null); } G.l = s.l; G.v = s.v; G.from = P.on; }
   goLad(G);
 }
 /** 点一下：点怪物去打、点 NPC 和门过去打开、点玩家看资料。点空地不会走路，走路用滑动（4x24.js 的 STK） */
@@ -7358,7 +7389,7 @@ function stepBots(dt) {
     if (!W.plats.includes(o.pl)) o.pl = W.plats[0];
     if ((o.w0 -= dt) > 0) { o.mv = 0; o.anim = idle; if (o.hitM && !o.at) { const m = o.hitM; if (m.dead || !W.mobs.includes(m) || Math.abs(m.x - o.x) > 320) o.hitM = null; else { o.face = m.x > o.x ? 1 : -1; o.at = 0.001; o.cb = ((o.cb || 0) + 1) % 3; } } o.tx = o.x; o.ty = o.y; return; }
     if (!o.gl) {
-      const ms = town ? [] : W.mobs.filter((m) => !m.dead && !m.d.boss), m = ms.length && Math.random() < 0.85 ? pick1(ms) : null, p = m ? m.pl : pick1(town && (MAP[W.id].spa || Math.random() < 0.4) ? [W.plats[0]] : W.plats.filter((q) => !q.hop)), rg = ['war', 'nov'].includes(o.job) ? 56 : 190; o.gl = { p, m, x: clamp(m ? m.x + (Math.random() < 0.5 ? -rg : rg) : MAP[W.id].spa ? spaX() : R1(p.x1 + 30, p.x2 - 30), p.x1 + 20, p.x2 - 20), t: 0 }; if (Math.random() < 0.05) o.em = { e: pick1(EMOTE.slice(0, 14)), t: W.t + 2.6 };
+      const ms = town ? [] : W.mobs.filter((m) => !m.dead && !m.d.boss), m = ms.length && Math.random() < 0.85 ? pick1(ms) : null, p = m ? m.pl : pick1(town && (MAP[W.id].spa || !W.lads.length || Math.random() < 0.4) ? [W.plats[0]] : W.plats.filter((q) => !q.hop)), rg = ['war', 'nov'].includes(o.job) ? 56 : 190; o.gl = { p, m, x: clamp(m ? m.x + (Math.random() < 0.5 ? -rg : rg) : MAP[W.id].spa ? spaX() : R1(p.x1 + 30, p.x2 - 30), p.x1 + 20, p.x2 - 20), t: 0 }; if (Math.random() < 0.05) o.em = { e: pick1(EMOTE.slice(0, 14)), t: W.t + 2.6 };
     }
     if ((o.gl.t += dt) > 16) { o.gl = null; return; }
     let tx = o.gl.x, l = null; if (o.pl != o.gl.p) { const s = ladTo(o.pl, o.gl.p); if (!s) { o.gl = null; return; } tx = s.l.x; l = s; }
@@ -7455,6 +7486,7 @@ function tmBar() {
   const dg = me.dg ? Object.keys(DGK).reduce((n, k) => n + (me.level >= dgO(1, k) ? dgLeft(k) : 0), 0) : 0; if (me.dg && me.level >= 15) L.push(['每日副本', dg ? '还能打 ' + dg + ' 次' : hms(86400 - nySec()) + ' 刷新', "openP('battle','dgs')", dg]);
   L.unshift(...un9Chip());
   const h = (L.length ? `<button class=hdx onclick="hdT('t')" aria-label="${HD.t ? '打开' : '收起'}活动提示">${HD.t ? `⏳<b>活动 ${L.length}</b><span>›</span>` : '‹'}</button>` : '') + (HD.t ? [] : L).map(([n, t, c, on]) => `<button class="${on ? 'on' : ''}" onclick="${c}">⏳<b>${n}</b><span>${t}</span></button>`).join(''); if (tmBar.h != h || !e.firstChild) { tmBar.h = h; e.innerHTML = icz(h); }
+  { const n = HD.t ? 0 : L.length, av = lsP() ? innerHeight - e.getBoundingClientRect().top - ((($('nav') || {}).offsetHeight || 60) + 112) : 9999, k = n > 1 && n * 28 > av; e.classList.toggle('two', k); const q = L.length ? e.offsetHeight + 6 : 0; if (tmBar.q != q) { tmBar.q = q; document.documentElement.style.setProperty('--tmh', q + 'px'); } }
 }
 setInterval(() => { if (mode == 'play' && me) { dgBar(); tmBar(); } }, 250);
 
@@ -7736,7 +7768,7 @@ const pgB = (g, on, cl) => `<button class="it ${on ? 'on' : ''}" style="--q:${PG
 function ptDraw() {
   const c = $('ptc'); if (!c || pnl != 'pet') return; ptDraw.r = requestAnimationFrame(ptDraw); const now = performance.now(), dt = Math.min(0.05, (now - (ptDraw.at || now)) / 1000); if (ptDraw.at && now - ptDraw.at < 30) return; ptDraw.at = now; PTB.a = (PTB.a || 0) + dt; if (PTB.t > 0) PTB.t -= dt;
   const id = ptCur(), w = c.clientWidth, h = 210, d = DPR, bk = X; if (c.width != Math.round(w * d)) { c.width = Math.round(w * d); c.height = h * d; } X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); const g = X.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#8fd8f5'); g.addColorStop(0.72, '#dff6e4'); g.addColorStop(0.73, '#8fd06a'); g.addColorStop(1, '#5fae48'); X.fillStyle = g; X.fillRect(0, 0, w, h);
-  const lf = LITE; LITE = 0; try { const sk = pSk(me.wear, id), z = ptSpc(sk) ? Math.min(2.4, 150 / (44 * petZ(id, petLv(id)))) : 2.4; X.translate(w / 2, h - 34); X.scale(z, z); drawPet(sk, 0, 0, 1, PTB.a, petLv(id), petG(id)); if (PTB.t > 0) for (let i = 0; i < 10; i++) { const q = 1 - PTB.t / 1.2; X.globalAlpha = Math.sin(q * Math.PI); star(X, Math.cos(i * 0.628) * q * 60, -26 + Math.sin(i * 0.628) * q * 46, PTB.up ? 9 : 5, 2.4, i % 2 ? '#fff' : '#ffd34d'); } X.globalAlpha = 1; } finally { LITE = lf; X = bk; }
+  const lf = LITE; LITE = 0; try { const sk = pSk(me.wear, id), z = ptSpc(sk) ? Math.min(2.4, 150 / (44 * petZ(id, petLv(id)))) : 2; X.translate(w / 2, h - 34); X.scale(z, z); drawPet(sk, 0, 0, 1, PTB.a, petLv(id), petG(id)); if (PTB.t > 0) for (let i = 0; i < 10; i++) { const q = 1 - PTB.t / 1.2; X.globalAlpha = Math.sin(q * Math.PI); star(X, Math.cos(i * 0.628) * q * 60, -26 + Math.sin(i * 0.628) * q * 46, PTB.up ? 9 : 5, 2.4, i % 2 ? '#fff' : '#ffd34d'); } X.globalAlpha = 1; } finally { LITE = lf; X = bk; }
 }
 PN.pet = () => {
   const id = ptCur(), T = [['feed', '喂养'], ['gear', '装备', ptUp() || ptMg()], ['go', '副本', me.dg && (dgLeft('pfood') || dgLeft('pgear')) && dgTop('pfood')]], t = tabOf('pet', 'feed'), D = petD(); if (t == 'go') return { t: T, h: ['pfood', 'pgear'].map((k) => `<button class=bnr onclick="openP('dg','${k}')"><img src="${banner1('dg' + k, DGK[k].n, DGK[k].d, DGK[k].sk, DGK[k].c, artI(DGK[k].art))}" alt="${DGK[k].n}"><span class=tg style="--q:${DGK[k].q}">${me.level < dgO(1, k) ? 'Lv.' + dgO(1, k) + ' 开放' : `今天还能打 ${dgLeft(k)} 次`}</span></button>`).join('') + '<div class=c><p class=m>在副本页点「组队」，可以邀请好友和其他玩家一起打。</p></div>' };
@@ -8507,6 +8539,7 @@ const stkOff = () => { STK.id = null; if (STK.on) ['l', 'r', 'u', 'd'].forEach((
 function stkSet(dx, dy) {
   const a = Math.abs(dx), b = Math.abs(dy), h = a > STR && a > b * 0.5 ? (dx > 0 ? 'r' : 'l') : '', v = b > STR + 5 && b > a * 0.6 ? (dy > 0 ? 'd' : 'u') : '', k = h + v; if (k == STK.k) return; const nu = v == 'u' && !STK.k.includes('u'); STK.k = k;
   I.l = h == 'l' ? 1 : 0; I.r = h == 'r' ? 1 : 0; I.u = v == 'u' ? 1 : 0; I.d = v == 'd' ? 1 : 0;
+  if (v == 'd' && !h && !W.lads.length && P.on && !P.on.g) I.jp = 1;
   if (nu && P.on && !P.lad) { if (!h && P.act) { I.u = 0; act(); return; } if (!stkL('u')) { I.u = 0; I.jp = 1; } } // 往上滑：旁边有梯子就爬，站在门和 NPC 前就打开，都没有就跳
 }
 /** 附近够得着的梯子。手机上不用站得很准 */
@@ -12398,7 +12431,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.51 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.55 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -14280,7 +14313,7 @@ function twMk(id) {
   }
   return (TWUP[id] = { P: P1, L });
 }
-{ const b0 = build; build = (id) => { b0(id); if (id != 'town' && id != 'spa') return; const T = twMk(id); W.plats = [W.plats[0], ...T.P]; W.lads = T.L; }; }
+{ const b0 = build; build = (id) => { b0(id); if (id != 'town' && id != 'spa') return; const T = twMk(id); W.plats = [W.plats[0], ...T.P]; W.lads = id == 'town' ? [] : T.L; }; }
 /* ---- 在斜面上走：脚跟着屋顶高低 ---- */
 { const s0 = stepP; stepP = (dt) => {
   const p0 = P.on; s0(dt); if (P.lad || P.dead) return;
@@ -16672,6 +16705,10 @@ setInterval(() => {
   if (me.level == v || pnl || P.dead || GO || W.tw || W.boss || $('lvu') || $('pp').style.display == 'flex') return; LS.s(un9K(), me.level); const L = un9Got(v, me.level); if (!L.length) return;
   const T = un9Top(L), Q = L.filter((x) => UN9P.includes(x.k) || x == T).map((x) => x.k); LS.s(un9PK(), [...new Set([...LS.g(un9PK(), []), ...Q])]); un9Pop(L);
 }, 700);
+/* ============================ 4z50. v2.53：坐骑再小一些，宠物大一点 ============================
+ * 普通坐骑比小怪大一点点，越稀有越大，混沌和公会战最大；普通宠物比小怪小一点。人物大小不变 */
+const MZ9K = [0.66, 0.66, 0.66, 0.67, 0.66, 0.66, 0.64, 0.62, 0.63, 0.78];
+{ const z0 = mtZ; mtZ = (id, n) => { const z = z0(id, n); if (!id || !'mk'.includes(id[0])) return z; return z * MZ9K[id == 'mg0' || id == 'm99' ? 8 : id[0] == "k" ? 9 : cosI(id).r]; }; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
