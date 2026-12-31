@@ -930,6 +930,11 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 /* v2.65：横屏的合成、开箱弹窗：格子和竖屏一样大，东西少时窗口也收窄 */
 @media (orientation:landscape) and (max-height:520px){#pp .sheet>div:has(>.r,>.wide)>.ig:not([style*="max-width"]){grid-template-columns:repeat(auto-fit,minmax(74px,84px))!important;justify-content:center;gap:8px}#pp .sheet:has(>div>.ig):has(>div>.r,>div>.wide):not(:has(>div>.ig>:nth-child(6))){max-width:min(520px,100%)!important}}
 
+/* v2.69 温泉奖励几率、VIP 次数 */
+.spod{padding:6px 0}.spod .bi{width:40px;height:40px}.spp{display:inline-block;margin-left:4px;padding:0 7px;border-radius:9px;background:#ffe9a8;color:#7a4a00;font:900 13px/19px system-ui}
+.spv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.spv span{padding:5px 2px;border-radius:10px;background:#dcefee;text-align:center;font-size:13px;line-height:18px}.spv b{display:block;font-size:12px}.spv .on{background:#ffd95e;color:#6b3d00}
+.spod .bi img{width:40px;height:40px;object-fit:contain}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -992,7 +997,7 @@ html{background:#0d2f45}body{position:absolute!important;left:0;top:0;margin:0;w
 *{scrollbar-width:thin;scrollbar-color:#2aa3b088 #0000}`;
   const calc = () => {
     const w = iw.call(window), h = ih.call(window), was = on; on = w > h && h > 0;
-    if (on) { let k = Math.min(w / 900, h / 440); if (h / k > 520) k = h / 520; V = [Math.round(w / k), 0]; K = w / V[0]; V[1] = h / K; D.style.setProperty('--pw', V[0] / 100 + 'px'); D.style.setProperty('--ph', V[1] / 100 + 'px'); D.style.setProperty('--pk', K); } else K = 1;
+    if (on) { let k = Math.min(w / 1200, h / 600); if (h / k > 720) k = h / 720; V = [Math.round(w / k), 0]; K = w / V[0]; V[1] = h / K; D.style.setProperty('--pw', V[0] / 100 + 'px'); D.style.setProperty('--ph', V[1] / 100 + 'px'); D.style.setProperty('--pk', K); } else K = 1;
     const t = !on ? '0' : V[0] <= 740 ? 'n' : 'w'; if (t != (cur || '0')) { st.textContent = t == '0' ? css0 : conv(t == 'n'); cur = t; }
     if (was != on) L.forEach((f) => { try { f({ matches: on }); } catch (e) {} });
   };
@@ -1062,7 +1067,7 @@ html{background:#0d2f45}body{position:absolute!important;left:0;top:0;margin:0;w
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.68 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.69 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -3012,7 +3017,7 @@ function ico(k) {
   const [K0, TN] = k.split('~'), nf = TN != null; // 带 ~ 的给武器、光环、坐骑用：更清楚，没有落地影子
   const N = nf ? 168 : 112, mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; }, A = mk(), g = A.getContext('2d'), old = icG;
   g.translate(N * 0.075, N * 0.045); g.scale((N * 0.85) / 64, (N * 0.85) / 64); icG = g;
-  try { if (K0.startsWith('e:')) { const [, a, b, c9, j9] = K0.split(':'); ICO.eq(a, +b, c9, j9); } else ICO[K0](); } finally { icG = old; }
+  try { if (K0.startsWith('e:')) { const [, a, b, c9, j9] = K0.split(':'); ICO.eq(a, +b, c9, j9); } else (ICO[K0] || ICO['⭐'])(); } finally { icG = old; }
   if (TN) { // 染成蓝粉（q）或彩虹（z）：保留明暗，只换颜色
     const M = mk(); M.getContext('2d').drawImage(A, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); const q0 = g.createLinearGradient(0, 0, N, N), C = TN == 'q' ? ['#ff8fe0', '#c86bff', '#4f9bff'] : ['#ff5ab8', '#ff9a4d', '#ffe04d', '#4dd8ff', '#7b7bff', '#d05bff']; C.forEach((c, i) => q0.addColorStop(i / (C.length - 1), c)); g.fillStyle = q0;
     g.globalCompositeOperation = 'color'; g.globalAlpha = 0.86; g.fillRect(0, 0, N, N); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.2; g.fillRect(0, 0, N, N); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(M, 0, 0); g.globalCompositeOperation = 'source-over';
@@ -6172,7 +6177,7 @@ function resize() {
   DPR = Math.min(devicePixelRatio || 1, window.PCV9 && PCV9() ? 3 : 2);
   CDP = LITE > 1 ? Math.min(DPR, 1.5) : DPR; cv.width = w * CDP; cv.height = h * CDP;
   PADB = mode == 'play' ? (port ? 156 : lsP() ? 92 : 120) : 0;
-  SCALE = clamp(lsP() ? h / 470 : Math.min((h - PADB) / 640, w / 470), 0.62, 1.5); // 横屏用短边算，和竖着玩一样大
+  SCALE = clamp(lsP() ? h / (window.PCV9 && PCV9() ? 600 : 470) : Math.min((h - PADB) / 640, w / 470), 0.62, 1.5); // 横屏用短边算，和竖着玩一样大
   VW = w / SCALE; VH = h / SCALE; LSX = mode == 'play' && lsP() ? Math.max(0, $('hud').getBoundingClientRect().left) / SCALE : 0;
   W.cyMax = GY + (lsP() ? 24 : 70) + PADB / SCALE - VH;
 }
@@ -7660,7 +7665,7 @@ async function dgQuit() {
 }
 /* ---- 主画面的计时条：世界首领、首领复活 ---- */
 function tmBar() {
-  const e = $('tmb'); if (!e || mode != 'play') return; const L = [], op = wbOpen(); if (!op && me.level >= 5) L.push(['限时活动', hms(opL()) + ' 后开', "openP('battle','lim')", 0]); if (op && me.level >= 5 && SPAI && (MAP[W.id].spa || spaLeft() > 0)) L.push(['云雾温泉', MAP[W.id].spa ? `剩 ${spMS(spaLeft())}${SPAST.on ? ' 泡汤中' : ''}` : `还能泡 ${Math.ceil(spaLeft() / 60)} 分钟`, "openP('spa')", 1]); if (op && me.level >= 60 && !me.guest && WT && WT.left > 0) L.push(['世界组队', WT.n + ' 人 · 剩 ' + hm(Math.ceil(WT.left / 60)), "openP('wt')", 1]); if (me.level >= 15 && !me.guest) { const o = gwOpen(); if (me.guild && (o || (op && nyDow() == 0))) L.push(['公会战', o ? '剩 ' + hms(gwLeft()) : hms(gwLeft()) + ' 后开', "openP('gw')", o]); } if (op && me.level >= 15 && !me.guest) L.push(['世界首领', '剩 ' + hms(wbLeft()), "openP('wb')", 1]); if (op && zbDot()) L.push([ZBN, '还能打 ' + Math.max(0, zbMx() - ZBI.used) + ' 次', "openP('zb')", 1]); if (bcDot()) L.push(['克洛伊的猫界', '还能打 ' + dgLeft('bcat') + ' 次', "openP('bcat')", 1]);
+  const e = $('tmb'); if (!e || mode != 'play') return; const L = [], op = wbOpen(); if (!op && me.level >= 5) L.push(['限时活动', hms(opL()) + ' 后开', "openP('battle','lim')", 0]); if (op && me.level >= SPALV && SPAI && (MAP[W.id].spa || spaLeft() > 0)) L.push(['云雾温泉', MAP[W.id].spa ? `剩 ${spMS(spaLeft())}${SPAST.on ? ' · ' + spaNx9() + ' 秒后奖励' : ''}` : `还能泡 ${Math.ceil(spaLeft() / 60)} 分钟`, "openP('spa')", 1]); if (op && me.level >= 60 && !me.guest && WT && WT.left > 0) L.push(['世界组队', WT.n + ' 人 · 剩 ' + hm(Math.ceil(WT.left / 60)), "openP('wt')", 1]); if (me.level >= 15 && !me.guest) { const o = gwOpen(); if (me.guild && (o || (op && nyDow() == 0))) L.push(['公会战', o ? '剩 ' + hms(gwLeft()) : hms(gwLeft()) + ' 后开', "openP('gw')", o]); } if (op && me.level >= 15 && !me.guest) L.push(['世界首领', '剩 ' + hms(wbLeft()), "openP('wb')", 1]); if (op && zbDot()) L.push([ZBN, '还能打 ' + Math.max(0, zbMx() - ZBI.used) + ' 次', "openP('zb')", 1]); if (bcDot()) L.push(['克洛伊的猫界', '还能打 ' + dgLeft('bcat') + ' 次', "openP('bcat')", 1]);
   const cd = BOSS.map((b, i) => [bossLeft(bI(i)), i]).filter((x) => x[0]).sort((a, b) => a[0] - b[0])[0]; if (cd) L.push([BOSS[cd[1]].n, mmss(cd[0]) + ' 复活', "openP('battle','boss')", 0]);
   const dg = me.dg ? Object.keys(DGK).reduce((n, k) => n + (me.level >= dgO(1, k) ? dgLeft(k) : 0), 0) : 0; if (me.dg && me.level >= 15) L.push(['每日副本', dg ? '还能打 ' + dg + ' 次' : hms(86400 - nySec()) + ' 刷新', "openP('battle','dgs')", dg]);
   L.unshift(...un9Chip());
@@ -9464,25 +9469,39 @@ function GGEM(fn, a, no) {
 }
 
 /* ============================ 4v. 云雾温泉：多人活动，每天美东 9:00–次日 6:00 ============================
- * 每天 30 分钟，只有泡在水里才算时间，每秒 100 金币（1 分钟 6,000）。瀑布后面藏着秘境，宝箱每天开一次。
+ * 每天 30 分钟，30 级开启，只有泡在水里才算时间，每泡满 10 秒随机 1 份奖励。瀑布后面藏着秘境，宝箱每天开一次。
  * 时间和奖励都由服务器结算，数值和 SQL 的 rpg_spa_* 一样 */
-const SPSEC = 1800, SPAGD = 100, SPAPC = [300, 600, 1000, 1500], SPBX = { dia: 888, stone: 1000 }, SPTK = 100, spMax = (v) => (v > 18 ? 4 : v > 14 ? 3 : v > 9 ? 2 : v > 5 ? 1 : 0);
-MAP.spa = { n: '云雾温泉', sk: 'spa', w: 2420, l: 'town', town: 1, spa: 1, em: '🌸', lv: '泡在水里，每分钟 6,000 金币', L: 0, c: ['#a98a68', '#5a4030', '#e2c7a0'] };
+const SPSEC = 1800, SPALV = 30, SPARS = 10, SPAPC = [300, 330, 360, 390, 420, 450, 480, 520, 560], SPAVB = [[6, 1, 'VIP6'], [9, 2, 'VIP9'], [15, 3, 'SVIP6'], [18, 4, 'SVIP9'], [24, 5, 'SSVIP6'], [27, 6, 'SSVIP9'], [33, 7, 'SSSVIP6'], [36, 9, 'SSSVIP9']], SPBX = { dia: 888, stone: 1000 }, SPTK = 100, spMax = (v) => SPAVB.reduce((a, [l, n]) => (v >= l ? n : a), 0);
+/** 每份奖励：编号、图标、名字、几率 %、说明。和 SQL 的 rpg_spa_roll 一样 */
+const SPAOD = [['eq', '🎒', '装备', 30, '白 90%、绿 9%、蓝 1%，按你的等级'], ['stone', '🪨', '强化石', 30, '3 个（91%）或 6 个（9%）'], ['coin', '💰', '金币', 30, '3,000–6,000'], ['dia', '💎', '钻石', 6, '3 个（91%）或 6 个（9%）'], ['cf', 'cfrag', '猫碎片', 2, '1 个'], ['df', 'k10', '神犬碎片', 2, '1 个']];
+const spaRl9 = () => { const x = Math.random() * 100, y = Math.random() * 100; return x < 30 ? { k: 'eq', n: 1, r: y < 90 ? 0 : y < 99 ? 1 : 2 } : x < 60 ? { k: 'stone', n: y < 91 ? 3 : 6 } : x < 90 ? { k: 'coin', n: 3000 + Math.floor(Math.random() * 3001) } : x < 96 ? { k: 'dia', n: y < 91 ? 3 : 6 } : { k: x < 98 ? 'cf' : 'df', n: 1 }; };
+/** 把拿到的奖励放进背包，头上飘字。背包满了，装备直接换成金币 */
+function spaGt9(L) {
+  L.forEach((w, i) => { const y = P.y - 84 - i * 20;
+    if (w.k == 'coin') { me.coins += w.n; ltAdd('c', w.n); num(P.x, y, '💰 +' + f(w.n), 'coin'); sfx('coin'); }
+    else if (w.k == 'stone') { S.use.stone = (S.use.stone || 0) + w.n; num(P.x, y, '🪨 强化石 +' + w.n, 'item'); sfx('pick'); }
+    else if (w.k == 'dia') { num(P.x, y, '💎 钻石 +' + w.n, 'heal'); sfx('claim'); }
+    else if (w.k == 'eq') { const it = rollEq(clamp(Math.floor(me.level / 10), 0, 9)); it.r = w.r; if (S.inv.length >= bagMax() && !sellNow(it)) { const c = eSell(it); me.coins += c; num(P.x, y, '背包满了，换成 ' + f(c) + ' 金币', 'coin'); } else getDrop({ k: 'eq', it }); }
+    else { const b = w.k == 'cf' ? 22 : 10; if (w.total != null) me.frags[b] = w.total; num(P.x, y, '🧩 ' + (b == 22 ? '猫碎片' : '神犬碎片') + ' +1', 'heal', 1); sfx('gift'); for (let j = 0; j < 3; j++) burst(P.x + R1(-24, 24), P.y - 50, ['#ffe27a', '#6fe3ff', '#ffffff'][j], 12, 260); } });
+}
+const spaNx9 = () => { const u = SPAI.used + (Date.now() - SPAI.at) / 1000; return Math.max(1, Math.ceil(SPARS - (u % SPARS))); };
+MAP.spa = { n: '云雾温泉', sk: 'spa', w: 2420, l: 'town', town: 1, spa: 1, em: '🌸', lv: '泡在水里，每 10 秒 1 份奖励', L: 0, c: ['#a98a68', '#5a4030', '#e2c7a0'] };
 MAP.spac = { n: '瀑布秘境', sk: 'spac', w: 1100, l: 'spa', town: 1, spa: 2, em: '✨', lv: '你找到隐藏地图了', L: 0, c: ['#4d5fa8', '#1d2450', '#9fb8ff'] };
 BGC.spa = ['#2c2a63', '#ffb7a0', '#6d5a9c', '#47407c']; BGC.spac = ['#0c1236', '#3b56b0', '#26336f', '#182150']; MST.spa = { r: 62, sc: 'maj', bpm: 74, ld: ['bell', 'flute'], ar: 'pluck', dr: 'soft', pg: [[0, 5, 3, 4], [3, 4, 0, 5]] };
 const SPO = [[430, 860], [1060, 1560], [1760, 2060]], SPW = 2255, SPB = 700, spPool = (x) => W.id == 'spa' && SPO.find(([a, b]) => x > a + 12 && x < b - 12), spaX = () => { if (W.id != 'spa') return R1(200, 900); if (Math.random() < 0.85) { const [a, b] = pick1(SPO); return R1(a + 50, b - 50); } return R1(150, 2100); };
 const spaBots = () => { if (W.id != 'spa' || !BOTS.length) return []; const k = Math.floor(Date.now() / 36e5); return Array.from({ length: Math.min(4, BOTS.length) }, (_, i) => BOTS[(k + i * 2) % BOTS.length]).filter((b, i, L) => L.indexOf(b) == i); };
 let SPAI = null; const SPAST = { on: 0, b: 0, t: 0, n: 0, open: 0 };
-const spTot = () => SPSEC * (1 + (SPAI ? SPAI.buy : 0)), spaLeft = () => (SPAI ? Math.max(0, spTot() - SPAI.used - (SPAST.on ? Math.min(40, (Date.now() - SPAI.at) / 1000) : 0)) : SPSEC), spMS = (s) => mmss(Math.floor(s)), spaDot = () => !!(SPAI && SPAI.d == tday() && ((opOn() && SPAI.used < 1) || (SPAI.used >= SPSEC && !SPAI.task)));
+const spTot = () => SPSEC * (1 + (SPAI ? SPAI.buy : 0)), spaLeft = () => (SPAI ? Math.max(0, spTot() - SPAI.used - (SPAST.on ? Math.min(40, (Date.now() - SPAI.at) / 1000) : 0)) : SPSEC), spMS = (s) => mmss(Math.floor(s)), spaDot = () => !!(SPAI && me.level >= SPALV && SPAI.d == tday() && ((opOn() && SPAI.used < 1) || (SPAI.used >= SPSEC && !SPAI.task)));
 function spSet(r) { SPAI = { ...r, at: Date.now(), d: tday() }; }
 async function ldSpa() { if (ldSpa.b || !me) return; ldSpa.b = 1; try { const r = await apiW('rpg_spa_info', {}); if (r) { spSet(r); if (pnl == 'spa' || pnl == 'battle') rp(); } } finally { ldSpa.b = 0; } }
-function spaGo() { if (opNo() || lockRoom() || P.dead) return; if (AQ) stopAQ(); closeP(); goMap('spa'); }
-async function spaBuy() { if (opNo()) return; const n = SPAI ? SPAI.buy : 0, m = spMax(me.vip), c = SPAPC[n]; if (!m) return openP('vip'); if (n >= m) return msg('今天的购买次数用完了'); if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c)); if (!await cfm(`花 ${f(c)} 钻石，今天多泡 30 分钟？`)) return; const r = await apiW('rpg_spa_buy', {}); if (!r) return; me.diamonds = r.diamonds; spSet(r); sfx('buy'); msg('温泉时间 +30 分钟'); hud(); rp(); }
+const spaNo = () => me.level < SPALV && (msg(`云雾温泉 ${SPALV} 级开启，现在 Lv.${me.level}`), true);
+function spaGo() { if (spaNo() || opNo() || lockRoom() || P.dead) return; if (AQ) stopAQ(); closeP(); goMap('spa'); }
+async function spaBuy() { if (spaNo() || opNo()) return; const n = SPAI ? SPAI.buy : 0, m = spMax(me.vip), c = SPAPC[n]; if (!m) return openP('vip'); if (n >= m) return msg('今天的购买次数用完了'); if (me.diamonds < c) return msg('钻石不够，需要 💎' + f(c)); if (!await cfm(`花 ${f(c)} 钻石，今天多泡 30 分钟？`)) return; const r = await apiW('rpg_spa_buy', {}); if (!r) return; me.diamonds = r.diamonds; spSet(r); sfx('buy'); msg('温泉时间 +30 分钟'); hud(); rp(); }
 async function spaClaim(k) { const r = await apiW('rpg_spa_claim', { p_k: k }); if (!r) return; spSet(r); const w = r.rw; if (k == 'box') { SPAST.open = W.t; W.shake = 8; sfx('gift'); for (let i = 0; i < 5; i++) burst(SPB + R1(-40, 40), GY - 60, ['#ffe27a', '#6fe3ff', '#ffffff'][i % 3], 16, 340); await new Promise((q) => setTimeout(q, 900)); } if (!me) return; rewGo(k == 'box' ? '秘境宝箱' : '今日任务：泡满 30 分钟', rwL(w), () => { takeR(w); rp(); }); }
-/** 泡进去开始计时，每 15 秒结算一次，离开时再结算 */
+/** 泡进去开始计时，每满 10 秒结算一次，离开时再结算 */
 async function spTick(k) {
   if (SPAST.b) return; SPAST.b = 1; const id = me.id; try {
-    const r = await apiW('rpg_spa_tick', { p_st: k }); SPAST.t = Date.now(); if (!r || !me || me.id != id) { if (!r) SPAST.on = 0; return; } const had = SPAI ? SPAI.used : 0; spSet(r); SPAST.on = k == 'out' ? 0 : 1; if (r.coin) { me.coins += r.coin; ltAdd('c', r.coin); hud(); saveSoon(); }
+    const r = await apiW('rpg_spa_tick', { p_st: k }); SPAST.t = Date.now(); if (!r || !me || me.id != id) { if (!r) SPAST.on = 0; return; } const had = SPAI ? SPAI.used : 0; spSet(r); SPAST.on = k == 'out' ? 0 : 1; if (r.diamonds != null) me.diamonds = r.diamonds; if (r.rw && r.rw.length) { spaGt9(r.rw); hud(); saveSoon(); if (pnl == 'spa') rp(); } else if (!r.rw && r.coin) { me.coins += r.coin; ltAdd('c', r.coin); hud(); saveSoon(); }
     if (k != 'in' && r.used >= spTot() && had < r.used) { banner('今天的温泉时间用完了', me.vip > 5 ? '可以在温泉页购买时间' : '明天再来泡'); sfx('claim'); }
   } finally { SPAST.b = 0; }
 }
@@ -9491,7 +9510,7 @@ setInterval(() => {
   if (MAP[W.id].spa && !opOn()) { const go = () => { if (mode == 'play' && MAP[W.id].spa) { goMap('town'); banner('云雾温泉关门了', '每天美东 9:00 再开'); } }; if (SPAST.on) return void spTick('out').then(go); if (!SPAST.b) go(); return; }
   const q = !P.dead && P.y > GY - 60 && !!spPool(P.x), L = spaLeft(); if (q && !SPAST.q) { sfx('drink'); for (let i = 0; i < 14; i++) fxA({ k: 'dot', x: P.x + R1(-26, 26), y: GY - 6, vx: R1(-90, 90), vy: R1(-230, -90), c: '#d8f6ff', d: 0.6, r: 5 }); } SPAST.q = q;
   if (q && SPAI && !SPAST.on && L > 0 && !SPAST.b && Date.now() - SPAST.t > 1500) return void spTick('in'); if (!SPAST.on) return;
-  if (!q) return void spTick('out'); if (L <= 0 || Date.now() - SPAST.t > 15000) return void spTick('go'); if (!document.hidden) num(P.x, P.y - 84, '+' + SPAGD, 'coin');
+  if (!q) return void spTick('out'); if (L <= 0 || Date.now() - SPAST.t > 14000 || (Date.now() - SPAST.t > 1500 && Math.floor((SPAI.used + (Date.now() - SPAI.at) / 1000 - 0.4) / SPARS) > Math.floor(SPAI.used / SPARS))) return void spTick('go');
 }, 1000);
 /* ---- 进出、隐藏入口、宝箱 ---- */
 { const g0 = goMap; goMap = (id, from) => { g0(id, from); const M = MAP[W.id]; if (!M.spa) return; W.props = []; P.on = W.plats[0]; P.y = GY; P.x = M.spa > 1 ? 170 : from == 'spac' ? SPW - 110 : 200; P.face = from == 'spac' ? -1 : 1; W.cx = P.x - VW / 2; };
@@ -9541,19 +9560,20 @@ function spCave(t) {
   /** 泡在水里的人往下沉一点 */
   const dp = (x, y) => { const q = SPO.find(([a, b]) => x > a && x < b); if (!q) return 0; return 28 * clamp(Math.min(x - q[0], q[1] - x) / 34, 0, 1) * clamp(1 - (GY - y) / 60, 0, 1); }, d0 = draw; draw = () => { if (MAP[W.id].spa != 1) return d0(); const L = [P, ...(P.pets || []), ...W.others.values()].map((o) => [o, o.y]); try { L.forEach(([o, y]) => (o.y = y + dp(o.x, y))); d0(); } finally { L.forEach(([o, y]) => (o.y = y)); } }; }
 /* ---- 页面 ---- */
-const spaB1 = () => banner1('spa', '云雾温泉', '一起泡汤，每分钟 6,000 金币', 'spa', ['#ffd9a0', '#5b2a6e'], () => { el(X, 0, -6, 92, 20, '#3a2c2c'); el(X, 0, -9, 84, 15, '#59cfe0'); X.save(); X.translate(-14, 0); X.scale(1.05, 1.05); drawChar(0, 10, { look: me.look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: { c: me.wear.c, h: me.wear.h, f: me.wear.f, p: [] } }); X.restore(); X.globalAlpha = 0.7; el(X, 0, -4, 82, 13, '#8fe3ee'); X.globalAlpha = 1; spLamp(66, -96, 1, 0.8); }), spaBn = () => bn(spaB1(), !opOn() ? hms(opL()) + ' 后开' : !SPAI ? '开放中' : spaLeft() > 0 ? `还能泡 ${Math.ceil(spaLeft() / 60)} 分钟` : '今天泡完了', !opOn() || (SPAI && spaLeft() <= 0) ? '#64748b' : '#c2577e', "openP('spa')", { d: spaDot(), n: '云雾温泉' });
+const spaB1 = () => banner1('spa', '云雾温泉', '一起泡汤，每 10 秒 1 份奖励', 'spa', ['#ffd9a0', '#5b2a6e'], () => { el(X, 0, -6, 92, 20, '#3a2c2c'); el(X, 0, -9, 84, 15, '#59cfe0'); X.save(); X.translate(-14, 0); X.scale(1.05, 1.05); drawChar(0, 10, { look: me.look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: { c: me.wear.c, h: me.wear.h, f: me.wear.f, p: [] } }); X.restore(); X.globalAlpha = 0.7; el(X, 0, -4, 82, 13, '#8fe3ee'); X.globalAlpha = 1; spLamp(66, -96, 1, 0.8); }), spaBn = () => bn(spaB1(), me.level < SPALV ? `Lv.${SPALV} 开启` : !opOn() ? hms(opL()) + ' 后开' : !SPAI ? '开放中' : spaLeft() > 0 ? `还能泡 ${Math.ceil(spaLeft() / 60)} 分钟` : '今天泡完了', me.level < SPALV || !opOn() || (SPAI && spaLeft() <= 0) ? '#64748b' : '#c2577e', "openP('spa')", { d: spaDot(), n: '云雾温泉' });
 PN.spa = () => {
   if (!SPAI) { ldSpa(); return { h: '<p class=m>加载中…</p>' }; } const n = SPAI.buy, m = spMax(me.vip), c = SPAPC[n], u = Math.min(SPAI.used, SPSEC), L = spaLeft(), here = MAP[W.id].spa, can = n < m, ok = SPAI.used >= SPSEC && !SPAI.task;
-  return { h: `<div class=dgh><img src="${spaB1()}" alt="云雾温泉"><span>${opOn() ? '开放中 ' + OPT : hms(opL()) + ' 后开'}</span></div><div class=arh><div><small>今天还剩</small><b>${spMS(L)}</b></div><div><small>每分钟</small><b>💰${f(SPAGD * 60)}</b></div><div><small>今天已得</small><b>💰${kf(SPAI.used * SPAGD)}</b></div></div>
-${here ? '<button class="off wide" onclick="closeP();goMap(\'town\')">离开温泉，回星屿村</button>' : `<button class="b1 wide" ${opOn() ? '' : 'disabled'} onclick="spaGo()">${opOn() ? '进入温泉' : '每天美东 9:00 开放'}</button>`}
-<div class=c style="margin-top:10px"><div class=kv><span>买时间</span><b>今天 ${n} / ${m} 次</b></div>${can ? `<button class="bu wide" onclick="spaBuy()">+30 分钟 💎${f(c)}</button>` : `<button class="wide off" onclick="openP('vip')">${m ? '今天买完了' : 'VIP6 开始可以购买'}</button>`}<p class=m style="margin:8px 0 0">VIP6 每天 1 次，SVIP1 2 次，SVIP6 3 次，SSVIP1 4 次。价格依次 💎${SPAPC.map((x) => f(x)).join('、')}。</p></div>
+  return { h: `<div class=dgh><img src="${spaB1()}" alt="云雾温泉"><span>${opOn() ? '开放中 ' + OPT : hms(opL()) + ' 后开'}</span></div><div class=arh><div><small>今天还剩</small><b>${spMS(L)}</b></div><div><small>每 ${SPARS} 秒</small><b>🎁 1 份</b></div><div><small>今天已拿</small><b>🎁 ${f(Math.floor(SPAI.used / SPARS))} 份</b></div></div>
+${here ? '<button class="off wide" onclick="closeP();goMap(\'town\')">离开温泉，回星屿村</button>' : `<button class="b1 wide" ${opOn() && me.level >= SPALV ? '' : 'disabled'} onclick="spaGo()">${me.level < SPALV ? `Lv.${SPALV} 开启` : opOn() ? '进入温泉' : '每天美东 9:00 开放'}</button>`}
+<div class=c style="margin-top:10px"><b>每 ${SPARS} 秒随机 1 份</b>${SPAOD.map(([k, ic, n, p, d]) => `<div class="li spod"><div class=bi>${ic == 'k10' ? bsImg('k10') : icH(ic)}</div><div class=x><b>${n}</b> <span class=spp>${p}%</span><br><span class=m>${d}</span></div><span class=m>今天 <b>${kf((SPAI.got && SPAI.got[k]) || 0)}</b></span></div>`).join('')}</div>
+<div class=c style="margin-top:10px"><div class=kv><span>买时间</span><b>今天 ${n} / ${m} 次</b></div>${can ? `<button class="bu wide" onclick="spaBuy()">+30 分钟 💎${f(c)}</button>` : `<button class="wide off" onclick="openP('vip')">${m ? '今天买完了' : 'VIP6 开始可以购买'}</button>`}<p class=m style="margin:8px 0 0">每次多泡 30 分钟，每天可以买：</p><div class=spv>${SPAVB.map(([l, k, v], i) => `<span class="${me.vip >= l && k == m ? 'on' : ''}"><b>${v}</b>${k} 次</span>`).join('')}</div><p class=m style="margin:8px 0 0">第 1 到第 9 次的价格：💎${SPAPC.map((x) => f(x)).join('、')}</p></div>
 <div class=c><b>今天的任务</b><div class=li><div class=bi>${icH('⏳')}</div><div class=x><b>泡满 30 分钟</b><div class=pb1 style="margin:4px 0 0"><i style="width:${(u / SPSEC) * 100}%"></i><span>${Math.floor(u / 60)} / 30 · 💎${SPTK}</span></div></div>${SPAI.task ? '<span class=m>已领取</span>' : `<button class="${ok ? 'bu' : 'off'}" style="position:relative" ${ok ? '' : 'disabled'} onclick="spaClaim('task')">领取${dotH(ok)}</button>`}</div><div class=li><div class=bi>${icH('🎁')}</div><div class=x><b>找到隐藏地图的宝箱</b><br><span class=m>💎${SPBX.dia} · 强化石 ×${f(SPBX.stone)}。听说温泉里水声最大的地方有秘密。</span></div><span class=m>${SPAI.box ? '已打开' : '没打开'}</span></div></div>
-<p class=m style="text-align:center">每天美东 ${OPT} 开放。泡在水里才会扣时间、给金币，离开水就暂停。没用完的时间今天可以随时再来，纽约时间 0 点重新计算。</p>` };
+<p class=m style="text-align:center">每天美东 ${OPT} 开放。泡在水里才会扣时间、给奖励。背包满了，装备会直接换成金币。离开水就暂停。没用完的时间今天可以随时再来，纽约时间 0 点重新计算。</p>` };
 };
 /* ---- 试玩 ---- */
 function GSPA(fn, a, no) {
-  const g = (me.gspa = me.gspa && me.gspa.d == tday() ? me.gspa : { d: tday(), used: 0, buy: 0, box: false, task: false }), now = Date.now(), out = (o) => ({ used: g.used, buy: g.buy, box: g.box, task: g.task, ...o });
-  if (fn == 'rpg_spa_tick') { let s = 0; if (a.p_st != 'in' && g.at) s = Math.max(0, Math.min(Math.floor((now - g.at) / 1000), 40, SPSEC * (1 + g.buy) - g.used)); g.used += s; g.at = a.p_st == 'out' ? 0 : now; return out({ coin: s * SPAGD }); }
+  const g = (me.gspa = me.gspa && me.gspa.d == tday() ? me.gspa : { d: tday(), used: 0, buy: 0, box: false, task: false }), now = Date.now(), out = (o) => ({ used: g.used, buy: g.buy, box: g.box, task: g.task, got: g.got || {}, ...o });
+  if (fn == 'rpg_spa_tick') { let s = 0; if (a.p_st != 'in' && g.at) s = Math.max(0, Math.min(Math.floor((now - g.at) / 1000), 40, SPSEC * (1 + g.buy) - g.used)); g.used += s; const m = Math.floor(g.used / SPARS) - Math.floor((g.used - s) / SPARS), rw = []; g.got = g.got || {}; let d = 0; for (let i = 0; i < m; i++) { const w = spaRl9(); if (w.k == 'dia') d += w.n; if (w.k == 'cf' || w.k == 'df') { const b = w.k == 'cf' ? 22 : 10; w.total = ((me.frags && +me.frags[b]) || 0) + rw.filter((x) => x.k == w.k).length + 1; } g.got[w.k] = (g.got[w.k] || 0) + w.n; rw.push(w); } g.at = a.p_st == 'out' ? 0 : now; return out({ rw, diamonds: me.diamonds + d }); }
   if (fn == 'rpg_spa_buy') { const m = spMax(me.vip), c = SPAPC[g.buy]; if (g.buy >= m) return no('今天不能再买了'); if (me.diamonds < c) return no('钻石不够'); g.buy++; return out({ diamonds: me.diamonds - c }); }
   if (fn == 'rpg_spa_claim') { if (a.p_k == 'box') { if (g.box) return no('今天已经打开过了'); g.box = true; return out({ rw: GPLUS('boss_x', { ...SPBX }) }); } if (g.used < SPSEC) return no('还没泡满 30 分钟'); if (g.task) return no('已经领过了'); g.task = true; return out({ rw: GPLUS('boss_x', { dia: SPTK }) }); }
   return out({});
@@ -12613,7 +12633,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.68 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.69 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -16872,6 +16892,7 @@ const un9All = () => un9All.r || (un9All.r = [
   { k: 'gw', l: 15, n: '公会战', d: '加入公会就能参加', ic: () => icH('🛡️'), go: "openP('gw')", acc: 1 },
   { k: 'trade', l: 15, n: '交易', d: '和别的玩家买卖东西', ic: () => icH('🤝'), go: "openP('trade')", acc: 1 },
   { k: 'sbw', l: SWL[0], n: '星域世界首领', d: '30 关，第几关就给几个碎片', ic: () => icH('✨'), go: "openP('sbw')", acc: 1 },
+  { k: 'spa', l: SPALV, n: '云雾温泉', d: '泡在水里，每 10 秒拿 1 份奖励', ic: () => icH('🎁'), go: "openP('spa')", ban: () => spaB1() },
   { k: 'bcat', l: 20, n: '克洛伊的猫界', d: '4 人组队打大猫', ic: () => icH('bcat'), go: "openP('bcat')", acc: 1 },
 ]);
 const un9Ic = (x) => { try { return x.ic(); } catch (e) { return icH('⭐'); } };
@@ -17582,6 +17603,15 @@ const WSZ9 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.138, 1.
 /** 会挡到脸的几把武器挪开一点 */
 const WFX9 = { s20: [5, -2], s24: [5, -6], s36: [3, -7], s81: [0, -10], s97: [8, -3], s57: [3, -9], s61: [0, -6], s54: [0, 5], s56: [0, 5] };
 { const s0 = skinWeapon; skinWeapon = (id, ...a) => { const f = WFX9[id]; if (!f) return s0(id, ...a); X.save(); X.translate(f[0], f[1]); try { return s0(id, ...a); } finally { X.restore(); } }; }
+
+/* ============================ 4z62. v2.69：补上 5 个首领称号的图标（海浪、玄武、云、地狱犬、冥蛇），少了它们称号页会整页空白 ============================ */
+{ const ic = (fn) => () => { const b = X; X = icG; X.save(); X.lineJoin = X.lineCap = 'round'; try { X.translate(32, 32); fn(); } finally { X.restore(); X = b; } }, K = '#1c1030';
+  ICO['🌊'] = ic(() => { BS('M-28 24C-30 -8 -10 -28 12 -26C26 -24 29 -10 21 -4C20 -13 9 -14 5 -5C1 6 12 15 28 13V24Z', lg(-26, 24, '#6fe6ff', '#1767c8'), K, 3.4); BLN('M-18 18C-19 -4 -6 -17 8 -18', '#d8fbff', 3.6); BLN('M-4 19C0 21 14 21 23 19', '#d8fbff', 3); [[14, -25, 4.2], [23, -17, 4], [22, -7, 3.6]].forEach(([x, y, r]) => { el(X, x, y, r + 1.3, r + 1.3, K); el(X, x, y, r, r, '#ffffff'); }); });
+  ICO['🐢'] = ic(() => { [[-15, 17], [11, 17]].forEach(([x, y]) => BS(`M${x - 6} ${y - 6}H${x + 6}V${y + 7}Q${x} ${y + 11} ${x - 6} ${y + 7}Z`, '#7ed08a', K, 3)); BS('M14 6C16 -8 30 -10 30 2C30 12 22 14 13 13Z', lg(-8, 14, '#a8ecae', '#5cb56e'), K, 3); BS('M-28 13C-28 -16 -14 -25 -4 -25C8 -25 20 -14 20 13Q-4 20 -28 13Z', lg(-25, 16, '#4fc99a', '#145c4c'), K, 3.4); BS('M-4 -17L6 -9L3 3H-11L-14 -9Z', '#ffd968', K, 2.4); BLN('M6 -9L14 -7M3 3L8 12M-11 3L-16 12M-14 -9L-22 -6', '#0e4438', 2.6); el(X, 24, 1, 2.5, 3.1, K); el(X, 24.6, 0, 0.9, 0.9, '#fff'); });
+  ICO['☁'] = ic(() => { BS('M-20 18C-34 17 -32 -2 -19 -3C-20 -20 2 -25 8 -12C20 -19 31 -4 23 3C32 8 28 19 18 18Z', lg(-22, 20, '#ffffff', '#a9d4f5'), K, 3.4); BLN('M-10 8C-14 0 -3 -4 0 3C2 9 -6 11 -6 6', '#5c9fd8', 2.8); BLN('M9 10C6 4 15 1 17 7', '#5c9fd8', 2.8); BS('M-6 -22L-3 -29L0 -22L7 -19L0 -16L-3 -9L-6 -16L-13 -19Z', '#ffe27a', K, 2); });
+  ICO['🐕'] = ic(() => { BS('M-17 -10L-24 -28L-5 -19Z', '#5a1c2c', K, 3); BS('M17 -10L24 -28L5 -19Z', '#5a1c2c', K, 3); BS('M-22 0C-22 -26 22 -26 22 0C22 20 12 27 0 27C-12 27 -22 20 -22 0Z', lg(-22, 27, '#9a3846', '#3d1020'), K, 3.4); BS('M-11 9C-10 0 10 0 11 9C11 21 -11 21 -11 9Z', '#ffd9b0', K, 2.4); BS('M-5 5H5L0 11Z', K, K, 1.6); BLN('M0 11V14M-6 15Q-3 18 0 14Q3 18 6 15', K, 2.2); [-10, 10].forEach((x) => { el(X, x, -4, 5, 5.6, '#ffe34d'); el(X, x, -4, 2.3, 4.2, K); }); BS('M0 -31C8 -23 7 -16 0 -13C-7 -16 -7 -22 -3 -24C-2 -21 0 -22 0 -31Z', lg(-31, -13, '#ffe34d', '#ff5a1f'), K, 2.2); });
+  ICO['🐍'] = ic(() => { const q = 'M-20 20C4 30 26 18 15 5C6 -5 -15 3 -15 -9C-15 -16 -8 -19 -2 -18'; BLN(q, K, 16); BLN(q, '#8a3fd8', 10.5); BLN('M-16 19C4 26 20 17 11 7C3 -1 -17 3 -16 -9', '#d9a8ff', 2.8); BS('M-8 -27C6 -33 25 -26 24 -16C23 -7 4 -7 -7 -11Z', lg(-30, -8, '#c07aff', '#6a22b8'), K, 3.2); el(X, 9, -20, 4.2, 4.6, '#ffe34d'); el(X, 9.6, -20, 1.7, 3.8, K); BLN('M22 -13L29 -11M29 -11L32 -15M29 -11L32 -7', '#ff3f6a', 2.4); BS('M-3 -27L-2 -33L3 -29L8 -34L10 -28Z', '#ffd34d', K, 2); });
+}
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
