@@ -973,6 +973,41 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 :is(.it,.pcd,.evg button):not(.q5,.q6,.q7,.q8):is([style*="#ef2b2d"],[style*="#ef4444"],[style*="#ff5fc8"],[style*="#12b5a0"],[style*="#8b5cff"],[style*="#6a4cff"],[style*="#2a1458"])::before,.it.qkx9::before{background-image:linear-gradient(115deg,#fff0 42%,#fffffff0 50%,#fff0 58%),radial-gradient(circle at 50% 62%,var(--g2),#fff0 66%)}}
 
 </style>
+<script>
+/* v2.68 电脑版：当成一台横着拿的手机来排版，再整体放大到窗口大小。手机和平板不会进来 */
+(() => {
+  const ua = navigator.userAgent, mm = window.matchMedia.bind(window);
+  if (/Mobi|Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) || !mm('(any-hover:hover) and (any-pointer:fine)').matches) return;
+  const st = document.querySelector('style'), css0 = st.textContent, D = document.documentElement, L = new Set();
+  const own = (o, k) => { while (o) { const d = Object.getOwnPropertyDescriptor(o, k); if (d) return d; o = Object.getPrototypeOf(o); } };
+  const iw = own(window, 'innerWidth').get, ih = own(window, 'innerHeight').get, dp = own(window, 'devicePixelRatio').get;
+  let on = false, K = 1, V = [0, 0], cur = '';
+  const conv = (nar) => css0.replace(/url\([^)]*\)|@media[^{]*\{|(\d*\.?\d+)[dsl]?v([hw])\b/g, (m, n, u) => {
+    if (m[0] == 'u') return m;
+    if (m[0] != '@') return `calc(${n}*var(--p${u}))`;
+    if (/max-height:\s*520px/.test(m)) return /max-width/.test(m) && !nar ? '@media not all{' : '@media all{';
+    return /orientation:\s*portrait/.test(m) ? '@media not all{' : m;
+  }) + `
+html{background:#0d2f45}body{position:absolute!important;left:0;top:0;margin:0;width:calc(100*var(--pw))!important;height:calc(100*var(--ph))!important;transform:scale(var(--pk));transform-origin:0 0}
+*{scrollbar-width:thin;scrollbar-color:#2aa3b088 #0000}`;
+  const calc = () => {
+    const w = iw.call(window), h = ih.call(window), was = on; on = w > h && h > 0;
+    if (on) { let k = Math.min(w / 900, h / 440); if (h / k > 520) k = h / 520; V = [Math.round(w / k), 0]; K = w / V[0]; V[1] = h / K; D.style.setProperty('--pw', V[0] / 100 + 'px'); D.style.setProperty('--ph', V[1] / 100 + 'px'); D.style.setProperty('--pk', K); } else K = 1;
+    const t = !on ? '0' : V[0] <= 740 ? 'n' : 'w'; if (t != (cur || '0')) { st.textContent = t == '0' ? css0 : conv(t == 'n'); cur = t; }
+    if (was != on) L.forEach((f) => { try { f({ matches: on }); } catch (e) {} });
+  };
+  const def = (o, k, f) => { const g = own(o, k); if (g && g.get) Object.defineProperty(o, k, { configurable: true, enumerable: true, get() { return f(g.get.call(this)); } }); };
+  Object.defineProperty(window, 'innerWidth', { configurable: true, get: () => (on ? V[0] : iw.call(window)) });
+  Object.defineProperty(window, 'innerHeight', { configurable: true, get: () => (on ? Math.round(V[1]) : ih.call(window)) });
+  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => dp.call(window) * K });
+  ['clientX', 'clientY', 'pageX', 'pageY', 'x', 'y'].forEach((k) => { def(MouseEvent.prototype, k, (v) => v / K); if (window.Touch && k.length > 1) def(Touch.prototype, k, (v) => v / K); });
+  const br = Element.prototype.getBoundingClientRect; Element.prototype.getBoundingClientRect = function () { const r = br.call(this); return K == 1 ? r : new DOMRect(r.x / K, r.y / K, r.width / K, r.height / K); };
+  window.matchMedia = (q) => (/max-height:\s*520px/.test(q) ? { get matches() { return on || mm(q).matches; }, media: q, addEventListener: (_, f) => L.add(f), removeEventListener: (_, f) => L.delete(f), addListener: (f) => L.add(f), removeListener: (f) => L.delete(f) } : mm(q));
+  window.PCV9 = () => on; calc(); addEventListener('resize', calc);
+  /* 横着滑的一排东西，用鼠标滚轮也能滑 */
+  addEventListener('wheel', (e) => { if (!on || e.deltaX || e.ctrlKey) return; for (let n = e.target; n && n.nodeType == 1 && n != document.body; n = n.parentElement) { const s = getComputedStyle(n); if (/auto|scroll/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) return; if (/auto|scroll/.test(s.overflowX) && n.scrollWidth > n.clientWidth + 2) { n.scrollLeft += e.deltaY / K; return; } } }, { passive: true });
+})();
+</script>
 </head>
 <body>
 <noscript><div style="position:fixed;inset:0;z-index:99;background:#4fc6d0;padding:70px 20px;font:17px/1.7 system-ui"><div style="background:#fff;color:#234;border-radius:16px;padding:20px;max-width:440px;margin:auto"><b style="font-size:22px">这里只是文件预览，不能玩</b><p>手机和 iPad 直接点开文件时，系统不会运行游戏。</p><p>请把这个文件上传到 GitHub，取代原来的 index.html，再用 Safari 打开你的网站地址。</p></div></div></noscript>
@@ -1027,7 +1062,7 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.67 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.68 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -3319,7 +3354,7 @@ const cosAll100 = () => me.cos.reduce((a, id) => a + cosA10(id), 0) + Math.floor
 const bookAtk = () => (Math.floor(me.cos.length / 10) * 5) / 100;
 const cosM = () => (me.cos_m == null ? me.cos.length : +me.cos_m); // 图鉴奖励只算自己抽到/兑换的
 const TITLE = { t0: ['星屿新人', '一开始就有'], t1: ['冒险者', '达到 Lv.10'], t2: ['进阶勇者', '达到 Lv.30'], t3: ['星屿传说', '达到 Lv.50'], t4: ['年兽克星', '完成任务「年兽来了」'], t5: ['摘月人', '完成任务「血月落下」'], t6: ['全勤之星', '累计签到 28 天'], t7: ['收藏家', '拥有 30 件外观'], t8: ['大收藏家', '拥有 150 件外观'], t9: ['万物有灵', '拥有 10 只宠物'] };
-const MILE = [[10, 30, 3], [30, 99, 9], [60, 199, 19], [100, 499, 49], [200, 999, 99], [369, 3690, 369], [600, 6666, 666], [900, 9999, 999], [1100, 999999, 999999]]; // [几件, 钻石, 美元]
+const MILE = [[10, 30], [30, 99], [60, 199], [100, 499], [200, 999], [369, 3690], [600, 6666], [900, 9999], [1100, 99999]]; // [几件, 钻石]
 const CIC = {}, EVI = {}; // EVI：活动限定外观（2xmas.js 里登记）
 const isEv = (id) => typeof id == 'string' && id.length == 3 && Object.prototype.hasOwnProperty.call(EVI, id);
 const evIds = (k) => Object.keys(EVI).filter((x) => x[0] == k), cosTot = (k) => COS[k].N + evIds(k).filter((x) => x[1] != 'g').length;
@@ -6134,7 +6169,7 @@ const TOWNH = [[480, 0.92, '#f0764f', '#fff1d6', '📜'], [690, 0.88, '#ec6aa0',
 const RZ9 = { w: 0, h: 0, n: 0 };
 function resize() {
   const w = RZ9.w = cv.clientWidth || innerWidth, h = RZ9.h = cv.clientHeight || innerHeight, port = h > w * 0.9;
-  DPR = Math.min(devicePixelRatio || 1, 2);
+  DPR = Math.min(devicePixelRatio || 1, window.PCV9 && PCV9() ? 3 : 2);
   CDP = LITE > 1 ? Math.min(DPR, 1.5) : DPR; cv.width = w * CDP; cv.height = h * CDP;
   PADB = mode == 'play' ? (port ? 156 : lsP() ? 92 : 120) : 0;
   SCALE = clamp(lsP() ? h / 470 : Math.min((h - PADB) / 640, w / 470), 0.62, 1.5); // 横屏用短边算，和竖着玩一样大
@@ -6801,7 +6836,7 @@ const mtTap = (n) => { mtP = mtP == n ? 0 : n; sfx('tap'); rp(); };
 let mtH = (id) => { if (!evoCan(id)) return 'msa'.includes(id[0]) ? '<p class=m style="margin:9px 0 0">紫色（史诗）以上才有九阶进化造型。</p>' : ''; const n = me.cos.includes(id) ? evoLv(id) : 0, p = mtP || n || 1; return `<div class=mth><b>${p == n ? '现在' : '预览'} ${p} 阶 · ${evNm(id, p)}${'mk'.includes(id[0]) ? ' · ' + amNm(id, p) : ''}</b><span>体型 ×${evoZ(id, p).toFixed(2)}</span></div><div class=mtr>${Array.from({ length: MTX }, (_, i) => `<button class="${i + 1 <= n ? 'has' : ''} ${i + 1 == p ? 'on' : ''}" style="--k:${i ? MTC[i + 1][1] : '#94a3b8'}" onclick="mtTap(${i + 1})">${i + 1}<small>阶</small></button>`).join('')}</div><p class=m style="margin:6px 0 0">${n >= MTX ? '已经是最高阶。' : id[0] == 'k' ? '每升 1 星进 1 阶。' : '用同款升 1 级，就进 1 阶。'}点上面的数字可以预览。</p>`; };
 function cosTap(id) { if (S.nc) S.nc = S.nc.filter((x) => x != id); selC = selC == id ? null : id; mtP = 0; rp(); }
 function cosWear(id) { const k = id[0]; if (k == 'k') return skTap(id); if (k == 'p') { const p = me.wear.p.includes(id) ? me.wear.p.filter((x) => x != id) : [...me.wear.p, id].slice(-3); return wearC({ p }); } wearC({ [k]: me.wear[k] == id ? null : id }); }
-async function mile(n) { const r = await api('rpg_cos_claim', { p_n: n }); if (!r) return; me.diamonds = r.diamonds; me.cos_claimed = r.cos_claimed; if (r.pay) paySet(r.pay); sfx('claim'); rewGo('收集 ' + n + ' 件', [['usd', r.usd, '美元', '#4ade80'], ['💎', r.dia, '钻石', '#22d3ee']]); rp(); hud(); }
+async function mile(n) { const r = await api('rpg_cos_claim', { p_n: n }); if (!r) return; me.diamonds = r.diamonds; me.cos_claimed = r.cos_claimed; if (r.pay) paySet(r.pay); sfx('claim'); rewGo('收集 ' + n + ' 件', [...(r.usd ? [['usd', r.usd, '美元', '#4ade80']] : []), ['💎', r.dia, '钻石', '#22d3ee']]); rp(); hud(); }
 const fragN = (i) => (me.frags && +me.frags[i == 23 ? 22 : i]) || 0;      // 22 = 通用猫碎片，克洛伊和 Ziggy 共用
 /** 合成要 60 个；之后每升 1 星要 20、30、40…110 个，最高 10 星，每星攻击 +2% */
 const starCost = (n) => 20 + 10 * n;
@@ -6830,7 +6865,7 @@ const cosDet = (id) => thH(id) + cosLvH(id) + ('msa'.includes(id[0]) ? mtH(id) :
 PN.cos = () => {
   const T = [['k', '🐲 首领伙伴', RD.frag() || newIn('k')], ...Object.entries(COS).filter(([k]) => k != 'k').map(([k, c]) => [k, c.ic + ' ' + c.n, newIn(k)]), ['q', '💎 套装加成'], ['t', '🏷️ 称号', RD.title()], ['g', '📖 图鉴奖励', RD.mile()]], t = tabOf('cos', 'k'), own = new Set(me.cos);
   const go = `<button class="${me.free ? 'bu' : ''}" onclick="openP('draw','${COS[t] && t != 'k' ? t : 's'}')">🎁 ${COS[t] && t != 'k' ? '抽' + COS[t].n : '去抽取'}${me.free ? '（免费）' : ''}</button>`;
-  if (t == 'g') return { t: T, h: `<div class=c><b class=big>${me.cos.length} / ${COSALL()}</b><div class=bar style="margin:8px 0"><i style="width:${(me.cos.length / COSALL()) * 100}%"></i></div><div class=kv><span>⚔️ 全部外观攻击加成（可叠加）</span><b>+${cosAll()}%</b></div>${Object.entries(COS).map(([k, c]) => `<div class=kv><span>${c.ic} ${c.n}</span><b>${me.cos.filter((x) => x[0] == k).length} / ${cosTot(k)}</b></div>`).join('')}</div><div class=c><b>收集奖励</b> <span class=m>自己抽到或兑换的 ${cosM()} 件（交易来的不算）</span>${MILE.map(([n, d, m]) => `<div class=li><div class=x>收集 ${f(n)} 件<br><b>${icH('usd')}$${f(m)}　💎${f(d)}</b></div>${me.cos_claimed.includes(n) ? '<span class=m>已领取</span>' : `<button class=bu ${cosM() >= n ? '' : 'disabled'} onclick="mile(${n})">领取</button>`}</div>`).join('')}</div>${go}` };
+  if (t == 'g') return { t: T, h: `<div class=c><b class=big>${me.cos.length} / ${COSALL()}</b><div class=bar style="margin:8px 0"><i style="width:${(me.cos.length / COSALL()) * 100}%"></i></div><div class=kv><span>⚔️ 全部外观攻击加成（可叠加）</span><b>+${cosAll()}%</b></div>${Object.entries(COS).map(([k, c]) => `<div class=kv><span>${c.ic} ${c.n}</span><b>${me.cos.filter((x) => x[0] == k).length} / ${cosTot(k)}</b></div>`).join('')}</div><div class=c><b>收集奖励</b> <span class=m>自己抽到或兑换的 ${cosM()} 件（交易来的不算）</span>${MILE.map(([n, d]) => `<div class=li><div class=x>收集 ${f(n)} 件<br><b>💎${f(d)}</b></div>${me.cos_claimed.includes(n) ? '<span class=m>已领取</span>' : `<button class=bu ${cosM() >= n ? '' : 'disabled'} onclick="mile(${n})">领取</button>`}</div>`).join('')}</div>${go}` };
   const pv = '<canvas id=wc></canvas>', run = () => { cancelAnimationFrame(cosRAF); wcDraw(); };
   if (t == 't') { const row = (k) => { if (!TITLE[k] || !TST[k]) return ''; const o = titleOk(k), on = ttOn(k), z = titleSp(k), w = Math.min(212, z.w * 1.12); return `<div class="li tt ${o ? '' : 'lk'}"><div class=x style="cursor:pointer" onclick="cosTap('T${k}')"><canvas data-tt=${k} style="width:${w}px;height:${(z.h * w) / z.w + 14}px"></canvas><span class=m>${TITLE[k][1]}</span></div>${o ? `<button class="${on ? 'off' : 'bu'}" onclick="ttTap('${k}')">${on ? '取下' : '佩戴'}</button>` : '<span style="font-size:22px">🔒</span>'}</div>`; }; return { t: T, f: run, h: pv + SPL + `<p class=m style="margin:8px 0 0">已戴 ${ttL().length} / 3 个称号，三个会同时显示</p><div class=c style="margin-top:8px"><b>⚔️ 竞技场称号</b> <span class=m>上周前十名，每周重新争</span>${ARN.map((_, i) => row('r' + (i + 1))).join('')}</div><div class=c><b>👑 首领称号</b> <span class=m>打倒一次就永久获得，首领越强，称号越大越炫。点一下可以预览</span>${BOSS.map((_, i) => row('b' + bI(BOSS.length - 1 - i))).join('')}</div><div class=c><b>👑 VIP 称号</b> <span class=m>领取对应等级的 VIP 礼包获得</span>${Array.from({ length: Math.min(19, me.vip + 3) }, (_, i) => row('v' + (i + 1))).join('')}</div><div class=c><b>🎄 活动称号</b>${row('x0')}</div><div class=c><b>🏅 成就称号</b>${Object.keys(TITLE).filter((k) => k[0] == 't').map(row).join('')}</div>` }; }
   if (t == 'q') return { t: T, f: run, h: pv + SPL + tsP(own) };
@@ -12578,7 +12613,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.67 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.68 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -17702,7 +17737,7 @@ function GUEST(fn, a) {
     case 'rpg_buy': { const s = a.p_kind == 'skin', p = s ? SK[a.p_key].p : a.p_key == 'black' ? 0 : NCP[a.p_key]; if (!pay(p)) return no('钻石不足（需要 💎' + p + '）'); return s ? { skins: [...me.skins, a.p_key], skin: a.p_key } : { name_colors: [...me.name_colors, a.p_key], name_color: a.p_key }; }
     case 'rpg_use': return a.p_kind == 'skin' ? { skin: a.p_key } : { name_color: a.p_key };
     case 'rpg_wear': { const w = cwear(a.p_wear), p = pMove(w.p || [], (WQ.ok && WQ.ok.p) || []); return p ? { ...w, pinfo: p } : w; }
-    case 'rpg_cos_claim': { const [, d, u] = MILE.find((m) => m[0] == a.p_n); return { usd: u, pay: { ...JSON.parse(JSON.stringify(payI())), usd: usdN() + u * 100, vip_exp: me.vip_exp, diamonds: me.diamonds + d }, diamonds: me.diamonds + d, dia: d, cos_claimed: [...me.cos_claimed, a.p_n] }; }
+    case 'rpg_cos_claim': { const [, d] = MILE.find((m) => m[0] == a.p_n), u = 0; return { usd: u, pay: { ...JSON.parse(JSON.stringify(payI())), usd: usdN() + u * 100, vip_exp: me.vip_exp, diamonds: me.diamonds + d }, diamonds: me.diamonds + d, dia: d, cos_claimed: [...me.cos_claimed, a.p_n] }; }
     case 'rpg_cos_up': { const cl = JSON.parse(JSON.stringify(me.cl || {})); let up = 0; Object.keys(cl).forEach((id) => { if (a.p_id && a.p_id != id) return; while (cl[id][0] < 10 && cl[id][1] > cl[id][0]) { cl[id][0]++; cl[id][1] -= cl[id][0]; up++; if (a.p_id) break; } }); return up ? { up, cos_lv: cl } : no('重复的同款不够'); }
     case 'rpg_dust_use': return me.dust >= a.p_n * 100 ? { dust: me.dust - a.p_n * 100, [a.p_k]: a.p_n * (a.p_k == 'coin' ? 8000 : 20) } : no('星尘不够');
     case 'rpg_topup': case 'rpg_first_claim': case 'rpg_pack_buy': case 'rpg_fund_buy': case 'rpg_fund_claim': case 'rpg_card_buy': case 'rpg_card_daily': case 'rpg_shard_make': return GPAY(fn, a, no);
