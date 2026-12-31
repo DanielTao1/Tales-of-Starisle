@@ -927,6 +927,8 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 @media (orientation:landscape) and (max-height:520px){#pdm9{display:flex;gap:5px;flex:none;align-items:center;margin:0 6px 0 2px;padding:0;background:none!important;box-shadow:none!important;border:0}#pdm9 span{display:flex;align-items:center;gap:2px;height:28px;padding:0 9px 0 4px;border-radius:15px;background:#fff;color:#0b5552;border:2px solid #6fe3ff;font:900 14.5px/1 system-ui;text-shadow:none;white-space:nowrap}#pdm9 span.c{border-color:#ffd84d}#pdm9 span.u{border-color:#7dff8a}#pdm9 ic-n{width:19px;height:19px}.dwl{top:9px;right:14px}}
 :is(.it,.pcd).lock::before,:is(.it,.pcd).lock::after{animation:none!important}
 @media (orientation:landscape) and (max-height:520px){#brc2{width:121px!important;height:110px!important}#pp .sheet:has(#brc2) .big{margin:2px 0!important}#pp .sheet:has(#brc2) .wide{padding:9px;margin-top:6px}}
+/* v2.65：横屏的合成、开箱弹窗：格子和竖屏一样大，东西少时窗口也收窄 */
+@media (orientation:landscape) and (max-height:520px){#pp .sheet>div:has(>.r,>.wide)>.ig:not([style*="max-width"]){grid-template-columns:repeat(auto-fit,minmax(74px,84px))!important;justify-content:center;gap:8px}#pp .sheet:has(>div>.ig):has(>div>.r,>div>.wide):not(:has(>div>.ig>:nth-child(6))){max-width:min(520px,100%)!important}}
 
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
@@ -1025,7 +1027,7 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.64 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.66 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -2146,7 +2148,8 @@ function drawChar(x, y, o) {
     if (cs.e && !climb) { if (HR) hzFx(() => h7Acc(cs.e, d)); else faceAcc(cs.e, t); }
     if (o.acc == 'smith') { X.fillStyle = '#ef4444'; rr(X, 13.6, 14, 33, 5.4, 2.4); X.fill(); ink('#ef4444', 1); }
     if (hh || KH) { X.translate(30.6, 15); X.scale(1.17, 1.12); X.translate(-30, -15.4); } // 头发比较蓬，帽子跟着大一点
-    if (cs.c) g3('c' + cs.c, t, [-45, -75, 150, 145], (q) => fashionHat(cs.c, q)); else if (o.hat >= 0) g3('hq9' + (o.hr == null ? WTR9[o.hat] || 0 : o.hr) + (o.job || ''), 0, [-45, -75, 150, 145], () => hat(o));
+    if (cs.c ? isTs(cs.c) : o.hat >= 0) { const q = cs.c ? (cs.c == 'c99' ? 0.86 : 0.8) : 0.8; X.translate(30.5, 17); X.scale(q * 1.03, q); X.translate(-30.5, -17); }
+    if (cs.c && isTs(cs.c)) hd9('c' + cs.c, [-60, -90, 180, 145], () => fashionHat(cs.c, 0.3)); else if (cs.c) g3('c' + cs.c, t, [-45, -75, 150, 145], (q) => fashionHat(cs.c, q)); else if (o.hat >= 0) hd9('hq9' + (o.hr == null ? WTR9[o.hat] || 0 : o.hr) + (o.job || ''), [-45, -75, 150, 145], () => hat(o));
   });
   // 前手 + 武器：三段连击动作不同
   let fa = -sw * 0.9;
@@ -2171,7 +2174,7 @@ const CHIMG = {};
 /** 捏脸预览图（界面里用） */
 function charImg(look, cos) {
   const k = JSON.stringify([look, cos]);
-  if (!CHIMG[k]) { const c = document.createElement('canvas'), b = X; c.width = 180; c.height = 210; X = c.getContext('2d'); X.scale(2.4, 2.4); try { drawChar(37, 83, { look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: cos || {} }); } finally { X = b; } CHIMG[k] = d2b(c.toDataURL()); }
+  if (!CHIMG[k]) { const c = document.createElement('canvas'), b = X; c.width = 180; c.height = 210; X = c.getContext('2d'); { const q = cos && cos.c ? 1.72 : 2.4; X.scale(q, q); } try { drawChar(cos && cos.c ? 52 : 37, cos && cos.c ? 119 : 83, { look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: cos || {} }); } finally { X = b; } CHIMG[k] = d2b(c.toDataURL()); }
   return `<img src="${CHIMG[k]}" alt="" style="width:100%;display:block">`;
 }
 function hat(o) {
@@ -2997,7 +3000,7 @@ function icH(k) {
   if (!ICC[k]) { if (!icSt) { icSt = document.createElement('style'); document.head.append(icSt); } ICC[k] = 'i' + ++icN; icSt.sheet.insertRule(`.${ICC[k]}{background-image:url(${ico(k).toDataURL()})}`, icSt.sheet.cssRules.length); }
   return `<ic-n class=${ICC[k]}></ic-n>`;
 }
-const eqK9 = (it) => 'e:' + ety(it) + ':' + etr(it) + (WND9[ety(it)] ? ':' + it.r : ety(it) == 'hat' || ety(it) == 'top' ? ':' + it.r + ':' + (me ? jb(me.job) : 'nov') : ''), eqI = (it) => icH(eqK9(it));
+const eqK9 = (it) => 'e:' + ety(it) + ':' + etr(it) + (WND9[ety(it)] ? ':' + it.r : /^(hat|top|shoe|cape|ring|glove|neck)$/.test(ety(it)) ? ':' + it.r + ':' + (me ? jb(me.job) : 'nov') : ''), eqI = (it) => icH(eqK9(it));
 for (let i = 0; i < 10; i++) ICO[String.fromCharCode(0xe500 + i)] = () => flIco(i); // 飞天技能的图标
 ICO['🪐'] = () => { const g = icG, q = g.createRadialGradient(25, 23, 2, 32, 32, 20); q.addColorStop(0, '#fff0ff'); q.addColorStop(0.35, '#b98bff'); q.addColorStop(1, '#2a1478'); const rg = () => { const l = g.createLinearGradient(2, 44, 62, 20); ['#ff8fd8', '#ffe27a', '#8ff5ff', '#c49bff'].forEach((c, i) => l.addColorStop(i / 3, c)); return l; }; g.lineWidth = 9; g.strokeStyle = '#1c0f52'; g.beginPath(); g.ellipse(32, 33, 29, 9, -0.38, 0, TAU); g.stroke(); g.lineWidth = 6; g.strokeStyle = rg(); g.beginPath(); g.ellipse(32, 33, 29, 9, -0.38, 0, TAU); g.stroke(); g.fillStyle = '#1c0f52'; g.beginPath(); g.arc(32, 32, 20.5, 0, TAU); g.fill(); g.fillStyle = q; g.beginPath(); g.arc(32, 32, 18.6, 0, TAU); g.fill(); g.lineWidth = 9; g.strokeStyle = '#1c0f52'; g.beginPath(); g.ellipse(32, 33, 29, 9, -0.38, 0.12, Math.PI - 0.12); g.stroke(); g.lineWidth = 6; g.strokeStyle = rg(); g.beginPath(); g.ellipse(32, 33, 29, 9, -0.38, 0.06, Math.PI - 0.06); g.stroke(); g.fillStyle = '#fff'; [[52, 10, 5], [10, 12, 3.6]].forEach(([x, y, r]) => { g.beginPath(); for (let j = 0; j < 8; j++) { const a = (j * Math.PI) / 4, d = j % 2 ? r * 0.3 : r; g.lineTo(x + Math.sin(a) * d, y - Math.cos(a) * d); } g.fill(); }); };
 const icRe = new RegExp('(?:' + Object.keys(ICO).filter((k) => !/^[a-z]/i.test(k)).sort((a, b) => b.length - a.length).join('|') + ')\uFE0F?', 'gu');
@@ -3911,7 +3914,7 @@ const WSP = new Map();
 function wingSp(k, L, D, gl) {
   const key = k + L + D + gl; if (WSP.has(key)) return WSP.get(key);
   if (WSP.size > 90) WSP.clear();
-  const Z = 2, c = document.createElement('canvas'), b = document.createElement('canvas'); c.width = b.width = 170 * Z; c.height = b.height = 260 * Z;
+  const Z = k > 999 ? 3.6 : 2, c = document.createElement('canvas'), b = document.createElement('canvas'); c.width = b.width = 170 * Z; c.height = b.height = 260 * Z;
   let g = b.getContext('2d'); g.scale(Z, Z); g.translate(28, 134); WGA[k](g, L, D); spLit(b, 0.35); sp3d(b, 2, 0.26); wp3d(b, 0.38, D[0] == '#' ? sh(D, 0.35) : '#3a1a6a');
   g = c.getContext('2d'); if (gl) { g.shadowColor = [6, 1].includes(k) ? D : L; g.shadowBlur = gl * Z; g.drawImage(b, 0, 0); if (gl > 12) g.drawImage(b, 0, 0); } g.shadowBlur = 0; g.drawImage(b, 0, 0);
   WSP.set(key, c); return c;
@@ -8754,7 +8757,7 @@ async function admDo() {
 
 /* ============================ 4n. v1.26：人多不卡、每天满额经验 ============================
  * 别的玩家、村民、名字和称号先画成一张小图，轮流更新动作；位置还是每一帧都动。装饰和特效一样不少。 */
-const ACS = new Map(); let ACQ = new Set();
+let OZ9 = 0 /* 离自己第几近 */; const ACS = new Map(); let ACQ = new Set();
 /** 每一帧开始：挑这一帧要重画的几个。动作变了的先画，其余等得最久的先画 */
 function spBeg() {
   const now = performance.now() / 1000, L = [];
@@ -8782,7 +8785,8 @@ function othD(o, ok, t) {
   if (o.em && o.em.t > t && o.anim == 'ride' && !o.mv) o = { ...o, anim: 'idle' }; // 做动作时先下坐骑
   const c = o.cos || {}, rh = (o.anim == 'ride' || o.anim == 'climbr') && c.m ? rideH(c) : 0, pr = pvRk(ok), big = c.m || c.w || c.a || c.s || pr || o.jt, ps = (c.p || []).slice(0, 3), nt = (c.t ? 1 : 0) + (c.t2 ? 1 : 0) + (c.t3 ? 1 : 0);
   const b = o.far ? [rh ? Math.min(190, mtHalf(c)) : 80, 160 + tagUp(c, rh > 0) - 96, 136] : [big ? Math.max(310, rh ? mtHalf(c) : 0) : ps.length ? 200 : 130, 130 + tagUp(c, rh > 0) - 96 + (big ? Math.max(nt * 50 + 75, 235) : nt * 50 + 30), 136], at = o.at > 0 ? Math.min(3, Math.floor(o.at * 4)) : -1; o.lite = 0; o.jp = (o.anim == 'ride' && c.m) ? jpO(o) : 0;
-  actD('o' + ok, o.x, o.y, b, [o.anim, o.face, o.jp ? 1 : 0, o.mv ? 1 : 0, at, o.l, o.v, o.n, o.c, o.atk, o.fr, o.sv, o.g, o.em && o.em.t > t ? o.em.e : ''].join(), o.far ? 0.34 : o.rk > 6 ? 0.2 : W.others.size > 8 ? 0.12 : 0.085, () => {
+  OZ9 = othN() > 4 ? (o.rk == null ? 9 : o.rk) : 0; const st9 = at < 0 && !o.mv && !(o.em && o.em.t > t) ? (LITE ? 1.9 : 1.35) : 1;
+  actD('o' + ok, o.x, o.y, b, [o.anim, o.face, o.jp ? 1 : 0, o.mv ? 1 : 0, at, o.l, o.v, o.n, o.c, o.atk, o.fr, o.sv, o.g, o.em && o.em.t > t ? o.em.e : ''].join(), (o.far ? 0.34 : o.rk > 6 ? 0.2 : W.others.size > 8 ? 0.12 : 0.085) * st9, () => {
     const lt = LITE; if (o.rk > 6) LITE = 2; try {
     const rd = o.anim == 'ride' && c.m, pts = () => ps.forEach((id, i) => drawPet(pSk(c, id), o.x - o.face * (rd ? ptOff(c, i) : ptIx(c, i)), o.y, o.face, t + i, c.pl ? c.pl[i] : 1, c.pe && c.pe[i])); pts();
     if (pr) pvFx(o.x, o.y - rh, o.y, pr, t, 1); G3O = RGO = 1; try { hero(o.x, o.y, o); } finally { G3O = RGO = 0; } if (pr) pvFx(o.x, o.y - rh, o.y, pr, t, 0);
@@ -9011,7 +9015,7 @@ function ulStep() {
 /** 出招时横着划过的大字 */
 function ulD() {
   const q = W.ulf; if (!q) return; const t = W.t - q.t; if (t > 1.15 || t < 0) { W.ulf = null; return; } const a = t < 0.12 ? t / 0.12 : t > 0.8 ? Math.max(0, (1.15 - t) / 0.35) : 1, y = VH * 0.71, e = eo(Math.min(1, t * 4)), [c, c2] = q.k.c; X.save(); X.translate(0, y); X.rotate(-0.07); X.globalAlpha = a * 0.92; const G = X.createLinearGradient(0, 0, VW, 0); G.addColorStop(0, dk(c, 0.3)); G.addColorStop(0.5, c); G.addColorStop(1, dk(c, 0.3)); X.fillStyle = G; X.fillRect(-30, -46 * e, VW + 60, 92 * e); X.fillStyle = c2; X.fillRect(-30, -50 * e, VW + 60, 4); X.fillRect(-30, 46 * e, VW + 60, 4); X.globalAlpha = a * 0.5; X.fillStyle = '#fff'; for (let i = 0; i < 9; i++) { const u = (t * 2.6 + i * 0.37) % 1; X.fillRect(VW - u * (VW + 260), -40 + ((i * 29) % 80), 130, 2); }
-  X.globalAlpha = a; X.save(); X.beginPath(); X.rect(-30, -90, VW + 60, 135); X.clip(); X.translate(78 - (1 - e) * 200, 92); X.scale(2.1, 2.1); drawChar(0, 0, { look: me.look, face: 1, anim: 'idle', t: 1, at: 0.45, cb: 2, pk: 'ult', wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: jb(me.job), cos: { p: [], c: me.wear.c, h: me.wear.h, f: me.wear.f, o: me.wear.o } }); X.restore();
+  X.globalAlpha = a; X.save(); X.beginPath(); X.rect(-30, -260, VW + 60, 305); X.clip(); X.translate(78 - (1 - e) * 200, 92); X.scale(2.1, 2.1); drawChar(0, 0, { look: me.look, face: 1, anim: 'idle', t: 1, at: 0.45, cb: 2, pk: 'ult', wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: jb(me.job), cos: { p: [], c: me.wear.c, h: me.wear.h, f: me.wear.f, o: me.wear.o } }); X.restore();
   const z = 50 * (t < 0.16 ? 1.7 - t * 4.4 : 1), g = [...q.k.n].map((h) => nGl(h, 'burn')); let x = VW * 0.6 - (g.reduce((u, r) => u + r.w, 0) * z) / 2 + (1 - e) * 220; X.globalAlpha = a; g.forEach((r) => { X.drawImage(r.c, x - (11 / 56) * z, 18 - (60 / 56) * z, r.W * z, r.H * z); x += r.w * z; }); X.restore(); X.globalAlpha = 1;
 }
 /* ---- 按钮：亮了就能放，暗的时候倒数 ---- */
@@ -11105,7 +11109,7 @@ Object.assign(BSK, { lung: [
 ] });
 
 /* ---- 人多时不卡：离得远的玩家少画特效，图片按人数降一点清晰度；位置包按人数放慢，走路靠补间，看起来一样顺 ---- */
-const othN = () => W.others.size, othZ = () => { const n = othN(); return LITE ? 0.62 : n > 14 ? 0.62 : n > 8 ? 0.74 : n > 4 ? 0.86 : 1; }, netIv = () => { let n = 0; for (const o of W.others.values()) if (!o.bot) n++; return n > 26 ? 1500 : n > 18 ? 1000 : n > 14 ? 700 : n > 8 ? 500 : n > 4 ? 330 : 200; };
+const othN = () => W.others.size, othZ = () => { const k = OZ9; return LITE ? (k < 4 ? 1 : k < 7 ? 0.86 : 0.7) : k < 6 ? 1 : k < 11 ? 0.88 : 0.74; }, netIv = () => { let n = 0; for (const o of W.others.values()) if (!o.bot) n++; return n > 26 ? 1500 : n > 18 ? 1000 : n > 14 ? 700 : n > 8 ? 500 : n > 4 ? 330 : 200; };
 function othRk() { const L = [...W.others.values()].map((o) => [Math.abs(o.x - P.x) + Math.abs(o.y - P.y), o]).sort((a, b) => a[0] - b[0]); L.forEach(([, o], i) => (o.rk = i)); }
 setInterval(() => { if (mode == 'play' && othN() > 4) othRk(); }, 800);
 /** 村里的房子不用每一帧重画：画成一张图，灯光和炊烟每秒更新 4 次 */
@@ -12574,7 +12578,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.64 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.66 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -17109,11 +17113,11 @@ const WNB9 = { sword: [-34, -84, 68, 116], staff: [-36, -90, 72, 124], bow: [-22
 /** 画在手上。红色和更高的品质会闪几颗小星星 */
 function wn9(o, a, atk, pz) {
   const r = wr9(o), k = o.wk, t = o.t || 0, pts = { sword: [[-7, -52], [8, -34], [2, -66]], staff: [[-15, -64], [15, -50], [2, -74]], bow: [[-4, -40], [14, -18], [0, 38]], claw: [[-14, -10], [13, 8], [4, -18]], gun: [[30, -22], [-20, -28], [10, -24]] }[k], dw = () => { X.lineJoin = X.lineCap = 'round'; WND9[k](r); };
-  if (k == 'sword') { if (pz) X.rotate(-a + pz.wr); else if (atk) X.rotate(0.15 + Math.PI); else X.rotate(-a + (o.part ? 0.85 : 0.8)); g3('wq9s' + r, 0, WNB9[k], dw); wTip(0, -66); }
-  else if (k == 'staff') { X.rotate(pz ? -a + pz.wr : -a + (atk ? -0.12 : 0.42)); g3('wq9t' + r, 0, WNB9[k], dw); wTip(0, -72); }
-  else if (k == 'bow') { X.rotate(-a); const y = r > 3 ? 40 : 37, x = atk ? -12 : -4.4; X.lineJoin = 'round'; [[2.6, '#0006'], [1.3, r == 7 ? '#ffe27a' : '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(-4.4, -y); X.lineTo(x, 0); X.lineTo(-4.4, y); X.stroke(); }); if (atk) { wL([[x, 0], [26, 0]], 1.8, '#fff2dc'); X.save(); X.translate(28, 0); X.rotate(-Math.PI / 2); wnHt(0, 0, 1.1, WQP9[r][1], WQP9[r][3]); X.restore(); } g3('wq9b' + r, 0, WNB9[k], dw); wTip(-4, -y); }
-  else if (k == 'gun') { X.rotate(-a); g3('wq9g' + r, 0, WNB9[k], dw); wTip(20, -22); if (atk && o.at > 0.35 && o.at < 0.6) { star(X, 44, -9, 15, 6, '#ffffff', 6); star(X, 44, -9, 11, 4, WQP9[r][6] == '#ffffff' ? '#ffd23c' : WQP9[r][6], 6); } }
-  else { wTip(0, -16); X.translate(0, 3); X.rotate(t * (atk ? 20 : 0)); g3('wq9c' + r, 0, WNB9.claw, dw); }
+  if (k == 'sword') { if (pz) X.rotate(-a + pz.wr); else if (atk) X.rotate(0.15 + Math.PI); else X.rotate(-a + (o.part ? 0.85 : 0.8)); hd9('wq9s' + r, WNB9[k], dw); wTip(0, -66); }
+  else if (k == 'staff') { X.rotate(pz ? -a + pz.wr : -a + (atk ? -0.12 : 0.42)); hd9('wq9t' + r, WNB9[k], dw); wTip(0, -72); }
+  else if (k == 'bow') { X.rotate(-a); const y = r > 3 ? 40 : 37, x = atk ? -12 : -4.4; X.lineJoin = 'round'; [[2.6, '#0006'], [1.3, r == 7 ? '#ffe27a' : '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(-4.4, -y); X.lineTo(x, 0); X.lineTo(-4.4, y); X.stroke(); }); if (atk) { wL([[x, 0], [26, 0]], 1.8, '#fff2dc'); X.save(); X.translate(28, 0); X.rotate(-Math.PI / 2); wnHt(0, 0, 1.1, WQP9[r][1], WQP9[r][3]); X.restore(); } hd9('wq9b' + r, WNB9[k], dw); wTip(-4, -y); }
+  else if (k == 'gun') { X.rotate(-a); hd9('wq9g' + r, WNB9[k], dw); wTip(20, -22); if (atk && o.at > 0.35 && o.at < 0.6) { star(X, 44, -9, 15, 6, '#ffffff', 6); star(X, 44, -9, 11, 4, WQP9[r][6] == '#ffffff' ? '#ffd23c' : WQP9[r][6], 6); } }
+  else { wTip(0, -16); X.translate(0, 3); X.rotate(t * (atk ? 20 : 0)); hd9('wq9c' + r, WNB9.claw, dw); }
   if (r > 4 && pts) pts.forEach(([x, y], i) => { const q = Math.sin(t * 3.4 + i * 2.1); if (q > 0) star(X, x, y, 2 + q * 5, 0.7 + q * 0.7, i % 2 ? WQP9[r][6] : '#ffffff', 4); });
 }
 /* 背包、商店、掉在地上的图标用同一套造型 */
@@ -17251,6 +17255,303 @@ const zc9Ar = (q, k) => { X.save(); X.scale(k, 1); X.scale(1 / HU, 1 / HU); X.li
   [-1, 1].forEach((s) => { X.save(); X.translate(s * 8.6, -41); X.scale(s, 1); X.rotate(-0.38); wP(J == 'mag' ? 'M-3.800 -2L-3.600 12L3.800 12L4.800 -2Z' : 'M-3.800 -2L-3.900 7L5.200 6L5 -2Z', wnG(R9, -4, -3, 5, 10), P[3], 1); X.restore(); });
   zc9Skt(J, R9, 7.4); X.save(); const d = 'M-4 -45Q0 -42.500 4 -45L8.600 -43.500L8 -28L-8 -28L-8.600 -43.500Z'; X.clip(new Path2D(d)); X.translate(0, -45); zc9Top(J, R9); X.restore(); wP(d, '#0000', P[3], 1.2);
   [-1, 1].forEach((s) => { X.save(); X.translate(s * 8.6, -41); X.scale(s, 1); X.rotate(-0.38); zc9Arm(J, R9); X.restore(); }); X.restore(); } finally { X = o; } }; }
+
+/* ============================ 4z59. v2.65：99 对翅膀全部重画。每套按自己的主题做造型，线条、上光和武器用同一套画笔 ============================
+ * 右半边：翅根在 (0,0)，x 往外，y 往上是负。零件都是「根在原点、朝上」，角度 0 = 朝上，往右转为正 */
+const yv9L = (a, b, k) => a + (b - a) * k, yv9C = (x, y, r) => { const k = r * 0.5523; return `M${nN(x - r)} ${nN(y)}C${nN(x - r)} ${nN(y - k)} ${nN(x - k)} ${nN(y - r)} ${nN(x)} ${nN(y - r)}C${nN(x + k)} ${nN(y - r)} ${nN(x + r)} ${nN(y - k)} ${nN(x + r)} ${nN(y)}C${nN(x + r)} ${nN(y + k)} ${nN(x + k)} ${nN(y + r)} ${nN(x)} ${nN(y + r)}C${nN(x - k)} ${nN(y + r)} ${nN(x - r)} ${nN(y + k)} ${nN(x - r)} ${nN(y)}Z`; };
+const yv9B = (x, y, r, c, o = 1) => pl9(yv9C(x, y, r), c, o);
+/** 一团毛、云、奶油：外面一圈线，里面不分格 */
+const yv9P = (L, c) => { L.forEach(([x, y, r]) => el(X, x, y, r + NL, r + NL, nLn(c))); L.forEach(([x, y, r]) => { const q = NQ[c], g = X.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.1, x, y, r); g.addColorStop(0, q[0]); g.addColorStop(0.55, nMq(c, 0, 1, 0.6)); g.addColorStop(1, q[1]); el(X, x, y, r, r, g); }); L.forEach(([x, y, r]) => el(X, x - r * 0.35, y - r * 0.45, r * 0.24, r * 0.17, '#ffffffd0')); };
+const yv9A = (u) => { const a = 2 * u * (1 - u), b = u * u; return [a * 20 + b * 58, a * -60 + b * -54]; };
+const yv9F = (n, a0, a1, l0, l1, u0, u1, f) => { for (let i = n - 1; i >= 0; i--) { const k = n > 1 ? i / (n - 1) : 0, [x, y] = yv9A(yv9L(u0, u1, k)); nAt(x, y, yv9L(a0, a1, Math.pow(k, 0.92)), () => f(yv9L(l0, l1, k), i, k)); } };
+const yv9K = (h) => { const k = '^' + h; if (!NQ[k]) NQ[k] = [mixc(h, '#ffffff', 0.62), h, mixc(dk(h, 0.74), '#7a2a78', 0.16)]; return k; },  yv9I = (h, k) => yv9K(mixc(h, '#ffffff', k));
+/** 圆滚滚的羽毛 */
+const yv9E = (l, w, c, tip) => { pl9(`M0 2C${nN(-w * 0.9)} ${nN(-l * 0.2)} ${nN(-w * 1.15)} ${nN(-l * 0.72)} ${nN(-w * 0.35)} ${nN(-l * 0.95)}C${nN(w * 0.1)} ${nN(-l * 1.04)} ${nN(w * 0.8)} ${nN(-l * 0.98)} ${nN(w * 1.02)} ${nN(-l * 0.76)}C${nN(w * 1.25)} ${nN(-l * 0.45)} ${nN(w * 0.8)} ${nN(-l * 0.16)} 0 2Z`, c, 1); if (tip) { X.save(); X.clip(nPt9(`M0 2C${nN(-w * 0.9)} ${nN(-l * 0.2)} ${nN(-w * 1.15)} ${nN(-l * 0.72)} ${nN(-w * 0.35)} ${nN(-l * 0.95)}C${nN(w * 0.1)} ${nN(-l * 1.04)} ${nN(w * 0.8)} ${nN(-l * 0.98)} ${nN(w * 1.02)} ${nN(-l * 0.76)}C${nN(w * 1.25)} ${nN(-l * 0.45)} ${nN(w * 0.8)} ${nN(-l * 0.16)} 0 2Z`)); pl9(`M${nN(-w * 2)} ${nN(-l * 0.7)}Q${nN(-w * 0.6)} ${nN(-l * 0.84)} 0 ${nN(-l * 0.66)}Q${nN(w * 0.7)} ${nN(-l * 0.8)} ${nN(w * 2)} ${nN(-l * 0.62)}L${nN(w * 2)} ${nN(-l * 1.2)}L${nN(-w * 2)} ${nN(-l * 1.2)}Z`, tip, 1); X.restore(); nIk(nPt9(`M0 2C${nN(-w * 0.9)} ${nN(-l * 0.2)} ${nN(-w * 1.15)} ${nN(-l * 0.72)} ${nN(-w * 0.35)} ${nN(-l * 0.95)}C${nN(w * 0.1)} ${nN(-l * 1.04)} ${nN(w * 0.8)} ${nN(-l * 0.98)} ${nN(w * 1.02)} ${nN(-l * 0.76)}C${nN(w * 1.25)} ${nN(-l * 0.45)} ${nN(w * 0.8)} ${nN(-l * 0.16)} 0 2Z`), NL, nLn(c)); } X.strokeStyle = nLn(c); X.globalAlpha *= 0.45; X.lineWidth = 0.9; X.beginPath(); X.moveTo(0, -l * 0.08); X.quadraticCurveTo(w * 0.24, -l * 0.4, w * 0.2, -l * 0.66); X.stroke(); X.globalAlpha /= 0.45; X.strokeStyle = '#ffffffc0'; X.lineWidth = 1.5; X.beginPath(); X.moveTo(-w * 0.5, -l * 0.42); X.quadraticCurveTo(-w * 0.66, -l * 0.64, -w * 0.36, -l * 0.82); X.stroke(); };
+/** 翅膀里的小零件：主题本身做成羽毛。l 长 */
+const YV9U = {
+  carrot: (l) => { const c = yv9K('#ff8f2e'); pl9(`M0 ${nN(-l)}C${nN(l * 0.12)} ${nN(-l * 0.7)} ${nN(l * 0.22)} ${nN(-l * 0.3)} ${nN(l * 0.13)} -4Q0 3 ${nN(-l * 0.13)} -4C${nN(-l * 0.22)} ${nN(-l * 0.3)} ${nN(-l * 0.12)} ${nN(-l * 0.7)} 0 ${nN(-l)}Z`, c); X.strokeStyle = nLn(c); X.lineWidth = 1.3; [0.26, 0.44, 0.62].forEach((u, i) => { const s = i % 2 ? -1 : 1, w = l * 0.15 * (1 - u * 0.6); X.beginPath(); X.moveTo(s * w, -l * u); X.lineTo(s * w * 0.1, -l * u - 1); X.stroke(); }); },
+  egg: (l, i) => { pl9(`M0 0C${nN(-l * 0.16)} ${nN(-l * 0.2)} ${nN(-l * 0.3)} ${nN(-l * 0.5)} ${nN(-l * 0.24)} ${nN(-l * 0.72)}C${nN(-l * 0.2)} ${nN(-l * 1.02)} ${nN(l * 0.06)} ${nN(-l * 1.04)} ${nN(l * 0.16)} ${nN(-l * 0.92)}C${nN(l * 0.34)} ${nN(-l * 0.8)} ${nN(l * 0.24)} ${nN(-l * 0.58)} ${nN(l * 0.24)} ${nN(-l * 0.46)}C${nN(l * 0.22)} ${nN(-l * 0.24)} ${nN(l * 0.1)} ${nN(-l * 0.14)} 0 0Z`, yv9K('#fdf6ea'), 1); yv9B(0, -l * 0.68, l * 0.145, yv9K('#ffb81e')); el(X, -l * 0.05, -l * 0.73, l * 0.045, l * 0.03, '#fff'); void i; },
+  corn: (l) => { const c = yv9K('#ffd02e'), p = `M0 ${nN(-l)}C${nN(l * 0.17)} ${nN(-l * 0.86)} ${nN(l * 0.19)} ${nN(-l * 0.3)} ${nN(l * 0.1)} 0L${nN(-l * 0.1)} 0C${nN(-l * 0.19)} ${nN(-l * 0.3)} ${nN(-l * 0.17)} ${nN(-l * 0.86)} 0 ${nN(-l)}Z`; pl9(p, c); X.save(); X.clip(nPt9(p)); X.strokeStyle = '#c0780a'; X.lineWidth = 0.9; for (let y = 0.12; y < 1; y += 0.115) { X.beginPath(); X.moveTo(-l * 0.2, -l * y); X.quadraticCurveTo(0, -l * y + 2, l * 0.2, -l * y); X.stroke(); } [-0.05, 0.05].forEach((x) => { X.beginPath(); X.moveTo(x * l, 0); X.lineTo(x * l * 0.8, -l); X.stroke(); }); X.restore(); nIk(nPt9(p), NL, nLn(c)); [-1, 1].forEach((s) => nAt(0, 2, s * 0.26, () => pl9(`M0 0C${nN(s * l * 0.24)} ${nN(-l * 0.14)} ${nN(s * l * 0.2)} ${nN(-l * 0.46)} ${nN(s * l * 0.06)} ${nN(-l * 0.62)}C${nN(s * l * 0.02)} ${nN(-l * 0.4)} 0 ${nN(-l * 0.2)} 0 0Z`, yv9K('#6cc043')))); },
+  ban: (l) => { pl9(`M-4 0C${nN(-l * 0.16)} ${nN(-l * 0.44)} ${nN(l * 0.02)} ${nN(-l * 0.84)} ${nN(l * 0.32)} ${nN(-l)}L${nN(l * 0.38)} ${nN(-l * 0.93)}C${nN(l * 0.24)} ${nN(-l * 0.74)} ${nN(l * 0.18)} ${nN(-l * 0.4)} 5 0Z`, yv9K('#ffdb3c')); pl9(`M${nN(l * 0.24)} ${nN(-l * 0.95)}L${nN(l * 0.34)} ${nN(-l * 1.05)}L${nN(l * 0.42)} ${nN(-l * 0.95)}L${nN(l * 0.32)} ${nN(-l * 0.86)}Z`, yv9K('#8a5a2a')); X.strokeStyle = '#c98a08'; X.lineWidth = 1.2; X.beginPath(); X.moveTo(0, -l * 0.1); X.quadraticCurveTo(0, -l * 0.6, l * 0.26, -l * 0.88); X.stroke(); },
+  bone: (l) => { const c = yv9K('#f6efdc'); [[-0.085, -0.93], [0.085, -0.95]].forEach(([x, y]) => yv9B(l * x, l * y, l * 0.1, c)); pl9(`M${nN(-l * 0.055)} 2L${nN(-l * 0.05)} ${nN(-l * 0.88)}Q0 ${nN(-l * 0.96)} ${nN(l * 0.05)} ${nN(-l * 0.88)}L${nN(l * 0.055)} 2Z`, c); },
+  bulb: (l) => { pl9(`M${nN(-l * 0.09)} ${nN(-l * 0.42)}C${nN(-l * 0.1)} ${nN(-l * 0.56)} ${nN(-l * 0.23)} ${nN(-l * 0.6)} ${nN(-l * 0.23)} ${nN(-l * 0.77)}C${nN(-l * 0.23)} ${nN(-l * 1.07)} ${nN(l * 0.23)} ${nN(-l * 1.07)} ${nN(l * 0.23)} ${nN(-l * 0.77)}C${nN(l * 0.23)} ${nN(-l * 0.6)} ${nN(l * 0.1)} ${nN(-l * 0.56)} ${nN(l * 0.09)} ${nN(-l * 0.42)}Z`, yv9K('#ffe14a')); X.strokeStyle = '#d0700a'; X.lineWidth = 1.4; X.stroke(nPt9(`M${nN(-l * 0.05)} ${nN(-l * 0.44)}L${nN(-l * 0.09)} ${nN(-l * 0.7)}L0 ${nN(-l * 0.62)}L${nN(l * 0.09)} ${nN(-l * 0.7)}L${nN(l * 0.05)} ${nN(-l * 0.44)}`)); el(X, -l * 0.1, -l * 0.84, l * 0.05, l * 0.07, '#ffffffe0'); hx9(-l * 0.09, -l * 0.44, l * 0.09, -l * 0.2, yv9K('#9fb0c9'), 2); pl9(`M${nN(-l * 0.05)} ${nN(-l * 0.2)}L${nN(-l * 0.03)} 2L${nN(l * 0.03)} 2L${nN(l * 0.05)} ${nN(-l * 0.2)}Z`, 'S'); },
+  drum: (l) => { const b = yv9K('#fbf1e0'); pl9(`M-3 2L-3 ${nN(-l * 0.4)}L3 ${nN(-l * 0.4)}L3 2Z`, b); pl9(`M0 ${nN(-l * 0.26)}C${nN(-l * 0.16)} ${nN(-l * 0.34)} ${nN(-l * 0.3)} ${nN(-l * 0.6)} ${nN(-l * 0.2)} ${nN(-l * 0.84)}C${nN(-l * 0.1)} ${nN(-l * 1.06)} ${nN(l * 0.18)} ${nN(-l * 1.04)} ${nN(l * 0.23)} ${nN(-l * 0.8)}C${nN(l * 0.28)} ${nN(-l * 0.56)} ${nN(l * 0.14)} ${nN(-l * 0.32)} 0 ${nN(-l * 0.26)}Z`, yv9K('#d9853c')); el(X, -l * 0.08, -l * 0.78, l * 0.045, l * 0.09, '#ffffff90'); },
+  fry: (l, i) => { hx9(-l * 0.085, -l, l * 0.085, 2, yv9K(i % 2 ? '#ffe06a' : '#ffcb35'), 1.6); },
+  cane: (l, i) => { const c = 'W', p = `M${nN(-l * 0.07)} 2L${nN(-l * 0.07)} ${nN(-l * 0.74)}C${nN(-l * 0.07)} ${nN(-l * 1.06)} ${nN(l * 0.38)} ${nN(-l * 1.06)} ${nN(l * 0.38)} ${nN(-l * 0.74)}L${nN(l * 0.24)} ${nN(-l * 0.72)}C${nN(l * 0.24)} ${nN(-l * 0.88)} ${nN(l * 0.08)} ${nN(-l * 0.88)} ${nN(l * 0.08)} ${nN(-l * 0.74)}L${nN(l * 0.08)} 2Z`; pl9(p, c); X.save(); X.clip(nPt9(p)); X.strokeStyle = i % 2 ? '#3aa85a' : '#e8304a'; X.lineWidth = l * 0.075; for (let j = 0; j < 6; j++) { X.beginPath(); X.moveTo(-l * 0.14, -l * (0.04 + j * 0.16)); X.lineTo(l * 0.16, -l * (0.14 + j * 0.16)); X.stroke(); } X.beginPath(); X.moveTo(l * 0.15, -l * 1.1); X.lineTo(l * 0.18, -l * 0.8); X.moveTo(l * 0.4, -l * 0.98); X.lineTo(l * 0.24, -l * 0.8); X.stroke(); X.restore(); nIk(nPt9(p), NL, '#5a1a30'); },
+  dan: (l) => { hx9(-2, -l, 2, 2, yv9K('#c98a4a'), 1); ['#8fd46a', '#fffaf0', '#ff9ac0'].forEach((c, j) => yv9B(0, -l * (0.36 + j * 0.24), l * 0.135, yv9K(c))); },
+  coin: (l) => { pl9(`M-3 2L-2.500 ${nN(-l * 0.6)}L2.500 ${nN(-l * 0.6)}L3 2Z`, yv9K('#d8303a')); yv9B(0, -l * 0.78, l * 0.2, 'G'); X.strokeStyle = '#8a4a08'; X.lineWidth = 1; X.beginPath(); X.arc(0, -l * 0.78, l * 0.145, 0, TAU); X.stroke(); X.fillStyle = '#7a3c08'; X.fillRect(-l * 0.045, -l * 0.825, l * 0.09, l * 0.09); },
+  bolt: (l, i, P) => { const c = P[i % 2]; pl9(`M${nN(-l * 0.02)} 2L${nN(-l * 0.15)} ${nN(-l * 0.46)}L${nN(-l * 0.02)} ${nN(-l * 0.44)}L${nN(-l * 0.1)} ${nN(-l * 0.76)}L${nN(l * 0.02)} ${nN(-l * 0.73)}L${nN(l * 0.08)} ${nN(-l)}L${nN(l * 0.17)} ${nN(-l * 0.6)}L${nN(l * 0.06)} ${nN(-l * 0.62)}L${nN(l * 0.15)} ${nN(-l * 0.3)}L${nN(l * 0.05)} ${nN(-l * 0.32)}Z`, c); },
+  lol: (l, i) => { hx9(-1.8, -l * 0.62, 1.8, 2, 'W', 1); const c = yv9K(['#ff6ab4', '#5ac8ff', '#ffcf3c', '#a97aff'][i % 4]), y = -l * 0.74, R = l * 0.23; yv9B(0, y, R, c); X.strokeStyle = '#ffffff'; X.lineWidth = R * 0.2; X.lineCap = 'round'; X.beginPath(); for (let j = 0; j < 30; j++) { const a = j * 0.42, q = (j / 30) * R * 0.86; X.lineTo(Math.cos(a) * q, y + Math.sin(a) * q); } X.stroke(); },
+  eye: (l, i, P) => { yv9E(l * 0.96, l * 0.15, P[i % 2], P[2]); yv9B(l * 0.02, -l * 0.72, l * 0.125, 'W'); yv9B(l * 0.03, -l * 0.72, l * 0.078, P[2]); el(X, l * 0.03, -l * 0.72, l * 0.035, l * 0.04, '#1a1030'); el(X, 0, -l * 0.76, l * 0.022, l * 0.022, '#fff'); },
+  fwk: (l, i, P) => { NP9.spike(l * 0.9, l * 0.06, P[i % 3]); stz(0, -l * 0.86, l * 0.16, P[(i + 1) % 3]); [-1, 1].forEach((s) => nAt(0, -l * 0.42, s * 0.6, () => { NP9.spike(l * 0.3, l * 0.03, P[(i + 2) % 3]); yv9B(0, -l * 0.32, l * 0.035, P[(i + 2) % 3]); })); },
+};
+/** 花纹：印在蝴蝶、蝙蝠翅膀上 */
+const YV9M = {
+  dot: (x, y, r, P) => yv9B(x, y, r, P[2]), ring: (x, y, r, P) => { yv9B(x, y, r, P[2]); yv9B(x, y, r * 0.58, P[1]); }, hole: (x, y, r, P) => { el(X, x, y, r, r * 0.92, nLn(P[2])); el(X, x + r * 0.1, y + r * 0.14, r * 0.8, r * 0.7, NQ[P[2]][1]); }, pearl: (x, y, r) => { yv9B(x, y, r * 0.86, yv9K('#5a3020')); }, chip: (x, y, r) => nAt(x, y, x, () => pl9(`M${nN(-r * 0.7)} ${nN(r * 0.5)}L0 ${nN(-r * 0.8)}L${nN(r * 0.8)} ${nN(r * 0.4)}Z`, yv9K('#5a3018'))),
+  spr: (x, y, r) => { [['#ffffff', 0, 0, 0.4], ['#5ad0ff', 1.1, 0.5, 1.5], ['#ffe14a', -1, 0.8, 2.4], ['#8a6aff', 0.4, -1.1, 0.9]].forEach(([c, a, b, t]) => nAt(x + a * r, y + b * r, t, () => { X.lineCap = 'round'; X.strokeStyle = '#7a2048'; X.lineWidth = r * 0.52; X.beginPath(); X.moveTo(-r * 0.36, 0); X.lineTo(r * 0.36, 0); X.stroke(); X.strokeStyle = c; X.lineWidth = r * 0.32; X.stroke(); })); },
+  hex: (x, y, r, P) => { let d = ''; for (let i = 0; i < 6; i++) d += `${i ? 'L' : 'M'}${nN(x + Math.cos((i * TAU) / 6) * r)} ${nN(y + Math.sin((i * TAU) / 6) * r)}`; pl9(d + 'Z', P[2]); el(X, x - r * 0.3, y - r * 0.3, r * 0.24, r * 0.16, '#ffffffc0'); },
+  swl: (x, y, r) => { yv9B(x, y, r * 1.1, 'W'); X.strokeStyle = '#ff4aa0'; X.lineWidth = r * 0.24; X.lineCap = 'round'; X.beginPath(); for (let j = 0; j < 26; j++) { const a = j * 0.46, q = (j / 26) * r * 0.95; X.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } X.stroke(); },
+  paw: (x, y, r, P) => { [[-0.72, -0.35], [-0.26, -0.82], [0.28, -0.82], [0.74, -0.35]].forEach(([a, b]) => yv9B(x + a * r, y + b * r, r * 0.25, P[2])); pl9(`M${nN(x)} ${nN(y - r * 0.2)}C${nN(x + r * 0.6)} ${nN(y - r * 0.1)} ${nN(x + r * 0.7)} ${nN(y + r * 0.7)} ${nN(x)} ${nN(y + r * 0.6)}C${nN(x - r * 0.7)} ${nN(y + r * 0.7)} ${nN(x - r * 0.6)} ${nN(y - r * 0.1)} ${nN(x)} ${nN(y - r * 0.2)}Z`, P[2]); },
+  star: (x, y, r, P) => stz(x, y, r, P[2]), hrt: (x, y, r, P) => hrt9(x, y, r * 0.85, P[2], 0), moon: (x, y, r, P) => at9('moon', x - r * 0.2, y + r, 0.3, r * 2, r, P[2]),
+  face: (x, y, r) => { [[-0.55, -0.3], [0.45, -0.42]].forEach(([a, b]) => pl9(`M${nN(x + a * r - r * 0.36)} ${nN(y + b * r + r * 0.2)}L${nN(x + a * r)} ${nN(y + b * r - r * 0.4)}L${nN(x + a * r + r * 0.36)} ${nN(y + b * r + r * 0.16)}Z`, 'Y')); pl9(`M${nN(x - r)} ${nN(y + r * 0.2)}Q${nN(x)} ${nN(y + r * 0.7)} ${nN(x + r)} ${nN(y + r * 0.1)}Q${nN(x + r * 0.6)} ${nN(y + r * 1.1)} ${nN(x)} ${nN(y + r * 1.05)}Q${nN(x - r * 0.7)} ${nN(y + r * 1)} ${nN(x - r)} ${nN(y + r * 0.2)}Z`, 'Y'); },
+  lace: (x, y, r) => nAt(x, y, 0.5, () => { X.lineCap = 'round'; X.strokeStyle = '#3a1a10'; X.lineWidth = r * 0.42; const f = () => { X.beginPath(); X.moveTo(0, -r); X.lineTo(0, r); [-0.6, 0, 0.6].forEach((q) => { X.moveTo(-r * 0.4, q * r); X.lineTo(r * 0.4, q * r); }); X.stroke(); }; f(); X.strokeStyle = '#fffaf0'; X.lineWidth = r * 0.22; f(); }),
+  gal: (x, y, r) => { star(X, x, y, r, r * 0.2, '#ffffff', 4); el(X, x + r, y + r * 0.8, r * 0.13, r * 0.13, '#bff6ff'); el(X, x - r * 0.9, y + r * 0.6, r * 0.1, r * 0.1, '#ffd0ff'); },
+};
+/** 翅膀造型。P = 三种颜色，H = 三种颜色的色码，o = 选项 */
+const YV9S = {
+  ang: (P, H, o) => { const T = o.tip ? P[2] : 0; yv9F(7, 0.86, 2.62, 64, 34, 1, 0.12, (l, i) => yv9E(l, l * 0.145 + 1.6, o.rb ? yv9K(['#ff9ac8', '#ffc07a', '#fff08a', '#9af0b0', '#8ad8ff', '#a9a8ff', '#e0a8ff'][i]) : P[0], T)); yv9F(6, 0.98, 2.66, 43, 24, 0.94, 0.1, (l) => yv9E(l, l * 0.17 + 1.4, P[1])); yv9F(5, 1.1, 2.6, 25, 16, 0.86, 0.14, (l) => yv9E(l, l * 0.22 + 1.2, o.in ? P[2] : P[0])); if (o.str) { X.strokeStyle = NQ[P[2]][2]; X.lineWidth = 3; X.lineCap = 'round'; [[86, -82, 74, -70], [100, -58, 85, -54], [96, -34, 82, -36]].forEach(([a, b, c, d]) => { X.beginPath(); X.moveTo(a, b); X.lineTo(c, d); X.stroke(); }); } yv9P([0.1, 0.3, 0.5, 0.7, 0.88, 1].map((u, i) => [...yv9A(u), 7.6 + (i % 2) * 1.5]), o.fur ? yv9K(o.fur) : P[1]); },
+  swan: (P, H, o) => { const T = o.tip ? P[2] : 0; yv9F(8, 0.2, 2.3, 82, 34, 0.9, 0.06, (l, i) => (o.sh ? NP9.feather(l, l * 0.13 + 1.5, i % 2 && o.mix ? P[1] : P[0]) : yv9E(l, l * 0.12 + 2, i % 2 && o.mix ? P[1] : P[0], T))); yv9F(6, 0.4, 2.35, 54, 25, 0.86, 0.08, (l) => yv9E(l, l * 0.145 + 1.6, P[1], o.t2 ? P[2] : 0)); yv9F(4, 0.7, 2.3, 28, 18, 0.74, 0.12, (l) => yv9E(l, l * 0.2 + 1.4, P[2])); rop([0, 2, 10, -30, 30, -52, 54, -56], 7.5, o.arm || (o.r > 2 ? 'G' : P[1])); },
+  bat: (P, H, o) => { const W0 = [32, -64], T = o.d ? [[92, -96], [114, -44], [98, 4], [64, 36], [22, 34]] : [[94, -82], [108, -30], [86, 14], [50, 36], [12, 24]], md = (a, b, k = 0.77) => `${nN(((a[0] + b[0]) / 2) * k + 5)} ${nN(((a[1] + b[1]) / 2) * k - 7)}`; pl9(`M0 4Q4 -36 ${W0.join(' ')}L${T[4].join(' ')}Q8 8 0 4Z`, P[o.alt ? 1 : 0]); for (let i = 3; i >= 0; i--) pl9(`M${W0.join(' ')}L${T[i].join(' ')}Q${md(T[i], T[i + 1])} ${T[i + 1].join(' ')}Z`, P[o.alt ? i % 2 : 0]);
+    if (!o.alt) { X.globalAlpha *= 0.8; for (let i = 3; i >= 0; i--) { const s = (p, k) => [nN(yv9L(W0[0], p[0], k)), nN(yv9L(W0[1], p[1], k))], a = s(T[i], 0.62), b = s(T[i + 1], 0.62); X.fillStyle = NQ[P[1]][1] + '99'; X.fill(nPt9(`M${W0.join(' ')}L${a.join(' ')}Q${md(a, b, 0.86)} ${b.join(' ')}Z`)); } X.globalAlpha /= 0.8; }
+    if (o.m) [[86, -48, 9], [74, -9, 8], [46, 6, 7]].forEach(([x, y, r]) => YV9M[o.m](x, y, r, P)); T.slice(0, 4).forEach(([x, y], i) => rop([W0[0], W0[1], (W0[0] + x) / 2 + 4, (W0[1] + y) / 2 - 5, x, y], 4.4 - i * 0.3, P[o.bn == null ? 2 : o.bn])); rop([W0[0], W0[1], 22, -10, T[4][0], T[4][1]], 3.4, P[o.bn == null ? 2 : o.bn]);
+    if (o.d) { [0.2, 0.42, 0.64, 0.84].forEach((u) => { const q = yv9A(u); nAt(yv9L(0, 32, u) - 3, yv9L(4, -64, u), -0.75, () => NP9.horn(13, 4, o.r > 2 ? 'G' : P[2], 0.2)); void q; }); T.slice(0, 4).forEach(([x, y], i) => nAt(x, y, 0.7 + i * 0.5, () => NP9.horn(12, 3.6, 'X', 0.25))); }
+    rop([0, 4, 6, -28, 18, -50, W0[0], W0[1]], o.d ? 9.5 : 7.5, o.r > 2 ? 'G' : P[2]); nAt(W0[0], W0[1], -0.1, () => NP9.horn(o.d ? 26 : 19, 4.6, 'X', 0.36)); },
+  fly: (P, H, o) => { const U9 = 'M2 -2C0 -40 30 -98 76 -92C112 -86 108 -30 68 -10C46 2 18 4 2 -2Z', L9 = o.tl ? 'M2 2C24 -2 64 0 74 26C80 44 68 56 62 62C66 76 62 88 54 92C50 82 48 74 44 66C28 58 8 26 2 2Z' : 'M2 2C24 -2 66 2 76 28C84 56 58 78 38 62C24 50 8 24 2 2Z'; pl9(L9, P[1]); nAt(12, 10, 0, () => pl9(L9, P[0], 1), 0.7); pl9(U9, P[0]); nAt(11, -9, 0, () => pl9(U9, P[1], 1), 0.72);
+    if (o.ice) { pl9('M8 -14C10 -46 34 -84 70 -80C94 -76 98 -52 84 -40C80 -30 74 -36 70 -28C66 -20 58 -30 52 -20C46 -10 38 -22 32 -14C26 -6 14 -8 8 -14Z', P[2]); } X.strokeStyle = nLn(P[0]); X.globalAlpha *= 0.35; X.lineWidth = 1.2; [[70, -78], [88, -48], [66, -18], [62, 28], [44, 52]].forEach(([x, y]) => { X.beginPath(); X.moveTo(6, y > 0 ? 4 : -6); X.quadraticCurveTo(x * 0.4, y * 0.7, x, y); X.stroke(); }); X.globalAlpha /= 0.35;
+    const M = YV9M[o.m || 'ring']; [[72, -66, 11], [86, -42, 8], [52, -32, 8], [44, -62, 6.5], [56, 26, 9], [40, 44, 6]].forEach(([x, y, r]) => M(x, y, r, P)); if (o.r > 1) [[60, -89], [80, -88], [96, -78], [103, -60], [98, -40], [76, 40], [66, 60]].forEach(([x, y]) => el(X, x - 3, y + 1.500, 2.2, 2.2, '#ffffff')); },
+  fry: (P, H, o) => { [[2.5, 56, 13, 1], [1.95, 76, 15, 0], [1.2, 94, 17, 1], [0.55, 104, 18, 0]].forEach(([a, l, w, c], i) => nAt(3, -2 + i * -1.5, a, () => { NP9.leaf(l, w, P[c]); X.strokeStyle = '#ffffff99'; X.lineWidth = 1.1; [0.3, 0.45, 0.6, 0.75].forEach((u) => [-1, 1].forEach((s) => { X.beginPath(); X.moveTo(0, -l * u); X.quadraticCurveTo(s * w * 0.4, -l * u - 2, s * w * 0.66 * (1.1 - Math.abs(u - 0.4)), -l * u - 9); X.stroke(); })); if (o.gem) dia9(0, -l * 0.52, 5, 9, P[2]); yv9B(0, -l + 1, 4.4, P[2]); })); },
+  fin: (P, H, o) => { const N = o.n || 6, A = [...Array(N)].map((_, i) => { const k = i / (N - 1), a = yv9L(0.42, 2.45, k), l = [98, 108, 96, 82, 66, 50, 40][i] || 40; return [Math.sin(a) * l + 2, -Math.cos(a) * l]; }); for (let i = N - 2; i >= 0; i--) { const a = A[i], b = A[i + 1], m = [(a[0] + b[0]) * 0.41, (a[1] + b[1]) * 0.41]; pl9(`M0 0L${nN(a[0])} ${nN(a[1])}Q${nN(m[0])} ${nN(m[1])} ${nN(b[0])} ${nN(b[1])}Z`, P[o.alt ? i % 2 : 0]); X.fillStyle = NQ[P[1]][1] + 'b0'; X.fill(nPt9(`M0 0L${nN(a[0] * 0.58)} ${nN(a[1] * 0.58)}Q${nN(m[0] * 0.62)} ${nN(m[1] * 0.62)} ${nN(b[0] * 0.58)} ${nN(b[1] * 0.58)}Z`)); }
+    A.forEach(([x, y], i) => { rop([0, 0, x * 0.5 - y * 0.05, y * 0.5 + x * 0.02 - 2, x, y], 3.6 - i * 0.2, P[2]); if (o.r > 1) yv9B(x, y, 3.8, o.r > 2 ? 'G' : P[2]); }); if (o.sc) for (let j = 0; j < 4; j++) for (let i = 0; i <= j; i++) { const a = 0.85 + (i + 0.5) * (1.3 / (j + 1)), d = 20 + j * 10; nAt(Math.sin(a) * d, -Math.cos(a) * d, a, () => pl9('M-6 0Q-6 -9 0 -10Q6 -9 6 0Q0 3 -6 0Z', j % 2 ? P[1] : P[0])); } [[84, -40, 5], [70, -8, 4], [58, -62, 4], [40, 12, 3.4]].forEach(([x, y, r]) => { el(X, x, y, r, r, '#ffffff55'); X.strokeStyle = '#ffffffd0'; X.lineWidth = 1.1; X.beginPath(); X.arc(x, y, r, 0, TAU); X.stroke(); el(X, x - r * 0.3, y - r * 0.35, r * 0.26, r * 0.2, '#fff'); }); },
+  lef: (P, H, o) => { const k0 = o.k || 'leaf', vn = (l, w) => { X.strokeStyle = nLn(P[0]); X.globalAlpha *= 0.4; X.lineWidth = 1.1; [0.25, 0.42, 0.58, 0.73].forEach((u) => [-1, 1].forEach((s) => { X.beginPath(); X.moveTo(0, -l * u); X.lineTo(s * w * 0.62 * (1.15 - Math.abs(u - 0.35)), -l * u - w * 0.5); X.stroke(); })); X.globalAlpha /= 0.4; };
+    const lf = (l, i) => { const c = P[i % 2]; if (k0 == 'let') { const w = l * 0.27; pl9(`M0 2C${nN(-w * 0.8)} ${nN(-l * 0.1)} ${nN(-w * 1.3)} ${nN(-l * 0.24)} ${nN(-w * 0.95)} ${nN(-l * 0.38)}C${nN(-w * 1.5)} ${nN(-l * 0.46)} ${nN(-w * 1.4)} ${nN(-l * 0.66)} ${nN(-w)} ${nN(-l * 0.7)}C${nN(-w * 1.1)} ${nN(-l * 0.92)} ${nN(-w * 0.4)} ${nN(-l * 1)} ${nN(-w * 0.1)} ${nN(-l * 0.92)}C${nN(w * 0.3)} ${nN(-l * 1.08)} ${nN(w * 1)} ${nN(-l * 0.92)} ${nN(w * 0.95)} ${nN(-l * 0.72)}C${nN(w * 1.5)} ${nN(-l * 0.64)} ${nN(w * 1.4)} ${nN(-l * 0.42)} ${nN(w * 1)} ${nN(-l * 0.4)}C${nN(w * 1.2)} ${nN(-l * 0.2)} ${nN(w * 0.7)} ${nN(-l * 0.08)} 0 2Z`, c); pl9(`M-3.500 2L-1 ${nN(-l * 0.76)}L1 ${nN(-l * 0.76)}L3.500 2Z`, yv9K('#f4ffe4'), 1); X.strokeStyle = '#ffffffb0'; X.lineWidth = 1.6; [0.3, 0.46, 0.6].forEach((u) => [-1, 1].forEach((s) => { X.beginPath(); X.moveTo(0, -l * u); X.lineTo(s * w * 0.8, -l * u - w * 0.42); X.stroke(); })); }
+      else if (k0 == 'map') { NP9.rib && hx9(-1.6, -l * 0.4, 1.6, 2, yv9K('#a85a2a'), 1); nAt(0, -l * 0.3, 0, () => { const z = l * 0.014; pl9('M0 0L-9 3L-8 -4L-24 -6L-19 -12L-28 -22L-20 -24L-21 -31L-12 -26L-10 -44L-4 -38L0 -52L4 -38L10 -44L12 -26L21 -31L20 -24L28 -22L19 -12L24 -6L8 -4L9 3Z'.replace(/-?\d+/g, (v) => nN(+v * z)), [P[0], P[1], P[2]][i % 3]); X.strokeStyle = nLn(P[0]); X.globalAlpha *= 0.4; X.lineWidth = 1; [[0, -46], [-20, -21], [20, -21]].forEach(([x, y]) => { X.beginPath(); X.moveTo(0, 0); X.lineTo(x * z, y * z); X.stroke(); }); X.globalAlpha /= 0.4; }); }
+      else if (k0 == 'clo') { rop([0, 0, 3, -l * 0.3, 0, -l * 0.62], 3.4, P[2]); [0, 1, 2, 3].forEach((j) => nAt(0, -l * 0.72, 0.785 + (j * TAU) / 4, () => { const z = l * 0.29; pl9(`M0 0C${nN(-z * 0.3)} ${nN(-z * 0.4)} ${nN(-z * 0.72)} ${nN(-z * 0.5)} ${nN(-z * 0.58)} ${nN(-z * 0.9)}C${nN(-z * 0.4)} ${nN(-z * 1.2)} 0 ${nN(-z * 1.1)} 0 ${nN(-z * 0.84)}C0 ${nN(-z * 1.1)} ${nN(z * 0.4)} ${nN(-z * 1.2)} ${nN(z * 0.58)} ${nN(-z * 0.9)}C${nN(z * 0.72)} ${nN(-z * 0.5)} ${nN(z * 0.3)} ${nN(-z * 0.4)} 0 0Z`, c); X.strokeStyle = '#ffffff88'; X.lineWidth = 1.1; X.beginPath(); X.moveTo(0, -z * 0.15); X.lineTo(0, -z * 0.66); X.stroke(); })); }
+      else if (k0 == 'bam') { [0, 1, 2].forEach((j) => { hx9(-3.6, -l * (0.62 - j * 0.0) + j * l * 0.21, 3.6, -l * 0.42 + j * l * 0.21, P[0], 1.6); }); [[-0.7, 0.4], [0.6, 0.44], [-0.36, 0.52], [0.24, 0.6]].forEach(([a, z], j) => nAt(0, -l * (0.36 + j * 0.08), a, () => NP9.leaf(l * z, l * 0.075, P[j % 2 ? 1 : 2]))); }
+      else { const w = l * 0.2; NP9.leaf(l, w, c); vn(l, w); } };
+    yv9F(6, 0.28, 2.42, k0 == 'leaf' ? 86 : 80, 46, 0.55, 0.02, lf); yv9F(4, 0.6, 2.2, 46, 32, 0.34, 0.02, (l, i) => (k0 == 'bam' || k0 == 'clo' ? NP9.leaf(l, l * 0.2, P[(i + 1) % 2]) : lf(l, i + 1))); },
+  cry: (P, H, o) => { const n = 6; yv9F(n, 0.22, 2.4, 100, 46, 0.24, 0.02, (l, i) => { if (o.k == 'lava') { pl9(`M${nN(-l * 0.1)} 0L${nN(-l * 0.17)} ${nN(-l * 0.4)}L${nN(-l * 0.08)} ${nN(-l * 0.8)}L${nN(l * 0.03)} ${nN(-l)}L${nN(l * 0.13)} ${nN(-l * 0.66)}L${nN(l * 0.16)} ${nN(-l * 0.3)}L${nN(l * 0.08)} 0Z`, P[0]); pl9(`M0 0L${nN(-l * 0.05)} ${nN(-l * 0.3)}L${nN(l * 0.05)} ${nN(-l * 0.42)}L${nN(-l * 0.03)} ${nN(-l * 0.66)}L${nN(l * 0.03)} ${nN(-l * 0.9)}L${nN(l * 0.06)} ${nN(-l * 0.6)}L${nN(l * 0.02)} ${nN(-l * 0.5)}L${nN(l * 0.09)} ${nN(-l * 0.34)}L${nN(l * 0.04)} 0Z`, P[1], 1); } else NP9.blade(l, l * 0.125 + 2, P[i % 2 && o.alt ? 2 : 0]); }); if (o.k != 'lava') yv9F(5, 0.42, 2.2, 60, 34, 0.16, 0.02, (l, i) => NP9.blade(l, l * 0.13 + 1.6, P[i % 2 ? 2 : 1]));
+    if (o.k == 'sno') [[72, -72, 15], [96, -26, 13], [70, 20, 11]].forEach(([x, y, R]) => { [[4.6, nLn(P[2])], [2.4, '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.lineCap = 'round'; for (let i = 0; i < 6; i++) nAt(x, y, (i * TAU) / 6, () => { X.beginPath(); X.moveTo(0, 0); X.lineTo(0, -R); X.moveTo(-R * 0.3, -R * 0.86); X.lineTo(0, -R * 0.55); X.lineTo(R * 0.3, -R * 0.86); X.stroke(); }); }); }); },
+  mec: (P, H, o) => { yv9F(6, 0.5, 2.36, 82, 42, 0.95, 0.1, (l, i) => { const w = 9.5; if (o.fl) nAt(0, -l * 0.96, 0, () => NP9.flame(24, 8, 'O')); pl9(`M${-w * 0.7} 0L${-w} ${nN(-l * 0.7)}L${nN(-w * 0.2)} ${nN(-l)}L${w} ${nN(-l * 0.84)}L${nN(w * 0.8)} 0Z`, P[0]); pl9(`M${nN(-w * 0.44)} ${nN(-l * 0.2)}L${nN(-w * 0.5)} ${nN(-l * 0.62)}L${nN(w * 0.44)} ${nN(-l * 0.68)}L${nN(w * 0.44)} ${nN(-l * 0.2)}Z`, P[1]); hx9(-w * 0.2, -l * 0.6, w * 0.24, -l * 0.26, P[2], 1.6); el(X, 0, -l * 0.8, 1.9, 1.9, nLn(P[0])); if (o.k == 'pad') yv9B(1, -l * 0.77, 3.6, yv9K(['#ff5a6a', '#ffd23c', '#4ad08a', '#5ab0ff'][i % 4])); }); rop([0, 2, 10, -32, 32, -54, 56, -54], 9.5, o.r > 2 ? 'G' : 'S'); [[1, 0, 10], [21, -42, 9], [56, -54, 10.5]].forEach(([x, y, R], i) => { if (o.k == 'gear' || i == 2) for (let j = 0; j < 8; j++) nAt(x, y, (j * TAU) / 8, () => pl9(`M-3 ${nN(-R * 0.8)}L-2.400 ${nN(-R * 1.4)}L2.400 ${nN(-R * 1.4)}L3 ${nN(-R * 0.8)}Z`, o.r > 2 ? 'G' : 'S')); yv9B(x, y, R, o.r > 2 ? 'G' : 'S'); gem9(x, y, R * 0.5, P[2], 0); }); },
+  flm: (P, H, o) => { yv9F(6, 0.2, 2.42, 102, 48, 0.3, 0.02, (l, i) => NP9.flame(l, l * 0.17 + 3, P[o.alt && i % 2 ? 2 : 0], 'Y')); yv9F(5, 0.42, 2.3, 60, 34, 0.24, 0.02, (l) => NP9.flame(l, l * 0.18 + 2, P[1], 'Y')); },
+  cld: (P, H, o) => { yv9P([[14, -8, 14], [30, -30, 18], [54, -52, 21], [82, -62, 18], [98, -46, 13], [82, -34, 18], [58, -20, 19], [74, -6, 14], [36, 4, 17], [52, 16, 12], [22, 18, 11]], P[0]); yv9P([[22, -14, 10], [42, -36, 13], [66, -48, 12], [60, -26, 11], [38, -10, 11]], P[1]); if (o.m) [[84, -58, 6], [58, -56, 6], [76, -22, 6], [44, 2, 5.5], [32, -30, 5.5], [58, -4, 5]].forEach(([x, y, r]) => YV9M[o.m](x, y, r, P)); },
+  obj: (P, H, o) => { const u = YV9U[o.u]; yv9F(6, 0.2, 2.44, o.l || 92, 50, 0.42, 0.02, (l, i) => u(l, i, P)); yv9F(4, 0.5, 2.24, 54, 38, 0.26, 0.02, (l, i) => u(l, i + 1, P)); },
+  pan: (P, H, o) => { const N = o.n || 5, A = [...Array(N + 1)].map((_, i) => yv9L(0.16, 2.5, i / N)), R0 = [96, 104, 100, 90, 78, 66, 58], xy = (a, r) => `${nN(Math.sin(a) * r)} ${nN(-Math.cos(a) * r)}`, sec = (a, b, r0, r1, c, bu = 1.06) => pl9(`M${xy(a, r0)}L${xy(a, r1)}Q${xy((a + b) / 2, r1 * (1 / Math.cos((b - a) / 2)) * bu)} ${xy(b, r1)}L${xy(b, r0)}Z`, c);
+    for (let i = N - 1; i >= 0; i--) { const a = A[i], b = A[i + 1], R = R0[i], m = (a + b) / 2, K = o.k, c = P[i % 2]; if (K == 'wm') { sec(a, b, 0, R, yv9K('#3aa84a')); sec(a, b, 0, R * 0.9, yv9K('#f2ffdc')); sec(a, b, 0, R * 0.84, yv9K('#ff5a62')); [[0.62, -0.13], [0.62, 0.13], [0.42, 0]].forEach(([u, d]) => nAt(Math.sin(m + d) * R * u, -Math.cos(m + d) * R * u, m, () => { el(X, 0, 0, 2.2, 3.7, '#2a1018'); el(X, -0.6, -1.2, 0.6, 0.9, '#ffffffb0'); })); }
+      else if (K == 'piz') { sec(a, b, 0, R, yv9K('#e0a050'), 1.09); sec(a, b, 0, R * 0.88, yv9K('#ffd048')); [[0.68, -0.12], [0.56, 0.13], [0.36, 0]].forEach(([u, d]) => { yv9B(Math.sin(m + d) * R * u, -Math.cos(m + d) * R * u, 6.4, yv9K('#e0402e')); }); nAt(Math.sin(m) * R * 0.76, -Math.cos(m) * R * 0.76, m + 1, () => NP9.leaf(9, 3, yv9K('#5ab84a'))); }
+      else if (K == 'tom') { sec(a, b, 0, R, yv9K('#f0402e')); sec(a + 0.05, b - 0.05, R * 0.2, R * 0.84, yv9K('#ffa08a')); [[0.7, -0.09], [0.56, 0.09], [0.44, -0.06]].forEach(([u, d]) => nAt(Math.sin(m + d) * R * u, -Math.cos(m + d) * R * u, m, () => pl9('M0 -4.500Q3 0 0 3Q-3 0 0 -4.500Z', 'Y'))); }
+      else if (K == 'win') { const c1 = yv9K(['#ff6a9a', '#ffcf3c', '#5ad08a', '#5ab8ff', '#a97aff'][i % 5]), c2 = yv9I(['#ff6a9a', '#ffcf3c', '#5ad08a', '#5ab8ff', '#a97aff'][i % 5], 0.55); pl9(`M0 0L${xy(a, R)}L${xy(b, R * 0.62)}Z`, c1); pl9(`M0 0L${xy(b, R * 0.62)}Q${xy(m + 0.1, R * 0.5)} ${xy(a + 0.04, R * 0.8)}Z`, c2); }
+      else if (K == 'fan') { sec(a, m, 14, R, P[0], 1); sec(m, b, 14, R, P[1], 1); }
+      else if (K == 'she') { sec(a, b, 0, R, c, 1.12); X.strokeStyle = '#ffffffa0'; X.lineWidth = 2.2; X.lineCap = 'round'; [0.5, 0.72].forEach((u) => { X.beginPath(); X.arc(0, 0, R * u, a + 0.1 - Math.PI / 2, b - 0.1 - Math.PI / 2); X.stroke(); }); }
+      else if (K == 'bal') { sec(a, b, 0, R, c, 1.1); sec(a, b, R * 0.62, R * 0.76, P[2], 1.02); stz(Math.sin(m) * R * 0.46, -Math.cos(m) * R * 0.46, 6, 'G'); }
+      else { sec(a, b, 0, R, c, 0.84); sec(a, b, R * 0.86, R, P[2], 0.86); if (o.m) YV9M[o.m](Math.sin(m) * R * 0.6, -Math.cos(m) * R * 0.6, 6.5, P); } }
+    if (o.k == 'umb' || o.k == 'fan' || o.k == 'bal') A.forEach((a, i) => { const R = R0[Math.min(i, N - 1)]; rop([0, 0, Math.sin(a) * R * 0.5, -Math.cos(a) * R * 0.5, Math.sin(a) * R, -Math.cos(a) * R], 2.6, o.r > 2 ? 'G' : 'W'); yv9B(Math.sin(a) * R, -Math.cos(a) * R, 3.4, 'G'); }); if (o.k == 'fan') A.slice(0, 5).forEach((a, i) => stz(Math.sin(a + 0.24) * 62, -Math.cos(a + 0.24) * 62, 7, 'G', i)); },
+  pet: (P, H, o) => { const pt = (l, c) => { const w = l * 0.36; pl9(`M0 0C${nN(-w * 0.9)} ${nN(-l * 0.22)} ${nN(-w * 1.2)} ${nN(-l * 0.78)} ${nN(-w * 0.5)} ${nN(-l * 0.98)}Q${nN(-w * 0.2)} ${nN(-l * 1.04)} 0 ${nN(-l * 0.86)}Q${nN(w * 0.2)} ${nN(-l * 1.04)} ${nN(w * 0.5)} ${nN(-l * 0.98)}C${nN(w * 1.2)} ${nN(-l * 0.78)} ${nN(w * 0.9)} ${nN(-l * 0.22)} 0 0Z`, c, 1); X.strokeStyle = NQ[P[2]][1]; X.globalAlpha *= 0.6; X.lineWidth = 1.5; X.lineCap = 'round'; [-0.32, 0, 0.32].forEach((a) => { X.beginPath(); X.moveTo(0, -l * 0.12); X.quadraticCurveTo(a * w * 0.6, -l * 0.3, a * w * 1.5, -l * 0.56); X.stroke(); }); X.globalAlpha /= 0.6; }; if (!o.sk) [0.05, 1.05, 2.1].forEach((a) => nAt(6, -6, a + 0.3, () => NP9.leaf(82, 13, yv9K('#4aa854')))); [[2.3, 60, 1], [1.75, 78, 0], [1.05, 92, 1], [0.38, 94, 0]].forEach(([a, l, c]) => nAt(4, -2, a, () => pt(l, P[c]))); [[1.95, 44, 0], [1.35, 52, 1], [0.7, 54, 0]].forEach(([a, l, c]) => nAt(4, -2, a, () => pt(l, P[c]))); [[70, -66, 14], [86, -16, 11], [56, 30, 10]].forEach(([x, y, r]) => { if (o.sk) { for (let i = 0; i < 5; i++) nAt(x, y, (i * TAU) / 5, () => pl9(`M0 0C${-r * 0.6} ${-r * 0.4} ${-r * 0.5} ${-r} ${-r * 0.16} ${-r}L0 ${-r * 0.8}L${r * 0.16} ${-r}C${r * 0.5} ${-r} ${r * 0.6} ${-r * 0.4} 0 0Z`, P[1])); yv9B(x, y, r * 0.24, 'Y'); } else flw(x, y, r, P[2]); }); },
+  scy: (P, H, o) => { yv9F(6, 0.3, 2.5, 100, 50, 0.6, 0.02, (l, i) => { NP9.horn(l, 9, P[0], 0.3); nAt(1, -2, 0, () => NP9.horn(l * 0.84, 4, P[1], 0.32)); void i; }); yv9F(4, 0.66, 2.3, 50, 32, 0.4, 0.04, (l) => NP9.horn(l, 7, P[2], 0.3)); rop([0, 2, 10, -28, 28, -48, 44, -54], 8.5, 'G'); [0.2, 0.5, 0.8].forEach((u) => nAt(44 * u, -56 * Math.pow(u, 0.7), -0.5, () => NP9.horn(15, 4.4, o.sil ? 'S' : 'X', 0.2))); },
+  gho: (P) => { pl9('M0 6C-4 -30 26 -92 72 -92C108 -90 112 -52 96 -34C108 -30 110 -14 98 -12C96 0 84 4 76 -4C74 14 60 20 52 8C48 26 32 28 28 14C20 26 4 22 0 6Z', P[0], 1); [[62, -62], [84, -58]].forEach(([x, y]) => { el(X, x, y, 5, 7, '#241838'); el(X, x + 1.6, y - 2.6, 1.8, 2.2, '#fff'); }); el(X, 51, -49, 5.4, 3.2, '#ff8ab899'); el(X, 94, -46, 5, 3.2, '#ff8ab899'); el(X, 72, -44, 4.6, 6, '#241838'); el(X, 72, -41.5, 2.8, 2.6, '#ff7a9a'); nAt(24, -8, 0.3, () => yv9E(30, 8, P[1])); nAt(40, -6, 0.9, () => yv9E(26, 7, P[1])); },
+  spd: (P) => { X.strokeStyle = nLn(P[1]); const L = [[80, -86], [106, -44], [98, 2], [66, 36]], w = (k) => L.map(([x, y]) => [x * k, y * k]); pl9(`M0 0L${L[0].join(' ')}Q82 -58 ${L[1].join(' ')}Q86 -18 ${L[2].join(' ')}Q70 8 ${L[3].join(' ')}Z`, P[1]); [[2.6, nLn(P[0])], [1.3, '#ffffff']].forEach(([lw, c]) => { X.strokeStyle = c; X.lineWidth = lw; [0.34, 0.56, 0.78].forEach((k) => { const q = w(k); X.beginPath(); X.moveTo(...q[0]); for (let i = 1; i < 4; i++) X.quadraticCurveTo((q[i - 1][0] + q[i][0]) * 0.43, (q[i - 1][1] + q[i][1]) * 0.43, ...q[i]); X.stroke(); }); }); [[40, -56, 64, -104, 84, -96], [60, -44, 100, -72, 116, -44], [58, -14, 98, -14, 110, 12], [40, 8, 68, 26, 72, 48]].forEach(([a, b, c, d, e, g]) => { rop([0, 0, a, b, c, d], 6.4, P[0]); rop([c, d, (c + e) / 2 + 3, (d + g) / 2 - 3, e, g], 4.6, P[0]); yv9B(c, d, 5.4, P[2]); }); },
+  hea: (P) => { hrt9(56, -40, 44, P[0], 1, 0.5); X.save(); X.globalAlpha *= 0.9; hrt9(57, -38, 28, P[1], 0, 0.5); X.restore(); hrt9(50, 32, 25, P[1], 1, 1.1); hrt9(50.500, 32, 14, P[0], 0, 1.1); hrt9(92, 10, 12, P[2], 1, 0.8); [[88, -78, 8], [24, -72, 7]].forEach(([x, y, r]) => hrt9(x, y, r, P[2], 0, 0.3)); yv9F(4, 1.1, 2.6, 30, 20, 0.5, 0.05, (l) => yv9E(l, l * 0.24, 'W')); },
+  har: (P) => { yv9F(6, 0.9, 2.5, 52, 30, 1, 0.1, (l) => yv9E(l, l * 0.16 + 1.5, P[1], P[2])); X.lineCap = 'round'; const s = (a, b, c, d) => [[2.6, '#8a4a08'], [1.2, '#fffbe0']].forEach(([w, k]) => { X.strokeStyle = k; X.lineWidth = w; X.beginPath(); X.moveTo(a, b); X.lineTo(c, d); X.stroke(); }); [[24, -70, 22, 16], [36, -78, 36, 24], [48, -80, 50, 26], [60, -80, 62, 20], [72, -82, 74, 10], [84, -86, 86, -6]].forEach((v) => s(...v)); rop([6, 0, 4, -46, 22, -74, 48, -82, 74, -84, 94, -100, 108, -84, 98, -72], 8.5, 'G'); rop([6, 0, 14, 20, 40, 32, 68, 22, 90, -8, 102, -46, 98, -72], 7.5, 'G'); gem9(48, -84, 5.5, P[2]); gem9(40, 31, 5, P[2]); },
+  ske: (P, H, o) => { const T = [[88, -92], [112, -46], [98, 0], [62, 34]]; if (o.r > 1) for (let i = 2; i >= 0; i--) pl9(`M22 -44L${T[i].join(' ')}L${nN((T[i][0] + T[i + 1][0]) * 0.42)} ${nN((T[i][1] + T[i + 1][1]) * 0.42 + 4)}L${nN((T[i][0] + T[i + 1][0]) * 0.47)} ${nN((T[i][1] + T[i + 1][1]) * 0.47 + 6)}L${T[i + 1].join(' ')}Z`, P[1]); T.concat(o.r > 1 ? [] : [[26, 40]]).forEach(([x, y]) => { const d = Math.hypot(x - 18, y + 40), a = Math.atan2(x - 18, -(y + 40)); nAt(18, -40, a, () => { YV9U.bone(d * 0.56); nAt(0, -d * 0.55, 0.16, () => YV9U.bone(d * 0.48)); }); }); nAt(0, 4, 0.36, () => YV9U.bone(52)); if (o.r > 2) hSk(20, -42, 0.82); else yv9B(18, -40, 8, yv9K('#f6efdc')); },
+  lay: (P, H, o) => { const L = o.L, n = L.length, arc = (R, c, s) => { const r = R, d = `M0 8C${nN(-r * 0.06)} ${nN(-r * 0.5)} ${nN(r * 0.32)} ${nN(-r * 0.98)} ${nN(r * 0.7)} ${nN(-r * 0.86)}C${nN(r * 1.12)} ${nN(-r * 0.72)} ${nN(r * 1.04)} ${nN(-r * 0.08)} ${nN(r * 0.66)} ${nN(r * 0.2)}C${nN(r * 0.44)} ${nN(r * 0.38)} ${nN(r * 0.14)} ${nN(r * 0.3)} 0 8Z`; pl9(d, yv9K(c), 1); if (s) { X.save(); X.clip(nPt9(d)); s(r); X.restore(); nIk(nPt9(d), NL, nLn(yv9K(c))); } }; L.forEach(([c, s], i) => arc(104 - i * (78 / n), c, YV9Y[s])); },
+  aur: (P, H) => { [[0.3, 100, H[0], H[1]], [0.95, 108, H[1], H[2]], [1.6, 92, H[2], H[0]], [2.25, 66, H[0], H[2]]].forEach(([a, l, c1, c2], i) => nAt(2, 0, a, () => { [[0, c1, 1], [0, c2, 0.62]].forEach(([, c, z]) => { const w = l * 0.2 * z; pl9(`M0 0C${nN(-w * 1.6)} ${nN(-l * 0.3)} ${nN(w * 0.8)} ${nN(-l * 0.5)} ${nN(-w * 0.5)} ${nN(-l * 0.78)}Q${nN(-w * 0.7)} ${nN(-l * 0.96)} ${nN(w * 0.6)} ${nN(-l)}C${nN(w * 0.5)} ${nN(-l * 0.84)} ${nN(w * 2.2)} ${nN(-l * 0.6)} ${nN(w * 1)} ${nN(-l * 0.34)}Q${nN(w * 0.7)} ${nN(-l * 0.16)} 0 0Z`, yv9K(c), 1); }); stz(l * 0.06, -l * 0.94, 7 + (i % 2) * 2, 'W', 0, 4, 0.34); })); },
+  sai: (P) => { [[14, -104, 78, 34, 0], [10, -62, 98, 38, 1], [8, -16, 78, 34, 0]].forEach(([x, y, w, h, j]) => { const d = `M${x} ${y}L${x + w} ${y + 6}Q${x + w + 14} ${y + h * 0.6} ${x + w - 6} ${y + h + 4}Q${x + w * 0.5} ${y + h - 6} ${x} ${y + h}Q${x + 10} ${y + h * 0.5} ${x} ${y}Z`; pl9(d, 'X', 1); X.save(); X.clip(nPt9(d)); X.fillStyle = NQ[P[j ? 2 : 0]][1]; [0.12, 0.42, 0.72].forEach((u) => X.fillRect(x + w * u, y - 4, w * 0.15, h + 16)); X.restore(); nIk(nPt9(d), NL, '#3a2410'); rop([x - 6, y - 1, x + w / 2, y + 1, x + w + 6, y + 5], 4.6, 'A'); }); rop([8, 26, 10, -40, 12, -114], 6.5, 'A'); yv9B(12, -116, 5, 'G'); pl9('M12 -118L40 -126L34 -118L40 -110L12 -112Z', P[2]); },
+  phx: (P) => { yv9F(8, 0.14, 2.5, 106, 44, 0.8, 0.04, (l, i) => { NP9.feather(l, l * 0.12 + 1, P[i % 2 ? 2 : 0]); if (i < 5) { yv9B(l * 0.02, -l * 0.8, 5.6, 'G'); yv9B(l * 0.02, -l * 0.8, 3.2, P[2]); } }); yv9F(6, 0.36, 2.4, 62, 30, 0.7, 0.05, (l) => NP9.flame(l, l * 0.16 + 2, P[1], 'Y')); yv9F(4, 0.8, 2.3, 30, 20, 0.6, 0.08, (l) => yv9E(l, l * 0.24, P[0])); rop([0, 2, 10, -30, 28, -50, 48, -56], 7.5, 'G'); },
+};
+/** 叠起来的每一层里面的花样 */
+const YV9Y = { ses: (r) => { [[0.5, -0.76], [0.7, -0.76], [0.88, -0.56], [0.94, -0.3], [0.3, -0.64], [0.88, -0.08]].forEach(([x, y], i) => nAt(x * r, y * r, i * 1.3, () => { el(X, 0, 0, 3, 1.9, '#8a5020'); el(X, -0.3, -0.4, 2.4, 1.3, '#fff3d0'); })); }, gri: (r) => { X.strokeStyle = '#00000022'; X.lineWidth = 2; [0.3, 0.6, 0.9].forEach((u) => { X.beginPath(); X.moveTo(r * u, -r); X.lineTo(r * u * 0.7, r); X.stroke(); }); }, dri: (r) => { X.fillStyle = '#8a4418'; X.beginPath(); X.moveTo(-10, -r); X.lineTo(r * 1.1, -r); X.lineTo(r * 1.1, -r * 0.5); [0.96, 0.8, 0.62, 0.44, 0.26, 0.1].forEach((u, i) => { X.quadraticCurveTo(r * (u + 0.02), -r * (i % 2 ? 0.2 : 0.02), r * (u - 0.07), -r * 0.5); }); X.fill(); X.fillStyle = '#ffffff66'; X.beginPath(); X.ellipse(r * 0.5, -r * 0.76, r * 0.2, r * 0.035, 0.1, 0, TAU); X.fill(); }, stb: (r) => { [[0.42, -0.72], [0.74, -0.7], [0.92, -0.36], [0.84, 0]].forEach(([x, y]) => nAt(x * r, y * r, x, () => { pl9('M0 7C-7 2 -8 -5 -3 -6Q0 -7 3 -6C8 -5 7 2 0 7Z', yv9K('#f03048')); [[-2.500, -2], [2.500, -2], [0, 2]].forEach(([a, b]) => el(X, a, b, 0.7, 1, '#ffe08a')); pl9('M-5 -6L-2 -8L0 -11L2 -8L5 -6L0 -4Z', yv9K('#5ab84a')); })); } };
+/** 装在翅膀关节上的主题徽章（没有圆底，直接就是那个东西） */
+const YV9O = { hrt: (r, P) => hrt9(0, 0, r, P[2]), star: (r, P) => stz(0, 0, r * 1.3, 'G') || gem9(0, 0, r * 0.4, P[2], 0), moon: (r) => at9('moon', -r * 0.2, r * 1.1, 0.4, r * 2.4, r, 'Y'), gem: (r, P) => gem9(0, 0, r * 0.8, P[2]), sk: (r) => hSk(0, 0, r / 13), oni: (r, P) => hOn(0, 0, r / 13, P[0]), eye: (r, P) => { gem9(0, 0, r * 0.95, 'W'); gem9(0, 0, r * 0.52, P[2], 0); el(X, 0, 0, r * 0.14, r * 0.38, '#140a20'); }, bell: (r, P) => at9('bell', 0, r, 0, r * 2, r * 0.8, 'G'), lot: (r, P) => at9('lotus', 0, r * 0.7, 0, r * 1.8, r, P[2]), sun: (r, P) => at9('sun', 0, r * 1.1, 0, r * 2.2, r, P[2]), bow: (r, P) => bwk(0, 0, r / 10, P[2]), cry: (r, P) => dia9(0, 0, r * 0.8, r * 1.3, P[2]), gear: (r, P) => { for (let j = 0; j < 8; j++) nAt(0, 0, (j * TAU) / 8, () => pl9(`M-3 ${-r * 0.8}L-2.400 ${-r * 1.25}L2.400 ${-r * 1.25}L3 ${-r * 0.8}Z`, 'G')); yv9B(0, 0, r * 0.95, 'G'); gem9(0, 0, r * 0.45, P[2], 0); }, tai: (r) => { yv9B(0, 0, r * 1.15, 'G'); el(X, 0, 0, r * 0.94, r * 0.94, '#fff'); X.fillStyle = '#1c2440'; X.beginPath(); X.arc(0, 0, r * 0.94, -Math.PI / 2, Math.PI / 2); X.arc(0, r * 0.47, r * 0.47, Math.PI / 2, -Math.PI / 2, true); X.arc(0, -r * 0.47, r * 0.47, Math.PI / 2, -Math.PI / 2); X.fill(); el(X, 0, -r * 0.47, r * 0.14, r * 0.14, '#fff'); el(X, 0, r * 0.47, r * 0.14, r * 0.14, '#1c2440'); }, coin: (r) => { yv9B(0, 0, r * 1.1, 'G'); X.fillStyle = '#7a3c08'; X.fillRect(-r * 0.28, -r * 0.28, r * 0.56, r * 0.56); }, bolt: (r) => pl9(`M${r * 0.3} ${-r * 1.4}L${-r * 0.8} ${r * 0.2}L${-r * 0.1} ${r * 0.2}L${-r * 0.4} ${r * 1.4}L${r * 0.8} ${-r * 0.3}L${r * 0.1} ${-r * 0.3}Z`, 'Y'), bird: (r, P) => hPh(0, r * 0.2, r / 12, P[0]), dra: (r, P) => hDr(0, 0, r / 14, P[0], P[1]), lion: (r, P) => hLi(0, 0, r / 13, P[0]) };
+/** 每套：造型|三种颜色|关节上的东西（空 = 这一套的图案）|选项 */
+const YV9T = `ang|#a9c0f0|#ffffff|#5f8df0||tip
+obj|#ff8f2e|#ffb867|#6ccf4a||u=carrot
+obj|#ffffff|#fff3c4|#ffb81e||u=egg
+obj|#ffd02e|#fff08a|#5fae2e||u=corn
+fin|#4fa2f2|#cfeaff|#2560c4||
+obj|#ffdb3c|#fff3a0|#8a5a2a||u=ban
+pan|#f0402e|#ffa08a|#5cb83a||k=tom,n=5
+lef|#86d85e|#c4f09a|#4fa83a||k=let
+fly|#ffc93a|#ffe88a|#d98a14||m=hole
+ang|#f7f9ff|#4a5568|#ffffff||fur=#ffffff
+swan|#f08436|#ffcf9a|#4a2a18||tip
+swan|#ffffff|#ffe0e0|#e0404a||tip
+bat|#a5643a|#d59a68|#fff0dc||m=lace
+mec|#5468b0|#c3cffa|#ff5a78||
+lef|#7ed64c|#cdf58a|#4a9a2a||
+ske|#f6efdc|#e8dcb8|#b9a67a||
+obj|#ffe14a|#fff6b0|#e0a51a||u=bulb
+mec|#8086ee|#e2e5ff|#ff5a9a||k=pad
+obj|#d9853c|#ffd09a|#8a4a1a||u=drum
+pan|#ff5a62|#3aa84a|#f2ffdc||k=wm
+obj|#ffcb35|#ffe27a|#e0352e||u=fry
+lay|#e8a850|#6cc043|#ffcf3c||L=burger
+pan|#ffd048|#e0a050|#e0402e||k=piz
+fly|#c08a58|#f5e0c6|#5a3020||m=pearl
+ang|#ffd93c|#fff5ae|#ffffff||fur=#fffdf0
+lay|#ffe08a|#b8651f|#fff3c4||L=pudding
+fly|#c88848|#f0c890|#5a3018||m=chip
+fly|#e2a45e|#ffdcb0|#ff8abf||m=spr,ice
+cld|#ffb4d2|#ffffff|#f06a9a||m=spr
+pan|#c69af0|#f0deff|#ffd0ea||k=she,n=6
+pan|#ff6a9a|#ffcf3c|#5ab8ff||k=win
+swan|#ffffff|#a9c4f5|#4f6ec4||mix,tip
+pan|#ff5f94|#ffd0e0|#ffffff||k=umb
+har|#ffd76a|#fff3c0|#ff8ac0||
+fry|#ffd23c|#fff3a0|#ff9a1e|bell|
+mec|#cda671|#f7ebd0|#5aa8f0||
+fin|#3fa8ef|#d2f2ff|#1f6fc0||n=5
+ang|#f7962c|#ffe0b0|#a84a08||str,fur=#fff3e0
+cry|#a9dcff|#ffffff|#5aa9e6||k=sno
+lef|#6abf4a|#c0ec8a|#3a9a4a||k=bam
+fly|#ffbf2e|#ffe88a|#e08a14||m=hex
+swan|#ffd72e|#fff3a0|#ff9a1e||
+lay|#ff8a9a|#fffaf2|#e8304a||L=cake
+fly|#ff5cae|#ffd0ea|#ffffff||m=swl
+obj|#ffffff|#c8804a|#e8304a||u=cane
+lef|#4cc25c|#a4ee8c|#1f9a3a||k=clo
+bat|#9464ee|#dcc4ff|#ffa8d4||m=paw
+swan|#a8683a|#ecc890|#c8362a||sh,mix
+lef|#f28a2a|#ffc85e|#d8481e||k=map
+fin|#4cc282|#cdf8c4|#e8c42a||
+obj|#ff9ac0|#fffaf0|#8fd46a||u=dan
+pan|#e0303c|#fff3dc|#ffcf4a||k=fan
+fly|#ea3a50|#ff9aa4|#ffffff||m=dot
+cry|#7cc6ff|#ffffff|#6a8cf4||k=sno,alt
+pet|#ec3450|#ff92a4|#c81a3a||
+spd|#5c3aa8|#cbb4f6|#ff4a5a||
+gho|#f6f4ff|#c4baf4|#8a7ad9||
+ang|#e23444|#ffffff|#ffcf4a|bell|tip,fur=#ffffff
+bat|#ff8a2a|#6a3490|#ffd23c||m=face,alt
+fry|#8a4ae4|#dcb8ff|#ffd84a|moon|gem
+obj|#ffc93c|#fff0a0|#e0453a|coin|u=coin
+swan|#ffc22e|#fff0a0|#e8452e|coin|tip,mix
+ang|#f0442c|#ffd23c|#ffffff|lion|tip,in,fur=#ffffff
+swan|#4a80dc|#ffffff|#ffc02e|star|t2,mix
+sai|#3f6fb8|#cfe0f5|#d8303a||
+obj|#ff3a50|#3a3448|#ffd23c||u=bolt
+ske|#f6efdc|#a26ae0|#5a4a6a|sk|
+bat|#8e1a34|#e04058|#ffb0a8|moon|m=moon
+pan|#ff6a5a|#fff3dc|#4ac0c0||k=bal,n=6
+ang|#ffffff|#ffd4e6|#ff5a9a|hrt|tip,in
+mec|#f4f6fb|#ffd0c0|#ff5a3a||fl
+mec|#9fbcd8|#eef7ff|#28c8ff|gear|k=gear
+fry|#4fdc88|#d8ffe0|#8a5aff|star|gem
+flm|#e23c14|#ff9a2e|#4a1a28|gem|alt
+scy|#c4202e|#ff9a5a|#ffcf4a|oni|
+bat|#96401f|#e8954e|#ffd9a0|gem|d,alt
+bat|#e8321e|#ffb03a|#ffd84a|dra|d
+swan|#43303c|#d82a3c|#ffcf4a|oni|sh,tip
+phx|#ff5418|#ffc02e|#ff2a50|bird|
+cry|#5a464c|#ff8a1e|#ffcf4a|gem|k=lava
+scy|#3c1c34|#ff3050|#aeb8d8|sk|sil
+fin|#f0402c|#fff6ee|#ffbf2e|gem|sc
+hea|#ff6ec2|#ffe4f6|#ff4a9a|hrt|
+fin|#4c78ff|#b0e8ff|#b98aff|dra|sc
+pet|#ffaad2|#fff4fa|#ff4f94|lot|sk
+bat|#5a38c4|#ab8cff|#ffe27a|moon|m=star,d
+obj|#a660ff|#ffb4f0|#4ad8ff|eye|u=eye
+obj|#3ad0ff|#ff5ac8|#fff06a|bolt|u=bolt
+ang|#ffffff|#fff0fb|#b08cff|star|rb,fur=#ffffff
+fin|#ff8edc|#d4d6ff|#7a86ff|gem|n=7,alt
+obj|#ff6ab4|#5ac8ff|#ffcf3c|bow|u=lol
+lay|#ff6a6a|#fff08a|#6ab8ff|star|L=rainbow
+swan|#ffffff|#34405e|#ffcf4a|tai|mix,tip
+obj|#ff4f9a|#ffd23c|#4ac8ff|star|u=fwk
+cry|#4cd8ff|#eafcff|#a68aff|cry|alt
+mec|#ffcb5a|#fff6d4|#2adccc|gear|k=gear
+aur|#4affc8|#7c92ff|#ff96f0|star|
+fly|#4a34dc|#7cc4ff|#ff8af0|star|m=gal,tl
+bat|#3e2cc0|#8a5aff|#ff7a2e|gem|m=gal,d`.split('\n').map((l) => { const [s, a, b, c, g, o] = l.split('|'), O = {}; (o || '').split(',').forEach((q) => { const [k, v] = q.split('='); if (k) O[k] = v == null ? 1 : k == 'n' ? +v : v; }); return { s, H: [a, b, c], g, o: O }; });
+const YV9L9 = { burger: [['#e8a04a', 'ses'], ['#6cc83c', ''], ['#ffcf3c', ''], ['#8a4a26', 'gri'], ['#f04a3a', ''], ['#f3c078', '']], pudding: [['#ffd668', 'dri'], ['#ffe9a8', ''], ['#fff6d8', '']], cake: [['#ffffff', 'stb'], ['#ff9aae', ''], ['#fffaf0', ''], ['#ffd890', 'gri'], ['#ff7a92', '']], rainbow: [['#ff6a7a', ''], ['#ffa552', ''], ['#ffe45a', ''], ['#6ae08a', ''], ['#5ab8ff', ''], ['#a98aff', '']] };
+YV9T.forEach((v) => { if (v.o.L) v.o.L = YV9L9[v.o.L]; });
+/** 上面那一对 / 下面那一对 */
+const yv9H = (n, wd) => (wd ? [hsl6(wd % 360, 88, 62), hsl6((wd + 18) % 360, 92, 84), hsl6((wd + 330) % 360, 82, 48)] : YV9T[n].H);
+function yv9Draw(n, low, wd) {
+  const V = { ...YV9T[n], H: yv9H(n, wd) }, r = TS[n].r, P = V.H.map(yv9K), o = { ...V.o, r }; X.lineJoin = X.lineCap = 'round';
+  if (low) { nAt(0, 0, 0.95, () => YV9S[V.s](P, V.H, o), 0.62); return; }
+  YV9S[V.s](P, V.H, o);
+  if (V.s == 'lay' && n == 91) { yv9P([[78, 22, 13], [92, 14, 11], [64, 28, 11], [84, 34, 10]], 'W'); yv9P([[10, 12, 11], [22, 20, 12], [-2, 6, 8]], 'W'); }
+  // 关节上的徽章；红色以上再长出角和水晶
+  const J = { bat: [32, -64], fly: [40, -36], fry: [40, -34], fin: [40, -36], lef: [40, -34], cry: [40, -36], flm: [40, -36], cld: [40, -34], obj: [40, -36], pan: [42, -38], pet: [42, -36], gho: [42, -34], spd: [40, -34], hea: [36, -30], har: [40, -34], ske: [20, -42], lay: [40, -34], aur: [40, -34], sai: [12, -40], phx: [48, -56], scy: [44, -54], mec: [56, -54], ang: [58, -54], swan: [54, -56] }[V.s], z = r > 3 ? 15 : r > 2 ? 13 : 0;
+  if (r > 3 && /ang|swan|bat|mec|scy|phx/.test(V.s)) [[-0.9, 24], [-0.35, 30], [0.2, 24]].forEach(([a, l]) => nAt(J[0], J[1] - 4, a, () => NP9.blade(l, 5, r > 4 ? P[2] : 'G')));
+  if (V.g) nAt(J[0], J[1], 0, () => YV9O[V.g](z, P)); else if (n < 57) { if (/ang|swan|bat|mec/.test(V.s)) mo(n, J[0], J[1], [24, 27, 30][r] || 30); } else if (n == 64) nAt(12, -40, 0, () => gem9(0, 0, 8, P[2])); else mo(n, J[0], J[1], 32);
+  if (r > 2) [[0.42, 0.9], [0.72, 1]].forEach(([u]) => { const [x, y] = yv9A(u); if (/ang|swan|mec|phx/.test(V.s)) dia9(x, y, 4.4, 6.4, P[2]); });
+  if (r > 4) [[104, -92, 8], [118, -20, 6.500], [92, 40, 6]].forEach(([x, y, h], i) => (i % 2 ? stz(x, y, h, 'G') : dia9(x, y, h * 0.66, h * 1.2, P[2])));
+}
+const YV9SP = new Map();
+/** 半边翅膀的大图：先画大再裁掉空白，再缩出两张小的，远近都清楚 */
+function yv9Sp(n, low, own, wd = 0) {
+  const k = n + (low ? 'l' : 'u') + (wd || '') + (own ? 'H' : ''); let q = YV9SP.get(k); if (q) { YV9SP.delete(k); YV9SP.set(k, q); return q; }
+  const Z = own ? 4.4 : 2.2, B = [-34, -150, 200, 300], c = mkC(B[2] * Z, B[3] * Z), b = X, l0 = NL, k0 = NK; X = c.getContext('2d'); X.setTransform(Z, 0, 0, Z, -B[0] * Z, -B[1] * Z); NL = 1.75; NK = '#1c1020'; try { yv9Draw(n, low, wd); } finally { X = b; NL = l0; NK = k0; }
+  const u = g3Cut(c, B, Z, 3); q = { L: hzMip(u.c), x: u.x, y: u.y, w: u.w, h: u.h, W: Math.max(u.x + u.w, -u.y * 0.86, (u.y + u.h) * 1.3) * (TS[n].r > 4 ? 0.9 : 1) }; YV9SP.set(k, q); if (YV9SP.size > 26) YV9SP.delete(YV9SP.keys().next().value); return q;
+}
+/** 一半的宽度：品质越高越大 */
+const YV9W = [84, 91, 99, 110, 121, 130, 139, 150], YV9R = {};
+{ const w0 = wings; wings = (id, wd, t, fast) => {
+  const n = isTs(id) ? +id.slice(1) : -1; if (n < 0 || n > 98) return w0(id, wd, t, fast);
+  const r = TS[n].r, own = !G3O && !G3F && LITE < 1, dy = wd ? Math.round(wd / 15) * 15 || 360 : 0, U = yv9Sp(n, 0, own, dy), D = r > 1 ? yv9Sp(n, 1, own, dy) : null, z = YV9W[r] / (YV9R[n] || (YV9R[n] = U.W)), A = X.globalAlpha, H = yv9H(n, dy), cx = 30, cy = 50, am = fast ? 0.2 : 0.085, sp = fast ? 9 : 2.6;
+  if (r > 2) { const R = YV9W[r] * 0.98; X.globalAlpha = A * (0.3 + r * 0.03 + Math.sin(t * 2.6) * 0.05); const g = X.createRadialGradient(cx, cy - 16, 6, cx, cy - 16, R); g.addColorStop(0, H[1]); g.addColorStop(0.45, H[r > 3 ? 2 : 0] + '90'); g.addColorStop(1, H[0] + '00'); X.fillStyle = g; X.beginPath(); X.arc(cx, cy - 16, R, 0, TAU); X.fill(); X.globalAlpha = A; }
+  if (r > 3) { X.save(); X.translate(cx, cy - 16); X.rotate(t * 0.25); const R = YV9W[r] * 0.74; for (let i = 0; i < 12; i++) { X.rotate(TAU / 12); const g = X.createLinearGradient(0, -R * 0.4, 0, -R * 1.3), c = i % 2 ? H[1] : H[2]; g.addColorStop(0, c); g.addColorStop(1, c + '00'); X.globalAlpha = A * (i % 2 ? 0.3 : 0.5); poly(X, [[-1.5, -R * 0.3], [1.5, -R * 0.3], [i % 2 ? 5 : 9, -R * 1.3], [i % 2 ? -5 : -9, -R * 1.3]], g); } X.restore(); X.globalAlpha = A; }
+  const put = (S, s, f) => { X.save(); X.translate(cx + s * 4, cy); X.scale(s * z * (1 - Math.abs(f) * 0.5), z); X.rotate(f); const m = X.getTransform(), q = (Math.hypot(m.c, m.d) * S.w) / S.L[0].width; X.drawImage(S.L[q > 0.56 ? 0 : q > 0.28 ? 1 : 2], S.x, S.y, S.w, S.h); X.restore(); };
+  if (D) [-1, 1].forEach((s) => put(D, s, Math.sin(t * sp - 0.8) * am * 1.2)); [-1, 1].forEach((s) => put(U, s, Math.sin(t * sp) * am));
+  // 闪光和飘落：只点在旁边，不盖住线条
+  const N = [0, 0, 3, 6, 9, 11, 12, 13][r]; for (let i = 0; i < N; i++) { const q = (t * (0.3 + (i % 3) * 0.07) + i * 0.377) % 1, s = i % 2 ? 1 : -1, px = cx + s * (30 + ((i * 37) % 70)) * z * 0.95, py = cy - 78 * z + ((i * 53) % 120) * z + (q - 0.5) * 14; X.globalAlpha = A * Math.sin(q * Math.PI); star(X, px, py, 3 + (i % 3) * 1.6 + r * 0.25, 1.1, i % 3 ? '#ffffff' : H[1], 4); } X.globalAlpha = A;
+}; }
+
+/* ============================ v2.65：帽子、职业武器的高清小图 ============================ 线条不再糊；先画大图，再缩两张小的 */
+const HDQ9 = new Map();
+function hd9(key, b, draw) {
+  const own = !G3O && !G3F && LITE < 1, Z = own ? 5 : 2.6, k = key + (own ? 'H' : ''); let q = HDQ9.get(k); if (q) { HDQ9.delete(k); HDQ9.set(k, q); }
+  else { const c = mkC(Math.ceil(b[2] * Z), Math.ceil(b[3] * Z)), o = X; X = c.getContext('2d'); X.setTransform(Z, 0, 0, Z, -b[0] * Z, -b[1] * Z); X.lineJoin = X.lineCap = 'round'; try { draw(); } finally { X = o; } const u = g3Cut(c, b, Z, 3); q = { L: hzMip(u.c), x: u.x, y: u.y, w: u.w, h: u.h }; HDQ9.set(k, q); if (HDQ9.size > 40) HDQ9.delete(HDQ9.keys().next().value); }
+  const m = X.getTransform(), z = (Math.hypot(m.c, m.d) * q.h) / q.L[0].height; X.drawImage(q.L[z > 0.56 ? 0 : z > 0.28 ? 1 : 2], q.x, q.y, q.w, q.h);
+}
+/* ---------- 头饰：毛茸茸的动物帽，包住头发，两边垂着护耳和小爪子 ---------- */
+{ const h0 = tsHat; tsHat = (n, t) => {
+  if (n > 98) return h0(n, t); const { S: S0, r, R, g } = t9C(n), S = { ...S0, hz: 1 }, P = chPt(S), D = (k) => { if (!P[k]) return; X.save(); X.lineCap = X.lineJoin = 'round'; P[k][1](); X.restore(); }, c = S.c, o = S.o, b = S.b, zx = [0.4, 0.4, 0.4, 0.41, 0.41, 0.41, 0.42, 0.42][r], zy = zx * 0.84, in9 = lit(S.b, 0.35);
+  // 护耳：外面是毛色，里面是浅色，尾端一只小爪子
+  [-1, 1].forEach((s) => { X.save(); X.translate(30.5, 0); X.scale(s, 1); wP('M17 3C25 8 27.500 20 25.500 31C24.500 35 19.500 35.500 18 31.500C18.500 23 18 16 14.500 11Z', lg(2, 34, lit(c, 0.25), dk(c, 0.82)), o, 1.5); wP('M17.500 10C20.500 15 21 23 20 30.500C19.200 31.500 18.600 31 18.200 30C18.500 23 18 16 16 12Z', in9, null);
+    el(X, 22, 33, 5.4, 4.9, o); el(X, 22, 33, 4.3, 3.8, lit(c, 0.3)); el(X, 22, 34.2, 1.7, 1.25, '#ff9ab8'); [[-2.3, -1.2], [0, -2], [2.3, -1.2]].forEach(([a, q]) => el(X, 22 + a, 33 + q, 0.75, 0.85, '#ff9ab8')); X.restore(); });
+  X.save(); X.beginPath(); X.rect(-80, -140, 220, 155.5); X.clip(); X.translate(30.5, 15.5 - zy * 49.5); X.scale(zx, zy); if (S.cr) { X.save(); if (S.cr == 'heads') X.scale(0.8, 0.8); else X.scale(0.92, 0.92); D('cr'); X.restore(); } [-1, 1].forEach((s) => { X.save(); X.translate(s * 27, -30); X.scale(s, 1); D('er'); X.restore(); }); D('hd'); if (S.tp) D('tp'); X.restore();
+  // 帽檐：一圈绒毛；黄色以上是金边加宝石
+  if (g) { wP('M4.500 17C13 10.400 22 8.800 30.500 8.800C39 8.800 48 10.400 56.500 17L55.500 22C47 15.600 38.500 13.800 30.500 13.800C22.500 13.800 14 15.600 5.500 22Z', dgGoldz9(8, 21), '#5e3200', 1.5); tL('M10 15.600Q19 10.600 30 10.300', '#fff8d8', 0.9); [-19.500, -10, 10, 19.500].forEach((d) => { const y = 11.300 + d * d * 0.0135; el(X, 30.5 + d, y, 1.9, 1.9, '#5e3200'); el(X, 30.5 + d, y, 1.25, 1.25, R[1]); el(X, 30.1 + d, y - 0.4, 0.4, 0.4, '#fff'); }); gm9(30.5, 11.300, 5.2, R, '#5e3200'); }
+  else { const L = []; for (let i = 0; i < 11; i++) { const u = (i / 10) * 2 - 1; L.push([30.5 + u * 22.5, 11.6 + u * u * 5.6, 3.5 + (i % 2) * 0.5]); } L.forEach(([x, y, q]) => el(X, x, y, q + 1.3, q + 1.3, o)); L.forEach(([x, y, q]) => { const G = X.createRadialGradient(x - 1, y - 1.4, 0.4, x, y, q); G.addColorStop(0, '#ffffff'); G.addColorStop(1, mixc(lit(b, 0.5), c, 0.12)); el(X, x, y, q, q, G); }); }
+  // 主题徽章别在帽檐边上
+  if (n < 57) { el(X, 51.5, 14, 7.6, 7.6, o); el(X, 51.5, 14, 6.4, 6.4, r > 1 ? dgGoldz9(7, 21) : '#ffffff'); el(X, 51.5, 14, 5.2, 5.2, lit(S.a, 0.72)); em9(n, 51.5, 14, 10.4, 0.12); }
+  if (r > 3) { X.save(); X.translate(30.5, -22.5 - (S.tp == 'uni' ? 10 : 0)); X.scale(0.31, 0.31); BS('M-34 14L-40 -20L-18 -4L0 -34L18 -4L40 -20L34 14Q0 24 -34 14Z', dgGoldz9(-34, 18), '#5e3200', 4.4); BLN('M-28 9Q0 17 28 9', '#fff3b8', 3); gm9(0, 0, 11, R, '#5e3200'); [[-40, -22], [0, -37], [40, -22]].forEach(([x, q]) => { el(X, x, q, 6.6, 6.6, '#5e3200'); el(X, x, q, 4.3, 4.3, R[1]); el(X, x - 1.3, q - 1.4, 1.3, 1.3, '#fff'); }); X.restore(); }
+}; }
+
+/* ============================ 4z60. v2.65：鞋子、披风、戒指、手套、项链的图标重画，和职业武器、帽子、衣服是一套 ============================
+ * 只换图标。颜色跟着品质走；上面的小东西跟着职业走：战士猫脸、法师星星、弓手爱心、影侠花、炮手鲸鱼、新手小芽 */
+const eq9M = (j, x, y, s, r) => { const P = WQP9[r], k = P[3]; X.save(); X.translate(x, y); X.scale(s, s);
+  if (j == 'mag') zc9St(0, 0, 0.72, r); else if (j == 'thf') zc9Fw(0, 0, 0.8, r);
+  else if (j == 'bow') { wnHt(0, 0, 2.05, r == 0 ? '#ffb4c0' : '#ff7a9c', k); wnF(0, -1.6, 0.86, 0); }
+  else if (j == 'war') { wP('M-9.500 5L-10.500 -9.500L-4.800 -6Q0 -7.500 4.800 -6L10.500 -9.500L9.500 5Q6 9.500 0 9.500Q-6 9.500 -9.500 5Z', wnT(r, -9, 9), k, 1.7); [-1, 1].forEach((d) => wP(`M${8.4 * d} -6.200L${8.2 * d} -2.600L${5.4 * d} -4.700Z`, '#ff9ab8', null)); wnF(0, 1, 0.98, 0); }
+  else if (j == 'pir') { wP('M-9 0C-13 0 -14 -4 -13.500 -7C-10.500 -7 -9 -5.500 -8 -4C-7 -7 -4 -8 -2 -7C-2 -3.500 -4 -2 -6 -1Z', '#6cc4ff', k, 1.6); wP('M-10 2C-10 -6 -3 -8.500 2 -8.500C8 -8.500 11 -4 11 1C11 7 6 9 0 9C-6 9 -10 7 -10 2Z', wG(-8, 9, '#a8e2ff', '#3f9df0'), k, 1.7); wP('M-9.500 4C-4 6 5 6 10.800 2.500C10 7.500 5.500 8.400 0 8.400C-5 8.400 -8.500 7 -9.500 4Z', '#fffdf4', null); wnF(2.6, -1, 0.84, 0); }
+  else { [-1, 1].forEach((d) => wP(`M0 5C${d * 2} -4 ${d * 7} -8 ${d * 12} -7C${d * 11.5} 0 ${d * 6} 5 0 5Z`, '#7ddc6a', k, 1.6)); wL([[0, 4], [0, 10]], 2.6, '#4fae4a'); }
+  X.restore(); };
+const EQD9 = {
+  /* 圆头小靴子：毛边靴口、鞋头上一张小脸，品质高了长翅膀 */
+  shoe(j, r) { const P = WQP9[r], k = P[3];
+    if (r > 2) { X.save(); X.translate(17, 27); X.scale(-0.72 - r * 0.02, 0.72 + r * 0.02); wP('M0 3C3 -5 10 -11 19 -12C18 -8 16 -6 14 -5C17 -5 17 -4 17 -3C15 0 12 1 10 1C12 2 12 3 11 4C7 7 3 6 0 3Z', r == 7 ? '#6a55a8' : '#ffffff', k, 2.4); X.restore(); }
+    wP('M16 14L37 14C37 22 36 28 38 31C47 31 57 36 57 46C57 51 55 53 52 53L19 53C15 53 13 51 13 46C13 36 17 28 16 14Z', wnG(r, 14, 14, 54, 54), k, 2.2);
+    X.save(); X.clip(new Path2D('M16 14L37 14C37 22 36 28 38 31C47 31 57 36 57 46C57 51 55 53 52 53L19 53C15 53 13 51 13 46C13 36 17 28 16 14Z')); zc9Pat(r, 13, 16, 36, 46); X.restore();
+    wP('M12.500 46C22 49.500 46 49.500 57.500 45.500C58.500 53 57 56 53 56L18 56C13.500 56 12 53 12.500 46Z', wnT(r, 45, 57), k, 2); [22, 32, 42, 51].forEach((x) => wL([[x, 52.5], [x + 3.4, 52.5]], 1.4, k + '88', 0)); wL([[20, 20], [19.5, 32]], 2.4, '#ffffff9c', 0);
+    wP('M12 12C12 7 17 6 20 7.500C23 5.500 28 5.500 31 7.500C35 6 41 7 41 12C41 17.500 36 18.500 33 17C29 19 24 19 21 17C17 18.500 12 17.500 12 12Z', r == 7 ? '#ffe27a' : r == 5 ? '#fff0c0' : '#ffffff', k, 2);
+    eq9M(j, 46, 39.5, 0.74, r); if (r > 3) wnB(27, 24, 0.85, r); if (r > 4) wnC(27, 4.6, 0.95, r); },
+  /* 小披风：两边扣着，波浪下摆，中间一枚徽章 */
+  cape(j, r) { const P = WQP9[r], k = P[3], L = (m) => `M${32 - m * 4} 15C${32 - m * 14} 14 ${32 - m * 19} 20 ${32 - m * 22} 30C${32 - m * 25} 40 ${32 - m * 28} 49 ${32 - m * 27} 55C${32 - m * 23} 58 ${32 - m * 20} 53.500 ${32 - m * 17} 55C${32 - m * 14} 59 ${32 - m * 10} 57 ${32 - m * 8} 54C${32 - m * 9} 40 ${32 - m * 6} 28 ${32 - m * 1} 20Z`;
+    if (r > 3) [-1, 1].forEach((s) => { X.save(); X.translate(32 + s * 15, 17); X.scale(s * 0.74, 0.74); wP('M0 3C3 -5 10 -11 19 -12C18 -8 16 -6 14 -5C17 -5 17 -4 17 -3C15 0 12 1 10 1C12 2 12 3 11 4C7 7 3 6 0 3Z', r == 7 ? '#6a55a8' : '#ffffff', k, 2.4); X.restore(); });
+    wP('M20 18L44 18C49 30 51 42 50 53C46 56.500 42 52 38 54.500C34 57 30 57 26 54.500C22 52 18 56.500 14 53C13 42 15 30 20 18Z', wG(18, 56, dk(P[2], 0.72), dk(P[2], 0.5)), k, 2); wL([[27, 34], [25, 50]], 1.4, '#ffffff33', 0); wL([[37, 34], [39, 50]], 1.4, '#ffffff33', 0);
+    [1, -1].forEach((m) => { const d = L(m), q = new Path2D(d); wP(d, wnG(r, 8, 14, 56, 56), k, 2.2); X.save(); X.clip(q); m > 0 ? zc9Pat(r, 6, 22, 28, 52) : zc9Pat(r, 36, 22, 58, 52); X.strokeStyle = k; X.lineWidth = 9.5; X.beginPath(); X.moveTo(32 - m * 30, 56.500); X.lineTo(32 - m * 5, 56.500); X.stroke(); X.strokeStyle = wnT(r, 50, 58); X.lineWidth = 6.8; X.stroke(); X.restore(); wP(d, '#0000', k, 2.2); }); wL([[14, 29], [10, 42]], 2.4, '#ffffff90', 0);
+    wP('M17 14C16 8 21 6 25 8C29 5.500 35 5.500 39 8C43 6 48 8 47 14C46 20 41 20.500 38 18.500C34 21 30 21 26 18.500C23 20.500 18 20 17 14Z', r == 7 ? '#ffe27a' : r == 5 ? '#fff0c0' : '#ffffff', k, 2);
+    if (r > 1) { wnB(32, 33, 1, r); } eq9M(j, 32, 23, 0.98, r); if (r > 4) wnC(32, 6, 1, r); },
+  /* 糖果戒指：粗粗的圆环，上面坐着职业的小东西 */
+  ring(j, r) { const P = WQP9[r], k = P[3]; if (r > 2) [-1, 1].forEach((s) => { X.save(); X.translate(32 + s * 12, 24); X.scale(s * 0.74, 0.74); wP('M0 3C3 -5 10 -11 19 -12C18 -8 16 -6 14 -5C17 -5 17 -4 17 -3C15 0 12 1 10 1C12 2 12 3 11 4C7 7 3 6 0 3Z', r == 7 ? '#6a55a8' : '#ffffff', k, 2.4); X.restore(); });
+    const c = (R) => { X.beginPath(); X.arc(32, 41, R, 0, TAU); }; X.strokeStyle = k; X.lineWidth = 9.2; c(14.8); X.stroke(); X.strokeStyle = wnG(r, 18, 27, 46, 56); X.lineWidth = 5.4; c(14.8); X.stroke(); X.strokeStyle = '#ffffffb8'; X.lineWidth = 1.9; X.lineCap = 'round'; X.beginPath(); X.arc(32, 41, 15.4, 2.5, 3.7); X.stroke();
+    [0.5, 1.15, 1.98, 2.64].forEach((a, i) => { const x = 32 + Math.cos(a) * 14.8, y = 41 + Math.sin(a) * 14.8; if (r > 1) { el(X, x, y, 2.5, 2.5, k); el(X, x, y, 1.6, 1.6, i % 2 ? P[4] : zc9Sp(r)); } });
+    wP('M22 25C22 31 42 31 42 25L40 32Q32 36.500 24 32Z', wnT(r, 24, 35), k, 1.9); eq9M(j, 32, 18, 1.2, r); if (r > 4) wnC(32, 4.6, 1, r); },
+  /* 猫爪手套：圆圆的手指、粉色肉垫、毛边袖口 */
+  glove(j, r) { const P = WQP9[r], k = P[3], G = wnG(r, 12, 8, 52, 50), f = (x, y, a, l, w = 6.4) => { X.save(); X.translate(x, y); X.rotate(a); wP(`M${-w} 6L${-w} ${-l + w}C${-w} ${-l - 2} ${w} ${-l - 2} ${w} ${-l + w}L${w} 6Z`, wnG(r, -6, -l, 6, 6), k, 2.1); el(X, 0, -l + 5.4, 2.9, 3.3, '#ff9ab8'); el(X, -1, -l + 4.2, 0.9, 0.9, '#ffffffd0'); X.restore(); };
+    f(14.5, 35, -0.85, 13, 5.6); f(22, 27, -0.26, 16); f(33, 25, 0.02, 18.5); f(43.5, 27.5, 0.3, 16);
+    wP('M15 32C15 24 24 21 33 21C43 21 51 25 50 34C49.500 41 47 45 46 49L20 49C19 44 15 40 15 32Z', G, k, 2.2); X.fillStyle = G; X.fillRect(20, 24, 25, 6); X.save(); X.clip(new Path2D('M15 32C15 24 24 21 33 21C43 21 51 25 50 34C49.500 41 47 45 46 49L20 49C19 44 15 40 15 32Z')); X.globalAlpha *= 0.75; zc9Pat(r, 17, 24, 49, 48); X.restore();
+    eq9M(j, 33, 35, 1.02, r); wP('M14 51C14 46.500 19 45.500 22 47C27 45 38 45 43 47C47 45.500 52 46.500 52 51C52 56.500 47 57.500 43.500 56C38 58.500 27 58.500 22 56C18.500 57.500 14 56.500 14 51Z', r == 7 ? '#ffe27a' : r == 5 ? '#fff0c0' : '#ffffff', k, 2);
+    if (r > 1) star(X, 33, 51.500, 4, 1.8, r == 2 ? '#ffb52e' : zc9Sp(r)); if (r > 3) wnB(47, 47, 0.9, r); if (r > 4) wnC(50, 11, 0.95, r); },
+  /* 珠子项链：一圈圆珠，底下吊着职业的小东西 */
+  neck(j, r) { const P = WQP9[r], k = P[3], n = 13, L = [...Array(n)].map((_, i) => { const a = -0.42 + (i / (n - 1)) * (Math.PI + 0.84); return [32 + Math.cos(a) * 20.5, 22 + Math.sin(a) * 18.5]; }); X.strokeStyle = k; X.lineWidth = 2; X.beginPath(); L.forEach(([x, y]) => X.lineTo(x, y)); X.stroke();
+    L.forEach(([x, y], i) => { const R = 3.5 + (1 - Math.abs(i - 6) / 6) * 1.3; el(X, x, y, R + 1.4, R + 1.4, k); const c = i % 2 ? P[4] : r == 8 ? ['#ff9ab8', '#ffd76a', '#9af0b0', '#8ad8ff', '#c9a8ff', '#ffb0e0', '#ffe07a'][i >> 1] : r == 6 ? ['#8fe9ff', '#ff9ae4'][(i >> 1) % 2] : P[1], g = X.createRadialGradient(x - R * 0.35, y - R * 0.45, 0.3, x, y, R); g.addColorStop(0, lit(c, 0.65)); g.addColorStop(0.6, c); g.addColorStop(1, dk(c, 0.78)); el(X, x, y, R, R, g); el(X, x - R * 0.35, y - R * 0.42, R * 0.26, R * 0.2, '#fff'); });
+    if (r > 2) [-1, 1].forEach((s) => { X.save(); X.translate(32 + s * 10, 48); X.scale(s * 0.62, 0.62); wP('M0 3C3 -5 10 -11 19 -12C18 -8 16 -6 14 -5C17 -5 17 -4 17 -3C15 0 12 1 10 1C12 2 12 3 11 4C7 7 3 6 0 3Z', r == 7 ? '#6a55a8' : '#ffffff', k, 2.6); X.restore(); });
+    el(X, 32, 47, 13.6, 13.2, k); el(X, 32, 47, 12, 11.6, wnG(r, 22, 36, 42, 58)); eq9M(j, 32, 47, 0.92, r); if (r > 4) wnC(32, 34, 0.95, r); if (r > 3) [[8, 6], [56, 6]].forEach(([x, y]) => star(X, x, y, 4, 1.8, zc9Sp(r))); },
+};
+{ const q0 = ICO.eq; ICO.eq = (ty, tr, r, j) => { if (!EQD9[ty]) return q0(ty, tr, r, j); const o = X; X = icG; try { X.save(); X.lineJoin = X.lineCap = 'round'; EQD9[ty](HTD9[j] ? j : 'nov', clamp(r == null || r === '' ? WTR9[tr] || 0 : +r, 0, 8)); X.restore(); } finally { X = o; } }; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
