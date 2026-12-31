@@ -934,6 +934,11 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 .spod{padding:6px 0}.spod .bi{width:40px;height:40px}.spp{display:inline-block;margin-left:4px;padding:0 7px;border-radius:9px;background:#ffe9a8;color:#7a4a00;font:900 13px/19px system-ui}
 .spv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.spv span{padding:5px 2px;border-radius:10px;background:#dcefee;text-align:center;font-size:13px;line-height:18px}.spv b{display:block;font-size:12px}.spv .on{background:#ffd95e;color:#6b3d00}
 .spod .bi img{width:40px;height:40px;object-fit:contain}
+/* v2.70 三个保底 */
+.pt9+.pt9{margin-top:5px}.pt9 b{font-size:13.5px}.pt9 em{font-size:17px}.p-draw.half .pt9 b{font-size:14px}
+/* v2.70 创建角色时取名字 */
+.chnm9{margin:8px 0 4px;padding:10px 12px;border-radius:14px;background:#e4f4f4}.chnm9 b{font-size:15px}.chnm9 input{margin:6px 0 4px;width:100%;box-sizing:border-box}.chnm9 small{display:block;color:#5b8a90;font-size:12.5px;line-height:1.45}
+.p-draw .pty{padding:6px 11px 4px}.pt9{display:flex;align-items:center;gap:8px}.pt9+.pt9{margin-top:3px}.pt9 b{flex:1.45;text-align:left;font-size:13px!important;white-space:nowrap}.pt9 em{font-size:15px!important}.pt9 .pb1{flex:1;margin:0;height:16px}
 
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
@@ -1067,7 +1072,7 @@ html{background:#0d2f45}body{position:absolute!important;left:0;top:0;margin:0;w
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.69 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.70 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -2214,7 +2219,7 @@ const CHIMG = {};
 /** 捏脸预览图（界面里用） */
 function charImg(look, cos) {
   const k = JSON.stringify([look, cos]);
-  if (!CHIMG[k]) { const c = document.createElement('canvas'), b = X; c.width = 180; c.height = 210; X = c.getContext('2d'); { const q = cos && cos.c ? 1.72 : 2.4; X.scale(q, q); } try { drawChar(cos && cos.c ? 52 : 37, cos && cos.c ? 119 : 83, { look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: cos || {} }); } finally { X = b; } CHIMG[k] = d2b(c.toDataURL()); }
+  if (!CHIMG[k]) { const c = document.createElement('canvas'), b = X; c.width = 360; c.height = 420; X = c.getContext('2d'); { const q = cos && cos.c ? 3.44 : 4.8; X.scale(q, q); } try { drawChar(cos && cos.c ? 52 : 37, cos && cos.c ? 119 : 83, { look, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: cos || {} }); } finally { X = b; } CHIMG[k] = d2b(c.toDataURL()); }
   return `<img src="${CHIMG[k]}" alt="" style="width:100%;display:block">`;
 }
 function hat(o) {
@@ -2594,15 +2599,15 @@ function hzLeg(d, i, a, o) {
 const hzTorso = (d) => { const g = d.g == 'f' ? 'f' : 'm'; hzBody(g, () => (d.q7 ? h7Tor(d) : hzP(g + 't', { t: d.tc, s: d.sk }))); };
 /** 手臂：i=0 靠左，1 靠右（拿武器）。wp 在手的位置画武器 */
 function hzArm(d, i, a, o, wp) {
-  const g = d.g == 'f' ? 'f' : 'm', F = HZF[g], s = i ? hzSk(d.sk, g) : mixc(hzSk(d.sk, g), '#a8553f', 0.07), T = hSh(d.tc), S2 = mixc(s, '#b0563e', 0.34), k = i ? 1 : -1;
+  const g = d.g == 'f' ? 'f' : 'm', F = HZF[g], s = i ? hzSk(d.sk, g) : mixc(hzSk(d.sk, g), '#a8553f', 0.07), T = hSh(d.tc), S2 = mixc(s, '#b0563e', 0.34), k = i ? 1 : -1, HN = HNO9 || wp, po = o.anim == 'climb' || (o.anim == 'atk' && !i) || o.part == 'body' ? 2 : Math.abs(a) > 1.9 ? 1 : 0;
   hzBody(g, () => {
     X.translate(...F.sh[i]); X.rotate(a); if (ARS != 1) X.scale(1, ARS);
-    if (g == 'm') { inkS('M-17 40L-15 96Q-22 118 -4 124Q18 126 18 104L18 40Z', s, 5.5); inkS('M11 48L11 100', null, 5, S2); if (!i) { X.fillStyle = '#4a3a3a'; X.font = '900 27px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('莫', -2, 82); } inkS('M-5 112Q4 116 8 108', null, 3.5, S2); }
-    else { inkS('M-15 0Q-20 30 -13 62L-13 88Q-20 108 -4 114Q14 114 15 96L15 60Q20 30 15 0Q8 -14 -2 -13Q-12 -12 -15 0Z', s, 5); inkS('M10 10L9 88', null, 4, S2); inkS('M-3 104Q4 107 8 100', null, 3, S2); if (!i) { X.globalAlpha *= 0.75; inkS('M-8 6Q4 12 -4 24M8 8Q0 20 9 28', null, 3, '#3f4a55'); el(X, 0, 16, 6, 6, '#e07a72'); el(X, 0, 16, 2.4, 2.4, '#ffe08a'); X.globalAlpha /= 0.75; } else inkS('M-13 92L14 92', null, 5, '#f0c24a'); }
+    if (g == 'm') { inkS('M-17 40L-15 104L16 104L18 40Z', s, 5.5); inkS('M11 48L11 96', null, 5, S2); if (!i) { X.fillStyle = '#4a3a3a'; X.font = '900 27px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('莫', -2, 82); } if (!HN) hnd9(g, i, po, s, S2); }
+    else { inkS('M-15 0Q-20 30 -13 62L-12 104L13 104L15 60Q20 30 15 0Q8 -14 -2 -13Q-12 -12 -15 0Z', s, 5); inkS('M10 10L9 88', null, 4, S2); if (!HN) hnd9(g, i, po, s, S2); if (!i) { X.globalAlpha *= 0.75; inkS('M-8 6Q4 12 -4 24M8 8Q0 20 9 28', null, 3, '#3f4a55'); el(X, 0, 16, 6, 6, '#e07a72'); el(X, 0, 16, 2.4, 2.4, '#ffe08a'); X.globalAlpha /= 0.75; } else inkS('M-13 92L14 92', null, 5, '#f0c24a'); }
     if (d.q7 && d.q7.ls) { const G = X.createLinearGradient(-20, 0, 22, 8); G.addColorStop(0, mixc(T, '#ffffff', 0.2)); G.addColorStop(0.45, T); G.addColorStop(1, mixc(T, '#1a0828', 0.42)); inkS(g == 'm' ? 'M-20 30L-18 94Q0 103 20 94L22 30Z' : 'M-17 20L-16 92Q0 100 17 92L18 20Z', G, 5.5); inkS('M-14 66Q0 74 14 62M-13 80Q2 86 12 78', null, 3, mixc(T, '#1a0828', 0.45)); }
     if (g == 'm' || d.q7) { if (g == 'f') X.scale(0.84, 0.8); const G = X.createLinearGradient(-34, 0, 34, 20); G.addColorStop(0, mixc(T, '#ffffff', 0.14)); G.addColorStop(0.5, T); G.addColorStop(1, mixc(T, '#000000', 0.32)); X.save(); X.scale(k, 1); inkS('M-22 -8Q-4 -24 16 -12Q30 6 36 54L-24 62Q-28 20 -22 -8Z', G, 6); inkS('M-20 52L33 45', null, 3, mixc(T, '#ffffff', 0.18)); inkS('M4 4Q10 22 6 40', null, 3.5, mixc(T, '#000000', 0.4)); X.restore(); if (d.q7) h7Arm(d, k); if (g == 'f') X.scale(1 / 0.84, 1 / 0.8); }
     if (o.top >= 0 && !d.q7) { X.save(); X.scale(k, 1); X.beginPath(); X.moveTo(-26, 12); X.quadraticCurveTo(-22, -26, 8, -24); X.quadraticCurveTo(34, -16, 34, 18); X.quadraticCurveTo(4, 4, -26, 12); X.closePath(); X.fillStyle = tierG(o.top, -26, -24, 34, 18); X.fill(); X.strokeStyle = HK; X.lineWidth = 5; X.stroke(); el(X, 4, -8, 5, 5, '#ffffffcc'); X.restore(); }
-    if (wp) { X.translate(0, 108); X.scale(1 / HU / 1.05, 1 / HU / 1.05); wp(); }
+    if (wp) { X.translate(0, 108); X.scale(1 / HU / 1.05, 1 / HU / 1.05); FST9 = 0; X.save(); wp(); X.restore(); if (!FST9) fs9W(o, 0, 0, -a + 0.8); }
   });
 }
 /* ---- 表情动作和双人互动：每个动作有自己的脸和姿势 ----
@@ -2611,8 +2616,8 @@ const EMOTE = ['👋', '💃', '😂', '❤️', '😭', '😡', '🎉', '💤',
 const EMON = ['挥手', '跳舞', '指着笑', '捧脸爱心', '大哭', '生气', '欢呼', '睡觉', '墨镜耍帅', '鼓掌', '鞠躬', '比耶', '害羞', '秀肌肉', '击掌', '抱抱', '比心', '碰拳', '一起跳舞', '干杯', '合影', '无语'];
 const EM2 = [14, 15, 16, 17, 18, 19, 20]; // 要两个人做的
 const EMP = [
-  (k) => ['joy', { fa: -2.7 + Math.sin(k * 13) * 0.36 }], (k) => ['laugh', { fa: -2.1 + Math.sin(k * 9) * 0.8, ba: 2.1 + Math.sin(k * 9) * 0.8, rot: Math.sin(k * 9) * 0.1, dy: -Math.abs(Math.sin(k * 9)) * 6 }], (k) => ['laugh', { fa: -1.5, ba: 0.5, dy: -Math.abs(Math.sin(k * 16)) * 2, rot: -0.05 }],
-  (k) => ['love', { fa: -2.94, ba: -2.88, rot: Math.sin(k * 5) * 0.06 }], (k) => ['cry', { fa: 3.04 + Math.sin(k * 12) * 0.06, ba: -2.78 - Math.sin(k * 12) * 0.06, dy: Math.sin(k * 14) }], () => ['mad', { fa: 1.25, ba: -1.25 }], (k) => ['laugh', { fa: -2.8, ba: 2.8, dy: -Math.abs(Math.sin(k * 7)) * 15 }], (k) => ['sleep', { rot: 0.07 + Math.sin(k * 2) * 0.02, dy: Math.sin(k * 2) }],
+  (k) => ['joy', { fa: -2.2 + Math.sin(k * 13) * 0.3 }], (k) => ['laugh', { fa: -2.1 + Math.sin(k * 9) * 0.8, ba: 2.1 + Math.sin(k * 9) * 0.8, rot: Math.sin(k * 9) * 0.1, dy: -Math.abs(Math.sin(k * 9)) * 6 }], (k) => ['laugh', { fa: -1.5, ba: 0.5, dy: -Math.abs(Math.sin(k * 16)) * 2, rot: -0.05 }],
+  (k) => ['love', { fa: -2.94, ba: -2.88, rot: Math.sin(k * 5) * 0.06 }], (k) => ['cry', { fa: 3.04 + Math.sin(k * 12) * 0.06, ba: -2.78 - Math.sin(k * 12) * 0.06, dy: Math.sin(k * 14) }], () => ['mad', { fa: 1.25, ba: -1.25 }], (k) => ['laugh', { fa: -2.3, ba: 2.3, dy: -Math.abs(Math.sin(k * 7)) * 15 }], (k) => ['sleep', { rot: 0.07 + Math.sin(k * 2) * 0.02, dy: Math.sin(k * 2) }],
   () => ['cool', { fa: -2.55, ba: 0.5, rot: -0.04 }], (k) => ['joy', { fa: 0.72 + Math.abs(Math.sin(k * 11)) * 0.4 - 0.5, ba: -0.72 - Math.abs(Math.sin(k * 11)) * 0.4 + 0.5 }], (k) => ['sleep', { rot: Math.sin(Math.min(1, k / 1.3) * Math.PI) * 0.62, fa: -0.1, ba: 0.1 }], () => ['wink', { fa: -2.5, ba: 0.6, rot: -0.05 }], (k) => ['shy', { fa: 0.5, ba: -0.5, rot: Math.sin(k * 6) * 0.05 }], (k) => ['', { fa: -2.3 + Math.sin(k * 7) * 0.2, ba: 2.3 - Math.sin(k * 7) * 0.2 }],
   (k) => ['laugh', { fa: k < 0.35 ? -0.6 : -2.2, ba: 0.4, dy: k > 0.2 && k < 0.7 ? -Math.sin((k - 0.2) * 6.28) * 9 : 0 }], (k) => ['love', { fa: -1.35, ba: -1.15, rot: 0.1 + Math.sin(k * 5) * 0.03, dx: 9 }], (k) => ['love', { fa: 2.46, ba: -2.46, rot: Math.sin(k * 4) * 0.05 }], (k) => ['wink', { fa: k < 0.35 ? -0.5 : -1.55, ba: 0.4, dx: k > 0.3 ? 3 : 0 }], (k) => ['laugh', { fa: -1.9 + Math.sin(k * 8) * 0.7, ba: 1.9 + Math.sin(k * 8) * 0.7, rot: Math.sin(k * 8) * 0.13, dy: -Math.abs(Math.sin(k * 8)) * 7 }], (k) => ['joy', { fa: k < 0.4 ? -0.9 : -1.75, ba: 0.4 }], () => ['wink', { fa: -2.55, ba: 0.5, rot: 0.05 }], () => ['', { fa: 0, ba: 0.1 }],
 ];
@@ -6085,7 +6090,9 @@ function bubble(x, y, t) {
   X.fillStyle = '#1e293b'; X.textAlign = 'center'; ls.forEach((q, i) => X.fillText(q, x, y - h + 18 + i * 17));
 }
 const vis = (x, m = 90) => x > W.cx - m && x < W.cx + VW + m;
-const myDraw = () => { const e = S.eq, w = e.weapon; return { en: enT(w), wt: w ? etr(w) : -1, wr: w ? w.r : 0, wk: w ? ety(w) : 'sword', hat: e.hat ? etr(e.hat) : -1, hr: e.hat ? e.hat.r : 0, top: e.top ? etr(e.top) : -1, tpr: e.top ? e.top.r : 0, cape: e.cape ? etr(e.cape) : -1, shoe: e.shoe ? etr(e.shoe) : -1, job: jb(me.job), jt: jTier(me.job), cos: me.wear || {} }; };
+/** 第几次转职就是第几种颜色：没转职和一转是灰色，二转绿色，三转蓝色…九转彩色。和转职页一样 */
+const jq9 = (j) => Math.max(0, jTier(j) - 1);
+const myDraw = () => { const e = S.eq, w = e.weapon, J9 = jq9(me.job); return { en: enT(w), wt: w ? etr(w) : -1, wr: J9, wk: w ? ety(w) : 'sword', hat: e.hat ? etr(e.hat) : -1, hr: J9, top: e.top ? etr(e.top) : -1, tpr: J9, cape: e.cape ? etr(e.cape) : -1, shoe: e.shoe ? etr(e.shoe) : -1, job: jb(me.job), jt: jTier(me.job), cos: me.wear || {} }; };
 const animOf = () => (P.dead || VL.bed ? 'dead' : P.lad ? (vlOn() ? 'idle' : P.ride && me.wear.m ? 'climbr' : 'climb') : P.ride && !(P.em && P.em.t > W.t && Math.abs(P.vx) < 28) ? 'ride' : !P.on ? 'jump' : Math.abs(P.vx) > 28 && !P.stun ? 'walk' : 'idle');
 
 function draw() {
@@ -6893,7 +6900,7 @@ ${mtH(id)}<p class=m style="text-align:center">${i == 22 || i == 23 ? `用通用
 };
 async function draw10(n) {
   const r = await drawRpc(tabOf('draw', 's'), n); if (!r) return;
-  Object.assign(me, { diamonds: r.diamonds, dust: r.dust, pity: r.pity, pity5: r.pity5 || 0, free: r.free }); { const c0 = cosM0(); r.items.forEach((x) => { if (x.frag) { sfSet(x.id, x.n); return; } if (x.new) { me.cos.push(x.id); newC(x.id); } else cosDup(x.id); }); me.cos_m = c0 + r.items.filter((x) => x.new).length; } spent({ 0: 0, 1: 30, 10: 270, 100: 2600 }[n]); calc();
+  Object.assign(me, { diamonds: r.diamonds, dust: r.dust, pity: r.pity, pity5: r.pity5 || 0, pity6: r.pity6 || 0, pity7: r.pity7 || 0, free: r.free }); { const c0 = cosM0(); r.items.forEach((x) => { if (x.frag) { sfSet(x.id, x.n); return; } if (x.new) { me.cos.push(x.id); newC(x.id); } else cosDup(x.id); }); me.cos_m = c0 + r.items.filter((x) => x.new).length; } spent({ 0: 0, 1: 30, 10: 270, 100: 2600 }[n]); calc();
   const best = Math.max(...r.items.map((x) => cosI(x.id).r)); if (best > 2 && !me.guest) setTimeout(ldChat, 1500); else if (best > 2) nwAdd({ u: me.username, c: me.name_color, v: me.vip, i: r.items.find((x) => cosI(x.id).r == best).id, r: best, n: r.items.filter((x) => cosI(x.id).r > 2).length }); hud(); rp(); popX(); await smFx(r.items.map((x) => cosI(x.id).r)); if (!me) return;
   if (n == 100) return draw100(r.items, best);
   popT(() => `<div style="text-align:center"><h3 style="color:${COSR[best][1]}">${['得到了新外观', '✨ 稀有！', '💜 史诗！', '🌟 传说！！', '🔥 神话降临！！！', '💗 蓝粉降临！！！', '🌈 彩虹碎片！！！！', '🌌 太空碎片！！！！', '🌀 混沌碎片！！！！'][best]}</h3><div class=ig style="grid-template-columns:repeat(${n > 1 ? 4 : 1},1fr);${n > 1 ? '' : 'max-width:150px;margin:0 auto'}">${r.items.map((x, i) => `<div class=gr style="animation-delay:${(i * 0.02).toFixed(2)}s"><div class="it ${cosI(x.id).r > 1 ? 'smg' : ''}" style="--q:${crO(cosI(x.id))[1]}"><img src="${thumb(x.id)}" alt="">${x.frag ? `<i>🧩 ×${x.frag}</i>` : x.new ? '<i style="color:#fde047">NEW</i>' : `<i>同款 +1</i>`}</div><div style="font-size:11px;margin-top:3px;color:${crO(cosI(x.id))[1]}">${cosI(x.id).n}</div></div>`).join('')}</div>${dwBtn(n)}${cosUpN() ? `<button class="bu wide" onclick="popX();upCos()">一键升级外观（${cosUpN()} 件可升）</button>` : ''}</div>`);
@@ -6922,27 +6929,30 @@ PN.set = () => ({ h: `<div class=c><b>声音</b><div class=r style="margin:8px 0
 <div class=c><b>战斗</b><div class=r style="margin-top:8px"><button class="${S.auto ? 'on' : 'off'}" onclick="S.auto=S.auto?0:1;rp();saveSoon()">自动喝药：${S.auto ? '开' : '关'}</button></div><p class=m>生命低于 35% 时自动喝一瓶，魔力不够放技能时也会喝。</p></div>
 <div class=c><b>掉落</b>${pickH()}</div>
 <div class=c><b>角色</b><div class=r style="margin-top:8px"><button onclick="lookUI(0)">修改捏脸</button><button class=off onclick="save(1).then(o=>o&&msg('已存档'))">立即存档</button></div></div>
-${me.guest ? '<div class=c><b>试玩</b><div class=r style="margin-top:8px"><button onclick="logout()">回到登录页</button><button class=off onclick="gWipe()">清除试玩进度</button></div></div>' : `<div class=c><b>账号：${E(me.login || me.username)}</b>${me.login && me.login != me.username ? `<br><span class=m>游戏里的名字：${E(me.username)}</span>` : ''}${rnH()}<div class=r style="margin:8px 0"><button onclick="mkCode()">生成恢复码</button><button class=off onclick="logout()">退出登录</button></div><p class=m>恢复码用来找回密码，重新生成后旧的会作废。</p></div>${wpH()}${admAH() + admBH() + admH()}`}
+${me.guest ? '<div class=c><b>试玩</b><div class=r style="margin-top:8px"><button onclick="logout()">回到登录页</button><button class=off onclick="gWipe()">清除试玩进度</button></div></div>' : `<div class=c><b>账号和名字</b><div class=kv><span>玩家名字（大家看到的）</span><b>${E(me.username)}</b></div><div class=kv><span>登录账号（只有你看得到）</span><b>${E(me.login || me.username)}</b></div>${(me.login || me.username) == me.username ? `<p class=m>现在两个一样，别人看到你的名字就知道你的账号。改一个玩家名字就分开了${rnC() ? '' : '，第一次免费'}。</p>` : ''}${rnH()}<div class=r style="margin:8px 0"><button onclick="mkCode()">生成恢复码</button><button class=off onclick="logout()">退出登录</button></div><p class=m>恢复码用来找回密码，重新生成后旧的会作废。</p></div>${wpH()}${admAH() + admBH() + admH()}`}
 ${TOUCH ? '' : '<div class=c><b>按键</b><p class=m>方向键 移动 / 爬梯 / 进门　空格 跳（↓+空格 跳下平台）　X 攻击　A S D F 技能　1 2 喝药　R 坐骑　T 自动战斗　I 背包　Q 任务　K 技能　C 属性　G 外观　M 地图　回车 聊天</p></div>'}<p class=m style="text-align:center">星屿里有一部分居民由系统控制，会和大家一起升级、聊天、打竞技场。</p>` });
 /** 点任何按钮都有声音 */
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button, summary, .it'); if (b && !b.closest('#ctl')) sfx('tap'); }, true);
 function mus() { genStop(); if (musOn && mode == 'play' && !document.hidden) genStart(); }
 
 /* ---- 捏脸 ---- */
-let CH = null, chCb = null;
+let CH = null, chCb = null, chN = '';
+const chNm = () => chCb && !me.guest && me.named === false;
 function lookUI(first) {
-  CH = clook(me.look); chCb = first; closeP(1); lookR();
+  CH = clook(me.look); chCb = first; chN = ''; closeP(1); lookR();
 }
 /** 发型列表：每种都画小头像 */
 const hrPick = () => `<div class=hrg>${(CH.g == 'f' ? HNF : HNM).map((n, i) => `<button class="${CH.hs == i ? 'on' : 'off'}" onclick="CH.hs=${i};lookR()"><span>${charImg({ ...DEFLOOK, g: CH.g, hs: i, hc: '#3b2314' })}</span>${n}</button>`).join('')}</div>`;
 function lookR() {
   const SW = (k, a) => `<div style="display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px">${a.map((c) => `<button aria-label="${c}" onclick="CH.${k}='${c}';lookR()" style="background:${c};width:36px;height:36px;padding:0;margin:0;border:3px solid ${CH[k] == c ? 'var(--ac)' : '#fff5'}"></button>`).join('')}</div>`, OP = (k, a) => `<div class=r style="margin:6px 0 10px">${a.map((n, i) => `<button class="${CH[k] == i ? 'on' : 'off'}" style="padding:9px 2px" onclick="CH.${k}=${i};lookR()">${n}</button>`).join('')}</div>`;
   const y = $('pn').firstChild ? $('pn').firstChild.scrollTop : 0;
-  openRaw(`<div class=sheet><h3 style="margin:0">${chCb ? '创建你的角色' : '修改捏脸'}</h3><div style="width:150px;margin:0 auto">${charImg(CH)}</div><div class=r style="margin:6px 0 10px"><button class="${CH.g == 'm' ? 'on' : 'off'}" onclick="CH.g='m';CH.hs=0;CH.ts=0;lookR()">男</button><button class="${CH.g == 'f' ? 'on' : 'off'}" onclick="CH.g='f';CH.hs=1;CH.ts=0;lookR()">女</button></div>
+  openRaw(`<div class=sheet><h3 style="margin:0">${chCb ? '创建你的角色' : '修改捏脸'}</h3>${chNm() ? `<div class=chnm9><b>玩家名字</b><input id=chnm9 value="${E(chN)}" maxlength=24 placeholder="给自己取个名字" autocomplete=off oninput="chN=this.value"><small>大家看到的是这个名字，和登录账号不一样也可以。可用 emoji，最多 12 个字。</small></div>` : ''}<div style="width:150px;margin:0 auto">${charImg(CH)}</div><div class=r style="margin:6px 0 10px"><button class="${CH.g == 'm' ? 'on' : 'off'}" onclick="CH.g='m';CH.hs=0;CH.ts=0;lookR()">男</button><button class="${CH.g == 'f' ? 'on' : 'off'}" onclick="CH.g='f';CH.hs=1;CH.ts=0;lookR()">女</button></div>
 <span class=m>发型</span>${hrPick()}<span class=m>发色</span>${SW('hc', ['#3b2314', '#111111', '#c9a227', '#b5522b', '#8e44ad', '#2b6cb0', '#ec4899', '#e5e7eb', '#16a34a'])}<span class=m>肤色</span>${SW('sk', ['#fde0c8', '#f2c9a5', '#d9a273', '#8d5a3b'])}<span class=m>衣服</span>${OP('ts', CH.g == 'f' ? ['短上衣', '外套', '短裙'] : ['T恤', '外套', '长衫'])}${SW('tc', ['#3b82f6', '#ef4444', '#22c55e', '#f59e0b', '#ec4899', '#8b5cf6', '#f1f5f9', '#111827'])}<span class=m>裤子</span>${SW('bc', ['#334155', '#111827', '#1e3a8a', '#78350f', '#e5e7eb', '#9d174d'])}<button class="bu wide" onclick="lookOk()">${chCb ? '进入星屿' : '保存'}</button>${chCb ? '' : '<button class="off wide" onclick="closeP(1)">取消</button>'}</div>`, 1);
   $('pn').firstChild.scrollTop = y;
 }
-async function lookOk() { const r = await api('rpg_set_look', { p_look: CH }); if (!r) return; me.look = clook(r); Object.keys(THUMB).forEach((k) => delete THUMB[k]); const f1 = chCb; closeP(1); netMeta(); if (f1) { banner('欢迎来到星屿', TOUCH ? '按住屏幕往哪滑，就往哪走。点怪物会自动去打' : '方向键移动，X 攻击，空格跳'); setTimeout(() => mode == 'play' && !pnl && $('pn').style.display != 'flex' && openP('quest'), 1800); } }
+async function lookOk() {
+  if (chNm()) { const n = chN.trim(), sh9 = $('pn').firstChild, bk = (t) => { msg(t); if (sh9) sh9.scrollTop = 0; const e = $("chnm9"); if (e) e.focus(); }; if (!n) return bk('先给自己取个玩家名字'); if (!nameOk(n)) return bk(NAMEMSG); const q = await apiW('rpg_rename', { p_name: n }); if (!q) { if (sh9) sh9.scrollTop = 0; return; } Object.assign(me, { username: q.username, login: q.login, ren: q.ren, named: true }); hud(true); }
+  const r = await api('rpg_set_look', { p_look: CH }); if (!r) return; me.look = clook(r); Object.keys(THUMB).forEach((k) => delete THUMB[k]); const f1 = chCb; closeP(1); netMeta(); if (f1) { banner('欢迎来到星屿', TOUCH ? '按住屏幕往哪滑，就往哪走。点怪物会自动去打' : '方向键移动，X 攻击，空格跳'); setTimeout(() => mode == 'play' && !pnl && $('pn').style.display != 'flex' && openP('quest'), 1800); } }
 
 
 /* ============================ 4b. VIP、公会、聊天、交易、玩家名片 ============================ */
@@ -6986,7 +6996,7 @@ function pcDraw() {
   pcR = requestAnimationFrame(pcDraw);
   const w = c.clientWidth, d = DPR; if (c.width != Math.round(w * d)) { c.width = w * d; c.height = 300 * d; }
   const b = X, e = WHO.eq, T = (k) => (e[k] ? etr(e[k]) : -1); X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, 232);
-  try { sceneDraw(scenePv(WHO.wear), w, 300, 270, W.t); X.save(); const kz = (mD(WHO.wear) || '')[0] == 'k' || WHO.wear.p.some((x) => pSk(WHO.wear, x)[0] == 'k') ? 1.6 : WHO.wear.w ? 1.7 : 2; const hO = { jt: jTier(WHO.job), look: WHO.look, face: 1, anim: WHO.wear.m ? 'ride' : 'idle', t: W.t, at: 0, en: enT(e.weapon), wt: T('weapon'), wr: e.weapon ? e.weapon.r : 0, wk: e.weapon ? ety(e.weapon) : 'sword', hat: T('hat'), hr: e.hat ? e.hat.r : 0, top: T('top'), tpr: e.top ? e.top.r : 0, cape: T('cape'), shoe: T('shoe'), job: jb(WHO.job), cos: WHO.wear }, [kq0, by] = fitS(hO, w, 300, kz, WHO.wear.p.length ? 26 : 4, WHO.wear.t ? 40 : 26); const kq = WHO.wear.m && WHO.wear.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(WHO.wear)[0] + (WHO.wear.p.length > 2 ? 150 : 75))) : kq0; X.translate(w / 2 + (WHO.wear.p.length ? 26 : 4) * Math.min(1, kq), by); X.scale(kq, kq); const rd = WHO.wear.m, pts = () => WHO.wear.p.forEach((id, i) => drawPet(pSk(WHO.wear, id), rd ? -ptOff(WHO.wear, i) : -12 - ptIx(WHO.wear, i), 0, 1, W.t + i, WHO.wear.pl ? WHO.wear.pl[i] : 1, WHO.wear.pe && WHO.wear.pe[i])); pts(); hero(0, 0, hO); titleTag(0, 5, WHO.wear.t, 0.9); X.restore(); } finally { X = b; }
+  try { sceneDraw(scenePv(WHO.wear), w, 300, 270, W.t); X.save(); const kz = (mD(WHO.wear) || '')[0] == 'k' || WHO.wear.p.some((x) => pSk(WHO.wear, x)[0] == 'k') ? 1.6 : WHO.wear.w ? 1.7 : 2; const hO = { jt: jTier(WHO.job), look: WHO.look, face: 1, anim: WHO.wear.m ? 'ride' : 'idle', t: W.t, at: 0, en: enT(e.weapon), wt: T('weapon'), wr: jq9(WHO.job), wk: e.weapon ? ety(e.weapon) : 'sword', hat: T('hat'), hr: jq9(WHO.job), top: T('top'), tpr: jq9(WHO.job), cape: T('cape'), shoe: T('shoe'), job: jb(WHO.job), cos: WHO.wear }, [kq0, by] = fitS(hO, w, 300, kz, WHO.wear.p.length ? 26 : 4, WHO.wear.t ? 40 : 26); const kq = WHO.wear.m && WHO.wear.p.length ? Math.min(kq0, (w / 2 - 6) / (mtW(WHO.wear)[0] + (WHO.wear.p.length > 2 ? 150 : 75))) : kq0; X.translate(w / 2 + (WHO.wear.p.length ? 26 : 4) * Math.min(1, kq), by); X.scale(kq, kq); const rd = WHO.wear.m, pts = () => WHO.wear.p.forEach((id, i) => drawPet(pSk(WHO.wear, id), rd ? -ptOff(WHO.wear, i) : -12 - ptIx(WHO.wear, i), 0, 1, W.t + i, WHO.wear.pl ? WHO.wear.pl[i] : 1, WHO.wear.pe && WHO.wear.pe[i])); pts(); hero(0, 0, hO); titleTag(0, 5, WHO.wear.t, 0.9); X.restore(); } finally { X = b; }
 }
 async function like1() { const r = await api('rpg_like', { p_to: WHO.id }); if (!r) return; WHO.likes = r.likes; WHO.liked = true; me.dust = r.dust; sfx('claim'); msg(`❤️ 点赞成功，+2 星尘，今天还能赞 ${r.left} 次`); rp(); for (let i = 0; i < 12; i++) { const s = document.createElement('span'); s.className = 'hrt'; s.innerHTML = icH(pick1(['❤️', '💖', '💗'])); s.style.cssText = `left:${20 + Math.random() * 60}%;animation-delay:${i * 0.05}s`; $('pn').firstChild.append(s); setTimeout(() => s.remove(), 1900); } }
 async function block1() { const on = !WHO.blocked; if (on && !await cfm('拉黑后，你们互相收不到私聊和交易，你也看不到他的发言。确定吗？')) return; const r = await api('rpg_block_set', { p_to: WHO.id, p_on: on }); if (r === null) return; WHO.blocked = on; if (on) CHAT.list = CHAT.list.filter((x) => x.uid != WHO.id); msg(on ? '已拉黑' : '已解除拉黑'); rp(); }
@@ -7382,11 +7392,11 @@ async function d100() { if (me.diamonds < 2600) return msg('钻石不够，召�
 const scGo = (n) => { scI += n; scT = performance.now(); sfx('tap'); };
 PN.draw = () => {
   markD('draw', drawL());
-  const t = tabOf('draw', 's'), all = t == 'all', C = COS[t], own = new Set(me.cos), n = all ? me.cos.length : poolAll(t).filter((x) => own.has(x)).length, left = 60 - me.pity;
+  const t = tabOf('draw', 's'), all = t == 'all', C = COS[t], own = new Set(me.cos), n = all ? me.cos.length : poolAll(t).filter((x) => own.has(x)).length, pbr = ([n, h, c, c2, v]) => `<div class=pt9><b>再 <em style="color:${c}">${f(Math.max(1, n - v))}</em> 次内必出${h}</b><div class=pb1><i style="width:${Math.min(100, (v / n) * 100)}%;background:linear-gradient(${c2},${c})"></i><span>${f(v)} / ${f(n)}</span></div></div>`;
   return { f: () => { cancelAnimationFrame(scR); scDraw(); }, t: [...POOLS.map((k) => [k, COS[k].n]), ['all', '混合']], h: `<div class=sum><div class=sch>${all ? '全部外观混合' : `只会召唤到「${C.n}」`}<span>${all ? '' : `已有 ${n} / ${poolAll(t).length}`}</span></div><div class=scw><canvas id=sc></canvas><button class="ar l" onclick="scGo(-1)" aria-label="上一个"></button><button class="ar r2" onclick="scGo(1)" aria-label="下一个"></button></div>
-<div class=pty><b>再召唤 <em>${left}</em> 次内必出传说</b><div class=pb1><i style="width:${(me.pity / 60) * 100}%"></i><span>${me.pity} / 60</span></div><b style="margin-top:7px;display:block">再召唤 <em style="color:#ef2b2d">${300 - (me.pity5 || 0)}</em> 次内必出神话或更好</b><div class=pb1><i style="width:${((me.pity5 || 0) / 300) * 100}%;background:linear-gradient(#ff7a5c,#d3122a)"></i><span>${me.pity5 || 0} / 300</span></div></div>
+<div class=pty>${[[300, '神话或更好', '#d3122a', '#ff7a5c', me.pity5 || 0], [1600, '蓝粉', '#d23fa8', '#7cc8ff', me.pity6 || 0], [3000, '彩虹碎片 ×30', '#0f8f7c', '#7be0a0', me.pity7 || 0]].map(pbr).join('')}</div>
 <div class=sbt>${me.free ? `<div><small>每天一次</small><button class=b0 onclick="draw10(0)">免费${dotH(1)}</button></div>` : '<div><small>💎30</small><button class=b1 onclick="draw10(1)">1 次</button></div>'}<div><small>💎270</small><button class=b2 onclick="draw10(10)">10 次${dotH(me.diamonds >= 270)}</button></div><div><small>💎2,600</small><button class=b3 onclick="d100()">100 次</button></div></div></div>
-<div class=c><b>概率公开</b>${[61.927, 28, 9, 0.9, 0.1, 0.06, 0.009, 0.003, 0.001].map((p, i) => `<div class=kv><span style="color:${COSR[i][1]}"><b>${COSR[i][0]}</b></span><b>${p}%${i > 5 ? ' 碎片' : ''}　${t == 'w' ? '生命 +' + COSH[i] / 100 : t == 'a' ? '暴击 +' + COSC[i] / 100 : '攻击 +' + COSA[i] / 100}%</b></div>`).join('')}<p class=m>彩虹、太空、混沌只出碎片，每次抽中给 10–30 个。同一款集齐就能合成：彩虹 66 个、太空 99 个、混沌坐骑 100 个。各奖池共用保底。抽到重复的可以拿来升级，另外送星尘，在商店换强化石和金币。钻石和美元都在游戏里获得，不能用真钱买。</p></div>` };
+<div class=c><b>概率公开</b>${[61.81, 28, 9, 0.9, 0.1, 0.09, 0.06, 0.03, 0.01].map((p, i) => `<div class=kv><span style="color:${COSR[i][1]}"><b>${COSR[i][0]}</b></span><b>${p}%${i > 5 ? ' 碎片' : ''}　${t == 'w' ? '生命 +' + COSH[i] / 100 : t == 'a' ? '暴击 +' + COSC[i] / 100 : '攻击 +' + COSA[i] / 100}%</b></div>`).join('')}<p class=m>彩虹、太空、混沌只出碎片，每次抽中给 10–30 个。同一款集齐就能合成：彩虹 66 个、太空 99 个、混沌坐骑 100 个。保底：300 次神话或更好、1,600 次蓝粉、3,000 次彩虹碎片 30 个，各奖池共用，抽到就重新数。抽到重复的可以拿来升级，另外送星尘，在商店换强化石和金币。钻石和美元都在游戏里获得，不能用真钱买。</p></div>` };
 };
 
 
@@ -7523,7 +7533,7 @@ const eqD = (eq) => { const e = fixState({ ap: 1, eq }).eq, w = e.weapon; return
 async function arGo(i) {
   const x = ARI && ARI.foes[i]; if (!x || arGo.b) return; arGo.b = 1; const r = await apiW('rpg_arena_fight', { p_to: x.id }, 1); arGo.b = 0; if (!r) return;
   const fo = r.foe, j = JOB[fo.job] ? fo.job : 'nov'; me.diamonds = r.diamonds; ARI.used = r.used; ARB = null; PVB = null; r.r0 = ARI.pv ? ARI.pv[0] : 0; if (r.rp != null && ARI.pv) ARI.pv[0] = r.rp;
-  const S2 = [{ ...myDraw(), cos: { ...me.wear, m: null }, look: me.look, n: me.username, c: me.name_color, l: me.level, jb: jb(me.job), p: r.pa, v: me.vip, e: elA() }, { ...eqD(fo.eq), job: jb(j), jt: jTier(j), cos: { ...cwear(fo.wear), m: null }, look: clook(fo.look), n: fo.username, c: ncol(fo.name_color), l: +fo.level, jb: jb(j), p: r.pd, v: cv10(fo.v), e: cwear(fo.wear).wl != null && cwear(fo.wear).wl < 6 ? cwear(fo.wear).wl : fo.eq && fo.eq.weapon ? fo.eq.weapon.e : null }];
+  const S2 = [{ ...myDraw(), cos: { ...me.wear, m: null }, look: me.look, n: me.username, c: me.name_color, l: me.level, jb: jb(me.job), p: r.pa, v: me.vip, e: elA() }, { ...eqD(fo.eq), wr: jq9(j), hr: jq9(j), tpr: jq9(j), job: jb(j), jt: jTier(j), cos: { ...cwear(fo.wear), m: null }, look: clook(fo.look), n: fo.username, c: ncol(fo.name_color), l: +fo.level, jb: jb(j), p: r.pd, v: cv10(fo.v), e: cwear(fo.wear).wl != null && cwear(fo.wear).wl < 6 ? cwear(fo.wear).wl : fo.eq && fo.eq.weapon ? fo.eq.weapon.e : null }];
   S2.forEach((s, i) => { s.hm = s.hp = s.sh = i ? r.hd : r.ha; s.at = 0; s.hit = 0; }); DU = { r, S: S2, i: 0, t: -1.2, num: [], fx: [], done: 0, shake: 0 };
   openRaw(`<div class="sheet auto du"><canvas id=du></canvas><button class="off wide" id=duk onclick="duEnd()">跳过</button></div>`, 1); sfx('bossup'); duT = 0; requestAnimationFrame(duF);
 }
@@ -8655,7 +8665,7 @@ function pvPod() {
         const o = pvL[r - 1], x = w / 2 + (r == 1 ? 0 : (r == 2 ? -1 : 1) * sw * 0.97), H = PVS[r], y = fy - H, C = PVK[r], b = sw / 2, sl = 12; // 八角台子
         X.globalAlpha = 0.22; el(X, x, fy + 4, b + 8, 11, '#5b2c05'); X.globalAlpha = 1; poly(X, [[x - b, y], [x - b + sl, y + sl], [x - b + sl, fy + sl * 0.6], [x - b, fy - 3]], C[2]); poly(X, [[x + b, y], [x + b - sl, y + sl], [x + b - sl, fy + sl * 0.6], [x + b, fy - 3]], C[2]); g = X.createLinearGradient(x - b, 0, x + b, 0); g.addColorStop(0, C[1]); g.addColorStop(0.35, C[0]); g.addColorStop(0.6, C[1]); g.addColorStop(1, C[2]); poly(X, [[x - b + sl, y + sl], [x + b - sl, y + sl], [x + b - sl, fy + sl * 0.6], [x - b + sl, fy + sl * 0.6]], g);
         g = X.createLinearGradient(x - b, y - 8, x + b, y + 10); g.addColorStop(0, '#fff6b8'); g.addColorStop(0.5, '#ffd23f'); g.addColorStop(1, '#e08a12'); poly(X, [[x - b, y], [x - b + sl, y - 9], [x + b - sl, y - 9], [x + b, y], [x + b - sl, y + sl], [x - b + sl, y + sl]], g); X.fillStyle = '#c97a10'; X.fillRect(x - b + sl, y + sl, sw - sl * 2, 3); star(X, x, y + sl + (H - 6) / 2 + 2, Math.min(24, H * 0.42), Math.min(12, H * 0.22), '#ffffff2e'); txt(String(r), x, y + sl + H / 2 + 7, r == 1 ? 36 : 26, '#fff', C[2], 900);
-        if (!o) return; const E1 = eqD(o.eq || {}), j = JOB[o.job] ? o.job : 'nov', hy = y + 1, hop = r == 1 ? Math.abs(Math.sin(t * 2.6)) * 5 : 0; X.save(); X.translate(x, hy); X.scale(K, K); if (r == 1) for (let i = 0; i < 3; i++) { X.globalAlpha = 0.13; el(X, 0, -40, 70 - i * 16, 74 - i * 16, '#fff3a0'); } X.globalAlpha = 1; pvFx(0, 0, 0, r, t + r, 1); hero(0, -hop, { ...E1, look: clook(o.look), face: r == 3 ? -1 : 1, anim: 'idle', t: t + r, at: r == 1 && t % 3 < 0.42 ? (t % 3) / 0.42 : 0, job: jb(j), jt: 0, cos: { ...cwear(o.wear || {}), m: null, w: null, p: [], a: null } }); pvFx(0, -hop, 0, r, t + r, 0); X.restore();
+        if (!o) return; const E1 = eqD(o.eq || {}), j = JOB[o.job] ? o.job : 'nov', hy = y + 1, hop = r == 1 ? Math.abs(Math.sin(t * 2.6)) * 5 : 0; X.save(); X.translate(x, hy); X.scale(K, K); if (r == 1) for (let i = 0; i < 3; i++) { X.globalAlpha = 0.13; el(X, 0, -40, 70 - i * 16, 74 - i * 16, '#fff3a0'); } X.globalAlpha = 1; pvFx(0, 0, 0, r, t + r, 1); hero(0, -hop, { ...E1, wr: jq9(j), hr: jq9(j), tpr: jq9(j), look: clook(o.look), face: r == 3 ? -1 : 1, anim: 'idle', t: t + r, at: r == 1 && t % 3 < 0.42 ? (t % 3) / 0.42 : 0, job: jb(j), jt: 0, cos: { ...cwear(o.wear || {}), m: null, w: null, p: [], a: null } }); pvFx(0, -hop, 0, r, t + r, 0); X.restore();
       });
       for (let i = 0; i < 46; i++) { const q = (t * (0.13 + (i % 5) * 0.022) + i * 0.137) % 1, x = ((i * 71.7) % (w + 20)) - 10 + Math.sin(t * 1.6 + i) * 13, y = q * (h + 20) - 10; X.save(); X.translate(x, y); X.rotate(t * 2.4 + i); X.scale(1, Math.cos(t * 5 + i)); X.fillStyle = ['#ff4d6d', '#ffd23f', '#37d67a', '#3aa0ff', '#b56bff', '#ff8fd8'][i % 6]; i % 4 ? X.fillRect(-3.4, -2.2, 6.8, 4.4) : star(X, 0, 0, 5.5, 2.5, X.fillStyle); X.restore(); }
       pvL.forEach((o, i) => { const r = i + 1, x = w / 2 + (r == 1 ? 0 : (r == 2 ? -1 : 1) * sw * 0.97), y = fy + 21; X.fillStyle = '#5b2c05cc'; rr(X, x - sw / 2 + 2, y - 13, sw - 4, 18, 9); X.fill(); let n = o.username; X.font = '800 12px system-ui, sans-serif'; while (X.measureText(n).width > sw - 16) n = [...n].slice(0, -1).join(''); txt(n, x, y, 12, PVF[r][0], null, 800); });
@@ -10941,7 +10951,7 @@ async function adGo(k) {
 }
 /** 自己的等级改了：扔掉本机的旧进度，从数据库重新载入 */
 async function adRe() {
-  bad = 1; LS.s('rpg_bk_' + me.id, null); const r = await sb.rpc('rpg_ensure', { p_name: me.username });
+  bad = 1; LS.s('rpg_bk_' + me.id, null); const r = await sb.rpc('rpg_ensure', { p_name: me.login || me.username });
   if (r.error || !r.data) return location.reload();
   popX(); closeP(1); netLeave(); enter(r.data, false); ctlUI();
 }
@@ -11264,16 +11274,16 @@ PN.onl = () => {
   return { f: () => { clearInterval(PN.onl.t); PN.onl.t = setInterval(() => { const e = $('onlt'); if (!e || pnl != 'onl') return clearInterval(PN.onl.t); e.textContent = onHM(onDay()); if (PN.onl.k != ONM.filter((_, i) => onCan(i)).length) rp(); }, 1000); PN.onl.k = ONM.filter((_, i) => onCan(i)).length; }, h: `<div class="c onh"><small>今天在线</small><b id=onlt>${onHM(d)}</b><div class=onb>${ONM.map((m, i) => `<i class="${d >= m * 60 ? 'ok' : ''}"></i>`).join('')}</div><span>${nx < 0 ? '今天的时间全部达到了' : `再过 ${onHM(ONM[nx] * 60 - d)} 可以领下一份`}</span><p>一共在线 ${f(onSec() / 3600, 1)} 小时</p></div>${boxN() ? `<div class="c r" style="align-items:center"><div class=bi>${icH('ebox')}</div><div class=x style="flex:1"><b>装备盒 ×${f(boxN())}</b><br><span class=m>每个开出 1 件随机品质的装备</span></div><button onclick="boxOpen(1)">开 1 个</button><button class=bu onclick="boxOpen(${Math.min(40, boxN())})">开 ${Math.min(40, boxN())} 个</button></div>` : ''}${ONM.map((m, i) => { const g = onI().got.includes(i + 1), ok = onCan(i); return `<div class="cbr ${ok ? 'ok' : ''} ${g ? 'cgt' : ''}"><div class=cbt><b>⏰ 在线 ${onT(m)}</b><span>${g ? '已领取' : ok ? '可以领取' : '还差 ' + onHM(m * 60 - d)}</span></div><div class=pyi style="justify-content:flex-start">${row(onRw(i))}</div>${g ? '' : `<button class="${ok ? 'bu' : 'off'} wide" style="position:relative" ${ok ? '' : 'disabled'} onclick="onGet(${i})">${ok ? '领取' : '未达到'}${dotH(ok)}</button>`}</div>`; }).join('')}<p class=m>开着游戏就算在线，每天纽约时间 0 点重新开始。宠物经验平分给每只出战的宠物，没有出战宠物时换成宠物粮。总在线时间不会清零，可以换无级别武器。</p>` };
 };
 /* ---- 改名字、改性别 ---- */
-const rnC = () => (me.ren ? 500 : 0);
-function rnUI() { pop(`<h3 style="margin:0 0 8px">改名字</h3><input id=rnn value="${E(me.username)}" maxlength=24 autocomplete=off><p class=m>${NAMEMSG}</p>${me.guest ? '' : `<p class=m>登录时还是用原来的用户名「<b>${E(me.login || me.username)}</b>」，密码也不变。</p>`}<button class="bu wide" onclick="rnGo()">${rnC() ? `改名　💎${rnC()}` : '改名（第一次免费）'}</button><button class="off wide" onclick="popX()">取消</button>`); }
+const rnC = () => (me.named !== false && me.ren ? 500 : 0);
+function rnUI() { pop(`<h3 style="margin:0 0 8px">${me.named === false ? '取一个玩家名字' : '改玩家名字'}</h3><input id=rnn value="${me.named === false ? '' : E(me.username)}" placeholder="玩家名字" maxlength=24 autocomplete=off><p class=m>${NAMEMSG}</p>${me.guest ? '' : `<p class=m>这是大家看到的名字。登录还是用账号「<b>${E(me.login || me.username)}</b>」，密码也不变。</p>`}<button class="bu wide" onclick="rnGo()">${rnC() ? `改名　💎${rnC()}` : me.named === false ? '就用这个名字' : '改名（第一次免费）'}</button><button class="off wide" onclick="popX()">取消</button>`); }
 async function rnGo() {
-  const n = $('rnn').value.trim(); if (n == me.username) return msg('和现在的名字一样'); if (!nameOk(n)) return msg(NAMEMSG); if (me.diamonds < rnC()) return msg('钻石不够，需要 💎' + rnC()); const c = rnC(), r = await apiW('rpg_rename', { p_name: n }); if (!r) return; Object.assign(me, { username: r.username, login: r.login, ren: r.ren, diamonds: r.diamonds }); if (c) spent(c);
+  const n = $('rnn').value.trim(); if (n == me.username) return msg('和现在的名字一样'); if (!nameOk(n)) return msg(NAMEMSG); if (me.diamonds < rnC()) return msg('钻石不够，需要 💎' + rnC()); const c = rnC(), r = await apiW('rpg_rename', { p_name: n }); if (!r) return; Object.assign(me, { username: r.username, login: r.login, named: true, ren: r.ren, diamonds: r.diamonds }); if (c) spent(c);
   BRD = {}; popX(); sfx('title'); hud(true); rp(); netMeta(); banner('改名成功', '你现在叫 ' + me.username);
 }
 const gdImg = (g) => charImg({ ...me.look, g, hs: g == me.look.g ? me.look.hs : g == 'f' ? 1 : 0, ts: g == me.look.g ? me.look.ts : 0 });
 function gdUI() { pop(`<h3 style="margin:0 0 8px;text-align:center">改性别</h3><div class=r>${[['m', '男'], ['f', '女']].map(([g, n]) => `<button class="${me.look.g == g ? 'on' : 'off'}" style="flex:1;padding:8px" onclick="gdGo('${g}')"><span style="display:block;width:96px;margin:0 auto">${gdImg(g)}</span>${n}${me.look.g == g ? '（现在）' : ''}</button>`).join('')}</div><p class=m>免费，随时可以换。等级、装备和外观都不变，发型会换成新的，可以再去捏脸里挑。</p><button class="off wide" onclick="popX()">关闭</button>`); }
 async function gdGo(g) { if (g == me.look.g) return popX(); const r = await apiW('rpg_set_look', { p_look: { ...me.look, g, hs: g == 'f' ? 1 : 0, ts: 0 } }); if (!r) return; me.look = clook(r); Object.keys(THUMB).forEach((k) => delete THUMB[k]); hzRe(); popX(); netMeta(); hud(true); rp(); sfx('title'); banner('性别改好了', '想换发型，去「捏脸」里挑'); }
-const rnH = () => `<div class=r style="margin-top:8px"><button onclick="rnUI()">✏️ 改名字</button><button onclick="gdUI()">🚻 改性别</button></div>`;
+const rnH = () => `<div class=r style="margin-top:8px"><button onclick="rnUI()">✏️ 改玩家名字</button><button onclick="gdUI()">🚻 改性别</button></div>`;
 /* ---- 成长基金：钻石和金币两种，同一档价格一样，金币 = 钻石 ×1000。金币基金的编号是 101–108 ---- */
 const fdG = () => (payI.fg ? 1 : 0), fdI = (i, g) => i + 1 + (g ? 100 : 0), fdX = (d, g) => (g ? ['💰', d * 1000, '金币'] : ['💎', d, '钻石']);
 const fdCan = (i, g = 0) => payI().fund.includes(fdI(i, g)) && FND[i][3].some(([l]) => me.level >= l && !payI().got.includes(fdI(i, g) + '_' + l)), fdAny = (g) => FND.some((_, i) => fdCan(i, g));
@@ -12633,7 +12643,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.69 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.70 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -13146,7 +13156,7 @@ function offPic() {
     X.fillStyle = '#4a4796'; X.beginPath(); X.moveTo(0, 120); X.quadraticCurveTo(70, 74, 150, 112); X.quadraticCurveTo(230, 70, 360, 108); X.lineTo(360, 168); X.lineTo(0, 168); X.fill();
     X.fillStyle = lg(128, 168, '#5fbf6a', '#2f7d58'); X.beginPath(); X.moveTo(0, 138); X.quadraticCurveTo(180, 126, 360, 138); X.lineTo(360, 168); X.lineTo(0, 168); X.fill(); BLN('M0 138Q180 126 360 138', '#a6ec86', 3);
     const ms = (MAP[me.map] && MAP[me.map].mobs) || MAP.aa?.mobs || []; [[246, 1.05], [312, 0.86]].forEach(([x, s], i) => { const k = ms[i % Math.max(1, ms.length)]; if (!k || !MD[k]) return; X.save(); X.translate(x, 142); el(X, 0, 2, 24 * s, 5, '#0d1a3c55'); X.scale(-s, s); MD[k](0.4, null); X.restore(); });
-    X.save(); X.translate(116, 146); X.scale(1.12, 1.12); el(X, 0, 1, 24, 5, '#0d1a3c55'); const w = S.eq.weapon; drawChar(0, 0, { look: me.look, face: 1, anim: 'atk', t: 1, at: 0.45, wt: w ? +w.b.slice(-1) : -1, wr: w ? w.r : 0, wk: JOB[me.job].w, hat: S.eq.hat ? +S.eq.hat.b.slice(-1) : -1, hr: S.eq.hat ? S.eq.hat.r : 0, top: S.eq.top ? +S.eq.top.b.slice(-1) : -1, tpr: S.eq.top ? S.eq.top.r : 0, cape: -1, shoe: -1, job: jb(me.job), cos: { ...me.wear, m: undefined, a: undefined, w: undefined, t: undefined }, noShadow: 1 }); X.restore();
+    X.save(); X.translate(116, 146); X.scale(1.12, 1.12); el(X, 0, 1, 24, 5, '#0d1a3c55'); const w = S.eq.weapon; drawChar(0, 0, { look: me.look, face: 1, anim: 'atk', t: 1, at: 0.45, wt: w ? +w.b.slice(-1) : -1, wr: jq9(me.job), wk: JOB[me.job].w, hat: S.eq.hat ? +S.eq.hat.b.slice(-1) : -1, hr: jq9(me.job), top: S.eq.top ? +S.eq.top.b.slice(-1) : -1, tpr: jq9(me.job), cape: -1, shoe: -1, job: jb(me.job), cos: { ...me.wear, m: undefined, a: undefined, w: undefined, t: undefined }, noShadow: 1 }); X.restore();
     X.save(); X.globalAlpha = 0.85; X.strokeStyle = '#fff6c8'; X.lineWidth = 6; X.beginPath(); X.arc(150, 104, 42, -0.9, 0.95); X.stroke(); X.strokeStyle = '#ffd34d'; X.lineWidth = 2.4; X.beginPath(); X.arc(158, 104, 44, -0.8, 0.85); X.stroke(); X.restore();
   } catch (e) { erN('挂机图', e); } finally { X = b; rgOff = o; LITE = L0; }
   return c.toDataURL('image/webp', 0.86);
@@ -13848,7 +13858,7 @@ COS.f.n = '眼睛'; COS.c.n = '头饰'; COS.s.n = '武器'; COS.c.ic = '🎩'; C
 /* ---- 碎片：每一款各算各的 ---- */
 const sfN = (id) => +((me && payI().sf) || {})[id] || 0, sfSet = (id, n) => { const p = payI(); (p.sf = p.sf || {})[id] = n; return n; };
 /** [有几个, 要几个]。太空款也可以用以前的通用太空碎片补 */
-const sfNd = (id) => ({ 8: 100, 6: 66 })[cosI(id).r] || 99, FRR = { 6: '0.009%', 7: '0.003%', 8: '0.001%' };
+const sfNd = (id) => ({ 8: 100, 6: 66 })[cosI(id).r] || 99, FRR = { 6: '0.06%', 7: '0.03%', 8: '0.01%' };
 const sfHv = (id) => cosI(id).cat ? [fragN(22), 99] : [sfN(id) + (cosI(id).r == 7 ? payI().sh[1] : 0), sfNd(id)];
 const sfTx = (id) => { const [h, n] = sfHv(id); const r = cosI(id).r; return cosI(id).cat ? `用通用猫碎片，${n} 个换 1 只` : `召唤只出碎片（${FRR[r]}，一次 10–30 个），${n} 个合成${r == 7 && payI().sh[1] ? `。算上通用太空碎片 ${payI().sh[1]} 个` : ''}`; };
 async function sfMake(id) {
@@ -14476,7 +14486,7 @@ const wHilt = (h) => { const [x0, y0, x1, y1, w, O, M, H] = h, l = Math.hypot(x1
 /** 把当前坐标换成不变形的：以前跟着身体一起被压扁，圆的会变成椭圆 */
 const wUni = () => { const m = X.getTransform(), dt = m.a * m.d - m.b * m.c, s = Math.sqrt(Math.abs(dt)) * 1.12, l = Math.hypot(m.c, m.d) || 1, ux = (m.c / l) * s, uy = (m.d / l) * s, q = dt < 0 ? -1 : 1; if (s > 0) X.setTransform(uy * q, -ux * q, ux, uy, m.e, m.f); };
 /** 握住手柄的拳头，画在武器前面 */
-const wFist = (id, sk0, gd) => { const w = wskOf(id), sk = HZOK && typeof sk0 == "string" ? hzSk(sk0, gd == "f" ? "f" : "m") : sk0; if (w.mo == 'f' || typeof sk != 'string') return; const O = mixc(dk(sk, 0.42), '#3a1420', 0.4), D = mixc(dk(sk, 0.78), '#c0604c', 0.25), L = lit(sk, 0.3), ln = (p, k = 0.55) => { X.strokeStyle = O; X.lineWidth = k; X.stroke(p); }, P = (s) => new Path2D(s), z = gd == 'f' ? 0.86 : 0.96; X.save(); X.scale(z, z); X.lineJoin = X.lineCap = 'round';
+let wFist = (id, sk0, gd) => { const w = wskOf(id), sk = HZOK && typeof sk0 == "string" ? hzSk(sk0, gd == "f" ? "f" : "m") : sk0; if (w.mo == 'f' || typeof sk != 'string') return; const O = mixc(dk(sk, 0.42), '#3a1420', 0.4), D = mixc(dk(sk, 0.78), '#c0604c', 0.25), L = lit(sk, 0.3), ln = (p, k = 0.55) => { X.strokeStyle = O; X.lineWidth = k; X.stroke(p); }, P = (s) => new Path2D(s), z = gd == 'f' ? 0.86 : 0.96; X.save(); X.scale(z, z); X.lineJoin = X.lineCap = 'round';
   const b = P('M-1 -5.4C-4.6 -5.6 -5.9 -3.6 -5.8 -0.6C-5.8 2.6 -5 5 -1.4 5.2L2 4.8L2 -5Z'), g = X.createLinearGradient(-6, -4, 3, 4); g.addColorStop(0, L); g.addColorStop(0.5, sk); g.addColorStop(1, D); X.fillStyle = g; X.fill(b); ln(b);
   [[-4.9, 4.5], [-2.45, 5.1], [0, 4.9], [2.5, 4.1]].forEach(([y, l]) => { const f = new Path2D(); f.roundRect(-2.2, y, l + 2.2, 2.55, 1.25); const q = X.createLinearGradient(0, y, 0, y + 2.6); q.addColorStop(0, L); q.addColorStop(0.45, sk); q.addColorStop(1, D); X.fillStyle = q; X.fill(f); const e = X.createLinearGradient(1.6, 0, l + 0.4, 0); e.addColorStop(0, D + '00'); e.addColorStop(1, D); X.fillStyle = e; X.fill(f); ln(f, 0.45); });
   X.fillStyle = sk; X.fillRect(-2.6, -4, 1.5, 8.2); const th = P('M-4.6 -2.2C-4.4 -5 -2.4 -6.5 0.3 -6.2C2 -6 2.8 -5 2.4 -4C2 -3.2 0.4 -3.4 -0.8 -2.8C-2 -2.2 -2 -0.4 -3 0.4'); const h = X.createLinearGradient(-3, -6.4, -1, -1); h.addColorStop(0, L); h.addColorStop(1, sk); X.fillStyle = h; X.fill(th); ln(th, 0.5); X.fillStyle = lit(sk, 0.55); X.beginPath(); X.ellipse(1.5, -5, 0.8, 0.5, 0.25, 0, TAU); X.fill(); X.restore(); };
@@ -14765,7 +14775,7 @@ const chPt0 = (S) => ({
 let chPt = chPt0;
 /* ---------- 套装：D 神犬的，B 大B猫的 ---------- */
 const CHOT = [['D0', 'D1', 'B0'], ['D2', 'B1', 'D2'], ['D3', 'B3', 'B6'], ['D7', 'B2', 'B7'], ['D4', 'D5', 'D4'], ['D6', 'B4', 'B5'], ['D8', 'B8', 'D8'], ['D9', 'B9', 'D9']];
-let chH = (id) => { let h = id[0] == 'k' ? 7 : 3; for (const q of id.slice(1)) h = h * 7 + +q; return h; }, chO = (id, n) => { if (n < 2 || isMk(id)) return null; const h = chH(id), L = CHOT[Math.min(9, n) - 2], s = n == 5 && /^m9[789]$/.test(id) ? 'D10' : L[(h + n * 2) % 3], i = +s.slice(1), M = s[0] == 'D' ? DWM[i] : GRM[[2, 1, 2, 0, 1, 2, 1, 2, 2, 2][i]], A = s[0] == 'D' ? DWA[(h + n) % 3][i] : BGA[(h + n) % 3][i]; return { s, t: s[0], i, M, A, k: s + '_' + ((h + n) % 3) }; }, chNm = (o) => (o ? (o.t == 'D' ? DWN[o.i] : BGN[o.i]) : '原来的样子');
+let chH = (id) => { let h = id[0] == 'k' ? 7 : 3; for (const q of id.slice(1)) h = h * 7 + +q; return h; }, chO = (id, n) => { if (n < 2 || isMk(id)) return null; const h = chH(id), L = CHOT[Math.min(9, n) - 2], s = n == 5 && /^m9[789]$/.test(id) ? 'D10' : L[(h + n * 2) % 3], i = +s.slice(1), M = s[0] == 'D' ? DWM[i] : GRM[[2, 1, 2, 0, 1, 2, 1, 2, 2, 2][i]], A = s[0] == 'D' ? DWA[(h + n) % 3][i] : BGA[(h + n) % 3][i]; return { s, t: s[0], i, M, A, k: s + '_' + ((h + n) % 3) }; }, chNm_2 = (o) => (o ? (o.t == 'D' ? DWN[o.i] : BGN[o.i]) : '原来的样子');
 const chHat = (o) => { if (o.t == 'D') DWH[o.i](o.M, o.A); else { X.save(); X.translate(0, -30); X.scale(0.84, 0.86); BGHbc[o.i](o.M, o.A, 0.4, 0); X.restore(); } };
 const chArm = (o, f) => { const d = DWT; DWT = f ? DWF : d; try { if (o.t == 'D') DWR[o.i](o.M, o.A); else { const cx = f ? -24 : -26, p = new Path2D(DWT), T = o.i, c1 = T == 5 ? '#5a4a4c' : T == 6 ? '#b07a44' : T == 3 ? '#9a5f34' : T == 8 ? '#4a2f70' : lit(o.A, 0.12); dwCl(o.M[0], o.M[1], 6); BS(DWT, lg(-142, -52, lit(c1, 0.15), dk(c1, 0.5)), DO, 0); X.save(); X.clip(p); BLN('M-90 -122Q-24 -106 40 -126M-90 -66Q-24 -52 40 -68', o.M[0], 5); X.translate(cx, -98); X.scale(0.82, 0.86); BGC1[T](o.M, o.A); X.restore(); BS(DWT, null, DO, 3.2); BLN('M-66 -126Q-34 -138 4 -134', '#ffffff88', 4); } } finally { DWT = d; } };
 const chBkp = (o) => { if (o.t == 'D') DWB[o.i](o.M, o.A); else { X.save(); X.translate(-34, -132); X.rotate(0.12); X.scale(0.72, 0.66); BGB[o.i](o.M, o.A, 0.4); X.restore(); } }, chCuf = (h, o) => dwCf(h, o.t == 'D' ? o.i : [1, 1, 9, 5, 8, 7, 2, 5, 6, 9][o.i], o.M, o.A);
@@ -14862,7 +14872,7 @@ for (let i = 0; i < 113; i++) {
 { const s0 = rgSeat; rgSeat = (id, t, mv) => { if (!mxOf(id)) return s0(id, t, mv); if (RGO) return [0, 0, 0]; const S = chSpec(id); return [0, S.sled ? 0 : dgPose(t, mv).by * chK0, 0]; }; }
 { const h0 = rgHd; rgHd = (id, R0, t, mv) => { if (!mxOf(id) || !R0) return h0(id, R0, t, mv); const S = dgPose(t, mv), k = chK0; return { ...R0, hd: [(70 + S.hx + S.hr * 55) * k, (-150 + S.hy + S.by - 58) * k, R0.hd[2], R0.hd[3], 1], hr: S.hr, ch: [46 * k, (-84 + S.by) * k] }; }; }
 { const w = (f, g) => function (...a) { const o = MXN; MXN = g(a) || 1; try { return f.apply(this, a); } finally { MXN = o; } }; mount = w(mount, (a) => a[7]); mount0 = w(mount0, (a) => a[7] || MXN); rider = w(rider, (a) => a[2] && a[2].cos && a[2].cos.mt); rdOf = w(rdOf, (a) => (a[0] && a[0].mt) || MXN); }
-{ const n0 = amNm; amNm = (id, n) => (mxOf(id) ? chNm(chO(id, n)) : n0(id, n)); }
+{ const n0 = amNm; amNm = (id, n) => (mxOf(id) ? chNm_2(chO(id, n)) : n0(id, n)); }
 for (let i = 0; i < 100; i++) { const c = cosI('m' + String(i).padStart(2, '0')), s = i < 99 ? CHSP[i].n : '混沌星龙'; if (c) c.n = s + (i > 96 ? '' : '·坐骑'); }
 
 /* 小图标只有 128 像素，用小一号的图来画，打开收藏更快 */
@@ -14955,7 +14965,7 @@ const hyEC = new Map(); let hyET = 0; const hyEvo = (n, L0, S1) => { const A = c
 const bsDraw = (d0, id, S1, t, mv, sq, n) => { const v = Y3A || 0; X.save(); X.scale(1, sq); const f = bsPt(id, S1, n, v, t); X.restore(); let r; if (isHy(id) && hyReady()) { const L0 = HYP.list; HYP.list = hyEvo(n, L0, S1); try { r = d0(id, S1, t, mv, sq); } finally { HYP.list = L0; } } else r = d0(id, isNb(id) ? S1 : bsEvo(id, S1, n), t, mv, sq); if (f) { X.save(); X.scale(1, sq); f(); X.restore(); } return r; };
 /** 三只分层动画的首领：整张零件图一起染 */
 const nbCf = { crow: 'k00', roc: 'k01', rex: 'k02' }, nbCk = new Map(), nbCg = (k) => { const o = MGN; let b; MGN = 0; try { b = nbLit(k); } finally { MGN = o; } return b ? chLru(nbCk, k + o, () => bsRec(b, nbCf[k], o), 3) : b; };
-const evNm = (id, p) => (dkOn(id) && p > 1 ? DKN[Math.min(9, p)][0] : isBs(id) || isMk(id) ? (p > 1 ? BSV[Math.min(9, p)][5] : '初生') : EVN[id[0]][p]); { const n0 = amNm; amNm = (id, n) => (dkOn(id) && n > 1 ? DKN[Math.min(9, n)][1].replace(/、[短长大]尾巴/, tlZ(id, n) > 1 ? ['、尾巴变大', '、尾巴更大', '、尾巴最大'][Math.min(9, n) - 7] : '') : isMk(id) ? (n > 1 ? MKT[n][7] : '原来的样子') : isBs(id) ? (n > 1 ? BSV[Math.min(9, n)][6] : '原来的样子') : id == 'k22' ? chNm(chO(id, n)) : n0(id, n)); }
+const evNm = (id, p) => (dkOn(id) && p > 1 ? DKN[Math.min(9, p)][0] : isBs(id) || isMk(id) ? (p > 1 ? BSV[Math.min(9, p)][5] : '初生') : EVN[id[0]][p]); { const n0 = amNm; amNm = (id, n) => (dkOn(id) && n > 1 ? DKN[Math.min(9, n)][1].replace(/、[短长大]尾巴/, tlZ(id, n) > 1 ? ['、尾巴变大', '、尾巴更大', '、尾巴最大'][Math.min(9, n) - 7] : '') : isMk(id) ? (n > 1 ? MKT[n][7] : '原来的样子') : isBs(id) ? (n > 1 ? BSV[Math.min(9, n)][6] : '原来的样子') : id == 'k22' ? chNm_2(chO(id, n)) : n0(id, n)); }
 /* ---- 坐骑大小按品质来：普通最小 < 稀有 < 史诗 < 传说 < 神话 < 蓝粉（不变） < 彩虹 < 太空 < 混沌、公会战坐骑 ---- */
 const MZR = [0.66, 0.73, 0.8, 0.87, 0.94, 1, 1.1, 1.2, 1.36]; { const z0 = mtZ; mtZ = (id, n) => { if (!id || id[0] != 'm') return z0(id, n); const r = id == 'mg0' ? 8 : cosI(id).r; return (MZR[r] || 1) + (r < 3 ? 0 : (Math.max(1, n || 1) - 1) * 0.1); }; }
 /* ============================ 4z16. v2.14：套装激活显示在攻击力相框上 ============================
@@ -15482,7 +15492,7 @@ const qtArm = (o, f) => {
 const qtWng = (o) => { const z = [0.5, 0.64, 0.78, 1][o.i - 6]; if (!z) return; X.save(); X.translate(-30, -124); X.scale(z, z); CHWG.fea({ o: BSO, w1: '#ffffff', w2: lit(o.C[0], 0.62) }); X.restore(); };
 const qtCuf = (h, o) => { if (o.i < 5) return; const x = h ? -41 : 41, c = o.i > 7 ? '#ffd84a' : '#ffffff'; BS(`M${x - 19} -27C${x - 24} -38 ${x - 12} -41 ${x - 6} -36C${x} -42 ${x + 8} -41 ${x + 10} -36C${x + 20} -40 ${x + 25} -30 ${x + 18} -25C${x + 10} -19 ${x - 10} -19 ${x - 19} -27Z`, chG(c, x, -32, 22), BSO, 2.6); if (o.i > 6) qtBel(x, -22, 5); };
 { const f0 = chO; chO = (id, n) => { const S = id && id[0] == 'm' && CHSP[+id.slice(1)]; if (!S || !S.qt) return f0(id, n); if (n < 2) return null; const i = Math.min(9, n), C = QTC[S.qt][i % 2]; return { s: 'Q' + i, t: 'Q', i, q: S.qt, C, M: C, A: C[0], k: 'Q' + i + S.qt }; }; }
-{ const f0 = chNm; chNm = (o) => (o && o.t == 'Q' ? QTN[o.i] : f0(o)); }
+{ const f0 = chNm_2; chNm_2 = (o) => (o && o.t == 'Q' ? QTN[o.i] : f0(o)); }
 { const f0 = chEq; chEq = (o) => (o.t != 'Q' ? f0(o) : { b: [[-176, -268, 240, 200], () => qtWng(o)], a: [[-100, -200, 190, 185], () => qtArm(o, 0)], ch: [[-76, -76, 70, 82], () => qtCuf(1, o)], cf: [[6, -76, 70, 84], () => qtCuf(0, o)], h: [[-104, -140, 208, 172], () => qtHat(o)], af: [[-100, -200, 160, 185], () => qtArm(o, 1)] }); }
 /* ---------- 零件 ---------- */
 CHPT.pand = (S) => { BS('M4 -160H50C40 -120 42 -80 56 -40H8C16 -80 14 -120 4 -160Z', S.pc, '', 0); };
@@ -17170,11 +17180,11 @@ const WNB9 = { sword: [-34, -84, 68, 116], staff: [-36, -90, 72, 124], bow: [-22
 function wn9(o, a, atk, pz) {
   const r = wr9(o), k = o.wk, t = o.t || 0, pts = { sword: [[-7, -52], [8, -34], [2, -66]], staff: [[-15, -64], [15, -50], [2, -74]], bow: [[-4, -40], [14, -18], [0, 38]], claw: [[-14, -10], [13, 8], [4, -18]], gun: [[30, -22], [-20, -28], [10, -24]] }[k], dw = () => { X.lineJoin = X.lineCap = 'round'; WND9[k](r); };
   const z9 = 1 + r * 0.045, Zq = (x, y) => { X.translate(x, y); X.scale(z9, z9); };
-  if (k == 'sword') { if (pz) X.rotate(-a + pz.wr); else if (atk) X.rotate(0.15 + Math.PI); else X.rotate(-a + (o.part ? 0.85 : 0.8)); Zq(r * 0.8, 0); hd9('wq9s' + r, WNB9[k], dw); wTip(0, -66); }
-  else if (k == 'staff') { X.rotate(pz ? -a + pz.wr : -a + (atk ? -0.12 : 0.42)); Zq(r * 0.5, 0); hd9('wq9t' + r, WNB9[k], dw); wTip(0, -72); }
-  else if (k == 'bow') { X.rotate(-a); Zq(r * 0.9, 0); const y = r > 3 ? 40 : 37, x = atk ? -12 : -4.4; X.lineJoin = 'round'; [[2.6, '#0006'], [1.3, r == 7 ? '#ffe27a' : '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(-4.4, -y); X.lineTo(x, 0); X.lineTo(-4.4, y); X.stroke(); }); if (atk) { wL([[x, 0], [26, 0]], 1.8, '#fff2dc'); X.save(); X.translate(28, 0); X.rotate(-Math.PI / 2); wnHt(0, 0, 1.1, WQP9[r][1], WQP9[r][3]); X.restore(); } hd9('wq9b' + r, WNB9[k], dw); wTip(-4, -y); }
-  else if (k == 'gun') { X.rotate(-a); Zq(r * 0.5, 7 + r); hd9('wq9g' + r, WNB9[k], dw); wTip(20, -22); if (atk && o.at > 0.35 && o.at < 0.6) { star(X, 44, -9, 15, 6, '#ffffff', 6); star(X, 44, -9, 11, 4, WQP9[r][6] == '#ffffff' ? '#ffd23c' : WQP9[r][6], 6); } }
-  else { wTip(0, -16); X.translate(0, 3); X.rotate(t * (atk ? 20 : 0)); hd9('wq9c' + r, WNB9.claw, dw); }
+  if (k == 'sword') { if (pz) X.rotate(-a + pz.wr); else if (atk) X.rotate(0.15 + Math.PI); else X.rotate(-a + (o.part ? 0.85 : 0.8)); Zq(r * 0.8, 0); hd9('wq9s' + r, WNB9[k], dw); wTip(0, -66); fs9W(o, 0, 0, 0, 1 / z9); }
+  else if (k == 'staff') { X.rotate(pz ? -a + pz.wr : -a + (atk ? -0.12 : 0.42)); Zq(r * 0.5, 0); hd9('wq9t' + r, WNB9[k], dw); wTip(0, -72); fs9W(o, 0, 0, 0, 1 / z9); }
+  else if (k == 'bow') { X.rotate(-a); Zq(r * 0.9, 0); const y = r > 3 ? 40 : 37, x = atk ? -12 : -4.4; X.lineJoin = 'round'; [[2.6, '#0006'], [1.3, r == 7 ? '#ffe27a' : '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(-4.4, -y); X.lineTo(x, 0); X.lineTo(-4.4, y); X.stroke(); }); if (atk) { wL([[x, 0], [26, 0]], 1.8, '#fff2dc'); X.save(); X.translate(28, 0); X.rotate(-Math.PI / 2); wnHt(0, 0, 1.1, WQP9[r][1], WQP9[r][3]); X.restore(); } hd9('wq9b' + r, WNB9[k], dw); wTip(-4, -y); fs9W(o, 8, 13, 0, 1 / z9); }
+  else if (k == 'gun') { X.rotate(-a); Zq(r * 0.5, 7 + r); hd9('wq9g' + r, WNB9[k], dw); wTip(20, -22); fs9W(o, -2, 7, 0.12, 1 / z9); if (atk && o.at > 0.35 && o.at < 0.6) { star(X, 44, -9, 15, 6, '#ffffff', 6); star(X, 44, -9, 11, 4, WQP9[r][6] == '#ffffff' ? '#ffd23c' : WQP9[r][6], 6); } }
+  else { wTip(0, -16); X.save(); X.translate(0, 3); X.rotate(t * (atk ? 20 : 0)); hd9('wq9c' + r, WNB9.claw, dw); X.restore(); fs9W(o, -11, 14, 0.75, 0.95); }
   if (r > 4 && pts) pts.forEach(([x, y], i) => { const q = Math.sin(t * 3.4 + i * 2.1); if (q > 0) star(X, x, y, 2 + q * 5, 0.7 + q * 0.7, i % 2 ? WQP9[r][6] : '#ffffff', 4); });
 }
 /* 背包、商店、掉在地上的图标用同一套造型 */
@@ -17613,6 +17623,31 @@ const WFX9 = { s20: [5, -2], s24: [5, -6], s36: [3, -7], s81: [0, -10], s97: [8,
   ICO['🐍'] = ic(() => { const q = 'M-20 20C4 30 26 18 15 5C6 -5 -15 3 -15 -9C-15 -16 -8 -19 -2 -18'; BLN(q, K, 16); BLN(q, '#8a3fd8', 10.5); BLN('M-16 19C4 26 20 17 11 7C3 -1 -17 3 -16 -9', '#d9a8ff', 2.8); BS('M-8 -27C6 -33 25 -26 24 -16C23 -7 4 -7 -7 -11Z', lg(-30, -8, '#c07aff', '#6a22b8'), K, 3.2); el(X, 9, -20, 4.2, 4.6, '#ffe34d'); el(X, 9.6, -20, 1.7, 3.8, K); BLN('M22 -13L29 -11M29 -11L32 -15M29 -11L32 -7', '#ff3f6a', 2.4); BS('M-3 -27L-2 -33L3 -29L8 -34L10 -28Z', '#ffd34d', K, 2); });
 }
 
+/* ============================ 4z63. v2.70：主角的手。和脸、衣服一样的墨线和上色：放松的手、张开的手、握东西的拳头 ============================ */
+var HNO9 = 0, FST9 = 0;
+/** 手臂末端的手（坐标是手臂里的贴图像素，手腕在 y=98）。po：0 放松 1 张开 2 握拳 */
+function hnd9(g, i, po, s, S2) {
+  const L = mixc(s, '#ffffff', 0.28), W = 5.2;
+  X.save(); X.translate(0, 98); const z = g == 'f' ? 0.84 : 0.98; X.scale(i ? z : -z, z); X.lineJoin = X.lineCap = 'round';
+  if (po == 1) { // 张开：四根手指分开，拇指朝里
+    [['M-9 26Q-17 44 -21 52', 11.5], ['M-1 28Q-3 50 -4 60', 12], ['M8 27Q12 48 14 56', 11.5], ['M15 22Q24 38 27 44', 10.5]].forEach(([p, w]) => { inkS(p, null, w + W * 2, HK); }); inkS('M-13 14Q-28 16 -35 26', null, 12 + W * 2, HK);
+    inkS('M-15 0C-20 8 -20 22 -15 30Q0 38 16 30C22 20 20 8 16 0', s, W);
+    [['M-9 26Q-17 44 -21 52', 11.5], ['M-1 28Q-3 50 -4 60', 12], ['M8 27Q12 48 14 56', 11.5], ['M15 22Q24 38 27 44', 10.5]].forEach(([p, w]) => inkS(p, null, w, s)); inkS('M-12 14Q-28 16 -35 26', null, 12, s);
+    inkS('M-11 24Q0 30 14 24', null, 3, S2); inkS('M-8 14Q-2 20 -4 26', null, 3, S2); inkS('M9 6Q12 12 11 18', null, 3.4, L);
+  } else if (po == 2) { // 握拳
+    inkS('M-15 0C-24 8 -26 24 -19 34Q-4 44 14 38C26 32 26 12 16 0', s, W); inkS('M-20 14Q-10 10 -8 18Q-7 25 -17 25', s, 4); inkS('M-2 38Q-4 28 0 22M8 39Q6 29 10 22M18 33Q15 26 18 20', null, 3.6, mixc(s, HK, 0.5)); inkS('M2 6Q8 8 9 12', null, 3.4, L);
+  } else { // 放松：手指自然弯着，拇指搭在前面
+    inkS('M-15 0C-19 10 -20 24 -16 36C-14 46 -9 52 -3 52Q1 55 6 52Q12 53 15 47Q21 45 21 36C22 24 20 10 16 0', s, W);
+    inkS('M-3 51Q-6 42 -5 33M6 51Q5 42 5 33M15 46Q14 38 13 31', null, 3.8, mixc(s, HK, 0.5));
+    inkS('M-13 8C-24 13 -28 25 -25 34C-22 40 -15 38 -14 31C-13 25 -10 21 -6 17', s, W - 0.6); inkS('M11 8Q15 18 14 26', null, 3.4, L); inkS('M-9 22Q-8 27 -10 31', null, 3, S2);
+  }
+  X.restore();
+}
+/** 拿着职业武器的拳头：用外观武器一样的手 */
+const fs9W = (o, x, y, r, z) => { X.save(); X.translate(x, y); X.rotate(r || 0); X.scale(z || 1, z || 1); wFist('s32', o.look && o.look.sk, o.look && o.look.g); X.restore(); };
+{ const f0 = wFist; wFist = (...a) => { FST9 = 1; return f0(...a); }; }
+{ const t0 = twDraw; twDraw = (...a) => { const h = HNO9; HNO9 = 1; try { return t0(...a); } finally { HNO9 = h; } }; }
+
 
 /* ============================ 5. 账号、存档、联网 ============================ */
 /* ---- 登录页 ---- */
@@ -17621,10 +17656,10 @@ function authUI(v = 'in') {
   ['hud', 'ctl', 'nav', 'npm'].forEach((i) => ($(i).style.display = 'none')); closeP(1);
   build('town'); resize();
   const a = $('app'); a.style.display = 'block';
-  const I1 = '<input id=un placeholder="用户名（1-12 个字，可用 emoji）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
-  a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
+  const I1 = '<input id=un placeholder="账号（登录用，1-12 个字）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
+  a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div><p class=m style="text-align:center;margin:0 0 8px">账号只用来登录，别人看不到。注册后再取玩家名字。</p>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.49.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.70.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -17634,7 +17669,7 @@ async function au(reg) {
   auB = 1; msg(reg ? '注册中…' : '登录中…');
   try {
     const r = reg ? await sb.auth.signUp({ email: em(n), password: p, options: { data: { username: n } } }) : await sb.auth.signInWithPassword({ email: em(n), password: p });
-    if (r.error) return msg(/registered/i.test(r.error.message) ? '用户名已存在' : /Invalid login/i.test(r.error.message) ? '用户名或密码错误' : er2(r.error));
+    if (r.error) return msg(/registered/i.test(r.error.message) ? '这个账号已经有人注册了，请换一个' : /Invalid login/i.test(r.error.message) ? '账号或密码不对' : er2(r.error));
     if (!r.data.session) return msg('请先在 Supabase 关闭 Confirm email');
     LS.s('r_name', n); try { sessionStorage.setItem('r_name', n); } catch (e) {}
     await start(n);
@@ -17673,7 +17708,7 @@ function enter(d, isNew) {
   ctlUI(); hud(true); resize();
   goMap(MAP[me.map] && !MAP[me.map].bossMob ? me.map : 'town');
   mus();
-  if (isNew) lookUI(1);
+  if (isNew) lookUI(1); else if (!me.guest && me.named === false) setTimeout(() => mode == 'play' && rnUI(), 1500);
   ARI = ARB = null; BOTS = []; me.arC = me.ar ? undefined : true; WBI = ZBI = null; mapDf = null; PN.arena.at = 0; ldGift(isNew).then(ldEvent).then(ldDg).then(() => { ldBots(); if (!me.guest && me.level >= 15) { ldWb(); ldZb(); } if (!me.guest && me.level >= 10) ldAr(); if (!me.guest) { ldGw(); if (me.level >= 10) ldWt(); } });
 }
 
@@ -17756,7 +17791,7 @@ function GUEST(fn, a) {
   switch (fn) {
     case 'rpg_set_look': return clook(a.p_look);
     case 'rpg_adv': case 'rpg_wheel': case 'rpg_jj_buy': return GJJ(fn, a, no);
-    case 'rpg_rename': { const c = me.ren ? 500 : 0; if (!pay(c)) return no('钻石不足'); return { username: a.p_name, login: null, ren: (me.ren || 0) + 1, diamonds: me.diamonds }; }
+    case 'rpg_rename': { const c = me.ren ? 500 : 0; if (!pay(c)) return no('钻石不足'); return { username: a.p_name, login: null, named: true, ren: (me.ren || 0) + 1, diamonds: me.diamonds }; }
     case 'rpg_on_claim': return GON(fn, a, no); case 'rpg_off': case 'rpg_off_claim': return GOFF(fn, a, no);
     case 'rpg_wl_get': { const i = a.p_i, p = JSON.parse(JSON.stringify(payI())); if (!wlOk(i)) return no('还没达到条件'); let v = 0, d = 0; if (i == 1) d = 999999; if (i == 2) { p.usd -= utax(999900); p.usd_in += 999900; v = 999901; } return { wl: [...(me.wl || []), i], pay: { ...p, vip_exp: me.vip_exp + v, diamonds: me.diamonds - d } }; }
     case 'rpg_quest_claim': { const q = QUEST[a.p_qid - 1]; return { diamonds: me.diamonds + q.dia, dia: q.dia }; }
@@ -17773,9 +17808,9 @@ function GUEST(fn, a) {
     case 'rpg_topup': case 'rpg_first_claim': case 'rpg_pack_buy': case 'rpg_fund_buy': case 'rpg_fund_claim': case 'rpg_card_buy': case 'rpg_card_daily': case 'rpg_shard_make': return GPAY(fn, a, no);
     case 'rpg_draw': {
       if (a.p_n && !pay({ 1: 30, 10: 270, 100: 2600 }[a.p_n])) return no('钻石不足');
-      const ts = { all: Object.keys(COS).filter((k) => k != 'k'), fit: ['c', 'o', 'b', 'e'], fx: ['a', 's'] }[a.p_pool] || [a.p_pool], own = new Set(me.cos), items = []; let { pity, dust } = me, pity5 = me.pity5 || 0;
-      for (let i = 0; i < Math.max(1, a.p_n); i++) { const x = Math.random() * 100, r = x < 0.001 ? 8 : x < 0.004 ? 7 : x < 0.013 ? 6 : x < 0.073 ? 5 : pity5 >= 299 || x < 0.173 ? 4 : pity >= 59 || x < 1.073 ? 3 : x < 10.073 ? 2 : x < 38.073 ? 1 : 0; pity = r >= 3 ? 0 : pity + 1; pity5 = r >= 4 ? 0 : pity5 + 1; const t = pick1(ts); if (r > 5) { const q = r > 7 ? 'm99' : r < 7 ? t + (91 + Math.floor(Math.random() * 6)) : t + (97 + Math.floor(Math.random() * (t == 'm' ? 2 : 3))), c = 10 + Math.floor(Math.random() * 21); items.push({ id: q, frag: c, n: sfSet(q, sfN(q) + c), new: false, dust: 0 }); continue; } const id = pick1(poolAll(t).filter((x) => cosI(x).r == r)), nw = !own.has(id); own.add(id); if (!nw) dust += [5, 15, 50, 200, 800, 2000, 5000][r]; items.push({ id, new: nw, dust: nw ? 0 : [5, 15, 50, 200, 800, 2000, 5000][r] }); }
-      return { items, diamonds: me.diamonds, dust, pity, pity5, free: a.p_n ? me.free : false };
+      const ts = { all: Object.keys(COS).filter((k) => k != 'k'), fit: ['c', 'o', 'b', 'e'], fx: ['a', 's'] }[a.p_pool] || [a.p_pool], own = new Set(me.cos), items = []; let { dust } = me, pity5 = me.pity5 || 0, pity6 = me.pity6 || 0, pity7 = me.pity7 || 0;
+      for (let i = 0; i < Math.max(1, a.p_n); i++) { const x = Math.random() * 100, r = pity6 >= 1599 ? 5 : pity7 >= 2999 ? 6 : x < 0.01 ? 8 : x < 0.04 ? 7 : x < 0.1 ? 6 : x < 0.19 ? 5 : pity5 >= 299 || x < 0.29 ? 4 : x < 1.19 ? 3 : x < 10.19 ? 2 : x < 38.19 ? 1 : 0, pr = r == 6 && pity7 >= 2999; pity5 = r >= 4 ? 0 : pity5 + 1; pity6 = r == 5 ? 0 : pity6 + 1; pity7 = r == 6 ? 0 : pity7 + 1; const t = pick1(ts); if (r > 5) { const q = r > 7 ? 'm99' : r < 7 ? t + (91 + Math.floor(Math.random() * 6)) : t + (97 + Math.floor(Math.random() * (t == 'm' ? 2 : 3))), c = pr ? 30 : 10 + Math.floor(Math.random() * 21); items.push({ id: q, frag: c, n: sfSet(q, sfN(q) + c), new: false, dust: 0 }); continue; } const id = pick1(poolAll(t).filter((x) => cosI(x).r == r)), nw = !own.has(id); own.add(id); if (!nw) dust += [5, 15, 50, 200, 800, 2000, 5000][r]; items.push({ id, new: nw, dust: nw ? 0 : [5, 15, 50, 200, 800, 2000, 5000][r] }); }
+      return { items, diamonds: me.diamonds, dust, pity: 0, pity5, pity6, pity7, free: a.p_n ? me.free : false };
     }
     case 'rpg_kr_info': case 'rpg_kr_claim': return GKR(fn, a, no);
     case 'rpg_boss_kill': { const d = (me.bk = me.bk && me.bk.d == tday() ? me.bk : { d: tday() }), k = (d[a.p_i] = (d[a.p_i] || 0) + 1), dia = k == 1 ? 10 + 5 * (a.p_i < 10 ? a.p_i : a.p_i - 1) + 50 * (a.p_df || 0) : k <= 10 ? 1 + Math.floor(Math.random() * 3) : 0, nw = !me.killed.includes(a.p_i), fr = Math.max(nw ? 3 : 1, VFR(me.vip)) * (1 + (a.p_df ? 1 : 0)), x = GPLUS('boss_x', bRw(a.p_i < 10 ? a.p_i : a.p_i - 1, a.p_df || 0, k == 1, nw)); return { x, dia, frag: fr, total: ((me.frags && me.frags[a.p_i]) || 0) + fr, today: k, diamonds: me.diamonds + dia + (x.dia || 0), cd: BOSSCD, ev: evOn() ? { got: 8 + a.p_i, n: (me.gev.n += 8 + a.p_i) } : null }; }
@@ -17832,7 +17867,7 @@ function addO(k, m) {
   { const o = W.others.get(k), sg = JSON.stringify(m); if (o && o.sg === sg) return; m.sg0 = sg; } // 资料没变就不用再检查一遍
   const T = (v) => (Number.isInteger(v) && v >= 0 && v <= 6 ? v : -1), e = Array.isArray(m.e) ? m.e : [], o = W.others.get(k) || { x: +m.x || 200, y: +m.y || GY, tx: +m.x || 200, ty: +m.y || GY, face: 1, anim: 'idle', at: 0, t: Math.random() * 9 };
   const j = Object.prototype.hasOwnProperty.call(JOB, m.j) ? m.j : 'nov';
-  Object.assign(o, { v: cv10(m.v), n: String(m.n || '').slice(0, 14), c: ncol(m.c), g: String(m.g || '').slice(0, 10), gp: Array.isArray(m.gp) ? [clamp(Math.floor(+m.gp[0]) || 0, 0, 2), m.gp[1] ? 1 : 0, clamp(Math.floor(+m.gp[2]) || 1, 1, 10)] : null, fr: clamp(Math.floor(+m.fr) || 0, 0, AFR.length), sv: clamp(Math.floor(+m.sv) || 0, 0, SETMX), en: clamp(Math.floor(+m.en) || 0, 0, 2827), atk: Math.max(0, Math.min(9e15, Math.floor(+m.at) || 0)), l: clamp(Math.floor(+m.l) || 1, 1, MAXLV), job: jb(j), jt: jTier(j), look: clook(m.k), wt: T(e[0]), wk: ['sword', 'staff', 'bow', 'claw', 'gun'].includes(e[1]) ? e[1] : 'sword', hat: T(e[2]), top: T(e[3]), cape: T(e[4]), shoe: T(e[5]), wr: e[6] == null ? null : clamp(Math.floor(+e[6]) || 0, 0, 8), hr: e[7] == null ? null : clamp(Math.floor(+e[7]) || 0, 0, 8), tpr: e[8] == null ? null : clamp(Math.floor(+e[8]) || 0, 0, 8), cos: cwear(m.w), sg: m.sg0 }); delete m.sg0;
+  Object.assign(o, { v: cv10(m.v), n: String(m.n || '').slice(0, 14), c: ncol(m.c), g: String(m.g || '').slice(0, 10), gp: Array.isArray(m.gp) ? [clamp(Math.floor(+m.gp[0]) || 0, 0, 2), m.gp[1] ? 1 : 0, clamp(Math.floor(+m.gp[2]) || 1, 1, 10)] : null, fr: clamp(Math.floor(+m.fr) || 0, 0, AFR.length), sv: clamp(Math.floor(+m.sv) || 0, 0, SETMX), en: clamp(Math.floor(+m.en) || 0, 0, 2827), atk: Math.max(0, Math.min(9e15, Math.floor(+m.at) || 0)), l: clamp(Math.floor(+m.l) || 1, 1, MAXLV), job: jb(j), jt: jTier(j), look: clook(m.k), wt: T(e[0]), wk: ['sword', 'staff', 'bow', 'claw', 'gun'].includes(e[1]) ? e[1] : 'sword', hat: T(e[2]), top: T(e[3]), cape: T(e[4]), shoe: T(e[5]), wr: jq9(j), hr: jq9(j), tpr: jq9(j), cos: cwear(m.w), sg: m.sg0 }); delete m.sg0;
   W.others.set(k, o);
 }
 const realN = () => { for (const o of W.others.values()) if (!o.bot) return 1; return 0; };
