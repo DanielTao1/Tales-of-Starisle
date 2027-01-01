@@ -977,6 +977,8 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 .cw9r{display:flex;flex-direction:column;min-height:0;gap:5px}.cw9r p{margin:0;font-size:12.5px;font-weight:800;color:#3b7078;line-height:1.1}.cw9g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px}.sheet .cw9g button{position:relative;margin:0;padding:0 0 14px;min-height:0;min-width:0;width:auto;overflow:hidden;border-radius:11px!important;display:block}.cw9g canvas,.cw9g span{position:absolute;left:0;right:0;top:1px;bottom:14px;width:100%;height:calc(100% - 15px);object-fit:contain;display:block;overflow:hidden}.cw9g span img{height:150%!important;width:100%!important;object-fit:contain;object-position:50% 0}.cw9g b{position:absolute;left:0;right:0;bottom:1px;font-size:11px;line-height:14px;white-space:nowrap}
 .cw9c{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.sheet .cw9c button{margin:0;padding:0;min-height:0;width:auto;height:27px;border-radius:9px!important;background:var(--c)!important;border:2.5px solid #fff!important;box-shadow:0 1px 4px #0004!important}.sheet .cw9c button.on{border-color:#ff8a1f!important;box-shadow:0 0 0 2.5px #ffd34d!important}.cw9n{display:flex;gap:8px;margin-top:2px}.sheet .cw9n button{flex:1;margin:0;padding:11px 0;font-size:16px}.sheet .cw9n .bu{flex:1.700}
 @media (orientation:landscape) and (max-height:620px){#pn.raw .sheet.cw9{grid-template:minmax(0,1fr)/240px minmax(0,1fr);width:min(94vw,1040px);max-width:none;height:calc(100dvh - 18px);padding:14px 18px;gap:18px}.cw9l{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-height:0}.cw9l h3{font-size:23px;text-align:center}#cw9p{flex:1;min-height:0;height:auto}#cw9p img{height:100%;max-height:360px;max-width:100%;object-fit:contain}.cw9s i{font-size:17px;padding:5px 0}.cw9s i small{font-size:13px}.cw9l input{padding:10px 12px;font-size:19px}.sheet .cw9x button{padding:11px 0;font-size:19px}.cw9r{gap:7px}.cw9r p{font-size:16px}.cw9g,.cw9g.big{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.cw9g b{font-size:15px;line-height:20px}.sheet .cw9g button{padding:0 0 20px}.cw9g canvas,.cw9g span{bottom:21px;height:calc(100% - 22px)}.cw9c{grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}.sheet .cw9c button{height:33px}.sheet .cw9n button{padding:12px 0;font-size:20px}}
+#pty .pth b{white-space:nowrap}@media (orientation:portrait){#pty.bs9{margin-top:74px}}
+.nx9{display:flex;align-items:center;gap:8px;padding:5px 9px 5px 5px;border-radius:12px;border:2px solid var(--q);background:linear-gradient(90deg,color-mix(in srgb,var(--q) 26%,#fff),#fff)}.nx9 img{width:38px;height:38px;object-fit:contain;flex:none}.nx9 b{display:block}
 
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
@@ -1020,7 +1022,8 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 .it.qkx9{--g1:var(--q)}
 :is(.it,.pcd,.evg button):not(.q5,.q6,.q7,.q8):is([style*="#ef2b2d"],[style*="#ef4444"],[style*="#ff5fc8"],[style*="#12b5a0"],[style*="#8b5cff"],[style*="#6a4cff"],[style*="#2a1458"])::before,.it.qkx9::before{background-image:linear-gradient(115deg,#fff0 42%,#fffffff0 50%,#fff0 58%),radial-gradient(circle at 50% 62%,var(--g2),#fff0 66%)}
 .egpr div{background:#fff;border:1.5px solid #fff}
-.egpr b{color:var(--k)}}
+.egpr b{color:var(--k)}
+.nx9{background:linear-gradient(90deg,#fff,#fff)}}
 
 </style>
 <script>
@@ -1112,7 +1115,7 @@ html{background:#0d2f45}body{position:absolute!important;left:0;top:0;margin:0;w
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.83 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.84 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -6341,7 +6344,7 @@ const setMin = () => Math.min(...SLOTS.map(([k]) => (S.eq[k] ? enT(S.eq[k]) : 0)
 /** 某一档要求的强化值，和名字 */
 const setReq = (st) => (st > 10 ? (st - 10) * 101 : st * 10), setNm = (st) => (st > 10 ? rkS(st - 10) : '+' + st * 10);
 const setTx = (b) => `攻击 +${b.a}%　生命 +${b.h}%　防御 +${b.h}%${b.c ? `　暴击率 +${b.c}%` : ''}${b.d ? `　暴伤 +${b.d}%` : ''}`.replace(/ \+/g, '\u00a0+');
-const setH = () => { const st = setNow(), nx = Math.min(SETMX, st + 1), rq = setReq(nx), n = SLOTS.filter(([k]) => S.eq[k] && enT(S.eq[k]) >= rq).length; return `<div class="c sth"><div class=mth style="margin:0"><b>全身强化套装</b><span>${st ? '现在 ' + setNm(st) + ' 档' : '还没激活'}</span></div>${st ? `<p class=stn>${setTx(setB(st))}</p>` : ''}${st < SETMX ? `<div class=stx><b>下一档：8 件都到 ${setNm(nx)}</b><span>${n} / 8</span></div><div class=sts>${SLOTS.map(([k, nm]) => { const i = S.eq[k], ok = i && enT(i) >= rq; return `<button class="${ok ? 'ok' : ''}" onclick="${i ? `selU=${i.u};openP('smith','up')` : "openP('bag')"}"><small>${nm}</small>${i ? (i.k ? rkS(i.k) : '') + '+' + i.s : '没穿'}</button>`; }).join('')}</div><p class=m style="margin:7px 0 8px">${setTx(setB(nx))}</p><button class="bu wide" onclick="setUp()">一键补到下一档</button>` : ''}<details><summary>看全部档位</summary>${Array.from({ length: SETMX }, (_, i) => i + 1).filter((i) => i < 14 || (i < 38 && i % 3 == 1) || i % 9 == 1 || i == SETMX).map((i) => `<div class="kv ${i == st ? 'on' : ''}"><span>${setNm(i)}</span><b style="font-size:12.5px;text-align:right">${setTx(setB(i))}</b></div>`).join('')}<p class=m>升星以后，每多 1 颗星就升一档。3 星 = 1 月，3 月 = 1 日，3 日 = 1 冠，3 冠 = 1 太空（满级）。</p></details></div>`; };
+const setH = () => { const st = setNow(), nx = Math.min(SETMX, st + 1), rq = setReq(nx), n = SLOTS.filter(([k]) => S.eq[k] && enT(S.eq[k]) >= rq).length; return `<div class="c sth"><div class=mth style="margin:0"><b>全身强化套装</b><span>${st ? '现在 ' + setNm(st) + ' 档' : '还没激活'}</span></div>${st ? `<p class=stn>${setTx(setB(st))}</p>` : ''}${st < SETMX ? `<div class=stx><b>下一档：8 件都到 ${setNm(nx)}</b><span>${n} / 8</span></div><div class=sts>${SLOTS.map(([k, nm]) => { const i = S.eq[k], ok = i && enT(i) >= rq; return `<button class="${ok ? 'ok' : ''}" onclick="${i ? `selU=${i.u};openP('smith','up')` : "openP('bag')"}"><small>${nm}</small>${i ? (i.k ? rkS(i.k) : '') + '+' + i.s : '没穿'}</button>`; }).join('')}</div><p class=m style="margin:7px 0 8px">${setTx(setB(nx))}</p>` : ''}<details><summary>看全部档位</summary>${Array.from({ length: SETMX }, (_, i) => i + 1).filter((i) => i < 14 || (i < 38 && i % 3 == 1) || i % 9 == 1 || i == SETMX).map((i) => `<div class="kv ${i == st ? 'on' : ''}"><span>${setNm(i)}</span><b style="font-size:12.5px;text-align:right">${setTx(setB(i))}</b></div>`).join('')}<p class=m>升星以后，每多 1 颗星就升一档。3 星 = 1 月，3 月 = 1 日，3 日 = 1 冠，3 冠 = 1 太空（满级）。</p></details></div>`; };
 
 
 /* ============================ 3g. 元素：火克木，木克雷，雷克冰，冰克火；光暗互克 ============================
@@ -6808,7 +6811,7 @@ PN.smith = () => {
   if (tabOf('smith', 'up') == 'jj') return { t: T, h: jjH() }; if (tabOf('smith', 'up') == 'st') return { t: T, h: stH() }; if (tabOf('smith', 'up') == 'el') return elH(T, all); if (tabOf('smith', 'up') == 'set') return { t: T, h: clH() }; if (tabOf('smith', 'up') == 'setb') return { t: T, h: svH() + setH() + afH() };
   const it = selU && findIt(selU);
   const nx = it && (it.s >= 100 ? { ...it, k: (it.k || 0) + 1, s: 0 } : { ...it, s: it.s + 1 }), full = it && it.s >= 100;
-  return { t: T, h: `${it ? `<div class=c style="text-align:center"><div style="width:78px;margin:0 auto">${itB(it, '')}</div><b style="color:${RAR[it.r][1]};font-size:17px">${eName(it)}</b>${it.k ? `<div style="font-size:23px">${rkS(it.k)}</div>` : ''}<div class=pb1 style="margin:7px 0"><i style="width:${it.s}%"></i><span>+${it.s} / 100</span></div>${upMax(it) ? '<p>一个太空，已经是最高级</p>' : `<div class=kv><span>属性倍率</span><b>×${EM(it).toFixed(2)} → <span class=u>×${EM(nx).toFixed(2)}</span></b></div>${upMatH(it)}${upBtnH(it)}<button class="off wide" style="margin-top:8px" onclick="dgS=0;openP('dg','stone')">石头不够？去石头副本</button><p class=m>失败不会掉级。+10 开始要强化石，+80 起要高一级的石头。每满 100 级用突破丹突破，成功升 1 颗星：3 星变 1 月，3 月变 1 日，3 日变 1 冠，3 冠变 1 太空（满级）。换装备时强化自动跟过去。</p>`}</div>` : '<p class=m>选一件装备：</p>'}${SPL}<div class=ig>${all.map((i) => itB(i, `selU=${i.u};rp()`, selU == i.u, Object.values(S.eq).includes(i) && upCan(i))).join('')}</div>` };
+  return { t: T, h: `${it ? `<div class=c style="text-align:center"><div style="width:78px;margin:0 auto">${itB(it, '')}</div><b style="color:${RAR[it.r][1]};font-size:17px">${eName(it)}</b>${it.k ? `<div style="font-size:23px">${rkS(it.k)}</div>` : ''}<div class=pb1 style="margin:7px 0"><i style="width:${it.s}%"></i><span>+${it.s} / 100</span></div>${upMax(it) ? '<p>一个太空，已经是最高级</p>' : `<div class=kv><span>属性倍率</span><b>×${EM(it).toFixed(2)} → <span class=u>×${EM(nx).toFixed(2)}</span></b></div>${upMatH(it)}${upBtnH(it)}<button class="off wide" style="margin-top:8px" onclick="dgS=0;openP('dg','stone')">石头不够？去石头副本</button>${setNow() < SETMX ? '<button class="bu wide" style="margin-top:8px" onclick="setUp()">一键补到下一档</button>' : ''}<p class=m>失败不会掉级。+10 开始要强化石，+80 起要高一级的石头。每满 100 级用突破丹突破，成功升 1 颗星：3 星变 1 月，3 月变 1 日，3 日变 1 冠，3 冠变 1 太空（满级）。换装备时强化自动跟过去。</p>`}</div>` : '<p class=m>选一件装备：</p>'}${SPL}<div class=ig>${all.map((i) => itB(i, `selU=${i.u};rp()`, selU == i.u, Object.values(S.eq).includes(i) && upCan(i))).join('')}</div>` };
 };
 
 /* ---- 商店 ---- */
@@ -7114,7 +7117,7 @@ const chUnK = (k) => { const s = SEEN()[k] || 0; return CHAT.list.filter((x) => 
 const chUn = (k) => { if (me.guest) return 0; const ks = new Set(CHAT.list.map(chKeyOf)); return [...ks].reduce((a, q) => a + (k == 'w0' ? (q == 'w' ? 0 : chUnK(q)) : k == 'p*' ? (q[0] == 'p' ? chUnK(q) : 0) : q == k ? chUnK(q) : 0), 0); };
 const chMark = (k) => { const l = inCh(k), s = SEEN(); if (l.length && (s[k] || 0) < l[l.length - 1].id) { s[k] = l[l.length - 1].id; LS.s(seenK(), s); hud(); } };
 const curCh = () => { const t = tabOf('chat', 'w'); return t == 'p' ? (DMTO ? 'p' + DMTO.id : null) : t; };
-const chHtml = (k) => inCh(k).slice(-100).map((x) => `<div class="chm ${x.uid == me.id ? 'me' : ''}"><div style="flex:none;cursor:pointer" onclick="who('${x.uid}')">${vipb(cv10(x.v), 30, ncol(x.c))}</div><div class=chb><span style="cursor:pointer" onclick="who('${x.uid}')">${nmV(x.u, ncol(x.c), cv10(x.v))}</span> <span class=m>Lv.${+x.l} · ${new Date(x.at).toLocaleTimeString('zh', { hour12: false, hour: '2-digit', minute: '2-digit' })}</span><div class=cht>${E(x.t)}</div></div></div>`).join('') || `<p class=m style="text-align:center">${k == 'w' ? '还没有消息，来说第一句吧' : k == 'g' ? '公会里还没人说话' : '还没有聊过，打个招呼吧'}</p>`;
+const chHtml = (k) => inCh(k).slice(-100).map((x) => `<div class="chm ${x.uid == me.id ? 'me' : ''}"><div style="flex:none;cursor:pointer" onclick="who('${x.uid}')">${vipb(cv10(x.v), 30, ncol(x.c))}</div><div class=chb><span style="cursor:pointer" onclick="who('${x.uid}')">${nmV(x.u, ncol(x.c), cv10(x.v))}</span> <span class=m>Lv.${+x.l} · ${new Date(x.at).toLocaleTimeString('zh', { hour12: false, hour: '2-digit', minute: '2-digit' })}</span><div class=cht>${x.nx ? nx9H(x) : E(x.t)}</div></div></div>`).join('') || `<p class=m style="text-align:center">${k == 'w' ? '还没有消息，来说第一句吧' : k == 'g' ? '公会里还没人说话' : '还没有聊过，打个招呼吧'}</p>`;
 let apiN = 0;
 async function ldChat() {
   if (!me || me.guest || ldChat.b) return;
@@ -7131,7 +7134,7 @@ async function ldChat() {
     if (d.m.length) {
       const have = new Set(CHAT.list.map((x) => x.id)), nw = d.m.filter((x) => !have.has(x.id));
       CHAT.list = CHAT.list.concat(nw).slice(-400); CHAT.last = Math.max(CHAT.last, d.m[d.m.length - 1].id);
-      if (!first) nw.forEach((x) => { if (x.ch == 'p') { if (x.uid != me.id && !(pnl == 'chat' && curCh() == 'p' + x.uid)) { msg('💬 ', x.u + '：' + x.t.slice(0, 24)); sfx('frd'); } return; } if (x.ch != 'w') return; const s = { s: x.t, t: Date.now() + 6000 }; if (x.uid == me.id) P.say = s; else if (W.others.has(x.uid)) W.others.get(x.uid).say = s; });
+      if (!first) nw.forEach((x) => { if (x.ch == 'p') { if (x.uid != me.id && !(pnl == 'chat' && curCh() == 'p' + x.uid)) { msg('💬 ', x.u + '：' + x.t.slice(0, 24)); sfx('frd'); } return; } if (x.ch != 'w' || x.nx) return; const s = { s: x.t, t: Date.now() + 6000 }; if (x.uid == me.id) P.say = s; else if (W.others.has(x.uid)) W.others.get(x.uid).say = s; });
       if (pnl == 'chat') { const k = curCh(), e = $('cl'); if (e && k) { const bt = e.scrollHeight - e.scrollTop - e.clientHeight < 90; e.innerHTML = icz(chHtml(k)); if (bt) e.scrollTop = e.scrollHeight; chMark(k); } else if (!k) rp(); }
     } else if (first) CHAT.last = 0;
     nwGet(d.nw, first); hud();
@@ -7742,7 +7745,7 @@ PN.wb = () => {
   if (me.guest) return needAcc('世界首领'); if (!WBI || Date.now() - WBI.at > 12000) { if (WBI) WBI.at = Date.now(); ldWb(); }
   const w = WBI, t = tabOf('wb', 'go'), T = [['go', '挑战', wbDot()], ['top', '今日伤害榜'], ['gift', '奖励说明']]; if (!w) return { t: T, h: '<p class=m>加载中…</p>' };
   if (t == 'top') return { t: T, h: w.top.map((x, i) => `<div class=li onclick="who(WBI.top[${i}].id)" style="cursor:pointer"><b style="width:30px;text-align:center;flex:none">${i < 3 ? '🥇🥈🥉'.match(/./gu)[i] : i + 1}</b><div style="flex:none;margin:0 5px">${avF(clook(x.look), cv10(x.v), 40)}</div><div class=x>${nmV(x.username, ncol(x.name_color), cv10(x.v))}<br><span class=m>Lv.${+x.level} ${JOB[x.job] ? JOB[x.job].n : ''}</span></div><b>${kf(+x.dmg)}</b></div>`).join('') || '<p class=m style="text-align:center;margin-top:30px">今天还没有人出手。</p>' };
-  if (t == 'gift') return { t: T, h: `<div class=c><b>每次挑战</b><div class=kv><span>钻石</span><b>💎20–40，看伤害</b></div><div class=kv><span>金币</span><b>💰${kf(2000 + me.level * 300)}</b></div><div class=kv><span>神犬坐骑碎片</span><b>3–4 个</b></div><div class=kv><span>美元</span><b>${icH('usd')}$${1 + Math.floor(me.level / 40)}</b></div><div class=kv><span>最后一击（现在是 Lv.${w.n}）</span><b>${icH('usd')}$${5 * Math.min(20, w.n)}</b></div><div class=kv><span>当前章首领碎片</span><b>${3 + Math.floor(me.level / 50)} 个</b></div><div class=kv><span>强化石、宠物粮</span><b>${15 + Math.floor(me.level / 5)}、${5 + Math.floor(me.level / 10)}</b></div><div class=kv><span>蓝粉碎片</span><b>三成机会</b></div></div><div class=c><b>伤害怎么算</b><p class=m>首领每天从 Lv.1、5 万血开始，对所有人都一样，全服一起扣同一条血。伤害和打其他首领是同一条公式。首领每升一级，血、防御和攻击都更高，越往上越难。</p></div><div class=c><b>打倒奖励</b><p class=m>参加后，全服每打倒一只，都能领 💎50、美元、4 个神犬碎片和 1 个蓝粉碎片。Lv.1 给 $3，Lv.2 给 $6，Lv.n 给 $3×n，最多算到 20；最后一击另外给 $5×n。倒下后马上升一级，血翻倍。</p></div><div class=c><b>每日伤害名次</b> <span class=m>第二天领</span>${[['第 1 名', 300, 15, 20], ['第 2 名', 200, 10, 10], ['第 3 名', 150, 8, 5], ['第 4–10 名', 80, 5, 3], ['其他参加的人', 30, 2, 1]].map(([n, d, g, u]) => `<div class=kv><span>${n}</span><b>💎${d} · $${u} · 碎片 ×${g}</b></div>`).join('')}</div><div class=c><b>首领属性</b><div class=kv><span>生命</span><b>全服共用，按最强玩家的 30 次挑战来定</b></div><div class=kv><span>攻击</span><b>${f(Math.round(mobAtk(me.level) * 1.25))}（跟着你的等级走）</b></div><div class=kv><span>防御</span><b>45（减少 31% 伤害）</b></div><div class=kv><span>元素</span><b>${elBd(MOBEL.dog)} 用暗属性打，伤害 +30%</b></div><div class=kv><span>招式</span><b>圣光裁决、冲撞、骨头弹幕、震地</b></div></div>` };
+  if (t == 'gift') return { t: T, h: `<div class=c><b>每次挑战</b><div class=kv><span>钻石</span><b>💎20–40，看伤害</b></div><div class=kv><span>金币</span><b>💰${kf(2000 + me.level * 300)}</b></div><div class=kv><span>神犬碎片</span><b>${wbFr9(me.vip)} 个</b></div></div><div class=c><b>每次给几个神犬碎片</b>${wbFrH9()}</div><div class=c><b>伤害怎么算</b><p class=m>首领每天从 Lv.1、5 万血开始，对所有人都一样，全服一起扣同一条血。伤害和打其他首领是同一条公式。首领每升一级，血、防御和攻击都更高，越往上越难。</p></div><div class=c><b>打倒奖励</b><p class=m>参加后，全服每打倒一只，都能领 💎50 和 4 个神犬碎片。倒下后马上升一级，血翻倍。</p></div><div class=c><b>每日伤害名次</b> <span class=m>第二天领</span>${[['第 1 名', 300, 15, 20], ['第 2 名', 200, 10, 10], ['第 3 名', 150, 8, 5], ['第 4–10 名', 80, 5, 3], ['其他参加的人', 30, 2, 1]].map(([n, d, g, u]) => `<div class=kv><span>${n}</span><b>💎${d} · 碎片 ×${g}</b></div>`).join('')}</div><div class=c><b>首领属性</b><div class=kv><span>生命</span><b>全服共用，按最强玩家的 30 次挑战来定</b></div><div class=kv><span>攻击</span><b>${f(Math.round(mobAtk(me.level) * 1.25))}（跟着你的等级走）</b></div><div class=kv><span>防御</span><b>45（减少 31% 伤害）</b></div><div class=kv><span>元素</span><b>${elBd(MOBEL.dog)} 用暗属性打，伤害 +30%</b></div><div class=kv><span>招式</span><b>圣光裁决、冲撞、骨头弹幕、震地</b></div></div>` };
   const op = wbOpen(), n = fragN(10), nd = fragNeed(10), own = me.cos.includes('k10');
   return { t: T, f: wbTick, h: `<div class=dgh><img src="${wbBan()}" alt="${WB.n}"><span>Lv.${w.n}</span></div>
 <div class=wbh><i style="width:${(w.hp / w.hpm) * 100}%"></i><span>${kf(+w.hp)} / ${kf(+w.hpm)}</span></div>
@@ -8545,10 +8548,10 @@ const dmS = () => { const o = {}, T = W.tm; if (!T) return o; Object.entries(T.d
 const dmG = (q) => { const T = W.tm; if (!T || !q.s || typeof q.s != 'object') return; T.dm = T.dm || {}; Object.entries(q.s).slice(0, 4).forEach(([k, v]) => { const o = W.others.get(k); if (o && o.mate && (k == q.i || o.ai) && v >= 0 && Number.isFinite(+v)) T.dm[k] = +v; }); };
 const dmL = () => { const T = W.tm, D = T.dm || {}, L = [{ id: me.id, n: me.username, c: me.name_color, v: me.vip, k: me.look, w: me.wear, p: pwr(), me: 1 }]; W.others.forEach((o, id) => { if (o.mate) L.push({ id, n: o.n, c: o.c, v: o.v, k: o.look, w: o.cos, p: o.pw || 0 }); }); const s = L.reduce((a, x) => a + (x.d = D[x.id] || 0), 0) || 1; L.forEach((x) => (x.q = Math.round((x.d / s) * 100))); return L.sort((a, b) => b.d - a.d); };
 function ptyUI() {
-  const e = lay('pty'), T = W.tm, on = mode == 'play' && T && !P.dead && [...W.others.values()].some((o) => o.mate); e.style.display = on ? 'block' : 'none'; if (!on) { ptyUI.h = ''; return; }
+  const e = lay('pty'), T = W.tm, on = mode == 'play' && T && !P.dead && [...W.others.values()].some((o) => o.mate); const fl = !on && ptF9(); e.style.display = on || fl ? 'block' : 'none'; if (!on && !fl) { ptyUI.h = ''; return; }
   if (!$('ptb')) { e.innerHTML = '<button class=pth id=pth><b></b><i></i></button><div id=ptb></div>'; $('pth').onclick = () => { ptyUI.off = !ptyUI.off; LS.s('rpg_pty', ptyUI.off ? 1 : 0); sfx('click'); ptyUI.h = ''; ptyUI(); }; ptyUI.h = ''; }
-  if (ptyUI.off == null) ptyUI.off = !!LS.g('rpg_pty', 0); const L = dmL(), off = ptyUI.off, h = off ? 'off' + L.length : L.slice(0, 5).map((x, i) => `<div class="ptr ${x.me ? 'me' : ''}"><i style="width:${x.q}%"></i><span class=pta>${charImg(x.k, { h: x.w.h, f: x.w.f, c: x.w.c })}</span><div><b>${E(x.n)}</b><small>⚔️${kf(Math.round(x.p))}</small></div><em>${kf(Math.round(x.d))}<small>${x.q}%</small></em></div>`).join('');
-  if (h != ptyUI.h) { ptyUI.h = h; e.classList.toggle('off', off); const q = $('pth'); q.firstChild.textContent = off ? `队伍 ${L.length} 人` : `队伍 ${L.length} 人 · 伤害`; q.lastChild.textContent = off ? '显示' : '隐藏'; q.setAttribute('aria-expanded', !off); $('ptb').innerHTML = off ? '' : icz(h); }
+  if (ptyUI.off == null) ptyUI.off = !!LS.g('rpg_pty', 0); const L = fl ? ptL9() : dmL(), off = ptyUI.off, h = fl ? ptH9(L, off) : off ? 'off' + L.length : L.slice(0, 5).map((x, i) => `<div class="ptr ${x.me ? 'me' : ''}"><i style="width:${x.q}%"></i><span class=pta>${charImg(x.k, { h: x.w.h, f: x.w.f, c: x.w.c })}</span><div><b>${E(x.n)}</b><small>⚔️${kf(Math.round(x.p))}</small></div><em>${kf(Math.round(x.d))}<small>${x.q}%</small></em></div>`).join('');
+  if (h != ptyUI.h) { ptyUI.h = h; e.classList.toggle('off', off); const q = $('pth'); q.firstChild.textContent = off ? `队伍 ${L.length} 人` : fl ? (ptN9() ? `${L.length} 人 · 经验 +${ptN9()}%` : `队伍 ${L.length} 人`) : `队伍 ${L.length} 人 · 伤害`; e.classList.toggle('bs9', !!fl && !!(W.boss || (W.tw && W.tw.wb))); q.lastChild.textContent = off ? '显示' : '隐藏'; q.setAttribute('aria-expanded', !off); $('ptb').innerHTML = off ? '' : icz(fl ? h.slice(1) : h); }
 }
 setInterval(() => { if (me) { ptyUI(); fwUI(); } }, 450);
 const dmEnd = (k, l) => { if (W.tm) DML1 = { k, l, L: dmL() }; };
@@ -8571,7 +8574,7 @@ function nwAdd(x) { if (!cosOk(x.i) || !(+x.r > 2)) return; NWS.q.push(x); if (N
 function nwGo() {
   const x = NWS.q.shift(); if (!x || mode != 'play') { NWS.on = 0; return; } NWS.on = 1; const r = clamp(+x.r, 3, 6), c = cosI(x.i), e = lay('nwb'), n = Math.floor(+x.n) || 1, eg = n < 0;
   e.className = 'nw' + r; e.innerHTML = icz(`<div class=nwi><i class=nws></i>${Array.from({ length: r > 3 ? 12 : 7 }, (_, i) => `<u style="left:${(i * 61) % 100}%;animation-delay:${((i * 0.37) % 1.4).toFixed(2)}s"></u>`).join('')}<span class=nwt><img src="${thumb(x.i)}" alt=""></span><div class=nwx><small>全服通告</small><p>${nm(String(x.u || '').slice(0, 14), ncol(x.c))} ${eg ? '从蛋里开出' : '召唤出'}</p><b>【${crO(c)[0]}】${c.n}${n > 1 ? `<em>等 ${n} 件</em>` : n < -1 ? `<em>碎片 ×${-n}</em>` : ''}</b></div></div>`);
-  e.style.display = 'block'; if (r > 3) sfx('title'); clearTimeout(nwGo.t); nwGo.t = setTimeout(() => { e.classList.add('out'); nwGo.t = setTimeout(() => { e.style.display = 'none'; nwGo(); }, 380); }, r > 4 ? 5200 : 4200);
+  e.style.display = 'block'; if (r > 3) sfx('title'); clearTimeout(nwGo.t); nwGo.t = setTimeout(() => { e.classList.add('out'); nwGo.t = setTimeout(() => { e.style.display = 'none'; nwGo(); }, 380); }, r > 4 ? 8200 : 7200);
 }
 
 /* ---- 击杀奖励。和 SQL 的 rpg_kr 一样：[几只, 金币, 钻石, 美元, 蓝粉, 太空, 金色卷轴, 复活卷轴] ---- */
@@ -10169,7 +10172,7 @@ function vlArt() {
   vTv(290, F2 - 128, 226, 127); [150, 430].forEach((a) => { vb(a - 19, F2 - 96, 38, 96, 5, lg(F2 - 96, F2, '#3a3148', '#1d1828')); [[-70, 9], [-34, 14]].forEach(([b, r]) => { el(X, a, F2 + b, r + 2, r + 2, '#0b0910'); el(X, a, F2 + b, r, r, '#5a4c70'); el(X, a, F2 + b, r * 0.4, r * 0.4, '#c18bff'); }); }); [[222, '#ff7fa8'], [290, '#ffd34d'], [358, '#5fd0c2']].forEach(([a, c]) => { el(X, a, F2 - 15, 33, 18, INK); el(X, a, F2 - 15.5, 31, 16, c); el(X, a - 6, F2 - 27, 22, 14, INK); el(X, a - 6, F2 - 27, 20.4, 12.4, lit(c, 0.25)); });
   vb(44, F2 - 96, 58, 96, 6, lg(F2 - 96, F2, '#e0554f', '#9c2b34')); vb(50, F2 - 88, 46, 44, 4, '#dff3ff'); for (let i = 0; i < 22; i++) el(X, 55 + ((i * 11) % 38), F2 - 50 - ((i * 7) % 16), 4.4, 4, i % 3 ? '#fff6d0' : '#ffe08a'); txt('爆米花', 73, F2 - 22, 13, '#ffe9b0', 0, 900); [[120, '#ff8fb0'], [470, '#7fd8ff']].forEach(([a, c]) => star(X, a, F2 - 178, 11, 5, c, 5));
   // 三楼右：星空卧室
-  vWin(700, F2 - 190, 176, 92); vBed(775, F2, 160, '#4a3f7a'); vb(872, F2 - 36, 36, 36, 5, '#5a4c8c'); vLamp(890, F2 - 36); X.save(); X.translate(1022, F2 - 54); [-0.45, 0, 0.45].forEach((r) => { X.save(); X.rotate(r); X.fillStyle = INK; X.fillRect(-3, 0, 6, 58 / Math.cos(r)); X.restore(); }); X.rotate(-0.55); vb(-26, -11, 64, 20, 6, lg(-11, 9, '#ffd98a', '#c98a2c')); vb(34, -14, 12, 26, 4, '#8a5230'); vb(-36, -7, 12, 12, 3, '#8a5230'); X.restore(); vTv(1065, F2 - 140, 112, 63); vPlant(1118, F2, 0.8); X.strokeStyle = '#ffffff55'; X.lineWidth = 1.6; X.beginPath(); [[912, -172], [938, -190], [962, -168], [984, -184]].forEach(([a, b], i) => (i ? X.lineTo(a, F2 + b) : X.moveTo(a, F2 + b))); X.stroke(); [[912, -172], [938, -190], [962, -168], [984, -184]].forEach(([a, b]) => star(X, a, F2 + b, 6, 2.4, '#ffe27a', 5));
+  vWin(700, F2 - 190, 176, 92); vBed(775, F2, 160, '#4a3f7a'); vb(872, F2 - 36, 36, 36, 5, '#5a4c8c'); vLamp(890, F2 - 36); vPC9(F2); vTv(1065, F2 - 140, 112, 63); vPlant(1137, F2, 0.55); X.strokeStyle = '#ffffff55'; X.lineWidth = 1.6; X.beginPath(); [[912, -172], [938, -190], [962, -168], [984, -184]].forEach(([a, b], i) => (i ? X.lineTo(a, F2 + b) : X.moveTo(a, F2 + b))); X.stroke(); [[912, -172], [938, -190], [962, -168], [984, -184]].forEach(([a, b]) => star(X, a, F2 + b, 6, 2.4, '#ffe27a', 5));
   // 楼板、天花板、墙、电梯井
   [F1, F2, F3, F3 - VLH + 16].forEach((y, i) => { vb(-6, y, VLW + 12, 16, 0, lg(y, y + 16, i > 2 ? '#fff7e6' : '#d99a62', i > 2 ? '#d9c3a0' : '#8a5230')); X.strokeStyle = '#6b3d2266'; X.lineWidth = 1.6; X.beginPath(); for (let a = 30; a < VLW; a += 62) { X.moveTo(a, y + 1); X.lineTo(a, y + 7); } X.stroke(); });
   [0, 1, 2, 3].forEach((f) => { const y = VLF(f), T = y - VLH + 16; [M1, M2].forEach((a) => { vb(a - 7, T, 14, 82, 2, '#fff7e6'); }); vb(M1 - 12, T + 76, M2 - M1 + 24, 12, 4, '#ffd98a'); txt(f + 1 + ' 楼', VLE, T + 58, 22, '#7a4527', '#fff', 900); [-34, 34].forEach((s) => { X.fillStyle = '#8d97a8'; X.fillRect(VLE + s - 2.5, T, 5, VLH); }); });
@@ -11571,7 +11574,7 @@ function bsRw(m) {
   const T = W.tw, M = MAP[W.id], n1 = (a, b, c) => [a, b, c];
   if (!T && M.ch != null) { const ch = M.ch, df = W.df || 0, j = bI(ch), r = bRw(ch, df, 0, !me.killed.includes(j)), t = stBs(ch); return [n1(kId(j), VFR(me.vip) * (1 + df), '碎片'), n1(stIc(t), r.stone, SZN[t - 1]), n1('bpill', 1, '突破丹'), n1('⚔️', 3, '装备'), n1('💎', 1 + (r.dia || 0), '钻石'), ...(r.usd ? [n1('usd', r.usd, '首次')] : [])]; }
   if (T && T.dg) { const { k, l } = T.dg; if (k == 'usd') return [n1('usd', l, '美元')]; const L = k == 'luck' ? [['💰', 0, '金币'], ['💎', 0, '钻石'], ['pfood', 0, '宠物粮'], ['🪨', 0, '石头'], ['pball', 0, '时间球']] : [['💰', 0, '金币'], ['💎', 0, '钻石'], ['🌟', 0, '经验'], ['pfood', 0, '宠物粮'], ['pg1', 0, '宠物装备']]; return L; }
-  if (T && T.wb) return [['💎', 0, '钻石'], ['💰', 0, '金币'], T.zb ? ['cfrag', 0, '猫碎片'] : ['k10', 0, '神犬碎片'], ['shq', 0, '蓝粉碎片'], ['🪨', 0, '石头']]; if (T && T.gw) return [['👑', 5, '皇冠'], ['💎', 0, '钻石'], ['usd', 0, '美元']]; if (T && T.sw != null) return [['💎', 0, '钻石'], ['💰', 0, '金币'], ['shq', 0, '蓝粉碎片']]; return [];
+  if (T && T.wb) return [['💎', 0, '钻石'], ['💰', 0, '金币'], ...(T.zb ? [['cfrag', 0, '猫碎片'], ['shq', 0, '蓝粉碎片'], ['🪨', 0, '石头']] : [['k10', 0, '神犬碎片']])]; if (T && T.gw) return [['👑', 5, '皇冠'], ['💎', 0, '钻石'], ['usd', 0, '美元']]; if (T && T.sw != null) return [['💎', 0, '钻石'], ['💰', 0, '金币'], ['shq', 0, '蓝粉碎片']]; return [];
 }
 const bsImg = (i) => (i.length > 2 && i[0] == 'k' && i != 'k' ? `<img src="${thumb(i)}" alt="">` : icH(i));
 function bsBar() {
@@ -12740,7 +12743,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.83 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.84 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -18774,28 +18777,29 @@ const EG9E = {}, eg9Eg = (k, t) => EG9E[k + t] || (EG9E[k + t] = (() => { const 
 const eg9Drop = (d, y) => X.drawImage(eg9Ic(d.e, d.i), d.x - 15, y - 15, 30, 30);
 /* ---------- 豪宅里的一家人 ---------- */
 const FM9 = {
-  dad: { k: 'p', f: 0, x: 345, a: 285, b: 420, n: 'DanielTao', tag: '宠物任务', crop: [196, 92, 164, 190], look: { g: 'm', sk: '#f2c9a5', hs: 11, hc: '#111111', ts: 0, tc: '#1b1b22', bc: '#2a2f3a', cap9: 1 }, cos: { e: 'e00' }, cap: 1, say: ['黑曜，过来～', '今天也要好好照顾宠物哦', '果干和水果糖，宠物最爱吃了'] },
+  dad: { k: 'p', f: 0, x: 345, a: 285, b: 420, n: 'DanielTao', tag: '宠物任务', crop: [196, 92, 164, 190], look: { g: 'm', sk: '#f2c9a5', hs: 11, hc: '#111111', ts: 0, tc: '#1b1b22', bc: '#2a2f3a', cap9: 1 }, cos: { e: 'e00' }, cap: 1, say: ['今天也要好好照顾宠物哦', '果干和水果糖，宠物最爱吃了'] },
   mom: { k: 'w', f: 0, x: 800, a: 722, b: 965, n: '陶妈妈', tag: '武器任务', crop: [338, 86, 166, 190], look: { g: 'f', sk: '#f8d7bd', hs: 0, hc: '#e6c68e', ts: 0, tc: '#b98a6a', bc: '#5a463c', apn: 1 }, cos: {}, cook: 1, say: ['汤快好了，再等一下～', '多读书，武器才用得好', '小心烫！'] },
   sis: { k: 'm', f: 1, x: 860, a: 810, b: 1010, n: '妹妹', tag: '坐骑任务', crop: [470, 142, 176, 200], look: { g: 'f', sk: '#f8d7bd', hs: 9, hc: '#3a2018', ts: 1, tc: '#15151b', bc: '#15151b' }, cos: {}, say: ['想喝奶茶了……', '坐骑宝宝们也爱吃甜的', '周末去吃蛋糕吧！'] },
 };
 /** 他们走到哪、在做什么：按共用时钟算，每个玩家看到的都一样 */
-function fm9At(id, T) {
+let fm9At = function (id, T) {
   const q = FM9[id], H = hsh9('fm' + id), D = q.cook ? 9 : 7.5, tt = T + (H & 63), k = Math.floor(tt / D), e = tt - k * D, S0 = (j) => (q.cook ? [762, 762, 706, 762, 940, 762, 820][((j % 7) + 7) % 7] : q.a + h9(H, j, 3) * (q.b - q.a)), x0 = S0(k), x1 = S0(k + 1), d = Math.abs(x1 - x0) / 56, w = e < d;
-  return { x: w ? x0 + Math.sign(x1 - x0) * 56 * e : x1, f: w ? (x1 > x0 ? 1 : -1) : q.cook ? 1 : h9(H, k, 5) < 0.5 ? 1 : -1, w, at: x1, e: e - d, k, plate: q.cook && x1 == 940 && w }; }
+  return { x: w ? x0 + Math.sign(x1 - x0) * 56 * e : x1, f: w ? (x1 > x0 ? 1 : -1) : q.cook ? 1 : h9(H, k, 5) < 0.5 ? 1 : -1, w, at: x1, e: e - d, k, plate: q.cook && x1 == 940 && w }; };
 /** 男主人的黑色棒球帽 */
 const fm9Cap = (x, y, f) => { X.save(); X.translate(x, y); X.scale(f, 1); X.lineJoin = X.lineCap = 'round'; BS('M-22 -57C-25 -76 -10 -84 2 -83C16 -82 24 -72 22 -58C8 -63 -8 -63 -22 -57Z', dgFur(-4, -78, 34, '#5a5f70', '#262932', '#101218'), '#07080c', 1.8); BS('M6 -62C20 -66 36 -62 41 -55C42 -52 38 -51 35 -52C26 -56 14 -57 5 -56Z', lg(-66, -51, '#3a3f4c', '#14161c'), '#07080c', 1.8); BLN('M2 -83C-2 -76 -3 -68 -2 -62', '#4a5060', 1.3); el(X, 2, -83.6, 2, 1.5, '#07080c'); star(X, 9, -71, 5, 2.2, '#ffd34d', 5); X.restore(); };
 const fm9L = () => (vlOn() ? Object.keys(FM9) : []);
 function fm9Draw(t, only) {
   (only || fm9L()).forEach((id) => {
     const q = FM9[id], s = fm9At(id, t), y = VLF(q.f); if (!vis(s.x, 160)) return; const near = mode == 'play' && Math.abs(P.x - s.x) < 90 && Math.abs(P.y - y) < 40, fc = near && !s.w ? (P.x < s.x ? -1 : 1) : s.f, st = q.cook && !s.w && s.at == 762 && !near;
-    actD('fm' + id, s.x, y, [110, 190, 34], [fc, s.w ? 1 : 0, st ? 1 : 0, s.plate ? 1 : 0].join(), s.w || st ? 0.045 : 0.1, () => {
-      hero(s.x, y, { npc: 1, look: q.look, face: fc, anim: s.w ? 'walk' : 'idle', mv: s.w ? 1 : 0, t, at: st ? 0.2 + Math.abs(Math.sin(t * 3.2)) * 0.28 : 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: q.cos });
-
-      plate(s.x, y, q.n, 'yellow'); });
+    const md = s.md, fd = md ? s.f : fc; if (id == 'dad') dt9Ex(s, y, t, 1);
+    actD('fm' + id, s.x, y, [110, 190, 34], [fd, s.w ? 1 : 0, st ? 1 : 0, s.plate ? 1 : 0, md || 0].join(), s.w || st || md ? 0.045 : 0.1, () => {
+      X.save(); if (md == 'd' || md == 's') { const b = t * (md == 'd' ? 6.9 : 3.4); X.translate(s.x, y); X.rotate(Math.sin(b) * (md == 'd' ? 0.13 : 0.05)); X.translate(-s.x, -y - (md == 'd' ? Math.abs(Math.sin(b)) * 11 : 0)); }
+      hero(s.x, md == 'c' ? y - 13 : y, { npc: 1, look: q.look, face: fd, anim: md == 'c' ? 'ride' : s.w || md == 'd' ? 'walk' : 'idle', mv: s.w || md == 'd' ? 1 : 0, t, at: st ? 0.2 + Math.abs(Math.sin(t * 3.2)) * 0.28 : md == 'd' ? 0.12 + Math.abs(Math.sin(t * 3.45)) * 0.36 : md == 's' ? 0.3 + Math.sin(t * 2) * 0.05 : md == 'c' ? 0.34 + Math.sin(t * 15) * 0.03 : 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: q.cos }); X.restore();
+      plate(s.x, y, q.n, 'yellow'); }); if (id == 'dad') dt9Ex(s, y, t, 0);
     if (st) { const px = s.x + 34, py = y - 50; X.save(); X.translate(px, py + Math.abs(Math.sin(t * 3.2)) * -3); X.rotate(Math.sin(t * 3.2) * 0.12); BLN('M-24 2H-8', '#3a2a22', 6); BS('M-10 -3H18C18 8 -10 8 -10 -3Z', '#4a5268', '#1c202c', 2.4); el(X, 4, -3, 13, 3.4, '#ffb04a'); for (let i = 0; i < 4; i++) { const k = (t * 1.6 + i / 4) % 1; el(X, -4 + i * 5, -5 - Math.sin(k * Math.PI) * 15, 2.4, 2.4, ['#6ac84a', '#ff5a4a', '#fff3b0', '#ff9a3a'][i]); } X.restore(); for (let i = 0; i < 4; i++) { const k = (t * 0.5 + i / 4) % 1; X.globalAlpha = (1 - k) * 0.5; el(X, px + Math.sin(k * 6 + i) * 6, py - 8 - k * 46, 5 + k * 8, 5 + k * 7, '#fff'); } X.globalAlpha = 1; }
     if (s.plate) { X.save(); X.translate(s.x + s.f * 20, y - 36); el(X, 0, 2, 15, 4, '#8aa0b8'); el(X, 0, 0.6, 13, 3.2, '#fff'); el(X, 0, -4, 9, 5.4, '#ffb04a'); el(X, -3, -7, 3, 2.4, '#6ac84a'); el(X, 4, -6, 2.6, 2.2, '#ff5a4a'); X.restore(); for (let i = 0; i < 2; i++) { const k = (t * 0.7 + i / 2) % 1; X.globalAlpha = (1 - k) * 0.6; el(X, s.x + s.f * 20 + Math.sin(k * 6) * 3, y - 44 - k * 22, 3 + k * 4, 3 + k * 4, '#fff'); } X.globalAlpha = 1; }
     const k = q.k, m = egOk9(k) ? '✅' : egCan9(k) && !egS9(k).on ? '❗' : '', h = y - 92 - (q.cap ? 5 : 0); txt(m || q.tag, s.x, h + (m ? Math.sin(t * 5) * 3 : 0), m ? 25 : 12, m ? '#fde047' : '#fff7d6', '#0009');
-    const j = Math.floor(t / 7 + (hsh9(id) & 7)); if (!s.w && !near && h9(hsh9(id), j, 4) < 0.3 && (t / 7) % 1 < 0.45) bubble(s.x, h - 12, q.say[j % q.say.length]);
+    const j = Math.floor(t / 7 + (hsh9(id) & 7)); if (!s.w && !near && h9(hsh9(id), j, 4) < 0.3 && (t / 7) % 1 < 0.45) { const L = (md && DT9S[md]) || q.say; bubble(s.x, h - 12, L[j % L.length]); }
   }); }
 const FMO9 = {}; { const f0 = findAct; findAct = () => { if (vlOn() && !P.dead && mode == 'play' && !VL.bed && P.on && Math.abs(P.vx) < 60) { const f = vlF(P.y); let b = null, d = 46; Object.keys(FM9).forEach((id) => { if (FM9[id].f != f) return; const u = Math.abs(fm9At(id, W.t).x - P.x); if (u < d) { d = u; b = id; } }); if (b) return FMO9[b] || (FMO9[b] = { o: { n: 'fm' + b }, k: 'fm9', id: b, n: '和' + FM9[b].n + '说话' }); } return f0(); };
   const a0 = act; act = () => { const a = P.act; if (a && a.k == 'fm9' && !P.dead) { fm9Talk(a.id); return true; } return a0(); };
@@ -19079,6 +19083,71 @@ const vVan9 = (x, y) => { X.save(); X.translate(x, y); X.lineJoin = X.lineCap = 
   el(X, 0, -25, 21, 7.500, O); el(X, 0, -26, 19, 6, '#ff8fb5'); el(X, -4, -27.500, 9, 2, '#ffc3d8'); X.fillStyle = O; X.fillRect(-15, -20, 4, 19); X.fillRect(11, -20, 4, 19); X.fillStyle = '#ffd98a'; X.fillRect(-14, -20, 2, 18); X.fillRect(12, -20, 2, 18); X.restore(); };
 /** 镜子会一闪一闪 */
 { const l0 = vlLive; vlLive = (t) => { l0(t); const x = 790, y = VLF(1); if (!vis(x, 90)) return; for (let i = 0; i < 3; i++) { const k = (t * 0.45 + i / 3) % 1; X.globalAlpha = Math.sin(k * Math.PI); star(X, x + [-20, 16, 4][i], y + [-118, -92, -130][i], 7, 2, '#ffffff', 4); } X.globalAlpha = 1; }; }
+/* ============================ 4z82. v2.84：晚上村子上空的云朵亮灯（小路灯、灯串、发光的星星），白天不亮 ============================ */
+{
+  const gl8 = (g, x, y, r, c, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c + 'ee'); q.addColorStop(0.3, c + '77'); q.addColorStop(1, c + '00'); g.globalAlpha = a; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
+  const LC8 = ['#ffe08a', '#ff9ec8', '#8be0ff', '#c9b2ff'], lx8 = (w) => (w > 420 ? [16, w / 3, (w * 2) / 3, w - 16] : [16, w - 16]);
+  /** 一朵云的灯画成一张图，以后每帧只贴一次 */
+  const tl8 = (p) => { const w = p.x2 - p.x1, sky = p.k == 'sky'; return gKey('cl8' + p.k + w + (p.n ? 'n' : ''), w + 100, 132, (g) => {
+    const x0 = 50, y = 84;
+    lx8(w).forEach((a) => gl8(g, x0 + a, y - 33, 50, '#ffc860', 0.8));
+    if (!sky) ['#ffd35c', '#ff9ec8', '#8be0ff', '#b9a2ff'].forEach((c, i) => { const a = x0 + (w * (i + 0.6)) / 4.2, b = y + 24 + (i % 2) * 7; if (p.n && a < x0 + 48) return; gl8(g, a, b, 24, c, 0.85); star(g, a, b, 6.8, 3, c, 5); star(g, a, b, 3.6, 1.7, '#ffffff', 5); });
+    // 灯串：一段一段垂下来
+    const s = x0 + (p.n ? 46 : 10), e = x0 + w - 10, n = Math.max(2, Math.round((e - s) / 62)), d = (e - s) / n; let k = 0;
+    for (let i = 0; i < n; i++) { const a = s + i * d, yy = y + 6; g.strokeStyle = '#3a4684'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(a, yy); g.quadraticCurveTo(a + d / 2, yy + 22, a + d, yy); g.stroke();
+      for (const u of [0.14, 0.38, 0.62, 0.86]) { const bx = a + d * u, by = yy + 44 * u * (1 - u) + 3, c = LC8[k++ % 4]; gl8(g, bx, by, 12, c, 0.9); el(g, bx, by, 3, 3.6, c); el(g, bx - 0.6, by - 0.8, 1.4, 1.8, '#ffffff'); } }
+    // 云上的小路灯
+    lx8(w).forEach((a) => { const x = x0 + a; rr(g, x - 1.9, y - 26, 3.8, 27, 1.6); g.fillStyle = '#2f2a55'; g.fill(); el(g, x, y, 6.4, 2.6, '#2f2a55'); rr(g, x - 6.6, y - 42, 13.2, 17, 4); g.fillStyle = '#2f2a55'; g.fill(); rr(g, x - 4.8, y - 40, 9.6, 13, 3); g.fillStyle = '#ffd766'; g.fill(); el(g, x, y - 33, 2.8, 4, '#fffbe0'); g.fillStyle = '#4a4388'; g.beginPath(); g.moveTo(x - 9, y - 41); g.lineTo(x, y - 49); g.lineTo(x + 9, y - 41); g.closePath(); g.fill(); });
+  }); };
+  const p0 = twPl; twPl = (p) => { p0(p); if ((p.k != 'c' && p.k != 'sky') || !nt9Town()) return; X.save(); X.globalAlpha = NT9 * (0.9 + 0.1 * Math.sin(T8() * 1.6 + p.x1)); X.drawImage(tl8(p), p.x1 - 50, p.y - 84, p.x2 - p.x1 + 100, 132); X.restore(); };
+  const T8 = () => performance.now() / 1000;
+}
+
+/* ---------- v2.84：打一次世界神犬给几个碎片，和 SQL 的 rpg_wb_fr 一样 ---------- */
+const WBFR9 = [6, 9, 15, 18, 24, 27, 30, 33, 36], wbFr9 = (v) => 1 + WBFR9.filter((x) => cv10(v) >= x).length;
+const wbFrH9 = () => [0, ...WBFR9].map((v, i) => `<div class="kv ${wbFr9(me.vip) == i + 1 ? 'on' : ''}"><span>${v ? vNm9(v) + ' 起' : '所有人'}</span><b>${i + 1} 个</b></div>`).join('');
+const vNm9 = (v) => ['', 'S', 'SS', 'SSS'][Math.floor((v - 1) / 9)] + 'VIP' + (((v - 1) % 9) + 1);
+
+/* ---------- v2.84：组队以后，在村子、野外、世界首领也显示队友，样子和组队副本里一样，也能隐藏 ---------- */
+const ptF9 = () => mode == 'play' && me && !P.dead && tmIn().length > 1 && !(W.tm && !W.tm.rx && W.id == 'dg');
+const ptL9 = () => tmIn().map((x) => { const o = W.others.get(x.id), I = x.id == me.id; return { id: x.id, n: x.n, k: I ? me.look : clook(x.k), w: (I ? me.wear : x.w) || {}, l: I ? me.level : (o && +o.l) || +x.l || 1, p: I ? pwr() : +x.p || 0, me: I, ld: x.id == tmL().lead, at: I ? 2 : o ? 2 : x.on || x.bot ? 1 : 0 }; }).sort((a, b) => b.ld - a.ld).slice(0, 4);
+const ptH9 = (L, off) => 'f' + (off ? L.length : L.map((x) => `<div class="ptr ${x.me ? 'me' : ''}"><i style="width:${x.at > 1 ? 100 : 0}%"></i><span class=pta>${charImg(x.k, { h: x.w.h, f: x.w.f, c: x.w.c })}</span><div><b>${x.ld ? '👑' : ''}${E(x.n)}</b><small>Lv.${x.l} ⚔️${kf(Math.round(x.p))}</small></div><em>${x.me ? '我' : ['离线', '别处', '同图'][x.at]}</em></div>`).join(''));
+
+/* ---------- v2.84：DanielTao 住三楼：一会儿在影音室唱歌跳舞，一会儿到星空卧室写代码。按共用时钟，大家看到的一样 ---------- */
+const DT9X = 957, dt9At = (T) => {
+  const V = 80, A = 250, B = 334, u = ((T % 98) + 98) % 98, W1 = (DT9X - A) / V, go = (x0, x1, t0) => { const e = u - t0, d = Math.abs(x1 - x0) / V, w = e < d; return { x: w ? x0 + Math.sign(x1 - x0) * V * e : x1, f: x1 > x0 ? 1 : -1, w, at: x1, e: e - d, k: 0 }; };
+  if (u < 48) { const S = [[0, DT9X, A, 's'], [18, A, B, 'd'], [32, B, A, 's'], [41, A, B, 'd']], q = S.filter((x) => u >= x[0]).pop(), r = go(q[1], q[2], q[0]); if (!r.w) { r.md = q[3]; r.f = q[3] == 'd' ? (Math.floor(T * 1.1) % 2 ? 1 : -1) : 1; } return r; }
+  const r = go(B, DT9X, 48); if (!r.w) { r.md = 'c'; r.f = 1; } return r; };
+const DT9S = { s: ['♪ 啦啦啦～ ♪', '麦克风试音，一、二！', '这首送给黑曜和爸爸妈妈'], d: ['来，一起跳！', '音响再大声一点！', '看我转圈～'], c: ['再修一个 bug 就睡……', '跑起来了！', '5090 编译就是快', '给星屿加个新功能'] };
+{ const a0 = fm9At; fm9At = (id, T) => (id == 'dad' ? dt9At(T) : a0(id, T)); FM9.dad.f = 2; }
+/** 电竞椅（画在他后面） */
+const dt9Ch = (x, y) => { X.save(); X.translate(x, y); X.lineJoin = X.lineCap = 'round'; BLN('M-3 -20V-7M-16 -4L-3 -9L12 -4', '#15171f', 4.5); [-16, -3, 12].forEach((a) => el(X, a, -2.6, 3, 2.6, '#15171f')); BS('M-21 -76C-25 -80 -14 -84 -10 -78L-5 -28H-17Z', '#23262f', '#0b0c11', 2); BLN('M-17 -70L-11 -32', '#37d67a', 2.4); BS('M-19 -29H14C18 -29 18 -20 13 -20H-16C-21 -20 -22 -29 -19 -29Z', '#2b2f3a', '#0b0c11', 2); BLN('M-13 -24.500H11', '#37d67a', 1.8); X.restore(); };
+/** 电脑桌、曲面屏、键盘，和看得见显卡的主机（固定部分，画进房子那张图） */
+function vPC9(y) {
+  vb(982, y - 39, 6, 39, 2, '#2a2e3a', INK, 1.8); vb(1054, y - 39, 6, 39, 2, '#2a2e3a', INK, 1.8); vb(974, y - 46, 94, 8, 3, lg(y - 46, y - 38, '#5a6072', '#2b2f3a'), INK, 2); X.fillStyle = '#37d67a'; X.fillRect(978, y - 39.500, 86, 1.6);
+  vb(1018, y - 56, 8, 11, 2, '#3a3f4c', INK, 1.6); vb(1008, y - 48, 28, 3.4, 1.5, '#3a3f4c', INK, 1.4); vb(983, y - 101, 78, 47, 4, '#15171f', INK, 2.2); vb(974, y - 49.500, 25, 4, 1.5, '#1c1f29', INK, 1.2); el(X, 1004, y - 47.500, 3, 2, '#1c1f29'); vb(1055, y - 56, 9, 10, 2, '#fff', INK, 1.4);
+  // 主机：玻璃侧板
+  vb(1072, y - 84, 46, 84, 5, lg(y - 84, y, '#353a49', '#14161d'), INK, 2.4); vb(1076, y - 79, 38, 72, 3, '#0c0f18', '#4a5166', 1.6); vb(1080, y - 75, 24, 18, 2, '#1c2130', '#39415a', 1); for (let i = 0; i < 4; i++) { X.fillStyle = i % 2 ? '#37d67a' : '#7ad8ff'; X.fillRect(1106 + (i % 2) * 3, y - 75 + (i >> 1) * 9, 2, 8); }
+  vb(1077.500, y - 49, 35, 17, 2.500, lg(y - 49, y - 32, '#d5dae6', '#6b7387'), '#05070c', 1.6); el(X, 1086, y - 40.500, 6, 6, '#14171f'); el(X, 1104, y - 40.500, 6, 6, '#14171f'); txt('5090', 1095, y - 25, 9.500, '#7dff9b', '#04140a', 900);
+}
+{ const v0 = vlLive; vlLive = function (t) {
+  v0(t); if (!vis(1040, 140)) return; const y = VLF(2), on = fm9At('dad', t).md == 'c', x0 = 986, y0 = y - 98; X.save();
+  X.fillStyle = '#0d1226'; X.fillRect(x0, y0, 72, 41);
+  if (on) { const C = ['#7ad8ff', '#ff8fd8', '#ffe27a', '#8affb0', '#c9b2ff'], n = Math.floor(t * 2.2), fr = (t * 2.2) % 1; X.beginPath(); X.rect(x0, y0, 72, 41); X.clip(); for (let i = 0; i < 9; i++) { const k = n + i, yy = y0 + 2 + (i - 0) * 5 - fr * 5 + 1; let a = x0 + 4 + ((k * 7) % 4) * 4; X.fillStyle = '#4a5578'; X.fillRect(x0 + 1, yy, 1.6, 2); for (let j = 0; j < 2 + (k % 3); j++) { const w = 5 + ((k * 13 + j * 17) % 13); X.fillStyle = C[(k + j * 2) % 5]; X.fillRect(a, yy, w, 2.2); a += w + 3; } } if (t % 1 < 0.5) { X.fillStyle = '#fff'; X.fillRect(x0 + 40, y0 + 34, 2, 4); } }
+  else { star(X, x0 + 36, y0 + 17 + Math.sin(t * 1.5) * 2, 9, 4, '#ffe27a', 5); txt(new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: false, hour: '2-digit', minute: '2-digit' }), x0 + 36, y0 + 37, 9, '#cfe4ff', 0, 800); }
+  X.restore(); X.save(); X.globalAlpha = 0.22; X.drawImage(vt('glow', on ? '#7ad8ff' : '#8a7bff'), x0 - 24, y0 - 30, 120, 100); X.globalAlpha = 1;
+  // 键盘灯、显卡风扇
+  for (let i = 0; i < 6; i++) { X.fillStyle = `hsl(${(t * 80 + i * 50) % 360} 95% 65%)`; X.fillRect(976.500 + i * 3.6, y - 48.700, 2.6, 1.8); }
+  [[1086, 0], [1104, 1]].forEach(([a, k]) => { X.save(); X.translate(a, y - 40.500); X.rotate(t * (on ? 14 : 5) + k); X.fillStyle = '#9aa4ba'; for (let i = 0; i < 5; i++) { X.rotate(TAU / 5); X.beginPath(); X.ellipse(2.8, 0, 2.6, 1.1, 0.4, 0, TAU); X.fill(); } X.restore(); }); X.strokeStyle = `hsl(${(t * 60) % 360} 95% 65%)`; X.lineWidth = 1.8; X.beginPath(); X.arc(1092, y - 66, 7, 0, TAU); X.stroke(); X.globalAlpha = 0.35 + 0.15 * Math.sin(t * 3); X.drawImage(vt('glow', '#4dff88'), 1068, y - 62, 54, 48); X.restore(); }; }
+/** 他唱歌、跳舞、写代码时多画的东西。b = 1 画在他后面 */
+function dt9Ex(s, y, t, b) {
+  if (b) { if (vis(DT9X, 60)) dt9Ch(DT9X - 3, y); if (s.md == 'd' || s.md == 's') { ['#ff5fb0', '#5fd0ff', '#ffe05f'].forEach((c, i) => { const a = Math.sin(t * 1.7 + i * 2.1) * 52; X.globalAlpha = 0.26; X.drawImage(vt('glow', c), s.x + a - 44, y - 16, 88, 30); }); X.globalAlpha = 1; } return; }
+  if (s.md == 's') { const x = s.x + 19; X.save(); X.lineCap = 'round'; BLN(`M${x} ${y - 2}V${y - 44}L${x - 5} ${y - 49}`, '#1b1e28', 2.6); el(X, x, y - 1.500, 8, 2.6, '#1b1e28'); el(X, x - 6, y - 51, 4.200, 4.600, '#14161d'); el(X, x - 6.600, y - 52, 3, 3.300, '#aab4c8'); X.restore(); }
+  if (s.md == 's' || s.md == 'd') for (let i = 0; i < 4; i++) { const k = (t * 0.45 + i / 4) % 1; X.globalAlpha = Math.sin(k * Math.PI); txt(i % 2 ? '♪' : '♫', s.x + (i % 2 ? 1 : -1) * (26 + i * 5) + Math.sin(k * 7 + i) * 7, y - 48 - k * 52, 17, ['#ff7ab8', '#5fd0ff', '#ffd34d', '#b98bff'][i], '#fff', 900); } X.globalAlpha = 1;
+}
+
+/* ---------- v2.84：抽到黄色以上，世界频道也发一条 ---------- */
+const nx9H = (x) => { const q = x.nx, c = Array.isArray(q) && cosOk(q[0]) ? cosI(q[0]) : null; if (!c) return E(x.t); const n = +q[2] || 1, col = COSR[Math.min(8, c.r)] || COSR[3]; return `<div class=nx9 style="--q:${col[1]}"><img src="${thumb(q[0])}" alt=""><span>${n < 0 ? '从蛋里开出' : '召唤出'}<b>【${crO(c)[0]}】${c.n}</b>${n > 1 ? `等 ${n} 件` : n < -1 ? `碎片 ×${-n}` : ''}</span></div>`; };
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
@@ -19091,7 +19160,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="账号（登录用，1-12 个字）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div><p class=m style="text-align:center;margin:0 0 8px">账号只用来登录，别人看不到。注册后再取玩家名字。</p>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.83.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.84.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
