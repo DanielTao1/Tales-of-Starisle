@@ -1115,7 +1115,7 @@ html{background:#0d2f45}body{position:absolute!important;left:0;top:0;margin:0;w
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.84 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.85 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -1618,7 +1618,7 @@ const need = (l) => Math.floor(mobx(l) * needX(l));
 /** 200 级以后升级要打的怪变多，按「几只怪」给的经验奖励跟着乘 */
 const expF = (l) => (l <= 300 ? Math.max(1, needX(l) / 4000) : 3 * Math.pow(needX(l) / 12000, 0.7));
 /** 经验花园一次给多少：L 级的人打难度 l */
-const dgXp = (L, l) => Math.max(mobx(DGL[l - 1]) * 40, mobx(L) * Math.floor(needX(L) * (0.6 + 0.04 * l) * (L <= 200 ? 0.1 : L <= 300 ? 0.1 - (L - 200) * 0.0004 : 0.06 * Math.pow(needX(L) / 12000, -0.3)) + 0.5));
+const dgXp = (L, l) => 2 * Math.max(mobx(DGL[l - 1]) * 40, mobx(L) * Math.floor(needX(L) * (0.6 + 0.04 * l) * (L <= 200 ? 0.1 : L <= 300 ? 0.1 - (L - 200) * 0.0004 : 0.06 * Math.pow(needX(L) / 12000, -0.3)) + 0.5));
 /** 折线插值 */
 const lerpT = (T, l) => { let i = 1; while (i < T.length - 1 && l > T[i][0]) i++; const [a, b] = T[i - 1], [c, d] = T[i]; return b + (d - b) * Math.max(0, Math.min(1, (l - a) / (c - a))); };
 /* 难度曲线：怪物血量和攻击的倍数。前期 1~2 下一只，中期 3 下左右，后期 5~8 下，200 级后越来越硬 */
@@ -3694,7 +3694,7 @@ function hero(x, y, o) {
   hero0(x, y, o); gearFx(c, fx, fy, o.t, o.face || 1, 0, rd); FS.forEach(([F, n]) => festFx(F, fx, fy, o.t, n, 0));
   if (o.jt) jobFx(o.jt, x, y, o.t, 0, y - fy);
   if (c.ul && wearIds(c).some((q) => cosI(q).r > 2)) upFx(c.ul, fx, fy, o.t);
-  if (m0) enTag(o.en, m0);
+  if (m0) enMv9(o.en, m0, fx, fy, o.face || 1, rd);
 }
 function hero0(x, y, o) {
   const c = o.cos || {};
@@ -12743,7 +12743,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.84 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.85 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -19148,6 +19148,15 @@ function dt9Ex(s, y, t, b) {
 
 /* ---------- v2.84：抽到黄色以上，世界频道也发一条 ---------- */
 const nx9H = (x) => { const q = x.nx, c = Array.isArray(q) && cosOk(q[0]) ? cosI(q[0]) : null; if (!c) return E(x.t); const n = +q[2] || 1, col = COSR[Math.min(8, c.r)] || COSR[3]; return `<div class=nx9 style="--q:${col[1]}"><img src="${thumb(q[0])}" alt=""><span>${n < 0 ? '从蛋里开出' : '召唤出'}<b>【${crO(c)[0]}】${c.n}</b>${n > 1 ? `等 ${n} 件` : n < -1 ? `碎片 ×${-n}` : ''}</span></div>`; };
+/* ============================ 4z83. v2.85：短武器的强化标志（+几、日、月、星）不再挡住脸 ============================ */
+/** m = 画人物前的坐标，(x, y) = 人物脚下，f = 朝向，rd = 骑着坐骑。标志碰到头才移开，长武器不变 */
+function enMv9(en, m, x, y, f, rd) {
+  if (!WTIP) return; const p = enPic(en), q = m.a * m.d - m.b * m.c; if (!q) return enTag(en, m);
+  const z = Math.hypot(m.a, m.b), a = WTIP[0] - m.e, b = WTIP[1] - m.f, hw = p.w / 2, x0 = (m.d * a - m.c * b) / q - x, y0 = (m.a * b - m.b * a) / q - y;
+  const T = y0 - p.h - 3, D = y0 - 3, FT = -68, FB = -27, FW = 19; let nx = x0, ny = y0;
+  if (D > FT && T < FB && Math.abs(x0) < hw + FW) { const up = D - FT; if (up < 7) ny = y0 - up; else { const s = rd ? -f : x0 * f < -6 ? -f : f; nx = s * (hw + FW); } }
+  const o = WTIP; WTIP = [m.a * (nx + x) + m.c * (ny + y) + m.e, m.b * (nx + x) + m.d * (ny + y) + m.f]; enTag(en, m); WTIP = o;
+}
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
@@ -19160,7 +19169,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="账号（登录用，1-12 个字）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div><p class=m style="text-align:center;margin:0 0 8px">账号只用来登录，别人看不到。注册后再取玩家名字。</p>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.84.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.85.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
