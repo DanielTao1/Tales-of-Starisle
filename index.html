@@ -971,6 +971,13 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 #mtg9{position:fixed;left:50%;top:calc(var(--tp,110px) + 128px);transform:translateX(-50%);z-index:55;pointer-events:none;display:grid;gap:6px;width:212px}.mtc{display:flex;align-items:center;gap:8px;padding:6px 11px 6px 7px;border-radius:15px;background:#fffaf0f2;border:2.5px solid #ffd34d;box-shadow:0 3px 10px #0005;color:#3a2a18}.mtc.ok{border-color:#3fbf5a;background:#f1fff0f5}.mtc.hot{animation:fwb .35s}.mti{flex:none;width:42px;height:42px;display:grid;place-items:center;font-size:30px}.mti img,.mti canvas,.mti ic-n{width:42px;height:42px}.mtc div{flex:1;min-width:0}.mtc b{display:block;font-size:13.5px;line-height:1.25}.mtc u{text-decoration:none;color:#d3122a}.mtc small{font-size:11.5px}.mtc i{display:block;height:5px;border-radius:3px;background:#0002;overflow:hidden}.mtc s{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ffc62e,#ff8a1f)}
 @media (orientation:landscape){#mtg9{top:calc(var(--tp,60px) + 8px)}}
 
+#pn.raw .sheet.cw9{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;width:min(96vw,460px);height:min(calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),720px);max-height:none;padding:12px 13px;box-sizing:border-box;overflow:hidden}
+.cw9l{display:grid;grid-template-columns:112px 1fr;gap:5px 10px;align-items:center}.cw9l h3{margin:0;grid-column:2;font-size:18px}.cw9s{grid-column:2;display:flex;gap:6px}.cw9s i{flex:1;font-style:normal;font-weight:900;font-size:13px;text-align:center;border-radius:10px;padding:3px 0;background:#d9ecec;color:#4d7f86}.cw9s i small{display:block;font-size:10.5px;font-weight:700}.cw9s .on{background:#33bccb;color:#fff}.cw9s .ok{background:#9ee0c0;color:#155c40}
+#cw9p{grid-column:1;grid-row:1/span 4;height:132px;overflow:hidden;border-radius:14px;background:linear-gradient(#cdeefa,#eafbe6);display:grid;place-items:center}#cw9p img{width:auto!important;height:132px}.cw9l input{grid-column:2;margin:0;padding:8px 10px;font-size:16px;width:100%;box-sizing:border-box}.cw9x{grid-column:2;display:flex;gap:7px}.sheet .cw9x button{flex:1;margin:0;padding:7px 0}
+.cw9r{display:flex;flex-direction:column;min-height:0;gap:5px}.cw9r p{margin:0;font-size:12.5px;font-weight:800;color:#3b7078;line-height:1.1}.cw9g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px}.sheet .cw9g button{position:relative;margin:0;padding:0 0 14px;min-height:0;min-width:0;width:auto;overflow:hidden;border-radius:11px!important;display:block}.cw9g canvas,.cw9g span{position:absolute;left:0;right:0;top:1px;bottom:14px;width:100%;height:calc(100% - 15px);object-fit:contain;display:block;overflow:hidden}.cw9g span img{height:150%!important;width:100%!important;object-fit:contain;object-position:50% 0}.cw9g b{position:absolute;left:0;right:0;bottom:1px;font-size:11px;line-height:14px;white-space:nowrap}
+.cw9c{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.sheet .cw9c button{margin:0;padding:0;min-height:0;width:auto;height:27px;border-radius:9px!important;background:var(--c)!important;border:2.5px solid #fff!important;box-shadow:0 1px 4px #0004!important}.sheet .cw9c button.on{border-color:#ff8a1f!important;box-shadow:0 0 0 2.5px #ffd34d!important}.cw9n{display:flex;gap:8px;margin-top:2px}.sheet .cw9n button{flex:1;margin:0;padding:11px 0;font-size:16px}.sheet .cw9n .bu{flex:1.700}
+@media (orientation:landscape) and (max-height:620px){#pn.raw .sheet.cw9{grid-template:minmax(0,1fr)/240px minmax(0,1fr);width:min(94vw,1040px);max-width:none;height:calc(100dvh - 18px);padding:14px 18px;gap:18px}.cw9l{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-height:0}.cw9l h3{font-size:23px;text-align:center}#cw9p{flex:1;min-height:0;height:auto}#cw9p img{height:100%;max-height:360px;max-width:100%;object-fit:contain}.cw9s i{font-size:17px;padding:5px 0}.cw9s i small{font-size:13px}.cw9l input{padding:10px 12px;font-size:19px}.sheet .cw9x button{padding:11px 0;font-size:19px}.cw9r{gap:7px}.cw9r p{font-size:16px}.cw9g,.cw9g.big{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.cw9g b{font-size:15px;line-height:20px}.sheet .cw9g button{padding:0 0 20px}.cw9g canvas,.cw9g span{bottom:21px;height:calc(100% - 22px)}.cw9c{grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}.sheet .cw9c button{height:33px}.sheet .cw9n button{padding:12px 0;font-size:20px}}
+
 @supports not (color: color-mix(in srgb, red, blue)) {.vfx::before{ background: radial-gradient(closest-side, var(--vc) 0%, transparent 50%, transparent 74%)}
 #app .c{ background: var(--card)}
 .ph{ background: linear-gradient(100deg, var(--card), var(--card))}
@@ -1105,7 +1112,7 @@ html{background:#0d2f45}body{position:absolute!important;left:0;top:0;margin:0;w
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.82 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.83 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -1977,7 +1984,7 @@ function clook(l) {
   l = l || {};
   ['sk', 'hc', 'tc', 'bc'].forEach((k) => /^#[0-9a-f]{6}$/i.test(l[k]) && (o[k] = l[k]));
   if (Number.isInteger(+l.hs) && +l.hs >= 0 && +l.hs <= 14) o.hs = +l.hs;
-  if ([0, 1, 2].includes(+l.ts)) o.ts = +l.ts;
+  if (Number.isInteger(+l.ts) && +l.ts >= 0 && +l.ts <= 15) o.ts = +l.ts; if (Number.isInteger(+l.bs) && +l.bs > 0 && +l.bs <= 13) o.bs = +l.bs;
   o.g = l.g == 'f' ? 'f' : 'm';
   return o;
 }
@@ -2243,7 +2250,7 @@ function drawChar(x, y, o) {
   const baA = pz && pz.ba != null ? pz.ba : ep && ep.ba != null ? ep.ba : atk && o.wk == 'claw' && cb == 1 ? -1.5 : q9.a[0];
   if (full && sL) { hzLeg(d, 1, q9.h[1], o, q9.k[1]); hzLeg(d, 0, q9.h[0], o, q9.k[0]); }
   const TW = cs.s && !climb && !ep && o.anim != 'dead' && !(o.part && !atk && twK(cs.s) == 'b') ? twK(cs.s) : ''; if (full && sT) { hzTorso(d); if (TW) ; else if (o.part == 'body' && !atk) hzArm(d, 1, -1.05 + Math.sin(t * 3) * 0.04, o); else hzArm(d, 0, baA, o, null, ep ? 0 : q9.e[0]); }
-  if (full && HR && d.s7) h7Skt(d, sw);
+  if (full && HR && d.s7) h7Skt(d, sw); if (full && HR && d.apn) apn9(sw);
   if (full) body(() => {
     if (!sL) { leg(36.5, q9.h[1], sh(d.bc, 0.7)); leg(23.5, q9.h[0], d.bc); }
     if (!sT) {
@@ -2278,7 +2285,7 @@ function drawChar(x, y, o) {
     if (!hh && !KH) { X.strokeStyle = '#ffffff55'; X.lineWidth = 2.1; X.lineCap = 'round'; X.beginPath(); X.arc(29, 23, 11.6, Math.PI * 1.17, Math.PI * 1.48); X.stroke(); }
     if (cs.e && !climb) { if (HR) hzFx(() => h7Acc(cs.e, d)); else faceAcc(cs.e, t); }
     if (o.acc == 'smith') { X.fillStyle = '#ef4444'; rr(X, 13.6, 14, 33, 5.4, 2.4); X.fill(); ink('#ef4444', 1); }
-    if (hh || KH) { X.translate(30.6, 15); X.scale(1.17, 1.12); X.translate(-30, -15.4); } // 头发比较蓬，帽子跟着大一点
+    if (d.cap9) capH9(); if (hh || KH) { X.translate(30.6, 15); X.scale(1.17, 1.12); X.translate(-30, -15.4); } // 头发比较蓬，帽子跟着大一点
     if (cs.c ? isTs(cs.c) : o.hat >= 0) { const q = cs.c ? (cs.c == 'c99' ? 1.28 : cosI(cs.c).r > 5 ? 0.86 : 0.8) : (o.hr == null ? WTR9[o.hat] || 0 : o.hr) > 7 ? 1.25 : 0.8, hs9 = (o.look && o.look.hs) || 0, dx9 = o.look && o.look.g == 'f' ? (hs9 < 4 ? -2.6 : -1.5) : hs9 < 4 ? -4 : -2; X.translate(30.5 + dx9 + (hs9 == 2 || (hs9 == 3 && dx9 > -3) ? 1.2 : 0), hs9 == 2 || hs9 == 3 || hs9 == 6 ? 16.6 : 19); X.scale(q * 1.03, q); X.translate(-30.5, -17); }
     if (cs.c && isTs(cs.c)) hd9('c' + cs.c, [-60, -90, 180, 145], () => fashionHat(cs.c, 0.3)); else if (cs.c) g3('c' + cs.c, t, [-45, -75, 150, 145], (q) => fashionHat(cs.c, q)); else if (o.hat >= 0) hd9('hq9' + (o.hr == null ? WTR9[o.hat] || 0 : o.hr) + (o.job || ''), [-45, -75, 150, 145], () => hat(o));
   });
@@ -6192,8 +6199,7 @@ function draw() {
   W.ports.forEach((p) => { if (M.vl || !vis(p.x)) return; const c = p.d == 'b' ? '#ff4d4d' : '#7dd3fc'; for (let i = 0; i < 4; i++) { X.globalAlpha = 0.2 + i * 0.1; el(X, p.x, GY - 44, 34 - i * 7 + Math.sin(t * 4 + i) * 2, 48 - i * 9, i % 2 ? '#fff' : c); } X.globalAlpha = 1; for (let i = 0; i < 5; i++) { const k = (t * 0.6 + i / 5) % 1; X.globalAlpha = 1 - k; el(X, p.x + Math.sin(i * 2 + t * 2) * 22, GY - k * 88, 2.5, 2.5, '#fff'); } X.globalAlpha = 1; txt((p.d == 'l' ? '◀ ' : '') + MAP[p.to].n + (p.d == 'r' ? ' ▶' : ''), clamp(p.x, W.cx + 60, Math.max(W.cx + 60, W.cx + VW - 60)), GY - 104, 14, '#fff', '#0009'); });
   if (M.town && !M.spa && !M.vl && evOn()) xmasTree(1190, GY, t);
   if (M.town) npcs().forEach((n) => { if (!vis(n.x)) return; const fc = mode == 'play' && P.x < n.x ? -1 : 1; actD('n' + n.id, n.x, GY, [110, 190, 34], String(fc), 0.14, () => { drawChar(n.x, GY, { npc: 1, look: n.look, face: mode == 'play' && P.x < n.x ? -1 : 1, anim: 'idle', t: t + n.x, at: 0, wt: n.wt == null ? -1 : n.wt, wk: n.wk, hat: -1, top: -1, cape: n.id == 'tower' ? 5 : -1, shoe: -1, job: 'nov', cos: n.cos, acc: n.acc }); plate(n.x, GY, n.n, 'yellow'); }); const q = n.id == 'chief' && S && questMark(); txt(q || n.tag, n.x, GY - 88 + (q ? Math.sin(t * 5) * 3 : 0), q ? 26 : 12, q ? '#fde047' : '#e2e8f0', '#0008'); });
-  if (M.vl == 1) fm9Draw(t);
-  m3b = 2; vBack(t); drawPools(t);
+  m3b = 2; vBack(t); drawPools(t); if (M.vl == 1) fm9Draw(t);
   W.warn.forEach((w) => warnD(w, t));
   W.mobs.forEach((m) => {
     if (!vis(m.x, 150)) return;
@@ -7024,12 +7030,12 @@ function mus() { genStop(); if (musOn && mode == 'play' && !document.hidden) gen
 /* ---- 捏脸 ---- */
 let CH = null, chCb = null, chN = '';
 const chNm = () => chCb && !me.guest && me.named === false;
-function lookUI(first) {
+let lookUI = function (first) {
   CH = clook(me.look); chCb = first; chN = ''; closeP(1); lookR();
 }
 /** 发型列表：每种都画小头像 */
 const hrPick = () => `<div class=hrg>${(CH.g == 'f' ? HNF : HNM).map((n, i) => `<button class="${CH.hs == i ? 'on' : 'off'}" onclick="CH.hs=${i};lookR()"><span>${charImg({ ...DEFLOOK, g: CH.g, hs: i, hc: '#3b2314' })}</span>${n}</button>`).join('')}</div>`;
-function lookR() {
+let lookR = function () {
   const SW = (k, a) => `<div style="display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px">${a.map((c) => `<button aria-label="${c}" onclick="CH.${k}='${c}';lookR()" style="background:${c};width:36px;height:36px;padding:0;margin:0;border:3px solid ${CH[k] == c ? 'var(--ac)' : '#fff5'}"></button>`).join('')}</div>`, OP = (k, a) => `<div class=r style="margin:6px 0 10px">${a.map((n, i) => `<button class="${CH[k] == i ? 'on' : 'off'}" style="padding:9px 2px" onclick="CH.${k}=${i};lookR()">${n}</button>`).join('')}</div>`;
   const y = $('pn').firstChild ? $('pn').firstChild.scrollTop : 0;
   openRaw(`<div class=sheet><h3 style="margin:0">${chCb ? '创建你的角色' : '修改捏脸'}</h3>${chNm() ? `<div class=chnm9><b>玩家名字</b><input id=chnm9 value="${E(chN)}" maxlength=24 placeholder="给自己取个名字" autocomplete=off oninput="chN=this.value"><small>大家看到的是这个名字，和登录账号不一样也可以。可用 emoji，最多 12 个字。</small></div>` : ''}<div style="width:150px;margin:0 auto">${charImg(CH)}</div><div class=r style="margin:6px 0 10px"><button class="${CH.g == 'm' ? 'on' : 'off'}" onclick="CH.g='m';CH.hs=0;CH.ts=0;lookR()">男</button><button class="${CH.g == 'f' ? 'on' : 'off'}" onclick="CH.g='f';CH.hs=1;CH.ts=0;lookR()">女</button></div>
@@ -10016,7 +10022,7 @@ MST.vl = { r: 65, sc: 'maj', bpm: 82, ld: ['bell', 'flute'], ar: 'pluck', dr: 's
 /** 六个房间：第几层、名字、站的位置、宝箱可能出现的位置 */
 const VLR = [[0, '客厅', 330, 500], [0, '餐厅厨房', 860, 945], [1, '主卧', 330, 372], [1, '双人客房', 850, 700], [2, '影音室', 300, 505], [2, '星空卧室', 850, 944], [3, '观景台', 290, 0], [3, '望远镜', 830, 0]];
 /** 能点的东西：层、x、类型、名字 */
-const VLO = [[0, 440, 'tv', '看电视'], [0, 235, 'pic', '看画'], [0, 690, 'eat', '打开冰箱'], [1, 170, 'bed', '躺下睡觉'], [1, 445, 'tv', '看电视'], [1, 300, 'pic', '看画'], [1, 790, 'bed', '躺下睡觉'], [1, 965, 'bed', '躺下睡觉'], [1, 1070, 'tv', '看电视'], [2, 290, 'tv', '看电视'], [2, 775, 'bed', '躺下睡觉'], [2, 1065, 'tv', '看电视'], [0, VLE, 'lift', '坐电梯'], [1, VLE, 'lift', '坐电梯'], [2, VLE, 'lift', '坐电梯'], [3, VLE, 'lift', '坐电梯'], [3, 820, 'see', '用望远镜看主城'], [1, 700, 'pic', '看小狗照片', 'dog']].map(([f, x, k, n, p]) => ({ o: { n: k + f + x }, f, x, k, n, p }));
+const VLO = [[0, 440, 'tv', '看电视'], [0, 235, 'pic', '看画'], [0, 690, 'eat', '打开冰箱'], [1, 170, 'bed', '躺下睡觉'], [1, 445, 'tv', '看电视'], [1, 300, 'pic', '看画'], [1, 790, 'mir', '打扮一下'], [1, 965, 'bed', '躺下睡觉'], [1, 1070, 'tv', '看电视'], [2, 290, 'tv', '看电视'], [2, 775, 'bed', '躺下睡觉'], [2, 1065, 'tv', '看电视'], [0, VLE, 'lift', '坐电梯'], [1, VLE, 'lift', '坐电梯'], [2, VLE, 'lift', '坐电梯'], [3, VLE, 'lift', '坐电梯'], [3, 820, 'see', '用望远镜看主城'], [1, 700, 'pic', '看小狗照片', 'dog']].map(([f, x, k, n, p]) => ({ o: { n: k + f + x }, f, x, k, n, p }));
 const vlOn = () => !!(MAP[W.id] && MAP[W.id].vl == 1), hmOn = () => !!(MAP[W.id] && MAP[W.id].vl == 2), rmOn = () => vlOn() || hmOn(), rmBeds = () => (vlOn() ? VLB : hmOn() ? HMB : []), vlF = (y) => clamp(Math.round((GY - y) / VLH), 0, 3);
 let VLI = null; const VTV = { on: 0, c: 0, cv: null, t: -9 }, VL = { cab: GY, bed: null, open: -9, b: 0 };
 /** 今天宝箱在哪个房间：每天换一间，大家都一样 */
@@ -10044,12 +10050,13 @@ function vlTo(i) { const r = VLR[i]; closeP(); if (!vlOn()) return; P.go = { t: 
     const G = (q) => { if (AQ) stopAQ(); VL.bed = null; P.go = { t: 0, ...q }; P.ai = null; P.tgt = null; P.hold = 0; sfx('tap'); };
     if (W.id == 'town') { if (Math.abs(x - VLX) < 165 && y > GY - 420 && y < GY + 20) return G({ x: VLX, pl: W.plats[0], act: vlGo }); return t0(e); }
     const f = clamp(Math.floor((GY + 14 - y) / VLH), 0, 3), b = vlBox(); if (b[0] == f && Math.abs(x - b[3]) < 34 && y > VLF(f) - 76) return G({ x: b[3], pl: W.plats[f], act: vlOpen });
-    let q = null, d = 1e9; for (const o of VLO) { const r = { tv: f == 2 && o.x == 290 ? 120 : 62, pic: 62, eat: 40, bed: 85, lift: 44 }[o.k], u = Math.abs(o.x - x); if (o.f == f && u < r && u < d) { d = u; q = o; } } if (f == 0 && x < 118) return t0(e); if (q) return G({ x: q.x, pl: W.plats[f], act: () => vlDo(q) }); return t0(e);
+    let q = null, d = 1e9; for (const o of VLO) { const r = { tv: f == 2 && o.x == 290 ? 120 : 62, pic: 62, eat: 40, bed: 85, mir: 62, lift: 44 }[o.k], u = Math.abs(o.x - x); if (o.f == f && u < r && u < d) { d = u; q = o; } } if (f == 0 && x < 118) return t0(e); if (q) return G({ x: q.x, pl: W.plats[f], act: () => vlDo(q) }); return t0(e);
   }; }
 const VLIN = { o: { n: 'vin' }, k: 'vin', n: '进入豪宅' }, VLUP = { o: { n: 'vup' }, k: 'up', n: '起床' };
 function vlDo(a) {
   if (a.k == 'tv') return openP('tv'); if (a.k == 'see') return see9(); if (a.k == 'pic') { picK = a.p || 'fam'; return openP('pic'); } if (a.k == 'lift') return openP('villa'); if (a.k == 'pbx') return void vlOpen(); if (a.k == 'up') { VL.bed = null; return; }
   if (a.k == 'eat') { S.hp = ST.hpM; S.mp = ST.mpM; hud(); sfx('drink'); num(P.x, P.y - 84, '吃饱了，状态全满', 'mp'); return; }
+  if (a.k == 'mir') { sfx('pop'); P.go = null; return lookUI(0); }
   if (a.k == 'bed') { if (P.pets) P.pets.forEach((p) => (p.x = a.x - 90)); VL.bed = a; P.x = a.x - (a.w || VLB.find((b) => b[0] == a.f && b[1] == a.x)[2]) / 2 + 88; P.vx = 0; P.face = 1; P.go = null; P.em = null; sfx('pop'); msg('躺下休息，生命和法力会很快回满'); }
 }
 /** 躺着的时候一动就起来 */
@@ -10137,7 +10144,7 @@ const vLamp = (x, y) => { X.strokeStyle = INK; X.lineWidth = 5; X.beginPath(); X
 /** 床：枕头在左边，x 是中间，躺下的人画在床垫上，被子另外画在人前面 */
 const vBed = (x, y, w, hd) => { vb(x - w / 2 - 8, y - 84, 16, 84, 6, lg(y - 84, y, lit(hd, 0.25), hd)); vb(x + w / 2 - 6, y - 44, 12, 44, 5, lg(y - 44, y, lit(hd, 0.25), hd)); vb(x - w / 2 + 4, y - 26, w - 6, 18, 4, hd); vb(x - w / 2 + 6, y - 43, w - 12, 21, 8, lg(y - 43, y - 22, '#ffffff', '#dfe6f2')); vb(x - w / 2 + 10, y - 58, 40, 20, 9, lg(y - 58, y - 38, '#fff', '#e6e0f0')); };
 const vQuilt = (x, y, w, c, on) => { const a = x - w / 2 + 52, b = x + w / 2 - 8, T = y - (on ? 66 : 52); X.beginPath(); X.moveTo(a, y - 24); X.lineTo(a, T + 8); X.quadraticCurveTo(a, T, a + 10, T); if (on) X.bezierCurveTo(a + (b - a) * 0.4, T - 5, a + (b - a) * 0.7, T + 5, b - 8, T + 12); else X.lineTo(b - 8, T); X.quadraticCurveTo(b, T + 2, b, T + 14); X.lineTo(b, y - 18); X.quadraticCurveTo((a + b) / 2, y - 12, a, y - 18); X.closePath(); X.fillStyle = lg(T, y - 14, lit(c, 0.3), c); X.fill(); X.strokeStyle = INK; X.lineWidth = 2.2; X.stroke(); vb(a - 3, T - 1, 17, y - 21 - T, 6, '#ffffff', INK, 1.8); for (let i = 0; i < 5; i++) star(X, a + 28 + (i * (b - a - 42)) / 4, T + 16 + (i % 2) * 12, 4.6, 2, '#ffffffcc', 5); };
-const VLB = [[1, 170, 190, '#e0708f', '#8a5230'], [1, 790, 140, '#5b9fe0', '#c98a58'], [1, 965, 140, '#ff9f5a', '#c98a58'], [2, 775, 160, '#7a6be0', '#4a3f7a']];
+const VLB = [[1, 170, 190, '#e0708f', '#8a5230'], [1, 965, 140, '#ff9f5a', '#c98a58'], [2, 775, 160, '#7a6be0', '#4a3f7a']];
 function vlArt() {
   const F0 = VLF(0), F1 = VLF(1), F2 = VLF(2), F3 = VLF(3), L = 26, M1 = VLE - 48, M2 = VLE + 48, RR = VLW - 26;
   // 六面墙：墙纸 + 墙裙
@@ -10157,7 +10164,7 @@ function vlArt() {
   // 二楼左：主卧
   vBed(170, F1, 190, '#8a5230'); vPic(300, F1 - 146, 112, 84); vb(276, F1 - 40, 48, 40, 5, lg(F1 - 40, F1, '#c98a58', '#8a5230')); vb(282, F1 - 33, 36, 13, 3, '#a8683f', '#6b3d22', 1.6); el(X, 300, F1 - 26, 2.4, 2.4, '#ffd35c'); vLamp(300, F1 - 40); vWin(96, F1 - 182, 110, 78); vCur(96, F1 - 182, 110, 78, '#d9688a'); vTv(445, F1 - 86, 116, 65, F1); el(X, 330, F1 - 2, 90, 6, '#ffe3ea');
   // 二楼右：双人客房
-  vBed(790, F1, 140, '#c98a58'); vBed(965, F1, 140, '#c98a58'); vWin(836, F1 - 184, 96, 74); vCur(836, F1 - 184, 96, 74, '#7fb6ff'); vTv(1070, F1 - 144, 100, 56); vb(1050, F1 - 62, 74, 62, 5, lg(F1 - 62, F1, '#fff2dc', '#d9b88a')); [[-54, '#ff8fb0'], [-28, '#7fd0c2']].forEach(([b, c]) => { vb(1056, F1 + b, 62, 21, 4, c, INK, 1.6); el(X, 1087, F1 + b + 10, 2.6, 2.6, '#fff'); }); el(X, 1076, F1 - 74, 11, 12, INK); el(X, 1076, F1 - 74, 9.4, 10.4, '#d9a273'); [-1, 1].forEach((s) => { el(X, 1076 + s * 8, F1 - 86, 5.4, 5.4, INK); el(X, 1076 + s * 8, F1 - 86, 4, 4, '#d9a273'); el(X, 1076 + s * 3.4, F1 - 77, 1.4, 1.7, INK); }); [[1100, '#5fd0ff', 26], [1108, '#ffe05f', 20], [1116, '#ff8fb0', 24]].forEach(([a, c, h]) => vb(a - 4, F1 - 62 - h, 8, h, 1.5, c, INK, 1.4)); vPic(694, F1 - 142, 78, 74, VLDG);
+  vVan9(790, F1); vBed(965, F1, 140, '#c98a58'); vWin(836, F1 - 184, 96, 74); vCur(836, F1 - 184, 96, 74, '#7fb6ff'); vTv(1070, F1 - 144, 100, 56); vb(1050, F1 - 62, 74, 62, 5, lg(F1 - 62, F1, '#fff2dc', '#d9b88a')); [[-54, '#ff8fb0'], [-28, '#7fd0c2']].forEach(([b, c]) => { vb(1056, F1 + b, 62, 21, 4, c, INK, 1.6); el(X, 1087, F1 + b + 10, 2.6, 2.6, '#fff'); }); el(X, 1076, F1 - 74, 11, 12, INK); el(X, 1076, F1 - 74, 9.4, 10.4, '#d9a273'); [-1, 1].forEach((s) => { el(X, 1076 + s * 8, F1 - 86, 5.4, 5.4, INK); el(X, 1076 + s * 8, F1 - 86, 4, 4, '#d9a273'); el(X, 1076 + s * 3.4, F1 - 77, 1.4, 1.7, INK); }); [[1100, '#5fd0ff', 26], [1108, '#ffe05f', 20], [1116, '#ff8fb0', 24]].forEach(([a, c, h]) => vb(a - 4, F1 - 62 - h, 8, h, 1.5, c, INK, 1.4)); vPic(694, F1 - 142, 78, 74, VLDG);
   // 三楼左：影音室
   vTv(290, F2 - 128, 226, 127); [150, 430].forEach((a) => { vb(a - 19, F2 - 96, 38, 96, 5, lg(F2 - 96, F2, '#3a3148', '#1d1828')); [[-70, 9], [-34, 14]].forEach(([b, r]) => { el(X, a, F2 + b, r + 2, r + 2, '#0b0910'); el(X, a, F2 + b, r, r, '#5a4c70'); el(X, a, F2 + b, r * 0.4, r * 0.4, '#c18bff'); }); }); [[222, '#ff7fa8'], [290, '#ffd34d'], [358, '#5fd0c2']].forEach(([a, c]) => { el(X, a, F2 - 15, 33, 18, INK); el(X, a, F2 - 15.5, 31, 16, c); el(X, a - 6, F2 - 27, 22, 14, INK); el(X, a - 6, F2 - 27, 20.4, 12.4, lit(c, 0.25)); });
   vb(44, F2 - 96, 58, 96, 6, lg(F2 - 96, F2, '#e0554f', '#9c2b34')); vb(50, F2 - 88, 46, 44, 4, '#dff3ff'); for (let i = 0; i < 22; i++) el(X, 55 + ((i * 11) % 38), F2 - 50 - ((i * 7) % 16), 4.4, 4, i % 3 ? '#fff6d0' : '#ffe08a'); txt('爆米花', 73, F2 - 22, 13, '#ffe9b0', 0, 900); [[120, '#ff8fb0'], [470, '#7fd8ff']].forEach(([a, c]) => star(X, a, F2 - 178, 11, 5, c, 5));
@@ -10177,7 +10184,7 @@ function vlPaint() {
 }
 { const m = new Image(); m.onload = () => { VLIM = m; if (VLC && !VLC.im) VLC = null; }; m.src = VLP; const g = new Image(); g.onload = () => { VLDG = g; if (VLC && !VLC.im) VLC = null; }; g.src = DOGP; }
 /** 会动的部分，画在人后面 */
-function vlLive(t) {
+let vlLive = function (t) {
   const c = tvRoom(t); [[440, VLF(0) - 86, 118, 66], [445, VLF(1) - 86, 116, 65], [1070, VLF(1) - 144, 100, 56], [290, VLF(2) - 128, 226, 127], [1065, VLF(2) - 140, 112, 63]].forEach(([x, y, w, h]) => { if (!vis(x, w)) return; X.drawImage(c, x - w / 2, y - h / 2, w, h); poly(X, [[x - w / 2, y - h / 2], [x - w * 0.12, y - h / 2], [x - w * 0.36, y + h / 2], [x - w / 2, y + h / 2]], '#ffffff14'); });
   // 灯光
   [[365, 0, '#ffdf9a'], [965, 0, '#fff2c8'], [300, 1, '#ffc9a0'], [985, 1, '#ffe9b8'], [890, 2, '#ffdf9a']].forEach(([x, f, k], i) => { if (!vis(x, 200)) return; const y = VLF(f) - VLH + 18, w = f == 2 || (f == 1 && i == 2) ? 0 : 1; if (w) { X.fillStyle = INK; X.fillRect(x - 1.4, y, 2.8, 12); poly(X, [[x - 9, y + 11], [x + 9, y + 11], [x + 20, y + 25], [x - 20, y + 25]], INK); poly(X, [[x - 7, y + 13], [x + 7, y + 13], [x + 16, y + 23], [x - 16, y + 23]], '#ffd98a'); el(X, x, y + 26, 7, 4, '#fff8d8'); } X.globalAlpha = 0.3 + Math.sin(t * 1.7 + i) * 0.04; const gy = w ? y + 26 : f == 1 ? VLF(1) - 72 : VLF(2) - 68; X.drawImage(vt('glow', k), x - 95, gy - 80, 190, 175); X.globalAlpha = 1; });
@@ -12733,7 +12740,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.82 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.83 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -16851,7 +16858,7 @@ const h7L = (k, base, y1, dr, over) => { const S = h7F(k, y1), d = HZD[k], g = k
 const h7B = { m: [1.300, 15.4, -45, 16.4], f: [1.200, 12.6, -43, 11.4] }, h7p = (B, s, c, o) => pl9('M' + s.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, a, b) => nN(B[0] + (+a * B[1]) / 200) + ' ' + nN(B[2] + (+b * B[3]) / 100)), c, o), h7l = (s, c, w, B) => { const p = new Path2D(B ? 'M' + s.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, a, b) => nN(B[0] + (+a * B[1]) / 200) + ' ' + nN(B[2] + (+b * B[3]) / 100)) : s); X.strokeStyle = nLn(c); X.lineWidth = w + NL * 1.3; X.stroke(p); X.strokeStyle = NQ[c][1]; X.lineWidth = w; X.stroke(p); X.save(); X.translate(-w * 0.12, -w * 0.2); X.strokeStyle = NQ[c][0]; X.lineWidth = w * 0.32; X.stroke(p); X.restore(); };
 const h7Me = (q) => (q.r > 5 ? 'W' : q.r > 3 ? h7Q(q.a) : 'G');
 const h7Top = (g, q) => {
-  if (q.jw) return zc9Tp(g, q);
+  if (q.ct) return ctp9(g, q); if (q.jw) return zc9Tp(g, q);
   const B = h7B[g], P = (s, c, o) => h7p(B, s, c, o), Lx = (s, c, w) => h7l(s, c, w, B), xy = (a, b) => [B[0] + (a * B[1]) / 200, B[2] + (b * B[3]) / 100], c = h7Q(q.c), b = h7Q(mixc(q.b, q.c, 0.12)), a = h7Q(q.a), G = (x, y, r, k) => gem9(...xy(x, y), r, k), n = Math.max(0, q.n), k = q.k != null ? q.k : q.g ? 6 + (n % 4) : (n * 5 + Math.floor(n / 6)) % 6, M = (x, y, s) => h7M(q, ...xy(x, y), s * (g == 'f' ? 0.78 : 1));
   if (k == 0) { P('0 40Q70 42 62 78Q50 108 0 110Q-50 108 -62 78Q-70 42 0 40Z', b); M(0, 74, 8.4); }
   else if (k == 1) { P('-58 68L58 68L70 112L-70 112Z', h7Q(lit(q.c, 0.22))); Lx('-52 72L-66 108M52 72L66 108', a, 0.5); M(0, 88, 6); Lx('-26 24L-30 58M26 24L30 56', b, 0.8); }
@@ -16865,8 +16872,8 @@ const h7Top = (g, q) => {
 };
 const h7Tor = (d) => { const g = d.g == 'f' ? 'f' : 'm', q = d.q7, k = g + 't', D = HZD[k]; h7D(h7G('T7' + g + d.sk + q.id, D[2], D[3], () => h7L(k, hzTint(k, { t: q.c, s: d.sk }), g == 'f' ? 432 : 450, () => h7Top(g, q), 1)), D[0], D[1], D[2], D[3]); };
 /** 裤腿和鞋 */
-const h7Leg = (d, i) => { const g = d.g == 'f' ? 'f' : 'm', q = d.b7, k = g + (i ? 'r' : 'l'), D = HZD[k], sk = q.sk; h7D(h7G('L7' + k + q.id + (sk ? 's' : ''), D[2], D[3], () => h7L(k, hzTint(k, sk ? { q: q.a } : { p: q.c, q: q.a }), 603, () => { if (sk) return; const n = Math.max(0, q.n), v = n % 5, a = h7Q(q.a), b = h7Q(q.b), s = i ? 1 : -1, cx = i ? 5.400 : -7;
-  if (q.pl) return; if (v == 0) h7l(i ? 'M10.500 -27Q12.500 -18 13.500 -8' : 'M-13 -27Q-15.500 -18 -16.500 -8', b, 1.5); else if (v == 1) { pl9(`M${cx - 4} -18L${cx + 4} -18L${cx + 3.600} -11.500L${cx - 3.600} -11.500Z`, a); } else if (v == 2) pl9(`M${cx - 12} -15L${cx - 7} -11L${cx - 3.500} -15L${cx} -11L${cx + 3.500} -15L${cx + 7} -11L${cx + 12} -15L${cx + 12} -4L${cx - 12} -4Z`, b); else if (v == 3) [[-3, -22, 2], [3, -17, 2.400], [-3.500, -13, 1.800]].forEach(([x, y, r]) => pl9(`M${cx + x - r} ${y}Q${cx + x} ${y - r * 1.500} ${cx + x + r} ${y}Q${cx + x + r * 0.500} ${y + r} ${cx + x - r} ${y}Z`, b, 1)); else [-22, -17].forEach((y) => h7l(`M${cx - 12} ${y}Q${cx} ${y + 2} ${cx + 12} ${y}`, b, 1.200));
+const h7Leg = (d, i) => { const g = d.g == 'f' ? 'f' : 'm', q = d.b7, k = g + (i ? 'r' : 'l'), D = HZD[k], sk = q.sk; h7D(h7G('L7' + k + q.id + (sk ? 's' : ''), D[2], D[3], () => h7L(k, hzTint(k, sk ? { q: q.a } : q.cb ? { p: q.c } : { p: q.c, q: q.a }), 603, () => { if (sk) return; const n = Math.max(0, q.n), v = n % 5, a = h7Q(q.a), b = h7Q(q.b), s = i ? 1 : -1, cx = i ? 5.400 : -7;
+  if (q.cb) return cbp9(q, g, i); if (q.pl) return; if (v == 0) h7l(i ? 'M10.500 -27Q12.500 -18 13.500 -8' : 'M-13 -27Q-15.500 -18 -16.500 -8', b, 1.5); else if (v == 1) { pl9(`M${cx - 4} -18L${cx + 4} -18L${cx + 3.600} -11.500L${cx - 3.600} -11.500Z`, a); } else if (v == 2) pl9(`M${cx - 12} -15L${cx - 7} -11L${cx - 3.500} -15L${cx} -11L${cx + 3.500} -15L${cx + 7} -11L${cx + 12} -15L${cx + 12} -4L${cx - 12} -4Z`, b); else if (v == 3) [[-3, -22, 2], [3, -17, 2.400], [-3.500, -13, 1.800]].forEach(([x, y, r]) => pl9(`M${cx + x - r} ${y}Q${cx + x} ${y - r * 1.500} ${cx + x + r} ${y}Q${cx + x + r * 0.500} ${y + r} ${cx + x - r} ${y}Z`, b, 1)); else [-22, -17].forEach((y) => h7l(`M${cx - 12} ${y}Q${cx} ${y + 2} ${cx + 12} ${y}`, b, 1.200));
   h7l(`M${cx - 12} -10.200Q${cx} -7 ${cx + 12} -10.200`, q.g ? 'G' : a, 1.500);
   if (q.g) { pl9(`M${cx - 4.200} -18.500Q${cx} -21.500 ${cx + 4.200} -18.500L${cx + 3.600} -13.500L${cx} -10.800L${cx - 3.600} -13.500Z`, h7Me(q)); gem9(cx, -15.800, 1.300, h7Q(q.R)); if (q.r > 4) h7l(`M${cx - 4.600} -20.500Q${cx} -23.500 ${cx + 4.600} -20.500`, 'G', 0.8); } else if (i || v == 1) h7M(q, cx, -16 + (v == 1 ? 1 : 0), 6); void s; }, 0)), D[0], D[1], D[2], D[3]); };
 /** 裙子、长衫：一条条褶，腰封，裙边 */
@@ -16878,7 +16885,7 @@ const h7Skt = (d, sw) => { const g = d.g == 'f' ? 'f' : 'm', q = d.s7, v = q.v, 
   else if (v == 3) { pleat(y0, H + 1, w, W - 2, 9, a, h7Q(mixc(q.a, '#2a1040', 0.16))); [-3, 3, -2, 2, -1, 1, 0].forEach((i) => { X.save(); X.translate(i * w * 0.3, y0 + 0.500); X.rotate(-i * 0.24 + Math.PI); NP9.leaf(17 - Math.abs(i) * 0.6, 4.400, i % 2 ? b : c); X.restore(); }); }
   else pleat(y0, H, w, W, 9, c, c2, T);
   hx9(-w - 0.700, y0 - 1.800, w + 0.700, y0 + 1.900, q.g ? 'G' : a, 1.200); if (q.g) { gem9(0, y0, 1.600, h7Q(q.R)); [-1, 1].forEach((s) => dia9(s * 4.200, y0, 0.750, 1.200, h7Q(q.R))); } else if (g == 'f' && !q.pl) { X.save(); X.translate(w - 1.500, y0 + 0.500); X.scale(0.3, 0.3); bwk(0, 0, 1, b); X.restore(); } else gem9(0, y0, 1.200, 'G', 0);
-  if (!q.pl) { if (v == 1) h7M(q, 0, -15, 6); else if (v == 3) h7M(q, 0, -18, 5); else [-1, 0, 1].forEach((i) => h7M(q, i * 8.200, H - 3.600 + (1 - i * i) * 1.200, i ? 4.200 : 5.400)); } });
+  if (q.ck) lg9('cat', 0, -15, 7.5, '#fffdf5'); if (!q.pl) { if (v == 1) h7M(q, 0, -15, 6); else if (v == 3) h7M(q, 0, -18, 5); else [-1, 0, 1].forEach((i) => h7M(q, i * 8.200, H - 3.600 + (1 - i * i) * 1.200, i ? 4.200 : 5.400)); } });
   X.save(); X.translate(30, 93); X.transform(1, 0, -sw * 0.13, 1, -sw * 0.13 * 27.5, 0); h7D(L, -21, -32, 42, 34); X.restore(); };
 /** 袖子的边、护肩（在 hzArm 里，坐标是贴图像素） */
 const h7Arm = (d, k) => { const q = d.q7, l = NL; if (q.jw) return zc9Ar(q, k); X.save(); X.scale(k, 1); X.scale(1 / HU, 1 / HU); NL = 0.62; const T = q.g ? 'G' : h7Q(q.ls ? q.b : q.a); h7l(q.ls ? 'M-2.300 13.200Q0 14.200 2.500 13.200' : 'M-3.200 7.800Q1 8 4.700 6.700', T, 1.100);
@@ -18542,8 +18549,6 @@ Object.entries(EG9S).forEach(([k, v]) => { BGC[k] = v; SK[k] = { ...SK.d, v: SK.
  * 大法相、灵物和坐骑共用同一批小图，只画一次 */
 { const e0 = evoZ; evoZ = (id, n) => (id[0] == 's' && n > 9 ? e0(id, 9) * (1 + (n - 9) * 0.012) : e0(id, n)); }
 const wzN9 = (id) => (id && id[0] == 's' && cosI(id).r > 2 && me && me.cos.includes(id) && evoLv(id) >= MTX ? ztN(id) : 0);
-/** 一把发光的影剑：直接用这把武器自己的样子 */
-const wzGh = (id, w, z, a) => { const b = [-92, -w.L - 62, 184, w.L + 152]; X.save(); X.globalAlpha *= a; X.scale(z, z); g3('s' + id, 0, b, (q) => w.d(q)); X.restore(); };
 /** 放射的光：外面慢慢淡掉 */
 const wzRay = (n) => nbSp('wzr' + n, 200, 200, 1.4, () => { X.translate(100, 100); const k = 7 + n, c = ZTQ[n]; for (let i = 0; i < k; i++) { X.save(); X.rotate((i * TAU) / k); const g = X.createLinearGradient(0, 0, 0, -98); g.addColorStop(0, vHex(c[0]) + 'cc'); g.addColorStop(0.45, vHex(c[1]) + '99'); g.addColorStop(1, vHex(c[1]) + '00'); poly(X, [[-2, 0], [2, 0], [i % 2 ? 10 : 17, -98], [i % 2 ? -10 : -17, -98]], g); X.restore(); } });
 function wzFx(id, w, n, t, fr) {
@@ -18551,7 +18556,6 @@ function wzFx(id, w, n, t, fr) {
   if (!fr) {
     if (!lo) { nbGl(0, cy, r * 1.7, c[1], 0.5 + Math.sin(t * 3) * 0.08); X.save(); X.translate(0, cy); X.rotate(t * 0.4); X.globalAlpha = A * (0.62 + 0.14 * Math.sin(t * 3)); const ry = wzRay(n), rr9 = r * 1.7; X.drawImage(ry, -rr9, -rr9, rr9 * 2, rr9 * 2); X.restore(); X.globalCompositeOperation = m; }
     X.save(); X.translate(0, cy); X.rotate(n == 1 || n == 6 ? Math.sin(t) * 0.06 : t * (ZTS[n] || 0.3)); X.globalAlpha = A * 0.86; const q = ztHalo(n), s = (r / 140) * 150 * (1 + Math.sin(t * 2.2) * 0.03); X.drawImage(q, -s, -s, s * 2, s * 2); X.restore();
-    if (n > 2 && !lo) { const k = n > 8 ? 3 : n > 5 ? 2 : 1; for (let i = k; i > 0; i--) [-1, 1].forEach((s) => { X.save(); X.translate(0, -4); X.rotate(s * (0.2 + i * 0.2 + Math.sin(t * 2 + i) * 0.03)); wzGh(id, w, 0.86 - i * 0.06, 0.5 - i * 0.1); X.restore(); }); }
   } else {
     if (!lo) { // 沿着武器盘旋上升的两条光带
       [0, Math.PI].forEach((p, j) => { X.strokeStyle = j ? lit(c[1], 0.45) : c[1]; X.lineWidth = 1.5 + n * 0.08; X.globalAlpha = A * 0.55; X.beginPath(); for (let i = 0; i <= 22; i++) { const k = i / 22, x = Math.sin(k * 11 + p + t * 6) * (9 + n) * (1 - k * 0.45), y = -6 - k * (L + 4); i ? X.lineTo(x, y) : X.moveTo(x, y); } X.stroke(); });
@@ -18574,7 +18578,7 @@ const zt9W = (id) => { const own = me.cos.includes(id), l = own ? evoLv(id) : 0,
   return `<div class=ztb><div class=mth><b>${p ? '预览 真·' + ZTH[p] + '阶 · ' + ZTN[p] : n ? '现在 真·' + ZTH[n] + '阶 · ' + ZTN[n] : '真·阶突破'}</b><span>攻击 +${(p || n) * ZTA}%</span></div><div class="mtr ztr">${ZTN.slice(1).map((s, i) => `<button class="${i < n ? 'has' : ''} ${p == i + 1 ? 'on' : ''}" style="--k:${ZTQ[i + 1][1]}" onclick="mtTap(${i + 10})">真${ZTH[i + 1]}<small>${s}</small></button>`).join('')}</div>
 ${n >= ZTX ? '<p class=m style="text-align:center">已经是最高的真·九阶。</p>' : !full ? `<p class=m style="text-align:center">${own ? '先升到 9 阶，再来突破。' : '拥有并升到 9 阶后才能突破。'}</p>` : `<button class="${go ? 'bu' : 'off'} wide" ${go && !ztB ? '' : 'disabled'} onclick="ztGo('${id}')">突破到真·${ZTH[n + 1]}阶（成功 ${ZTR}%）</button>`}
 <div class=ztm><div>${icH('tp')}<b>突破丹</b><em class="${a >= ZTC ? 'ok' : ''}">${f(a)} / ${ZTC}</em></div><div>${icH('tpf')}<b>突破丹碎片</b><em class="${b >= ZTF ? 'ok' : ''}">${f(b)} / ${ZTF}</em></div><button class="${b >= ZTF ? 'b1' : 'off'}" ${b >= ZTF ? '' : 'disabled'} onclick="tpMk()">合成</button></div>
-<p class=m>和坐骑用同一种突破丹。真·阶：身后换大法相、影剑、盘旋光带和环绕灵物，一阶比一阶多。失败只用掉突破丹。</p></div>`; };
+<p class=m>和坐骑用同一种突破丹。真·阶：身后换大法相、盘旋光带和环绕灵物，一阶比一阶多。失败只用掉突破丹。</p></div>`; };
 /* ---- 召唤页：武器、坐骑用真·九阶，光环用 9 阶，直接画会动的 ---- */
 const sc9Fit = {}, sc9T = (id) => (id[0] == 's' ? cosI(id).r > 2 ? 18 : 9 : 9);
 const sc9D = (id, t) => {
@@ -18770,8 +18774,8 @@ const EG9E = {}, eg9Eg = (k, t) => EG9E[k + t] || (EG9E[k + t] = (() => { const 
 const eg9Drop = (d, y) => X.drawImage(eg9Ic(d.e, d.i), d.x - 15, y - 15, 30, 30);
 /* ---------- 豪宅里的一家人 ---------- */
 const FM9 = {
-  dad: { k: 'p', f: 0, x: 345, a: 285, b: 420, n: 'DanielTao', tag: '宠物任务', crop: [196, 92, 164, 190], look: { g: 'm', sk: '#f2c9a5', hs: 11, hc: '#111111', ts: 0, tc: '#1b1b22', bc: '#2a2f3a' }, cos: { e: 'e00' }, cap: 1, say: ['黑曜，过来～', '今天也要好好照顾宠物哦', '果干和水果糖，宠物最爱吃了'] },
-  mom: { k: 'w', f: 0, x: 800, a: 722, b: 965, n: '陶妈妈', tag: '武器任务', crop: [338, 86, 166, 190], look: { g: 'f', sk: '#f8d7bd', hs: 0, hc: '#e6c68e', ts: 2, tc: '#6b3f2a', bc: '#2a2320' }, cos: { o: 'o11' }, cook: 1, say: ['汤快好了，再等一下～', '多读书，武器才用得好', '小心烫！'] },
+  dad: { k: 'p', f: 0, x: 345, a: 285, b: 420, n: 'DanielTao', tag: '宠物任务', crop: [196, 92, 164, 190], look: { g: 'm', sk: '#f2c9a5', hs: 11, hc: '#111111', ts: 0, tc: '#1b1b22', bc: '#2a2f3a', cap9: 1 }, cos: { e: 'e00' }, cap: 1, say: ['黑曜，过来～', '今天也要好好照顾宠物哦', '果干和水果糖，宠物最爱吃了'] },
+  mom: { k: 'w', f: 0, x: 800, a: 722, b: 965, n: '陶妈妈', tag: '武器任务', crop: [338, 86, 166, 190], look: { g: 'f', sk: '#f8d7bd', hs: 0, hc: '#e6c68e', ts: 0, tc: '#b98a6a', bc: '#5a463c', apn: 1 }, cos: {}, cook: 1, say: ['汤快好了，再等一下～', '多读书，武器才用得好', '小心烫！'] },
   sis: { k: 'm', f: 1, x: 860, a: 810, b: 1010, n: '妹妹', tag: '坐骑任务', crop: [470, 142, 176, 200], look: { g: 'f', sk: '#f8d7bd', hs: 9, hc: '#3a2018', ts: 1, tc: '#15151b', bc: '#15151b' }, cos: {}, say: ['想喝奶茶了……', '坐骑宝宝们也爱吃甜的', '周末去吃蛋糕吧！'] },
 };
 /** 他们走到哪、在做什么：按共用时钟算，每个玩家看到的都一样 */
@@ -18781,13 +18785,12 @@ function fm9At(id, T) {
 /** 男主人的黑色棒球帽 */
 const fm9Cap = (x, y, f) => { X.save(); X.translate(x, y); X.scale(f, 1); X.lineJoin = X.lineCap = 'round'; BS('M-22 -57C-25 -76 -10 -84 2 -83C16 -82 24 -72 22 -58C8 -63 -8 -63 -22 -57Z', dgFur(-4, -78, 34, '#5a5f70', '#262932', '#101218'), '#07080c', 1.8); BS('M6 -62C20 -66 36 -62 41 -55C42 -52 38 -51 35 -52C26 -56 14 -57 5 -56Z', lg(-66, -51, '#3a3f4c', '#14161c'), '#07080c', 1.8); BLN('M2 -83C-2 -76 -3 -68 -2 -62', '#4a5060', 1.3); el(X, 2, -83.6, 2, 1.5, '#07080c'); star(X, 9, -71, 5, 2.2, '#ffd34d', 5); X.restore(); };
 const fm9L = () => (vlOn() ? Object.keys(FM9) : []);
-function fm9Draw(t) {
-  fm9L().forEach((id) => {
+function fm9Draw(t, only) {
+  (only || fm9L()).forEach((id) => {
     const q = FM9[id], s = fm9At(id, t), y = VLF(q.f); if (!vis(s.x, 160)) return; const near = mode == 'play' && Math.abs(P.x - s.x) < 90 && Math.abs(P.y - y) < 40, fc = near && !s.w ? (P.x < s.x ? -1 : 1) : s.f, st = q.cook && !s.w && s.at == 762 && !near;
     actD('fm' + id, s.x, y, [110, 190, 34], [fc, s.w ? 1 : 0, st ? 1 : 0, s.plate ? 1 : 0].join(), s.w || st ? 0.045 : 0.1, () => {
       hero(s.x, y, { npc: 1, look: q.look, face: fc, anim: s.w ? 'walk' : 'idle', mv: s.w ? 1 : 0, t, at: st ? 0.2 + Math.abs(Math.sin(t * 3.2)) * 0.28 : 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos: q.cos });
-      if (q.cap) fm9Cap(s.x, y + (s.w ? -Math.abs(Math.sin(t * 9)) * 1.2 : 0), fc);
-      if (q.cook) { X.save(); X.translate(s.x, y); X.scale(fc, 1); BS('M-9 -33C-4 -36 6 -36 10 -33L13 -12C4 -8 -6 -8 -11 -12Z', '#fff4f6', '#9a4a5a', 1.6); BLN('M-9 -33L-6 -42M10 -33L7 -42', '#ff9ab0', 2); el(X, 1, -20, 4.4, 4, '#ff9ab0'); X.restore(); }
+
       plate(s.x, y, q.n, 'yellow'); });
     if (st) { const px = s.x + 34, py = y - 50; X.save(); X.translate(px, py + Math.abs(Math.sin(t * 3.2)) * -3); X.rotate(Math.sin(t * 3.2) * 0.12); BLN('M-24 2H-8', '#3a2a22', 6); BS('M-10 -3H18C18 8 -10 8 -10 -3Z', '#4a5268', '#1c202c', 2.4); el(X, 4, -3, 13, 3.4, '#ffb04a'); for (let i = 0; i < 4; i++) { const k = (t * 1.6 + i / 4) % 1; el(X, -4 + i * 5, -5 - Math.sin(k * Math.PI) * 15, 2.4, 2.4, ['#6ac84a', '#ff5a4a', '#fff3b0', '#ff9a3a'][i]); } X.restore(); for (let i = 0; i < 4; i++) { const k = (t * 0.5 + i / 4) % 1; X.globalAlpha = (1 - k) * 0.5; el(X, px + Math.sin(k * 6 + i) * 6, py - 8 - k * 46, 5 + k * 8, 5 + k * 7, '#fff'); } X.globalAlpha = 1; }
     if (s.plate) { X.save(); X.translate(s.x + s.f * 20, y - 36); el(X, 0, 2, 15, 4, '#8aa0b8'); el(X, 0, 0.6, 13, 3.2, '#fff'); el(X, 0, -4, 9, 5.4, '#ffb04a'); el(X, -3, -7, 3, 2.4, '#6ac84a'); el(X, 4, -6, 2.6, 2.2, '#ff5a4a'); X.restore(); for (let i = 0; i < 2; i++) { const k = (t * 0.7 + i / 2) % 1; X.globalAlpha = (1 - k) * 0.6; el(X, s.x + s.f * 20 + Math.sin(k * 6) * 3, y - 44 - k * 22, 3 + k * 4, 3 + k * 4, '#fff'); } X.globalAlpha = 1; }
@@ -18981,6 +18984,101 @@ const mtL9 = () => [
   ...CT9.filter((q) => ctN9(q.id) > 0).sort((a, b) => b.L - a.L).map((q) => { const [ic, n] = ctI9(q.m); return { ic, n, a: ctN9(q.id), b: q.n, f: `收集任务 · ${MAP[q.id].n}`, go: ctN9(q.id) >= q.n ? "openP('quest','ct')" : `mapDf=0;tp('${q.id}')` }; })];
 const mtH9 = () => { const L = mtL9(); return L.length ? `<p class=m>打怪收集到的任务材料都在这里。收集够了就能交任务换奖励。</p>${L.map((x) => `<div class="c gq9 ct9"><div class=mti>${mtIc9(x.ic)}</div><div class=x><b>${x.n}</b> <span class=m>${x.a} / ${x.b}</span><div class=pb1><i style="width:${Math.min(100, (x.a / x.b) * 100)}%"></i></div><p class=m>${x.f}</p></div><button class="${x.a >= x.b ? 'bu' : 'off'}" onclick="${x.go}">${x.a >= x.b ? '去交' : '去收集'}</button></div>`).join('')}` : `<div class=c style="text-align:center"><p>还没有材料。</p><p class=m>接蛋任务，或者在地图里打怪，掉下来的珍珠、薯条、糖果、果干都会放在这里。</p><button onclick="openP('quest','ct')">看收集任务</button></div>`; };
 { const b0 = PN.bag; PN.bag = () => { const z = tabOf('bag', 'eq') == 'mat', r = b0(); r.t.splice(3, 0, ['mat', '🧺 材料', mtL9().some((x) => x.a >= x.b)]); return z ? { t: r.t, h: mtH9() } : r; }; }
+/* ============================ 4z81. v2.83：可爱的衣服和裤子、分步创建角色、妈妈的围裙、DanielTao 的帽子 ============================ */
+const TSN9 = { f: ['短上衣', '外套', '短裙'], m: ['T恤', '外套', '长衫'] }, TSX9 = ['猫咪', '狗狗', '小兔', '小熊', '条纹猫', '爱心', '草莓', '星月', '猫爪卫衣', '狗狗卫衣', '背带狗狗', '格子', '彩虹'], tsN9 = (g) => [...TSN9[g], ...TSX9];
+const BSX9 = ['工装裤', '猫咪', '狗爪印', '爱心', '星星', '运动条纹', '格子', '草莓', '牛仔翻边', '骨头', '小花', '彩虹边'], bsN9 = (g) => (g == 'f' ? [...BSX9, '百褶裙', '猫咪裙'] : BSX9);
+/** 小图案，中心 (0,0)，大约 20 宽 */
+const lgO9 = '#2a1420', lg9 = (k, x, y, s, c = '#ffffff', r = 0) => {
+  X.save(); X.translate(x, y); X.scale(s / 20, s / 20); if (r) X.rotate(r); X.lineJoin = X.lineCap = 'round'; const S = (d, f, w = 1.5) => BS(d, f, lgO9, w), E = (a, b, rx, ry, f) => { el(X, a, b, rx, ry, f); };
+  if (k == 'cat') { S('M-9 -2L-8.500 -10.500L-3.500 -7.500Q0 -8.500 3.500 -7.500L8.500 -10.500L9 -2Q10 7.500 0 8Q-10 7.500 -9 -2Z', c); S('M-7.300 -5L-7 -8.200L-4.600 -6.600Z', '#ffa8bf', 0); S('M7.300 -5L7 -8.200L4.600 -6.600Z', '#ffa8bf', 0); E(-3.800, -0.500, 1.500, 1.900, lgO9); E(3.800, -0.500, 1.500, 1.900, lgO9); E(-3.300, -1.100, 0.500, 0.600, '#fff'); E(4.300, -1.100, 0.500, 0.600, '#fff'); E(-6, 3, 1.700, 1, '#ffb0c4'); E(6, 3, 1.700, 1, '#ffb0c4'); BLN('M-2.400 3.400Q-1.200 5 0 3.400Q1.200 5 2.400 3.400', lgO9, 1.1); E(0, 2.400, 1, 0.700, '#ff7f9c'); BLN('M-8 1L-12 0M-8 3L-12 3.600M8 1L12 0M8 3L12 3.600', lgO9, 0.700); }
+  else if (k == 'dog') { S('M-7.500 -6Q0 -10 7.500 -6Q9 5 4 7.500Q0 9 -4 7.500Q-9 5 -7.500 -6Z', c); S('M-6.500 -7Q-12 -8 -12 -1Q-11.500 4.500 -8.500 3.500Q-6.500 1 -6.500 -7Z', '#a8683f'); S('M6.500 -7Q12 -8 12 -1Q11.500 4.500 8.500 3.500Q6.500 1 6.500 -7Z', '#a8683f'); E(3.300, -1.300, 3.200, 3.600, '#e0b088'); E(-3.300, -1, 1.400, 1.800, lgO9); E(3.300, -1, 1.400, 1.800, lgO9); E(-2.800, -1.600, 0.500, 0.600, '#fff'); E(3.800, -1.600, 0.500, 0.600, '#fff'); E(0, 2.100, 1.900, 1.300, lgO9); BLN('M0 3.400V4.600M-2.600 4.300Q-1.200 6 0 4.600Q1.200 6 2.600 4.300', lgO9, 1); S('M-1.200 5.500H1.300Q1.500 8.600 0 8.600Q-1.400 8.600 -1.200 5.500Z', '#ff8fa6', 0.800); }
+  else if (k == 'bun') { S('M-6 -4Q-9 -14 -5.500 -15Q-2 -14.500 -1.800 -6Z', c); S('M6 -4Q9 -14 5.500 -15Q2 -14.500 1.800 -6Z', c); BLN('M-5 -12L-4 -7M5 -12L4 -7', '#ffa8bf', 1.700); S('M-8 0Q-8 -7 0 -7Q8 -7 8 0Q8 7.500 0 7.500Q-8 7.500 -8 0Z', c); E(-3.300, -0.300, 1.300, 1.700, lgO9); E(3.300, -0.300, 1.300, 1.700, lgO9); E(-5.500, 2.700, 1.600, 1, '#ffb0c4'); E(5.500, 2.700, 1.600, 1, '#ffb0c4'); E(0, 2, 0.900, 0.600, '#ff7f9c'); BLN('M-1.600 3.700Q-0.800 4.700 0 3.700Q0.800 4.700 1.600 3.700', lgO9, 0.900); }
+  else if (k == 'bear') { [-1, 1].forEach((q) => { E(q * 6.500, -6, 3.800, 3.800, lgO9); E(q * 6.500, -6, 2.800, 2.800, '#c98a58'); E(q * 6.500, -6, 1.500, 1.500, '#ffc9a0'); }); S('M-9 0Q-9 -7.500 0 -7.500Q9 -7.500 9 0Q9 8 0 8Q-9 8 -9 0Z', '#c98a58'); E(0, 3, 4, 3, '#ffe6cc'); E(-3.800, -1, 1.300, 1.600, lgO9); E(3.800, -1, 1.300, 1.600, lgO9); E(0, 1.800, 1.500, 1, lgO9); BLN('M-1.600 4.200Q0 5.400 1.600 4.200', lgO9, 0.900); }
+  else if (k == 'heart') S('M0 8C-14 -1 -8 -10 -2.500 -8C-1 -7.400 0 -6 0 -5C0 -6 1 -7.400 2.500 -8C8 -10 14 -1 0 8Z', c);
+  else if (k == 'straw') { S('M0 9C-9 4 -9 -4 -6 -5.500Q0 -7.500 6 -5.500C9 -4 9 4 0 9Z', '#ff4f62'); S('M-6.500 -5.500L-2.500 -6L0 -10L2.500 -6L6.500 -5.500L3 -3L0 -4.400L-3 -3Z', '#5cc05a', 1.200); [[-3.500, 0], [3.500, 0], [0, 2], [-2, 5], [2, 5]].forEach(([a, b]) => E(a, b, 0.700, 1, '#ffe9a0')); }
+  else if (k == 'star') { star(X, 0, 0, 10, 4.800, lgO9, 5); star(X, 0, 0.100, 8, 3.800, c, 5); }
+  else if (k == 'moon') S('M3 -9C-8 -9 -11 6 -1 9C4 10 8 7 9 4C1 6 -3 -3 3 -9Z', c);
+  else if (k == 'paw') { S('M0 -0.500C5 -0.500 7.500 4 6 6.800C4.500 9 2 7 0 7C-2 7 -4.500 9 -6 6.800C-7.500 4 -5 -0.500 0 -0.500Z', c, 1.200); [[-7, -2.600, 2], [-2.600, -6, 2.200], [2.600, -6, 2.200], [7, -2.600, 2]].forEach(([a, b, q]) => { E(a, b, q + 0.700, q * 1.300 + 0.700, lgO9); E(a, b, q, q * 1.300, c); }); }
+  else if (k == 'bone') S('M-5 -2.400C-5 -7 -11.500 -5 -9 -0.600C-12 3.400 -6 6.400 -5 2.400H5C6 6.400 12 3.400 9 -0.600C11.500 -5 5 -7 5 -2.400Z', c, 1.300);
+  else if (k == 'flower') { for (let i = 0; i < 5; i++) { const a = (i * TAU) / 5 - 1.570; E(Math.cos(a) * 4.800, Math.sin(a) * 4.800, 4.300, 4.300, lgO9); } for (let i = 0; i < 5; i++) { const a = (i * TAU) / 5 - 1.570; E(Math.cos(a) * 4.800, Math.sin(a) * 4.800, 3.300, 3.300, c); } E(0, 0, 2.800, 2.800, '#ffcf3a'); }
+  X.restore(); };
+const ltc9 = (c) => (lumOf(c) > 168 ? dk(c, 0.6) : mixc(c, '#ffffff', 0.72)), RB9C = ['#ff6b6b', '#ffb04a', '#ffe45c', '#62d27a', '#5ab8ff', '#a98aff'];
+/** 衣服上的图案（画在布料里，褶皱照样盖在上面） */
+function ctp9(g, q) {
+  const B = h7B[g], cx = B[0] + (g == 'f' ? 0.200 : 0.100), y0 = B[2], W9 = B[1], H = B[3], z = g == 'f' ? 0.800 : 1, k = q.ct - 3, L = ltc9(q.c), F = (x, y, w, h, c) => { X.fillStyle = c; X.fillRect(x, y, w, h); }, my = y0 + H * (g == 'f' ? 0.640 : 0.560), lw = '#fffdf5';
+  const neck = (c) => { X.strokeStyle = c; X.lineWidth = 1.300; X.beginPath(); X.moveTo(cx - W9 * 0.260, y0 - 0.500); X.quadraticCurveTo(cx, y0 + H * 0.360, cx + W9 * 0.260, y0 - 0.500); X.stroke(); }, hem = (c) => F(cx - W9, y0 + H * 0.900, W9 * 2, H * 0.100 + 2, c);
+  if (k < 4) { neck(L); hem(L); lg9(['cat', 'dog', 'bun', 'bear'][k], cx, my + (k == 2 ? 1 : 0), (k == 2 ? 8 : 9) * z, lw); }
+  else if (k == 4) { for (let i = 0; i < 6; i++) F(cx - W9, y0 + H * (0.080 + i * 0.190), W9 * 2, H * 0.085, L); lg9('cat', cx, my, 8 * z, lw); }
+  else if (k == 5) { neck(L); hem(L); lg9('heart', cx, my, 8.500 * z, '#ff6b8f'); lg9('heart', cx - 5 * z, my + 3.400 * z, 3.200 * z, L); lg9('heart', cx + 5 * z, my - 3 * z, 3.200 * z, L); }
+  else if (k == 6) { [[-4.800, 2.600], [0.200, 4.600], [5, 2.400], [-2.600, 8.600], [3, 8.800], [-6.600, 11], [6.800, 11.400], [0.200, 12.800]].forEach(([a, b], i) => lg9('straw', cx + a * z, y0 + b * z + 1, 4 * z, '', i % 2 ? 0.200 : -0.200)); }
+  else if (k == 7) { neck('#ffe27a'); lg9('moon', cx - 1 * z, my, 8 * z, '#ffe27a'); [[4, -2], [3.400, 3.600], [-5.600, -3], [-5.400, 4.600]].forEach(([a, b], i) => lg9('star', cx + a * z, my + b * z, (i % 2 ? 2.600 : 3.400) * z, '#fff6c0')); }
+  else if (k < 10) { const P = mixc(q.c, '#1a0828', 0.160); X.fillStyle = P; X.beginPath(); X.moveTo(cx - W9 * 0.240, y0 + H * 0.980); X.lineTo(cx - W9 * 0.330, y0 + H * 0.760); X.lineTo(cx - W9 * 0.180, y0 + H * 0.600); X.lineTo(cx + W9 * 0.180, y0 + H * 0.600); X.lineTo(cx + W9 * 0.330, y0 + H * 0.760); X.lineTo(cx + W9 * 0.240, y0 + H * 0.980); X.closePath(); X.fill(); X.strokeStyle = '#1c1020'; X.lineWidth = 0.450; X.stroke(); hem(P); BLN(`M${cx - 2 * z} ${y0 + 1.600}V${y0 + H * 0.360}M${cx + 2 * z} ${y0 + 1.600}V${y0 + H * 0.330}`, L, 0.750); lg9(k == 8 ? 'paw' : 'dog', cx, y0 + H * (k == 8 ? 0.560 : 0.580), (k == 8 ? 6.400 : 7.200) * z, lw); }
+  else if (k == 10) { F(cx - W9, y0 - 2, W9 * 2, H + 4, mixc(q.c, '#ffffff', 0.820)); X.fillStyle = q.c; X.strokeStyle = '#1c1020'; X.lineWidth = 0.500; X.beginPath(); X.rect(cx - W9 * 0.300, y0 + H * 0.300, W9 * 0.600, H); X.fill(); X.stroke(); [-1, 1].forEach((s) => { X.beginPath(); X.moveTo(cx + s * W9 * 0.290, y0 + H * 0.340); X.lineTo(cx + s * W9 * 0.400, y0 - 2); X.lineTo(cx + s * W9 * 0.260, y0 - 2); X.lineTo(cx + s * W9 * 0.170, y0 + H * 0.340); X.closePath(); X.fill(); X.stroke(); el(X, cx + s * W9 * 0.230, y0 + H * 0.370, 0.950 * z, 0.950 * z, '#ffd34d'); }); lg9('dog', cx, y0 + H * 0.700, 6.400 * z, lw); }
+  else if (k == 11) { for (let i = -5; i < 6; i++) { X.globalAlpha = 0.480; F(cx + i * 2.700 * z - 0.650, y0 - 2, 1.300 * z, H + 4, L); F(cx - W9, y0 + H * 0.500 + i * 2.700 * z, W9 * 2, 1.300 * z, L); } X.globalAlpha = 1; lg9('cat', cx + 3 * z, y0 + H * 0.450, 4.600 * z, lw); }
+  else { RB9C.forEach((c, i) => F(cx - W9, y0 + H * (0.240 + i * 0.095), W9 * 2, H * 0.097, c)); neck(L); } }
+/** 裤子上的图案 */
+function cbp9(q, g, i) {
+  const cx = g == 'f' ? (i ? 5.400 : -5.400) : i ? 5.400 : -7, k = q.cb, L = ltc9(q.c), s = i ? 1 : -1, F = (x, y, w, h, c) => { X.fillStyle = c; X.fillRect(x, y, w, h); }, lw = '#fffdf5';
+  if (k == 1) { lg9('cat', cx, -14.500, 7.200, lw); BLN(`M${cx - 12} -9.800Q${cx} -7 ${cx + 12} -9.800`, L, 1.100); }
+  else if (k == 2) [[-2, -23, 3.800, -0.300], [2.200, -17.500, 4.200, 0.300], [-2.200, -12, 4, -0.200]].forEach(([a, b, z, r]) => lg9('paw', cx + a, b, z, L, r));
+  else if (k == 3) [[2, -23.500, 3.400], [-2, -18, 4.400], [2, -12.500, 4]].forEach(([a, b, z], j) => lg9('heart', cx + a * s, b, z, j % 2 ? '#ff6b8f' : L));
+  else if (k == 4) [[2, -23.500, 3.600], [-2, -18, 4.800], [2, -12.500, 4.200]].forEach(([a, b, z], j) => lg9('star', cx + a * s, b, z, j % 2 ? '#ffe27a' : lw));
+  else if (k == 5) { const x = cx + s * 3.800; F(x - 1.800, -32, 1.300, 32, lw); F(x + 0.400, -32, 1.300, 32, lw); }
+  else if (k == 6) { X.globalAlpha = 0.500; for (let j = -4; j < 5; j++) F(cx + j * 2.800 - 0.600, -32, 1.200, 32, L); for (let j = 0; j < 11; j++) F(cx - 12, -31 + j * 2.800, 24, 1.200, L); X.globalAlpha = 1; }
+  else if (k == 7) [[2, -23, 3.600], [-2, -17.500, 4.200], [2, -12, 3.800]].forEach(([a, b, z], j) => lg9('straw', cx + a * s, b, z, '', j % 2 ? 0.250 : -0.250));
+  else if (k == 8) { F(cx - 12, -9.500, 24, 12, mixc(q.c, '#ffffff', 0.500)); BLN(`M${cx - 12} -9.500Q${cx} -8 ${cx + 12} -9.500`, '#1c1020', 0.600); X.setLineDash([0.900, 0.800]); BLN(`M${cx + s * 4.600} -30V-10M${cx - 3} -18.500H${cx + 3}V-13.500Q${cx} -12 ${cx - 3} -13.500Z`, '#ffd08a', 0.450); X.setLineDash([]); }
+  else if (k == 9) [[1, -23, 4.600, 0.500], [-1, -17.500, 5, -0.500], [1, -12, 4.600, 0.400]].forEach(([a, b, z, r]) => lg9('bone', cx + a * s, b, z, lw, r));
+  else if (k == 10) [[2, -23.500, 3.600], [-2, -18.500, 4.200], [2, -13, 4.400]].forEach(([a, b, z], j) => lg9('flower', cx + a * s, b, z, ['#ffffff', '#ffb8d6', '#bfe6ff'][j]));
+  else if (k == 11) RB9C.forEach((c, j) => F(cx - 12, -14.500 + j * 1.150, 24, 1.200, c)); }
+{ const t0 = h7Top; void t0; const d0 = h7Dr; h7Dr = (d, cs, o) => { const r = d0(d, cs, o), t = h7H(d.tc), b = h7H(d.bc || '#334155'), bs = d.bs | 0;
+  if (!cs.o && !(o && o.top >= 0) && d.ts > 2) { r.q7 = h7V('ct' + d.ts + t, () => ({ id: 'ct' + d.ts + t, ct: d.ts, n: -1, r: 1, c: t, b: ltc9(t), a: ltc9(t), R: '#ffffff', D: t, L: ltc9(t), g: 0, ls: d.ts == 11 || d.ts == 12 ? 1 : 0 })); r.tc = d.ts == 13 ? mixc(t, '#ffffff', 0.82) : t; }
+  if (!cs.b && bs && !r.s7) { if (bs > 11) { if (d.g == 'f') { r.s7 = h7V('kb' + bs + b, () => ({ id: 'kb' + bs + b, n: -1, r: 1, c: lumOf(b) < 52 ? mixc(b, '#7a80a8', 0.22) : b, b: mixc(b, '#ffffff', 0.75), a: mixc(b, '#241038', 0.45), R: '#ffffff', g: 0, v: bs == 13 ? 1 : 0, pl: 1, ck: bs == 13 ? 1 : 0 })); r.b7 = h7V('tb' + b, () => ({ id: 'tb' + b, n: -1, r: 1, c: b, a: mixc(b, '#ffffff', 0.5), b, D: b, L: b, R: b, g: 0, sk: 1 })); } } else r.b7 = h7V('cb' + bs + b, () => ({ id: 'cb' + bs + b, cb: bs, n: -1, r: 1, c: b, a: ltc9(b), b: ltc9(b), D: b, L: b, R: b, g: 0 })); }
+  return r; }; }
+/* ---- 妈妈的围裙：跟着身体画，肩带、胸前、腰带、裙摆、口袋 ---- */
+const apn9 = (sw) => { const L = h7G('apn9', 42 * 8, 46 * 8, () => { X.scale(8, 8); X.translate(21, 44.500); const O = '#3a1c24', C = lg(-42, -10, '#fffaf2', '#ffdccb');
+    BLN('M-3.200 -38.500Q-4.800 -42 -3.600 -44M3.900 -38.500Q5.400 -42 4.200 -44', O, 1.800); BLN('M-3.200 -38.500Q-4.800 -42 -3.600 -44M3.900 -38.500Q5.400 -42 4.200 -44', '#ff8f76', 1);
+    BS('M-6.300 -29Q-9.600 -20 -9.800 -12.500Q-7.800 -10.300 -5.800 -11.800Q-3.600 -9.600 -1.600 -11.400Q0.400 -9.400 2.400 -11.400Q4.400 -9.600 6.500 -11.800Q8.600 -10.400 10.400 -12.500Q10.200 -20 7 -29Z', '#ff9d86', O, 0.750);
+    BS('M-6.200 -29Q-9.200 -20 -9.200 -14.200Q0.400 -11.600 9.800 -14.200Q9.800 -20 6.900 -29Z', C, O, 0.650);
+    BS('M-4.300 -39Q0.300 -37 5 -39Q5.400 -33 6.200 -28.500H-5.500Q-4.600 -33 -4.300 -39Z', C, O, 0.700); BLN('M-4 -37.800Q0.300 -35.800 4.700 -37.800', '#ff9d86', 1);
+    BS('M-6.900 -29.800Q0.300 -28.200 7.500 -29.800L7.700 -27.300Q0.300 -25.700 -7.100 -27.300Z', '#ff8f76', O, 0.600); BLN('M-5.800 -25Q-7.400 -19 -7.400 -15M6.800 -25Q8 -19 8.200 -15M-2.500 -25.500Q-3.500 -22 -3.600 -21', '#e8a894', 0.450);
+    BS('M-3.300 -22.600H3.900V-17.800Q0.300 -15.600 -3.300 -17.800Z', '#ffc9b6', O, 0.600); lg9('paw', 0.300, -19.700, 3.400, '#ffffff'); lg9('heart', 0.400, -33.200, 3.800, '#ff6b7f'); BS('M7.300 -28.600Q11.600 -32 11.400 -28.200Q11.600 -25 7.300 -28.600Z', '#ff8f76', O, 0.500); BLN('M7.600 -28.200Q10 -25 9.600 -21.500', '#ff8f76', 1); });
+  X.save(); X.translate(30, 93); X.transform(1, 0, -sw * 0.100, 1, -sw * 2.750, 0); h7D(L, -21, -44.500, 42, 46); X.restore(); };
+/* ---- DanielTao 的帽子：画在头上，头怎么动帽子就怎么动 ---- */
+const capH9 = () => { X.save(); X.lineJoin = X.lineCap = 'round'; X.translate(30.500, 21); X.scale(1.080, 1.080); const O = '#07080c';
+  BS('M-17.500 1.500C-19.500 -13 -9 -19.500 1 -19C12.500 -18.500 19 -10.500 17.600 1.800C7 -2.400 -7 -2.800 -17.500 1.500Z', dgFur(-4, -14, 26, '#5d6375', '#282b35', '#0f1117'), O, 1.200); BS('M3 -1.800C13 -5 24.500 -2 28 2.800C28.600 5 25.500 5.600 23.500 5C16.500 2 8 1.200 1.500 2Z', lg(-4, 5, '#434857', '#15171d'), O, 1.200); BLN('M1 -19C-2 -13 -3 -7 -2.200 -1.600', '#4d5364', 0.800); el(X, 1, -19.400, 1.500, 1, O); star(X, 7.500, -9.500, 3.700, 1.600, '#ffd34d', 5); X.restore(); };
+/* ---- 家里的人画在家具前面 ---- */
+{ const h0 = drawHaz; drawHaz = (t) => { h0(t); if (!vlOn()) return; const L = Object.keys(FM9).filter((id) => { const s = fm9At(id, t); return VLB.some(([f, x, w]) => f == FM9[id].f && Math.abs(x - s.x) < w / 2 + 40 && vlBusy(f, x)); }); if (L.length) fm9Draw(t, L); }; }
+
+/* ============================ 分步创建角色：一页放得下，不用滑 ============================ */
+const CW9 = { s: 1, n: 0, t: 0 }, HCL9 = ['#111111', '#3b2314', '#6b3a1e', '#b5522b', '#c9a227', '#f0d48a', '#e5e7eb', '#9aa3b5', '#ec4899', '#ffa6c9', '#8e44ad', '#b79bff', '#2b6cb0', '#6fc8ff', '#16a34a', '#7fe0c0', '#d9283a', '#ff8a3c'], SKL9 = ['#fff0e4', '#fde0c8', '#f2c9a5', '#e3b48a', '#d9a273', '#b57a4e', '#8d5a3b', '#63402c'];
+const TCL9 = ['#111827', '#f1f5f9', '#9aa3b5', '#ef4444', '#ff8a7a', '#f97316', '#f59e0b', '#ffe27a', '#22c55e', '#8ee6b0', '#14b8a6', '#8fe3f2', '#3b82f6', '#a9d0ff', '#1e3a8a', '#8b5cf6', '#d3c0ff', '#ec4899', '#ffb8d6', '#8a5230'], BCL9 = ['#334155', '#111827', '#64748b', '#e5e7eb', '#1e3a8a', '#3b82f6', '#a9d0ff', '#78350f', '#c49a6c', '#f2dfc0', '#9d174d', '#ef4444', '#ffb8d6', '#8b5cf6', '#d3c0ff', '#166534', '#8ee6b0', '#f59e0b', '#ffe27a', '#14b8a6'];
+const cw9Sw = (k, L) => `<div class=cw9c>${L.map((c) => `<button class="${CH[k] == c ? 'on' : ''}" aria-label="${c}" style="--c:${c}" onclick="CH.${k}='${c}';cw9Up()"></button>`).join('')}</div>`;
+/** 衣服、裤子的小图：用现在的颜色，只画身上那一块；一张一张慢慢画，不卡 */
+function cw9Pic(c, l, part) { const b = X, d = 2; c.width = 66 * d; c.height = 58 * d; X = c.getContext('2d'); try { X.scale(d, d); X.translate(33, 29); const z = part == 't' ? 2.550 : 2.150; X.scale(z, z); X.translate(0, part == 't' ? 27.500 : 12); drawChar(0, 0, { look: l, face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', noShadow: 1, cos: {} }); } finally { X = b; } }
+function cw9Go() { clearTimeout(CW9.t); const L = [...document.querySelectorAll('#pn canvas[data-p]')], run = () => { const c = L.shift(); if (!c || !c.isConnected) return; const i = +c.dataset.i, p = c.dataset.p; cw9Pic(c, { ...CH, [p == 't' ? 'ts' : 'bs']: i, ...(p == 'b' && CH.ts == 2 && CH.g == 'f' ? { ts: 0 } : {}) }, p); CW9.t = setTimeout(run, 8); }; run(); }
+function cw9Up() { const e = $('cw9p'); if (!e) return lookR(); e.innerHTML = charImg(CH); document.querySelectorAll('#pn .cw9c button').forEach((b) => { const k = b.getAttribute('onclick').slice(3, 5); b.className = CH[k] == b.getAttribute('aria-label') ? 'on' : ''; }); document.querySelectorAll('#pn .cw9g [data-k]').forEach((b) => (b.className = CH[b.dataset.k] == +b.dataset.v ? 'on' : 'off')); cw9Go(); }
+const cw9Set = (k, v) => { CH[k] = v; if (k == 'bs' && v > 0 && CH.ts == 2) { CH.ts = 0; } cw9Up(); };
+function cw9Nx(d) { if (d > 0 && CW9.s == 1 && chNm()) { const n = chN.trim(), e = $('chnm9'); if (!n || !nameOk(n)) { msg(n ? NAMEMSG : '先给自己取个玩家名字'); if (e) e.focus(); return; } } CW9.s = clamp(CW9.s + d, 1, 3); lookR(); }
+lookR = function () {
+  const s = CW9.s, T = ['', '名字和头发', '衣服', '裤子'], g = CH.g, tile = (k, p, L) => `<div class="cw9g ${L.length > 14 ? 'big' : ''}">${L.map((n, i) => `<button data-k=${k} data-v=${i} class="${(CH[k] | 0) == i ? 'on' : 'off'}" onclick="cw9Set('${k}',${i})"><canvas data-p=${p} data-i=${i}></canvas><b>${n}</b></button>`).join('')}</div>`;
+  const body = s == 1 ? `<div class="cw9g big">${(g == 'f' ? HNF : HNM).map((n, i) => `<button data-k=hs data-v=${i} class="${CH.hs == i ? 'on' : 'off'}" onclick="cw9Set('hs',${i})"><span>${charImg({ ...DEFLOOK, g, hs: i, hc: '#3b2314' })}</span><b>${n}</b></button>`).join('')}</div><p>头发颜色</p>${cw9Sw('hc', HCL9)}<p>皮肤</p>${cw9Sw('sk', SKL9)}` : s == 2 ? `${tile('ts', 't', tsN9(g))}<p>衣服颜色</p>${cw9Sw('tc', TCL9)}` : `${tile('bs', 'b', bsN9(g))}<p>裤子颜色</p>${cw9Sw('bc', BCL9)}`;
+  openRaw(`<div class="sheet cw9"><div class=cw9l><h3>${chCb ? '创建你的角色' : '修改捏脸'}</h3><div class=cw9s>${[1, 2, 3].map((i) => `<i class="${i == s ? 'on' : i < s ? 'ok' : ''}">${i}<small>${T[i]}</small></i>`).join('')}</div><div id=cw9p>${charImg(CH)}</div>${s == 1 ? `${chNm() ? `<input id=chnm9 value="${E(chN)}" maxlength=24 placeholder="给自己取个名字" autocomplete=off oninput="chN=this.value">` : ''}<div class=cw9x><button class="${g == 'm' ? 'on' : 'off'}" onclick="if(CH.g!='m'){CH.g='m';CH.hs=0;CH.bs=0}lookR()">男</button><button class="${g == 'f' ? 'on' : 'off'}" onclick="if(CH.g!='f'){CH.g='f';CH.hs=1}lookR()">女</button></div>` : ''}</div><div class=cw9r>${body}<div class=cw9n>${s > 1 ? '<button class=off onclick="cw9Nx(-1)">上一步</button>' : chCb ? '' : '<button class=off onclick="closeP(1)">取消</button>'}${s < 3 ? `<button class="bu" onclick="cw9Nx(1)">下一步</button>` : `<button class="bu" onclick="lookOk()">${chCb ? '进入星屿' : '保存'}</button>`}${!chCb && s < 3 ? '<button class=b1 onclick="lookOk()">保存</button>' : ''}</div></div></div>`, 1);
+  const e = $('pn').firstChild; if (e) e.className = 'sheet cw9'; cw9Go(); };
+{ const u0 = lookUI; lookUI = (f) => { CW9.s = 1; u0(f); }; }
+/* ---- 二楼客房：女生的梳妆台（镜子、灯泡、抽屉、化妆品、小凳子） ---- */
+const vVan9 = (x, y) => { X.save(); X.translate(x, y); X.lineJoin = X.lineCap = 'round'; const O = INK, W = '#fff6f8', K = '#ff9fc0';
+  el(X, 0, -1, 66, 5, '#f9c6d8'); // 小地毯
+  BS('M-46 -62C-56 -108 -34 -150 0 -152C34 -150 56 -108 46 -62Z', lg(-152, -62, '#ffc3d8', '#f58fb3'), O, 2.6); BS('M-37 -66C-45 -104 -28 -141 0 -143C28 -141 45 -104 37 -66Z', lg(-143, -66, '#e8f8ff', '#a9d8ee'), O, 1.8);
+  X.save(); X.beginPath(); X.moveTo(-37, -66); X.bezierCurveTo(-45, -104, -28, -141, 0, -143); X.bezierCurveTo(28, -141, 45, -104, 37, -66); X.closePath(); X.clip(); X.globalAlpha = 0.55; poly(X, [[-34, -66], [-8, -146], [6, -146], [-20, -66]], '#ffffff'); poly(X, [[-12, -66], [14, -146], [19, -146], [-7, -66]], '#ffffff'); X.restore();
+  [[-45, -84], [-43, -104], [-35, -124], [-20, -140], [0, -147.5], [20, -140], [35, -124], [43, -104], [45, -84]].forEach(([a, b]) => { el(X, a, b, 5, 5, O); el(X, a, b, 3.8, 3.8, '#fff3b0'); el(X, a - 1, b - 1, 1.4, 1.4, '#fff'); });
+  X.save(); X.translate(0, -158); BS('M0 0C-5 -8 -17 -9 -16 0C-17 9 -5 8 0 0C5 -8 17 -9 16 0C17 9 5 8 0 0Z', '#ff6b98', O, 1.8); el(X, 0, 0, 3.6, 3.6, '#ffd34d'); X.restore();
+  [[-56, 1], [50, 1]].forEach(([a]) => vb(a, -12, 7, 12, 2, '#f58fb3', O, 1.6)); vb(-60, -50, 42, 42, 5, lg(-50, -8, W, '#ffd9e6'), O, 2.2); vb(19, -50, 42, 42, 5, lg(-50, -8, W, '#ffd9e6'), O, 2.2); vb(-19, -50, 39, 14, 2, '#ffe6ee', O, 1.8); vb(-66, -62, 133, 13, 6, lg(-62, -49, '#ffffff', K), O, 2.4);
+  [-60, 19].forEach((a) => [-45, -26].forEach((b) => { vb(a + 4, b, 34, 15, 4, '#ffc3d8', O, 1.5); lg9('heart', a + 21, b + 7.500, 7, '#ffffff'); })); lg9('paw', 0.500, -43, 9, '#ffffff');
+  vb(-57, -79, 11, 17, 3, '#c9a8ff', O, 1.500); vb(-54.500, -85, 6, 7, 2, '#ffd34d', O, 1.300); vb(-43, -74, 9, 12, 2.500, '#8fe3f2', O, 1.400); vb(-41, -78, 5, 5, 1.500, '#fff', O, 1.200); // 香水
+  vb(33, -71, 7, 9, 1.500, '#3a3f50', O, 1.300); BS('M34 -71V-77L39.500 -80V-71Z', '#ff4f6e', O, 1.300); el(X, 51, -66, 9, 4.800, O); el(X, 51, -66.500, 7.600, 3.600, '#ffb8d0'); el(X, 51, -68.500, 5.500, 2.800, '#fff'); // 口红、粉饼
+  el(X, 0, -25, 21, 7.500, O); el(X, 0, -26, 19, 6, '#ff8fb5'); el(X, -4, -27.500, 9, 2, '#ffc3d8'); X.fillStyle = O; X.fillRect(-15, -20, 4, 19); X.fillRect(11, -20, 4, 19); X.fillStyle = '#ffd98a'; X.fillRect(-14, -20, 2, 18); X.fillRect(12, -20, 2, 18); X.restore(); };
+/** 镜子会一闪一闪 */
+{ const l0 = vlLive; vlLive = (t) => { l0(t); const x = 790, y = VLF(1); if (!vis(x, 90)) return; for (let i = 0; i < 3; i++) { const k = (t * 0.45 + i / 3) % 1; X.globalAlpha = Math.sin(k * Math.PI); star(X, x + [-20, 16, 4][i], y + [-118, -92, -130][i], 7, 2, '#ffffff', 4); } X.globalAlpha = 1; }; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
@@ -18993,7 +19091,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="账号（登录用，1-12 个字）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div><p class=m style="text-align:center;margin:0 0 8px">账号只用来登录，别人看不到。注册后再取玩家名字。</p>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.82.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.83.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
