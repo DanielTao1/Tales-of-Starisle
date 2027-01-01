@@ -1115,7 +1115,7 @@ html{background:#0d2f45}body{position:absolute!important;left:0;top:0;margin:0;w
 </script>
 <script>
 /* ============================================================================
- * 星屿物语 v2.85 —— 横版冒险 RPG（单文件网页游戏）
+ * 星屿物语 v2.86 —— 横版冒险 RPG（单文件网页游戏）
  * 结构：0 配置  皮肤库（沿用股市大亨）  1 数据表  2 画图  3 引擎  4 界面  5 账号与联网
  * 数据库：先在 Supabase 运行 starisle-v2.49.sql
  * ==========================================================================*/
@@ -6739,14 +6739,14 @@ ${SPL}<div class=r style="margin-bottom:8px;align-items:center"><b style="flex:1
 /* ---- 礼包：自动到账 / 输入礼包码 → 背包 → 开包动画 ---- */
 async function ldGift(quiet) { const id = me.id; for (let k = 0; k < 5; k++) { if (apiB) { await new Promise((r) => setTimeout(r, 500)); continue; } const n0 = me.gifts.length, r = await api('rpg_gift_list', {}); if (!r || !me || me.id != id) return; me.gifts = r; hud(); if (r.length > n0 && !quiet) msg('🎁 你有 ' + r.length + ' 个礼包，去背包打开'); if (pnl == 'bag') rpA(); return; } }
 async function codeUse() { const e = $('gcode'), c = e.value.trim(); if (!c) return msg('请输入礼包码'); const r = await api('rpg_code_use', { p_code: c }); if (!r) return; if (r.err) { sfx('err'); return msg(r.err); } e.value = ''; me.gifts = r.gifts; sfx('claim'); msg('🎁 领取成功，礼包放进背包了'); hud(); rp(0); }
-const giftTxt = (g) => [+g.usd ? `$${f(+g.usd)}` : '', g.dia ? `💎${f(g.dia)}` : '', g.coin ? `💰${f(g.coin)}` : '', ...Object.entries(g.frag || {}).map(([k, n]) => (BX(k) ? `${BX(k).n}碎片 ×${n}` : ''))].filter(Boolean).join(' · ');
+const giftTxt = (g) => [+g.usd ? `$${f(+g.usd)}` : '', g.dia ? `💎${f(g.dia)}` : '', g.coin ? `💰${f(g.coin)}` : '', ...Object.entries(g.frag || {}).map(([k, n]) => (BX(k) ? `${BX(k).n}碎片 ×${n}` : '')), ...egL9(g.egg).map(([k, n]) => `${egNm9(k)} ×${n}`)].filter(Boolean).join(' · ');
 const giftH = (T) => ({ t: T, h: `<div class=c><b>输入礼包码</b><div class=r style="margin-top:8px"><input id=gcode placeholder="例如 welcome" autocapitalize=off autocomplete=off maxlength=30 onkeydown="if(event.key=='Enter')codeUse()"><button class=bu style="flex:none" onclick="codeUse()">领取</button></div><p class=m style="margin-bottom:0">公开的礼包会自动放进来，不用输入。</p></div>${me.gifts.map((g, i) => `<div class="c gfc"><div style="font-size:58px;line-height:1">🎁</div><div class=x><b class=big>${E(g.name)}</b><br><span class=m>${giftTxt(g)}</span></div><button class="bu gfb" onclick="giftOpen(${i})">打开</button></div>`).join('') || '<p class=m style="text-align:center;margin:26px 0">现在没有礼包。</p>'}` });
 let GO = null;
 async function giftOpen(i) {
   const g = me.gifts[i]; if (!g || GO) return;
   const r = await api('rpg_gift_open', { p_code: g.code }, 1); if (!r) return;
   me.gifts = me.gifts.filter((x) => x.code != g.code); if (r.pay) paySet(r.pay); me.diamonds = r.diamonds; me.coins += r.coins || 0; if (r.rev != null) me.rev = r.rev; if (r.frags) me.frags = r.frags; if (me.guest) gSave();
-  const L = []; if (+r.usd) L.push(['usd', +r.usd, '美元', '#4ade80']); if (r.dia) L.push(['💎', r.dia, '钻石', '#22d3ee']); if (r.coins) L.push(['💰', r.coins, '金币', '#fbbf24']); Object.entries(r.frag || {}).forEach(([k, n]) => BX(k) && L.push([kId(k), n, BX(k).n + '碎片', BX(k).c]));
+  const L = []; if (+r.usd) L.push(['usd', +r.usd, '美元', '#4ade80']); if (r.dia) L.push(['💎', r.dia, '钻石', '#22d3ee']); if (r.coins) L.push(['💰', r.coins, '金币', '#fbbf24']); Object.entries(r.frag || {}).forEach(([k, n]) => BX(k) && L.push([kId(k), n, BX(k).n + '碎片', BX(k).c])); if (r.egi) me.egi = r.egi; egL9(r.egg).forEach(([k, n]) => L.push(['egg' + k, n, egNm9(k), EGT9[k[1]][1][1]])); if (me.guest) gSave();
   rewGo(g.name, L);
 }
 /** 开箱动画：L = [[图标, 数量, 名字, 颜色]]，收下后执行 cb */
@@ -8408,7 +8408,7 @@ const acUp = () => { if (AC && AC.state != 'running' && !document.hidden) ac(); 
 const RWT = 1.7; let rwN = Math.floor(Math.random() * 3);
 function rewGo(n, L, cb) {
   if (GO || !L.length) return cb && cb();
-  GO = { q: 1, t: 0, L, n, im: {}, cb, st: rwN++ % 3 }; L.forEach((x) => { if (x[0][0] == 'k') { const m = new Image(); m.src = thumb(x[0]); GO.im[x[0]] = m; } });
+  GO = { q: 1, t: 0, L, n, im: {}, cb, st: rwN++ % 3 }; L.forEach((x) => { if (x[0][0] == 'k' || /^egg[pmw]\d$/.test(x[0])) { const m = new Image(); m.src = x[0][0] == 'e' ? eg9Eg(x[0][3], +x[0][4]) : thumb(x[0]); GO.im[x[0]] = m; } });
   $('pp').innerHTML = '<div class=gow><canvas id=go onclick="giftEnd()" aria-label="点一下收下"></canvas></div>'; $('pp').style.display = 'flex'; $('pp').classList.add('qk'); sfx('claim'); GO.at = performance.now(); rwDraw();
 }
 const bk1 = (k) => { const c = 1.9; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
@@ -8438,7 +8438,7 @@ function rwDraw() {
       const ro = Math.floor(i / per), N = Math.min(per, M - ro * per), k = clamp((t - pop0 - i * Math.min(0.05, 0.25 / M)) / 0.32, 0, 1); if (!k) return; const e = bk1(k), tx = cx + (i - ro * per - (N - 1) / 2) * (cw * z + 8), ty = cy + (ro - (rows - 1) / 2) * 132 * z + (st == 0 ? 14 : 0), y0 = st == 1 ? ty + (1 - k) * 90 : cy + (ty - cy) * Math.min(1, k * 1.4), H = 122;
       X.save(); X.translate(st == 1 ? tx : cx + (tx - cx) * Math.min(1, k * 1.4), y0 + Math.sin(t * 5 + i) * 3); X.scale(e * z, e * z); X.rotate(Math.sin(t * 6 + i * 1.7) * 0.03 * (i % 2 ? 1 : -1));
       rr(X, -cw / 2, -H / 2 + 6, cw, H, 24); X.fillStyle = sh(col, 0.62); X.fill(); rr(X, -cw / 2, -H / 2, cw, H, 24); const g = X.createLinearGradient(0, -H / 2, 0, H / 2); g.addColorStop(0, '#ffffff'); g.addColorStop(1, lit(col, 0.72)); X.fillStyle = g; X.fill(); X.strokeStyle = col; X.lineWidth = 4; X.stroke(); X.globalAlpha *= 0.3; el(X, 0, -17, 33, 33, col); X.globalAlpha = out;
-      const im = ic[0] == 'k' ? GO.im[ic] : ico(icK(ic)); if (im && (im.width || im.complete)) X.drawImage(im, -33, -50, 66, 66); const v = n * Math.min(1, k * 1.25), tv = '+' + (n % 1 ? v.toFixed(2) : f(Math.round(v))); txt(tv, 0, 33, tv.length > 8 ? 14 : 18, '#5a2c00', '#fff', 900); txt(nm1, 0, 51, nm1.length > 5 ? 10.5 : 12.5, sh(col, 0.55), '#fff', 800);
+      const im = GO.im[ic] || (ic[0] == 'k' ? null : ico(icK(ic))); if (im && (im.width || im.complete)) X.drawImage(im, -33, -50, 66, 66); const v = n * Math.min(1, k * 1.25), tv = '+' + (n % 1 ? v.toFixed(2) : f(Math.round(v))); txt(tv, 0, 33, tv.length > 8 ? 14 : 18, '#5a2c00', '#fff', 900); txt(nm1, 0, 51, nm1.length > 5 ? 10.5 : 12.5, sh(col, 0.55), '#fff', 800);
       if (st == 1 && k < 1) { X.globalAlpha = out * (1 - k); X.strokeStyle = '#ffffff'; X.lineWidth = 4; X.beginPath(); X.arc(0, 0, 66 + k * 30, 0, TAU); X.stroke(); } X.restore();
     });
     // 标题丝带
@@ -12743,7 +12743,7 @@ setInterval(() => { if (mode != 'play' || document.hidden) return; if (IOSX) cvB
     if (ok) no = 0; else if (++no < 6) { erN('人物是空白', no); cvFree(); }
   }, 4000); }
 /* 设置页最下面：有问题时看得到原因，截图发来就能查 */
-{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.85 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
+{ const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), L = Object.entries(ERL); r.h += `<div class=c><b>画面自检</b><p class=m style="margin:6px 0 0;word-break:break-all">v2.86 · 图片 ${Math.round(cvAll())}MB · ${Math.round(FPS)} 帧<br>${L.length ? L.map(([k, n]) => esc(k) + ' ×' + n).join('<br>') : '一切正常'}</p></div>`; return r; }; }
 
 
 /* ============================ 4x89. v1.86：副本改版 ============================
@@ -19157,6 +19157,10 @@ function enMv9(en, m, x, y, f, rd) {
   if (D > FT && T < FB && Math.abs(x0) < hw + FW) { const up = D - FT; if (up < 7) ny = y0 - up; else { const s = rd ? -f : x0 * f < -6 ? -f : f; nx = s * (hw + FW); } }
   const o = WTIP; WTIP = [m.a * (nx + x) + m.c * (ny + y) + m.e, m.b * (nx + x) + m.d * (ny + y) + m.f]; enTag(en, m); WTIP = o;
 }
+/* ============================ 4z84. v2.86：礼包可以送蛋 ============================ */
+/** 礼包里的蛋 {"p2":1} → [['p2', 1]…]，名字如「蓝色宠物蛋」 */
+function egL9(e) { return Object.entries(e || {}).filter(([k, n]) => /^[pmw][0-7]$/.test(k) && +n > 0).map(([k, n]) => [k, +n]); }
+function egNm9(k) { return EGT9[+k[1]][0] + EGK9[k[0]].it; }
 
 
 /* ============================ 5. 账号、存档、联网 ============================ */
@@ -19169,7 +19173,7 @@ function authUI(v = 'in') {
   const I1 = '<input id=un placeholder="账号（登录用，1-12 个字）" autocomplete=username autocapitalize=off>', back = '<button class="off wide" onclick="authUI()">返回登录</button>';
   a.innerHTML = icz(`<div class=c><div class=logo>星屿物语</div><div class=lsub>打怪升级 · 收集坐骑翅膀宠物</div>${v == 'in' ? `${sb ? `${I1}<input id=pw type=password placeholder="密码（至少 6 位）" autocomplete=current-password onkeydown="if(event.key=='Enter')au(0)"><div class=r style="margin:8px 0"><button onclick="au(0)">登录</button><button class=bu onclick="au(1)">注册</button></div><p class=m style="text-align:center;margin:0 0 8px">账号只用来登录，别人看不到。注册后再取玩家名字。</p>` : (sbS == 2 ? '<p>连不上服务器，现在只能试玩。请检查网络。如果你是直接点开的文件，请改用网站地址打开。</p><button class=wide onclick="sbGo()">重新连接</button>' : '<p>正在连接服务器…</p>')}<button class="off wide" onclick="guest()">🎮 先试玩，不用注册</button>${sb ? '<button class=wide style="background:none;color:var(--tx);text-decoration:underline;padding:4px" onclick="authUI(\'fp\')">忘记密码？</button>' : ''}` : `<b>找回密码</b>${I1}<input id=rc placeholder="恢复码（如 A1B2-C3D4-E5F6）" autocapitalize=characters><input id=np type=password placeholder="新密码（至少 6 位）" autocomplete=new-password><button class="bu wide" onclick="rsPw()">重设密码</button>${back}<p class=m>恢复码在注册时给过你，也可以登录后在设置里生成。连续输错 5 次会锁定 15 分钟。</p>`}</div>`);
 }
-const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.85.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
+const er2 = (e) => { const m = (e && e.message) || ''; return /PGRST202|Could not find the function|schema cache/i.test(m + (e && e.code)) ? '数据库还没安装：请先在 Supabase 运行 starisle-v2.86.sql' : /fetch|network|Load failed/i.test(m) ? '网络不通，请稍后再试' : m || '出错了，请重试'; };
 let auB = 0;
 async function au(reg) {
   if (auB) return;
@@ -19287,7 +19291,7 @@ async function bossKill1(i, x, y, bw, df = 0, tries = 12) {
 async function bossReward(k) { if (me.bosses.includes(k)) return; for (let i = 0; i < 3; i++) { if (apiB) { await new Promise((r) => setTimeout(r, 700)); continue; } const r = await api('rpg_boss_claim', { p_boss: k }, 1); if (!r) return; me.bosses.push(k); me.diamonds = r.diamonds; if (r.dia) { msg('今日首次通关，+' + r.dia + ' 钻石'); hud(); } return; } }
 
 /* ---- 试玩：同样的规则在本机跑一遍 ---- */
-const WELG = { code: 'welcome', name: '星屿新手大礼包', dia: 8888, coin: 666666, usd: 88, frag: { 0: 20 } };
+const WELG = { code: 'welcome', name: '星屿新手大礼包', dia: 3000, coin: 100000, usd: 0, frag: {}, egg: { p2: 1, m2: 1, w2: 1 } };
 const tday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 function guest() {
   let g = LS.g('rpg_guest', null); const isNew = !g || !g.state;
@@ -19338,7 +19342,7 @@ function GUEST(fn, a) {
     case 'rpg_event_buy': { const c = EVG.items.find((x) => x.id == a.p_id).cost; if (me.gev.n < c) return no('圣诞碎片不够，需要 ' + c + ' 个'); return { n: (me.gev.n -= c), id: a.p_id }; }
     case 'rpg_gift_list': { me.gdone = me.gdone || []; if (!me.gdone.includes('welcome')) { me.gdone.push('welcome'); me.gifts.push(WELG); } return me.gifts; }
     case 'rpg_code_use': return /^welc+ome$/.test(a.p_code.trim().toLowerCase()) ? { err: '这个礼包已经领取过了' } : { err: '礼包码不对。试玩只有新手礼包，注册后可以用全部礼包码' };
-    case 'rpg_gift_open': { const g = me.gifts.find((x) => x.code == a.p_code); if (!g) return no('没有这个礼包'); const fr = { ...me.frags }; Object.entries(g.frag || {}).forEach(([k, n]) => (fr[k] = (+fr[k] || 0) + n)); return { ...(g.usd && me.pay ? { usd: g.usd, pay: { ...JSON.parse(JSON.stringify(payI())), usd: usdN() + g.usd * 100, vip_exp: me.vip_exp } } : {}), diamonds: me.diamonds + g.dia, dia: g.dia, coins: g.coin, frag: g.frag, frags: fr }; }
+    case 'rpg_gift_open': { const g = me.gifts.find((x) => x.code == a.p_code); if (!g) return no('没有这个礼包'); const fr = { ...me.frags }; Object.entries(g.frag || {}).forEach(([k, n]) => (fr[k] = (+fr[k] || 0) + n)); const e9 = egI(); Object.entries(g.egg || {}).forEach(([k, n]) => (e9.e[k] = (e9.e[k] || 0) + n)); return { egg: g.egg, egi: e9, ...(g.usd && me.pay ? { usd: g.usd, pay: { ...JSON.parse(JSON.stringify(payI())), usd: usdN() + g.usd * 100, vip_exp: me.vip_exp } } : {}), diamonds: me.diamonds + g.dia, dia: g.dia, coins: g.coin, frag: g.frag, frags: fr }; }
     case 'rpg_vip_daily': { const g0 = vipGt(), dd = VDIA[me.vip] - (g0 ? VDIA[g0] : 0), du = me.vip - g0; if (du < 1) return no('今天已经领过了'); return { diamonds: me.diamonds + dd, dia: dd, usd: du, cents: usdN() + du * 100, v: me.vip }; }
     case 'rpg_vip_gift': { const v = a.p_v; return { v, usd: 5 * v, coins: vgC(v), dia: vgD(v), got: [...(me.vip_got || []), v], pay: { ...JSON.parse(JSON.stringify(payI())), usd: usdN() + 500 * v, vip_exp: me.vip_exp, diamonds: me.diamonds + vgD(v) } }; }
     case 'rpg_ck_fix': { if (ckMiss() < 1) return no('没有漏签的日子'); const d = ckNext(), [c, g] = CKR(d); return { day: d, total: me.ck.total + 1, coins: c, dia: g, diamonds: me.diamonds - 50 + g, miss: ckMiss() - 1, usd: ckU(d), cents: usdN() + ckU(d) * 100 }; }
