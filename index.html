@@ -1633,7 +1633,7 @@ const need = (l) => Math.floor(mobx(l) * needX(l));
 /** 200 级以后升级要打的怪变多，按「几只怪」给的经验奖励跟着乘 */
 const expF = (l) => (l <= 300 ? Math.max(1, needX(l) / 4000) : 3 * Math.pow(needX(l) / 12000, 0.7));
 /** 经验花园一次给多少：L 级的人打难度 l */
-const dgXp = (L, l) => 6 * Math.max(mobx(DGL[l - 1]) * 40, mobx(L) * Math.floor(needX(L) * (0.6 + 0.04 * l) * (L <= 200 ? 0.1 : L <= 300 ? 0.1 - (L - 200) * 0.0004 : 0.06 * Math.pow(needX(L) / 12000, -0.3)) + 0.5));
+const dgXp = (L, l) => 3 * Math.max(mobx(DGL[l - 1]) * 40, mobx(L) * Math.floor(needX(L) * (0.6 + 0.04 * l) * (L <= 200 ? 0.1 : L <= 300 ? 0.1 - (L - 200) * 0.0004 : 0.06 * Math.pow(needX(L) / 12000, -0.3)) + 0.5));
 /** 折线插值 */
 const lerpT = (T, l) => { let i = 1; while (i < T.length - 1 && l > T[i][0]) i++; const [a, b] = T[i - 1], [c, d] = T[i]; return b + (d - b) * Math.max(0, Math.min(1, (l - a) / (c - a))); };
 /* 难度曲线：怪物血量和攻击的倍数。前期 1~2 下一只，中期 3 下左右，后期 5~8 下，200 级后越来越硬 */
@@ -1756,7 +1756,8 @@ function eStat(it) {
 }
 const STN = { atk: '攻击', def: '防御', hp: '生命', spd: '移速', main: '主属性', crit: '暴伤%' };
 const ePow = (it) => { const s = eStat(it); return (s.atk || 0) * 5 + (s.def || 0) * 2 + (s.hp || 0) * 0.4 + (s.main || 0) * 6 + (s.crit || 0) * 6 + (s.spd || 0) * 2; };
-const eSell = (it) => Math.round((8 + etr(it) * 45 + etr(it) ** 2 * 50) * (1 + it.r * 1.2) * (1 + Math.min(it.s, 12) * 0.15));
+const eSell0 = (it) => Math.round((8 + etr(it) * 45 + etr(it) ** 2 * 50) * (1 + it.r * 1.2) * (1 + Math.min(it.s, 12) * 0.15));
+const eSell = (...a) => 10 * eSell0(...a);
 const eBuy = (it) => eSell(it) * 9;
 
 /* ---- 消耗品：汉堡回血、奶茶回蓝 ---- */
@@ -1994,7 +1995,7 @@ const QUEST = [], QCH9 = []; // QCH9：每一章的名字、等级和任务编�
   }
 }
 
-const CKR = (d) => { const w = Math.min(4, Math.max(1, Math.ceil(d / 7))) - 1, m = d % 7 ? 1 : 2; return [[1e5, 2e5, 3e5, 4e5][w] * m, [300, 500, 600, 700][w] * m, [30, 40, 50, 60][w] * m]; }; // v2.90：[金币, 钻石, 一级石头]
+const CKR = (d) => { const w = Math.min(4, Math.max(1, Math.ceil(d / 7))) - 1, m = d % 7 ? 1 : 2; return [[1e6, 2e6, 3e6, 4e6][w] * m, [300, 500, 600, 700][w] * m, [30, 40, 50, 60][w] * m]; }; // v2.90：[金币, 钻石, 一级石头]
 const DEFLOOK = { g: 'm', sk: '#f2c9a5', hs: 0, hc: '#111111', ts: 0, tc: '#111827', bc: '#334155' };
 /** 别人的捏脸数据来自网络：只接受合法颜色和编号 */
 function clook(l) {
@@ -2009,7 +2010,7 @@ function clook(l) {
 const ncol = (c) => (Object.prototype.hasOwnProperty.call(NC, c || '') ? c : '');
 /* ---- VIP：门槛、每日钻石、手续费要和 SQL 的 rpg_vip / rpg_vip_daily / rpg_fee 一致 ---- */
 /* VIP1–9 → SVIP1–9（第 10–18 级）→ SSVIP1–9（第 19–27 级）→ SSSVIP1–9（第 28–36 级） */
-const vgC = (v) => (VGD[v - 1] || 0) * 1000;
+const vgC = (v) => (VGD[v - 1] || 0) * 10000;
 /** VIP 等级礼包的钻石，金币 = 钻石 × 1000。和 SQL 的 rpg_vg_dia 一样 */
 const VGD = [100, 300, 500, 800, 1300, 2000, 3000, 4500, 6800, 10000, 14500, 20500, 28500, 39000, 53000, 71000, 94000, 123000, 159000, 202000, 250000, 302000, 356000, 412000, 466000, 517000, 570000, 627000, 689700, 758700, 834600, 918100, 1009900, 1110900, 1222000, 1344200], vgD = (v) => 3 * (VGD[v - 1] || 0);
 const VMX = 36, VNEED = [100, 500, 1500, 4000, 9000, 18000, 32000, 55000, 90000, 140000, 210000, 300000, 420000, 570000, 760000, 1000000, 1300000, 1700000, 2200000, 2700000, 3300000, 4000000, 4800000, 5800000, 7000000, 8400000, 10000000, 11800000, 13800000, 16200000, 18900000, 22000000, 25500000, 29500000, 34000000, 39000000], VOLD2 = [0, 100, 300, 800, 2000, 4000, 8000, 15000, 25000, 40000, 60000, 80000, 105000, 135000, 170000, 215000, 270000, 340000, 420000, 550000], VDIA = Array.from({ length: 37 }, (_, i) => i * 100), VOLD = [50, 150, 300, 600, 1000, 2000, 3500, 6000, 10000, 20000];
@@ -5352,7 +5353,7 @@ function petSp(id, lv, g, fr) {
 }
 const PZS = [1, 1.06, 1.5, 1.7, 1.95, 2.2, 2.5], PRC = ['', '#ffc94a', '#c58bff', '#ffc94a', '#ff5a4a', '#ff7ad0', '#7ad8ff'], ptBig = (id) => (id[0] == 'k' ? 1.28 : [1.15, 1.18, 1.21, 1.24, 1.28, 1.32, 1.58, 2, 2][petRar(id)]), petZ = (id, lv) => ptUni(id, lv) * ptBig(id);
 function drawPet(id, x, y, f, t, lv = 1, g = null, st = 1) {
-  const r = FXT[petRar(id)], z = petZ(id, lv), A = X.globalAlpha, H = (PTH + 4) * ptBig(id), m = X.globalCompositeOperation, fx = r > 0 && LITE < 2;
+  const r = FXT[petRar(id)], pk = 1 + 0.025 * (Math.max(1, Math.floor(st || 1)) - 1), z = ptUni(id, 1) * 1.15 * pk, A = X.globalAlpha, H = (PTH + 4) * 1.15 * pk, m = X.globalCompositeOperation, fx = r > 0 && LITE < 2;
   if (fx) { // 脚下法阵 + 身后的光
     const c = PRC[r]; X.save(); X.translate(x, y); X.scale(1, 0.27); X.rotate(t * 0.9); X.strokeStyle = c; X.globalAlpha = A * 0.85; X.lineWidth = 2; const R = H * 0.52; X.beginPath(); X.arc(0, 0, R, 0, TAU); X.stroke(); if (r > 2) { X.lineWidth = 1.2; X.beginPath(); X.arc(0, 0, R * 0.8, 0, TAU); X.stroke(); X.beginPath(); for (let i = 0; i <= r + 1; i++) { const a = (i * 2 * TAU) / (r + 1); X.lineTo(Math.cos(a) * R * 0.8, Math.sin(a) * R * 0.8); } X.stroke(); } X.restore();
     X.globalAlpha = A * (0.5 + Math.sin(t * 3) * 0.1); const G = petGl(c), q = H * (1.7 + r * 0.05); X.drawImage(G, x - q / 2, y - H * 0.52 - q / 2, q, q); X.globalAlpha = A;
@@ -5815,10 +5816,10 @@ function drink(i, auto) {
   sfx('drink'); hud();
 }
 /** 自动卖：捡到时品质低于设定、又不比身上好的，直接换成金币 */
-const sellNow = (it) => (S.asell || 0) > it.r && !(canW(it) && ePow(it) > (S.eq[ETY[ety(it)][1]] ? ePow(S.eq[ETY[ety(it)][1]]) : 0));
+const sellNow = (it) => false && (S.asell || 0) > it.r && !(canW(it) && ePow(it) > (S.eq[ETY[ety(it)][1]] ? ePow(S.eq[ETY[ety(it)][1]]) : 0));
 const canGet = (d) => d.k != 'eq' || S.inv.length < bagMax() || sellNow(d.it);
 function getDrop(d) {
-  if (d.k == 'coin') { me.coins += d.n; ltAdd('c', d.n); sfx('coin'); }
+  if (d.k == 'coin') { me.coins += d.n * 10; ltAdd('c', d.n * 10); sfx('coin'); }
   else if (d.k == 'use') { S.use[d.id] = (S.use[d.id] || 0) + d.n; num(P.x, P.y - 76, USE[d.id].n + ' ×' + d.n, 'item'); sfx('pick'); }
   else if (d.k == 'ev') { evGet(d.n); num(P.x, P.y - 76, '🧩 圣诞碎片 +' + d.n, 'item'); sfx('pick'); }
   else {
@@ -6343,10 +6344,11 @@ const eqOf = (it) => S.eq[ETY[ety(it)][1]];
 /** 一键合成：同品质 3 件合 1 件，能连着往上合。比身上好的、强化过的不动 */
 const fuseL = () => S.inv.filter((i) => i.r < 5 && !enT(i) && !betterIt(i));
 const fuseN = () => { const c = [0, 0, 0, 0, 0, 0]; fuseL().forEach((i) => c[i.r]++); let n = 0; for (let r = 0; r < 5; r++) { const g = Math.floor(c[r] / 3); n += g; c[r + 1] += g; } return n; };
-function fuseAll() {
-  if (!fuseN()) return msg('没有 3 件同品质的可以合'); const got = []; let n = 0;
+function fuseAll(quiet) {
+  if (!fuseN()) return quiet || msg('没有 3 件同品质的可以合'); const got = []; let n = 0;
   for (let r = 0; r < 5; r++) for (;;) { const L = fuseL().filter((i) => i.r == r).sort((a, b) => etr(b) - etr(a)).slice(0, 3); if (L.length < 3) break; S.inv = S.inv.filter((i) => !L.includes(i)); for (const x of L) { const j = got.indexOf(x); if (j >= 0) got.splice(j, 1); } const it = rollEq(Math.max(...L.map(etr)), 0); it.r = r + 1; it.u = S.uid++; S.inv.push(it); got.push(it); n++; }
   fuse = []; sfx('gift'); hud(); rp(); saveSoon(1); got.sort((a, b) => b.r - a.r || etr(b) - etr(a));
+  if (quiet) return msg('自动合成了 ' + n + ' 次');
   pop(`<div style="text-align:center"><h3>一键合成完成</h3><p class=m>合成了 ${n} 次，得到 ${got.length} 件</p><div class=ig style="grid-template-columns:repeat(5,1fr);margin:10px 0">${got.slice(0, 20).map((i) => itB(i, '', 0, betterIt(i))).join('')}</div><div class=r>${got.some(betterIt) ? '<button class=bu onclick="popX();wearBest()">穿上更好的</button>' : ''}<button onclick="popX()">收下</button></div></div>`);
 }
 /* ---- 坐骑速度 ---- */
@@ -6750,7 +6752,7 @@ PN.bag = () => {
   if (t == 'gift') return giftH(T);
   if (t == 'use') return { t: T, h: Object.keys(USE).map((k) => { const u = USE[k], i = u.hp ? 0 : 1; return `<div class=li><div class=bi>${u.ic}</div><div class=x><b>${u.n} ×${S.use[k] || 0}</b><br><span class=m>${u.hp ? '恢复生命 ' + u.hp : u.mp ? '恢复魔力 ' + u.mp : k == 'home' ? '立刻回到星屿村' : k == 'bpill' ? '每满 100 级突破一次要用' : k == 'ebox' ? '开出 1 件自己等级的装备，点查看看几率' : '强化装备用的材料'}</span></div>${u.hp || u.mp ? `<button class="${S.pot[i] == k ? 'on' : 'off'}" onclick="S.pot[${i}]='${k}';ctlUI();rp()">${S.pot[i] == k ? '自动喝这个' : '改喝这个'}</button>` : k == 'home' ? '<button onclick="useHome()">使用</button>' : k == 'ebox' ? (boxN() ? `<button onclick="box9()">查看</button>` : '') : SZK.includes(k) ? `<button class=off onclick="openP('smith','st')">合成</button>` : ''}</div>`; }).join('') };
   if (t == 'get') return { t: T, h: CHAP.map((c, i) => { const a = CHL[i], q = Math.min(9, i), b = BOSS[i]; return `<div class=c><b>第 ${i + 1} 章 ${c[0]}</b>${['a', 'b', 'c'].map((k) => `<div class=kv><span>${MAP[a + k].n}</span><span class=m>${mobsOf(a + k).map((m) => MOB[m].n).join('、')}</span></div>`).join('')}<div class=kv><span>普通怪掉落</span><span class=m>金币 · 药水 · 强化石 7% · ${TIER[q][0]}装备 4.5%</span></div><div class=kv><span>👑 ${b.n}</span><span class=m>💎每日首杀 ${10 + 5 * i} · 必掉碎片 · 3 件稀有以上装备</span></div><div class=kv><span>🧩 本章挂机</span><span class=m>${fdOk(i) ? `每只小怪 ${fdPct()}% 掉 1 个「${b.n}」碎片` : `先打赢「${b.n}」，小怪才会掉它的碎片（${fdPct()}%）`}</span></div></div>`; }).join('') + `<p class=m>普通怪掉落装备的品质：普通 55% · 高级 27% · 稀有 12% · 史诗 4.7% · 传说 1.2% · 神话 0.1%，3 件传说也能合成 1 件神话。<br>首领每次有 3%（噩梦 8%）掉 1 件神话装备。<br>首领：打倒后 8 小时复活，每天最多 3 次。每次必掉碎片：VIP8 以下掉 1 个，VIP9 开始更多，最多 9 个；第一次打倒至少 6 个。每次都有 100 钻石。</p>` };
-  return { t: T, f: () => { cancelAnimationFrame(cosRAF); wcDraw(); }, h: `${eqStage()}${it ? '' : `<button class="wide wlb" onclick="openP('wl')">⚔️ 无级别武器 <small>攻击 +99,999</small>${dotH(wlDot())}</button>`}${it ? '' : `<div class=r style="margin:0"><button class="${RD.eq() ? 'bu' : ''}" style="position:relative" onclick="wearBest()">一键换装${dotH(RD.eq())}</button><button class=off onclick="sellLow(0)">卖普通</button><button class=off onclick="sellLow(1)">卖高级以下</button></div>`}
+  return { t: T, f: () => { cancelAnimationFrame(cosRAF); wcDraw(); }, h: `${eqStage()}${it ? '' : `<button class="wide wlb" onclick="openP('wl')">⚔️ 无级别武器 <small>攻击 +99,999</small>${dotH(wlDot())}</button>`}${it ? '' : `<div class=r style="margin:0"><button class="${RD.eq() ? 'bu' : ''}" style="position:relative" onclick="wearBest()">一键换装${dotH(RD.eq())}</button><button class=off onclick="fuseAll()">一键合成</button><button class="${S.afuse ? 'on' : 'off'}" onclick="S.afuse=S.afuse?0:1;rp();saveSoon()">自动合成：${S.afuse ? '开' : '关'}</button></div>`}
 ${it ? `<div class="c eqi" style="border-color:${RAR[it.r][1]}"><b style="color:${RAR[it.r][1]}">[${RAR[it.r][0]}] ${eName(it)}</b> <span class=m>需要 Lv.${eLv(it)}</span>${itInfo(it, wn ? null : S.eq[ETY[ety(it)][1]])}<div class=r style="margin-top:9px;flex-wrap:wrap">${wn ? `<button class=off onclick="takeOff('${wn[0]}')">卸下</button>` : `<button onclick="wearIt(${it.u})">穿上</button><button class=off onclick="sellIt(${it.u})">卖 ${f(eSell(it))}</button>`}<button class=bu onclick="openSmith(${it.u})">强化</button>${it.r > 4 && it.r < 8 ? `<button class=b1 style="position:relative" onclick="jjU=${it.u};openP('smith','jj')">升阶${dotH(jjOk(it))}</button>` : ''}<button class=off onclick="selU=null;rp()">关闭</button></div></div>` : ''}
 ${SPL}<div class=r style="margin-bottom:8px;align-items:center"><b style="flex:1">背包 ${f(S.inv.length)} / ${f(bagMax())}</b><button class=bu style="flex:none" onclick="bagPop()">💎 扩容</button></div><div class=ig>${S.inv.slice().sort((a, b) => b.r - a.r || etr(b) - etr(a)).slice(0, bagN).map((i) => itB(i, `selU=${i.u};rp()`, selU == i.u, betterIt(i))).join('') || '<span class=m style="grid-column:1/-1">还是空的。打怪有机会掉装备。</span>'}</div>${S.inv.length > bagN ? `<button class="off wide" style="margin-top:9px" onclick="bagN+=200;rp()">再显示 ${Math.min(200, S.inv.length - bagN)} 件</button>` : ''}<div class=c style="margin-top:10px">${pickH()}</div>` };
 };
@@ -6809,7 +6811,7 @@ function goDraw() {
   } finally { X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; X = B; }
 }
 /** 自动拾取 / 自动卖的开关，设置和背包里都有 */
-const pickH = () => `<div class=r style="margin-top:8px"><button class="${S.pick !== 0 ? 'on' : 'off'}" onclick="S.pick=S.pick===0?1:0;rp();saveSoon()">自动拾取：${S.pick !== 0 ? '开' : '关'}</button><button class="${S.asell ? 'on' : 'off'}" onclick="S.asell=((S.asell||0)+1)%4;rp();saveSoon()">自动卖：${['关', '普通', '高级以下', '稀有以下'][S.asell || 0]}</button></div><p class=m style="margin-bottom:0">金币、药水和装备会自己飞到身上。自动卖只卖不比身上好的。</p>`;
+const pickH = () => `<div class=r style="margin-top:8px"><button class="${S.pick !== 0 ? 'on' : 'off'}" onclick="S.pick=S.pick===0?1:0;rp();saveSoon()">自动拾取：${S.pick !== 0 ? '开' : '关'}</button><button class="${S.afuse ? 'on' : 'off'}" onclick="S.afuse=S.afuse?0:1;rp();saveSoon()">自动合成：${S.afuse ? '开' : '关'}</button></div><p class=m style="margin-bottom:0">金币、药水和装备会自己飞到身上。自动合成不会动强化过的和比身上好的装备。</p>`;
 function useHome() { if (lockRoom()) return; if (MAP[W.id].town) return msg('你已经在村里了'); if (!S.use.home) return msg('没有回城卷了'); S.use.home--; closeP(); goMap('town'); }
 
 /* ---- 强化 / 合成 ---- */
@@ -6838,7 +6840,7 @@ function buyE(b) { const it = { u: 0, b, r: 0, s: 0, q: 100 }, c = eBuy(it); if 
 PN.shop = () => {
   const T = [['use', '消耗品'], ['ex', '换金币'], ['scr', '卷轴'], ['du', '星尘']], t = tabOf('shop', 'use'), w = `<div class=kv style="margin-bottom:6px"><span>你有</span><b>💰${f(me.coins)} · 💎${f(me.diamonds)}</b></div>`;
   if (t == 'du') return { t: T, h: dustH() }; if (t == 'scr') return { t: T, h: w + scbH() + scrH() };
-  if (t == 'ex') return { t: T, h: w + `<div class=c style="text-align:center"><b class=big>💎1 = 💰1,000</b></div><div class=exq>${[10, 100, 500, 1000].map((n) => `<button class=off onclick="$('exn').value=${n}">💎${n}</button>`).join('')}</div><input id=exn type=number inputmode=numeric min=1 placeholder="钻石数量"><button class=wide onclick="exch()">兑换</button>` };
+  if (t == 'ex') return { t: T, h: w + `<div class=c style="text-align:center"><b class=big>💎1 = 💰10,000</b></div><div class=exq>${[10, 100, 500, 1000].map((n) => `<button class=off onclick="$('exn').value=${n}">💎${n}</button>`).join('')}</div><input id=exn type=number inputmode=numeric min=1 placeholder="钻石数量"><button class=wide onclick="exch()">兑换</button>` };
   return { t: T, h: w + Object.entries(USE).filter(([, u]) => u.p).map(([k, u]) => `<div class=li><div class=bi>${u.ic}</div><div class=x><b>${u.n}</b> <span class=m>有 ${S.use[k] || 0}</span><br><span class=m>${u.hp ? '生命 +' + u.hp : u.mp ? '魔力 +' + u.mp : k == 'home' ? '回到星屿村' : k == 'bpill' ? '满 100 级突破用' : '强化材料'} · 💰${u.p}</span></div><button onclick="buyU('${k}',1)">买 1</button><button class=off onclick="buyU('${k}',10)">买 10</button></div>`).join('') };
 };
 
@@ -6928,7 +6930,7 @@ function qTake() { S.q.on = 1; S.q.n = 0; sfx('quest'); hud(); rp(); saveSoon();
 async function qDone() {
   const q = QUEST[S.q.id - 1]; if (!questReady()) return;
   const r = await api('rpg_quest_claim', { p_qid: q.id }, 1); if (!r) return;
-  me.diamonds = r.diamonds; me.quests.push(q.id); me.coins += q.coins; S.q = { id: nxQ(), on: 0, n: 0 };
+  me.diamonds = r.diamonds; me.quests.push(q.id); me.coins += q.coins * 10; S.q = { id: nxQ(), on: 0, n: 0 };
   sfx('claim'); msg(`+${f(q.exp)} 经验 · +${f(q.coins)} 金币 · +${q.dia} 钻石`); gainExp(q.exp); if (r.egi) me.egi = r.egi; if (r.rw) takeR(r.rw); if (r.egi) egGot9(q.eg, egT9(q.lv));
   const nq = QUEST[S.q.id - 1]; if (nq && me.level >= nq.lv) S.q.on = 1;
   hud(); rp(); saveSoon(1);
@@ -7539,7 +7541,7 @@ const DGL = [10, 30, 50, 75, 100, 120, 140, 160, 180, 200, 225, 250, 275, 300, 3
 /** 怪物血量倍数：按需要的战斗力实测，前中期 30–45 秒清完，后期 60 秒以上 */
 const DGH = [[1, 0.6], [2, 0.42], [3, 0.5], [5, 1], [10, 1.35], [14, 1.7], [17, 2.1], [20, 2.4], [24, 2.3], [27, 1.75], [30, 1.15]], DGU = [[1, 0.6], [2, 0.5], [3, 0.6], [5, 1], [7, 1.1], [10, 2], [14, 2.4], [17, 3.4], [20, 4], [24, 3.9], [27, 4.4], [30, 4.6]];
 /** 奖励表，和数据库里的一样 */
-const dgRew = (k, l) => ({ coin: 5000 * l, exp: dgXp(me.level, l), stone: 20 + 10 * l, frag: 4 + 2 * Math.floor((l - 1) / 10), dia: 20 + 8 * l, usd: l, pfood: 20 + 6 * l, pgear: 2, gem: gmCnt(l), ball: 2 + l + Math.floor((l * l) / 10), bcat: l }[k]);
+const dgRew = (k, l) => ({ coin: 50000 * l, exp: dgXp(me.level, l), stone: 20 + 10 * l, frag: 4 + 2 * Math.floor((l - 1) / 10), dia: 20 + 8 * l, usd: l, pfood: 20 + 6 * l, pgear: 2, gem: gmCnt(l), ball: 2 + l + Math.floor((l * l) / 10), bcat: l }[k]);
 const dgTx = (k, l) => (k == 'bcat' ? `${icH('cfrag')}猫碎片 ×${l}` : k == 'cat' ? '7 种奖励一起拿' : k == 'luck' ? '7 种奖励一起拿' : k == 'gem' ? `${icH('gma' + gmLv(l))}${gmLv(l)} 级宝石 ×${dgRew(k, l)}` : k == 'ball' ? `${icH('pball')}时间球 ×${dgRew(k, l)}` : k == 'pfood' ? `${icH('pfood')}宠物粮 ×${dgRew(k, l)}` : k == 'pgear' ? `${icH('pg1')}宠物装备 ×2（${PGR[Math.min(4, Math.floor((l - 1) / 6))]}为主）` : k == 'usd' ? `${icH('usd')}$${l}（70%）或 $${2 * l}（30%）` : k == 'dia' ? `💎${dgRew(k, l)} 钻石` : k == 'coin' ? `💰${kf(dgRew(k, l))} 金币` : k == 'exp' ? `🌟 ${kf(dgRew(k, l))} 经验` : k == 'stone' ? `${icH(stIc(stDg(l)))}${SZN[stDg(l) - 1]} ×${dgRew(k, l)}　${icH('bpill')}突破丹 ×${bpDg(l)}` : `🧩 ${BX(chB1(l * 10)).n}碎片 ×${dgRew(k, l)}`);
 let dgTm = (k) => (k == 'cat' ? 150 : k == 'luck' ? 120 : 90);
 const dgI = (k) => (me.dg && me.dg.k && me.dg.k[k]) || { used: 0, best: 0 };
@@ -9330,7 +9332,7 @@ PN.sbw = () => {
 /* ============================ 4r. 打怪收获：右下角显示刚拿到的金币和经验，3 秒后消失 ============================ */
 const LTG = { c: 0, e: 0, ct: 0, et: 0, h: 0 };
 function ltAdd(k, n) {
-  const t = Date.now(), e = $('ltw'); LTG[k] = t - LTG[k + 't'] < 1000 ? LTG[k] + n : n; LTG[k + 't'] = t; const o = k == 'c' ? 'e' : 'c'; if (t - LTG[o + 't'] > 3000) LTG[o] = 0; if (!e) return;
+  const t = Date.now(), e = $('ltw'); LTG[k] = t - LTG[k + 't'] < 1000 ? LTG[k] + n : n; LTG[k + 't'] = t; const o = k == 'c' ? 'e' : 'c'; if (t - LTG[o + 't'] > 3000) LTG[o] = 0; if (!e) return; if (pnl) { e.className = ''; return; }
   e.innerHTML = icz((LTG.e ? `<span class=lx>🌟 +${kf(Math.round(LTG.e))}<i>经验</i></span>` : '') + (LTG.c ? `<span class=lc>💰 +${kf(LTG.c)}<i>金币</i></span>` : '')); e.className = 'on'; clearTimeout(LTG.h); LTG.h = setTimeout(() => { const q = $('ltw'); if (q) q.className = ''; }, 3000);
 }
 { const c0 = ctlUI; ctlUI = () => { c0(); if (!$('ltw')) { const b = document.createElement('div'); b.id = 'ltw'; $('ctl').appendChild(b); } }; }
@@ -9610,7 +9612,7 @@ const spaRl9 = () => { const x = Math.random() * 100, y = Math.random() * 100; r
 /** 把拿到的奖励放进背包，头上飘字。背包满了，装备直接换成金币 */
 function spaGt9(L) {
   L.forEach((w, i) => { const y = P.y - 84 - i * 20;
-    if (w.k == 'coin') { me.coins += w.n; ltAdd('c', w.n); num(P.x, y, '💰 +' + f(w.n), 'coin'); sfx('coin'); }
+    if (w.k == 'coin') { me.coins += w.n * 10; ltAdd('c', w.n * 10); num(P.x, y, '💰 +' + f(w.n * 10), 'coin'); sfx('coin'); }
     else if (w.k == 'stone') { S.use.stone = (S.use.stone || 0) + w.n; num(P.x, y, '🪨 强化石 +' + w.n, 'item'); sfx('pick'); }
     else if (w.k == 'dia') { num(P.x, y, '💎 钻石 +' + w.n, 'heal'); sfx('claim'); }
     else if (w.k == 'eq') { const it = rollEq(clamp(Math.floor(me.level / 10), 0, 9)); it.r = w.r; if (S.inv.length >= bagMax() && !sellNow(it)) { const c = eSell(it); me.coins += c; num(P.x, y, '背包满了，换成 ' + f(c) + ' 金币', 'coin'); } else getDrop({ k: 'eq', it }); }
@@ -9714,7 +9716,7 @@ function GSPA(fn, a, no) {
 /* ============================ 4x. 幸运副本：四叶草乐园 ============================
  * 每天 3 次，不能加次数。两波幸运小怪 + 招财猫猫王，一次拿齐 7 种奖励，两成机会翻倍。
  * 打怪时按比例掉到「幸运袋」，通关后服务器结算入账，数值和 SQL 的 rpg_dg_pay 'luck' 一样 */
-const dgCo = (l) => Math.max(1000 * l, Math.floor(((30 + 22 * DGL[l - 1]) * l) / 4)); /* 副本金币的底数 */
+const dgCo = (l) => 10 * Math.max(1000 * l, Math.floor(((30 + 22 * DGL[l - 1]) * l) / 4)); /* 副本金币的底数 */
 const lkRw = (l, tn = 1) => { const q = (n) => Math.floor((n * (9 + tn)) / 10); return { coin: q(Math.floor((dgCo(l) * 5) / 2)), dia: q(10 + 4 * l), stone: q(10 + 5 * l), pf: q(10 + 3 * l), gem: Math.floor(gmCnt(l) / 2), gear: 1, ball: 1 + Math.floor(l / 3) }; };
 const LKI = [['coin', '💰', '金币', '#fbbf24'], ['dia', '💎', '钻石', '#22d3ee'], ['stone', '🪨', '强化石', '#94a3b8'], ['pf', 'pfood', '宠物粮', '#fb923c'], ['gem', 'gma5', '宝石', '#ff9ce8'], ['gear', 'pg1', '宠物装备', '#a78bfa'], ['ball', 'pball', '时间球', '#fde047']];
 const lkIc = (k, ic, l) => (k == 'gem' ? 'gma' + gmLv(l) : ic), lkGrid = (l) => { const r = lkRw(l); return `<div class=lkg>${LKI.map(([k, ic, n, c]) => `<span style="--k:${c}">${icH(lkIc(k, ic, l))}<b>×${kf(r[k])}</b><small>${k == 'gem' ? gmLv(l) + ' 级宝石' : n}</small></span>`).join('')}</div>`; };
@@ -11021,7 +11023,7 @@ function flIco(n) {
  * 花掉多少砖石和美元由数据库自动记（SQL：rpg_spend_log），玩家互相买卖不算。每周一（纽约时间）重新开始 */
 /* 消费礼包：[编号, 要花多少, 奖励]。要和 SQL 的 rpg_xf_pack 一样；美元的单位是美分 */
 const XFP = {
-  d: [[1, 500, { dia: 30, coin: 100000, scr: 1 }], [2, 2000, { dia: 120, coin: 200000, s1: 2, scr: 1 }], [3, 5000, { dia: 300, coin: 400000, pf: 20, scu: 1 }], [4, 1e4, { dia: 600, coin: 800000, s1: 5, scu: 1, scb: 2 }], [5, 3e4, { dia: 1800, coin: 1600000, s2: 5, scu: 1, scb: 3 }], [6, 1e5, { dia: 6000, coin: 3200000, s2: 20, scu: 2, scb: 6, tp: 1, jg: 1 }]],
+  d: [[1, 500, { dia: 30, coin: 100000, scr: 1 }], [2, 2000, { dia: 120, coin: 200000, s1: 2, scr: 1 }], [3, 5000, { dia: 300, coin: 400000, pf: 20, scu: 1, rb: 3 }], [4, 1e4, { dia: 600, coin: 800000, s1: 5, scu: 1, scb: 2 }], [5, 3e4, { dia: 1800, coin: 1600000, s2: 5, scu: 1, scb: 3 }], [6, 1e5, { dia: 6000, coin: 3200000, s2: 20, scu: 2, scb: 6, tp: 1, jg: 1 }]],
   u: [[11, 500, { dia: 40, coin: 200000, scr: 1 }], [12, 2000, { dia: 160, coin: 400000, s1: 2, scr: 1 }], [13, 5000, { dia: 400, coin: 800000, pf: 20, scu: 1 }], [14, 1e4, { dia: 800, coin: 1600000, s1: 5, scu: 1, scb: 2 }], [15, 3e4, { dia: 2400, coin: 3200000, s2: 5, scu: 1, scb: 3 }], [16, 1e5, { dia: 8000, coin: 6400000, s2: 20, scu: 2, scb: 6, tp: 1, jg: 1 }]],
 };
 const XFN = ['青铜', '白银', '黄金', '铂金', '星耀', '王者'], xfI = () => (me && me.pay && me.pay.xf) || { d: 0, u: 0, got: [] }, xfCan = (t, x) => xfI()[t] >= x[1] && !xfI().got.includes(x[0]), xfDot = () => !!me && !me.guest && ['d', 'u'].some((t) => XFP[t].some((x) => xfCan(t, x))), xfM = (t, v) => (t == 'd' ? '💎' + f(v) : $m(v));
@@ -11376,7 +11378,7 @@ const stH = () => `<div class=c><b>石头合成</b><p class=m style="margin:4px 
 <div class=c><div class=r style="align-items:center"><div class=bi>${icH('bpill')}</div><div class=x style="flex:1"><b>突破丹 ×${f(bpHas())}</b><br><span class=m>每满 100 级突破一次，成功升 1 颗星。失败不掉级</span></div><button onclick="openP('shop','use')">去买</button></div><div class=kv><span>第 1 颗星</span><b>90%</b></div><div class=kv><span>第 3 颗星（1 个月亮）</span><b>${bpRate({ k: 2 })}%</b></div><div class=kv><span>第 9 颗星（1 个太阳）</span><b>${bpRate({ k: 8 })}%</b></div><div class=kv><span>最低</span><b>10%</b></div><p class=m style="margin:8px 0 0">石头副本每次给 1–4 颗，首领每次给 1 颗，在线奖励也有。石头副本难度越高，掉的石头等级越高。</p></div>`;
 /* ---- 在线奖励 ---- 数值要和 SQL 的 rpg_on_rw 一样。每天纽约时间 0 点重新开始；总时间一直累计 */
 const ONM = [10, 30, 60, 120, 180, 240, 360, 480], ONR = [[20, 20, 1, 50], [40, 40, 2, 100], [60, 60, 3, 150], [100, 80, 6, 200], [150, 100, 6, 300], [200, 150, 6, 400], [300, 200, 12, 600], [500, 300, 12, 1000]];
-const onRw = (i) => { const [d, s, m, p] = ONR[i]; return { dia: d, coin: d * 1000, stone: s, exp: 6 * Math.floor(Math.round(mobx(me.level)) * m * 3.75 * expF(me.level) + 0.5), px: p, bp: 1 + Math.floor(i / 3), box: 3 }; };
+const onRw = (i) => { const [d, s, m, p] = ONR[i]; return { dia: d, coin: d * 10000, stone: s, exp: 2 * Math.floor(Math.round(mobx(me.level)) * m * 3.75 * expF(me.level) + 0.5), px: p, bp: 1 + Math.floor(i / 3), box: 3 }; };
 const onI = () => (me && me.on) || { sec: 0, day: 0, got: [], bn: 0 }, onX = () => (me && me.on && me.on.at ? Math.min(90, (Date.now() - me.on.at) / 1000) : 0), onDay = () => onI().day + onX(), onSec = () => onI().sec + onX(), onCan = (i) => onDay() >= ONM[i] * 60 && !onI().got.includes(i + 1), onDot = () => !!(me && me.on) && ONM.some((_, i) => onCan(i));
 const onSet = (r) => { const w = onDot(); me.on = { ...r, at: Date.now() }; if (r.wl) me.wl = r.wl; if (onDot() != w) hud(); };
 async function onTick() { if (onTick.b || mode != 'play' || !me) return; onTick.b = 1; const id = me.id; try { const r = me.guest ? GON('rpg_on_tick') : (await sb.rpc('rpg_on_tick', {})).data; if (r && me && me.id == id) { onSet(r); if (pnl == 'onl' || pnl == 'wl') rpA(); } } catch (e) {} finally { onTick.b = 0; } }
@@ -11415,7 +11417,7 @@ const fdIn = (r) => { if (r.coins) { me.coins += +r.coins; if (r.rev != null) me
 async function fdGet(i, l, g = 0) { const r = await apiW('rpg_fund_claim', { p_i: fdI(i, g), p_lv: l }, 1); if (!r) return; fdIn(r); rewGo('Lv.' + l + ' 基金奖励', rwL({ dia: r.dia, coin: r.coins }), () => { paySet(r.pay); rp(); }); }
 const fdH = () => {
   const g = fdG(), I1 = payI(), i = payI.fd == null ? Math.min(FNE.length - 1, (FNE.findIndex((x, j) => me.level <= x || fdCan(j, g)) + 9) % 9) : payI.fd, F = FND[i], id = fdI(i, g), own = I1.fund.includes(id), tot = F[1] + F[3].reduce((q, x) => q + x[1], 0), ic = g ? '💰' : '💎', k = g ? 5000 : 5, nm1 = g ? '金币' : '钻石';
-  return `<div class=r style="margin-bottom:8px">${['💎 钻石基金', '💰 金币基金'].map((n, j) => `<button class="${g == j ? 'on' : 'off'}" style="flex:1;position:relative" onclick="payI.fg=${j};payI.fd=null;rp()">${n}${dotH(fdAny(j))}</button>`).join('')}</div><div class=dfb style="display:grid;grid-template-columns:repeat(4,1fr)">${FND.map((x, j) => `<button style="position:relative" class="${i == j ? 'on' : ''}" onclick="payI.fd=${j};rp()">${FNR[j]}<small>${x[2]}</small>${dotH(fdCan(j, g))}</button>`).join('')}</div><img class=pyb src="${banner1('pfd' + g + i, (g ? '金币' : '') + '成长基金 ' + FNR[i], '一共能拿 ' + kf(tot * k) + ' ' + nm1, g ? 'cny' : 'hea', g ? ['#fde68a', '#b45309'] : ['#a5f3fc', '#1d4ed8'], artI([[ic, -8, -50, 88], ['🌟', 58, -30, 40], ['📈', -62, -26, 32]].filter((x) => hasI(x[0]))))}" alt="成长基金"><div class="c r" style="align-items:center"><div style="flex:1">马上得 ${ic}<b>${kf(F[1] * k)}</b><br><span class=m>升级后再领 ${kf((tot - F[1]) * k)}，永久有效</span></div>${own ? '<b style="color:#16a34a">已购买</b>' : `<button class=bu style="flex:none" onclick="fdAsk(${i},${g})">${$m(F[0])}</button>`}</div>${F[3].map(([l, d]) => { const gt = I1.got.includes(id + '_' + l), ok = me.level >= l; return `<div class=fdr>${tile([ic, d * k, ''])}<b>达到 Lv.${l} <span style="color:${ok ? '#16a34a' : '#94a3b8'}">(${Math.min(me.level, l)}/${l})</span></b>${gt ? '<span class=m>已领取</span>' : `<button class="${ok && own ? 'bu' : 'off'}" style="position:relative" ${ok && own ? '' : 'disabled'} onclick="fdGet(${i},${l},${g})">领取${dotH(ok && own)}</button>`}</div>`; }).join('')}<p class=m>两种基金分开买，价格一样。金币按 1 钻石 = 1,000 金币算。</p>`;
+  return `<div class=r style="margin-bottom:8px">${['💎 钻石基金', '💰 金币基金'].map((n, j) => `<button class="${g == j ? 'on' : 'off'}" style="flex:1;position:relative" onclick="payI.fg=${j};payI.fd=null;rp()">${n}${dotH(fdAny(j))}</button>`).join('')}</div><div class=dfb style="display:grid;grid-template-columns:repeat(4,1fr)">${FND.map((x, j) => `<button style="position:relative" class="${i == j ? 'on' : ''}" onclick="payI.fd=${j};rp()">${FNR[j]}<small>${x[2]}</small>${dotH(fdCan(j, g))}</button>`).join('')}</div><img class=pyb src="${banner1('pfd' + g + i, (g ? '金币' : '') + '成长基金 ' + FNR[i], '一共能拿 ' + kf(tot * k) + ' ' + nm1, g ? 'cny' : 'hea', g ? ['#fde68a', '#b45309'] : ['#a5f3fc', '#1d4ed8'], artI([[ic, -8, -50, 88], ['🌟', 58, -30, 40], ['📈', -62, -26, 32]].filter((x) => hasI(x[0]))))}" alt="成长基金"><div class="c r" style="align-items:center"><div style="flex:1">马上得 ${ic}<b>${kf(F[1] * k)}</b><br><span class=m>升级后再领 ${kf((tot - F[1]) * k)}，永久有效</span></div>${own ? '<b style="color:#16a34a">已购买</b>' : `<button class=bu style="flex:none" onclick="fdAsk(${i},${g})">${$m(F[0])}</button>`}</div>${F[3].map(([l, d]) => { const gt = I1.got.includes(id + '_' + l), ok = me.level >= l; return `<div class=fdr>${tile([ic, d * k, ''])}<b>达到 Lv.${l} <span style="color:${ok ? '#16a34a' : '#94a3b8'}">(${Math.min(me.level, l)}/${l})</span></b>${gt ? '<span class=m>已领取</span>' : `<button class="${ok && own ? 'bu' : 'off'}" style="position:relative" ${ok && own ? '' : 'disabled'} onclick="fdGet(${i},${l},${g})">领取${dotH(ok && own)}</button>`}</div>`; }).join('')}<p class=m>两种基金分开买，价格一样。金币按 1 钻石 = 10,000 金币算。</p>`;
 };
 /* ---- 试玩模式 ---- */
 function GON(fn, a, no) {
@@ -11615,7 +11617,8 @@ POSE.lung = POSE.lung || ['breath', 'roar', 'spin', 'fly'];
  * 每一层的难度只看层数，不再跟着玩家等级走：第 1 层谁都能过，一共 3000 层，每层有固定的需要战斗力。
  * 一键扫荡：战斗力够的层全部直接算通过，金币、石头和美元一起到账，不用一层一层打。TWP 要和 SQL 的 rpg_tower_need 一样 */
 const TWX = 3000, TWP = [[1, 300], [10, 1200], [30, 7500], [50, 2e4], [100, 13e4], [200, 9e5], [400, 8e6], [700, 5e7], [1000, 15e7], [1500, 6e8], [2000, 2e9], [2500, 7e9], [3000, 2e10]], TWQ = TWP.map(([a, b]) => [a, Math.log(b)]), TWD = [[1, 4], [10, 12], [30, 32], [50, 50], [100, 100], [200, 215], [400, 440], [700, 960], [1000, 1300], [1500, 1600]];
-const twNeed = (n) => Math.exp(lerpT(TWQ, n)), twLv = (n) => Math.round(lerpT(TWD, n)), twC = (n) => 60 + n * Math.min(100, me.level) * 6;
+const twNeed = (n) => Math.exp(lerpT(TWQ, n)), twLv = (n) => Math.round(lerpT(TWD, n)), twC0 = (n) => 60 + n * Math.min(100, me.level) * 6;
+const twC = (...a) => 10 * twC0(...a);
 /** 战斗力够打到第几层；0 = 第 1 层都不够 */
 const twFit = () => { const p = Math.log(Math.max(1, pwr())); let n = 0; for (let a = 1, b = TWX; a <= b; ) { const m = (a + b) >> 1; if (lerpT(TWQ, m) <= p) { n = m; a = m + 1; } else b = m - 1; } return n; };
 const twNx = () => Math.min(TWX, (S.tower || 0) + 1), twJn = () => (me.tw_jd == tday() ? me.tw_jn || 0 : 0), twSk = (n) => { const a = twJn() + 1, k = Math.max(0, n - a + 1); return { a, k, coin: k ? 60 * k + ((a + n) * k * 3 * Math.min(100, me.level)) : 0, stone: 3 * k }; };
@@ -18116,12 +18119,12 @@ function atkD9() {
 const atkC9 = () => { const { T, L } = atkD9(), row = (q) => `<div class=kv><span>${q.n}${q.s ? ` <span class=m style="font-size:12px">${q.s}</span>` : ''}</span><b>${q.h == 0 && q == L[0] ? '' : '+'}${q.v ? f(q.v) : '不到 1'}</b></div>`, H = ['属性和装备', '百分比加成（按上面的合计来算）', '相乘加成（最后再乘）']; return `<div class=c id=atkd9><b>⚔️ 总攻击力怎么来的</b> <span class=m>每一项加起来刚好等于总数</span>${H.map((h, i) => { const M = L.filter((q) => q.h == i); return M.length ? `<p class=m style="margin:10px 0 2px;color:#0e8fa0;font-weight:700">${h}</p>${M.map(row).join('')}<div class=kv><span class=m>小计</span><b class=m>${f(M.reduce((a, q) => a + q.v, 0))}</b></div>` : ''; }).join('')}<div class=kv style="border:0;margin-top:6px"><b>加起来 = 总攻击力</b><b class=big style="color:#fb923c">${f(T)}</b></div></div>`; };
 /* ============================ 4z68. v2.77：交易所能卖外观、装备、金币、材料；价格有范围；每天有上限 ============================
  * 价格、上限、单价都和 SQL 的 rpg_fair、rpg_mat_v、rpg_enh_v、rpg_g_v、rpg_td_list、rpg_td_cap 一样，改一边要改两边 */
-const TDC9 = 2000, FAIR9 = [48, 108, 330, 3300, 10200, 25200, 126000, 480000, 1500000], EQV9 = [20, 50, 150, 600, 2000, 6000, 55000, 290000, 1500000];
+const cm9 = (g) => (g && g.k == 'c' ? cosI(g.id).r + 1 : g && g.k == 'm' && /^sf:/.test(g.id) ? cosI(g.id.slice(3)).r + 1 : 1), TDC9 = 10000, FAIR9 = [48, 108, 330, 3300, 10200, 25200, 126000, 480000, 1500000], EQV9 = [20, 50, 150, 600, 2000, 6000, 55000, 290000, 1500000];
 const tdS9 = (v, T, d) => { const i = [36, 33, 30, 27, 24, 18, 15, 9, 6].findIndex((q) => (v || 0) >= q); return i < 0 ? d : T[i]; }, tdL9 = () => 6, tdR9 = (v) => tdS9(v, [500000, 350000, 260000, 200000, 160000, 120000, 80000, 50000, 40000], 30000);
 const mtV9 = (p) => {
   if (p[1] == ':') { if (p[0] == 'u') { const k = p.slice(2); return k == 'stone' ? 0.8 : k == 'bpill' ? 100 : k == 'ebox' ? 20 : 0.8 * 3 ** (+k.slice(2) - 1); } return ({ p: 30, a: 20, c: 20, s: 20 }[p[2]] || 10) * 3 ** (+p.slice(3) - 1); }
   if (p.startsWith('sf:')) return { 6: 1900, 7: 4800 }[cosI(p.slice(3)).r] || 15000; if (p.startsWith('fr:')) return p == 'fr:22' ? 250 : 20;
-  return { coin: 0.003, jg: 30000, j5: 500, j10: 1200, j20: 3000, scr: 60, scu: 300, scb: 300, pf: 2, tp: 3000, tpf: 100, s1: 420, s2: 4800, ball: 5 }[p] || 0;
+  return { coin: 0.0003, jg: 30000, j5: 500, j10: 1200, j20: 3000, scr: 60, scu: 300, scb: 300, pf: 2, tp: 3000, tpf: 100, s1: 420, s2: 4800, ball: 5 }[p] || 0;
 };
 const enV9 = (k, s) => { let v = 0; for (let i = 0; i <= k; i++) v += (((i < k ? 100 : s) * (2.5 + Math.min(27, i))) / 0.6) * 0.8 * 3 ** Math.min(i, 6); return v; };
 const gdV9 = (g) => (g.k == 'c' ? FAIR9[cosI(g.id).r] * (1 + ((g.lv || 0) * ((g.lv || 0) + 1)) / 2) + 39000 * (g.zn || 0) : g.k == 'm' ? mtV9(g.id) * g.n : (EQV9[g.it.r] * (etr(g.it) + 1)) / 10 + enV9(g.it.k || 0, g.it.s || 0));
@@ -18155,10 +18158,10 @@ async function tbGet9() {
 ldMk = async function () { const r = await api('rpg_market_list', { p_kind: MK && MK.k ? MK.k : '' }); if (!r) return; ['open', 'mine'].forEach((k) => (r[k] = r[k].filter((x) => g9ok(x.g)))); if (r.td) TD9 = r.td; if (r.dia != null) me.diamonds = r.dia; MK = { ...r, k: MK && MK.k ? MK.k : '' }; hud(); if (pnl == 'trade') rpA(); if (r.td && r.td.box > 0) tbGet9(); };
 mkSell = async function () {
   const g = SL9.g, p = SL9.p; if (!g) return; const [lo, hi] = rng9(g); if (hi < 1 || hi < lo) return msg('太便宜了，多放一些再卖'); if (!(p >= lo && p <= hi)) return msg(`价格要在 ${f(lo)} – ${f(hi)} 钻石之间`);
-  if (!await cfm(`以 ${f(p)} 钻石${g.id == 'coin' ? '' : `（或 ${kf(p * TDC9)} 金币）`}上架「${gd9(g)[0]}」？1 小时后开始卖。今天还能上架 ${TD9 ? Math.max(0, TD9.lim - TD9.used) : 6} 次，下架不退次数。`)) return; const q = g.k == 'e' ? { k: 'e', u: g.it.u } : g.k == 'm' ? { k: 'm', id: g.id, n: g.n } : { k: 'c', id: g.id, f: g.f || 0, lv: g.lv || 0, zn: g.zn || 0 };
+  if (!await cfm(`以 ${f(p)} 钻石${g.id == 'coin' ? '' : `（或 ${kf(p * TDC9 * cm9(g))} 金币）`}上架「${gd9(g)[0]}」？1 小时后开始卖。今天还能上架 ${TD9 ? Math.max(0, TD9.lim - TD9.used) : 6} 次，下架不退次数。`)) return; const q = g.k == 'e' ? { k: 'e', u: g.it.u } : g.k == 'm' ? { k: 'm', id: g.id, n: g.n } : { k: 'c', id: g.id, f: g.f || 0, lv: g.lv || 0, zn: g.zn || 0 };
   const r = await api('rpg_market_sell', { p_g: q, p_price: p }, 1); if (!r) return; SL9.g = null; applyBag(r); sfx('sell'); msg(r.hold ? '🔍 ' + r.hold + '，要等管理员审核' : '已提交，1 小时后开始卖'); await ldMk(); tabs.trade = 'mine'; rp(0);
 };
-mkBuy = async function (id, coin) { const x = MK.open.find((q) => q.id == id); if (!x) return; const n = gd9(x.g)[0], c = x.price * TDC9; if (coin && me.coins < c) return msg('金币不足，需要 ' + f(c)); if (!coin && me.diamonds < x.price) return msg('钻石不足'); if (!await cfm(`花 ${coin ? f(c) + ' 金币' : f(x.price) + ' 钻石'}买「${n}」？`)) return; const r = await api('rpg_market_buy', { p_id: id, p_price: x.price, p_coin: !!coin }, 1); if (!r) return ldMk(); applyBag(r); sfx('buy'); msg('买到了 ' + n); ldMk(); };
+mkBuy = async function (id, coin) { const x = MK.open.find((q) => q.id == id); if (!x) return; const n = gd9(x.g)[0], c = x.price * TDC9 * cm9(x.g); if (coin && me.coins < c) return msg('金币不足，需要 ' + f(c)); if (!coin && me.diamonds < x.price) return msg('钻石不足'); if (!await cfm(`花 ${coin ? f(c) + ' 金币' : f(x.price) + ' 钻石'}买「${n}」？`)) return; const r = await api('rpg_market_buy', { p_id: id, p_price: x.price, p_coin: !!coin }, 1); if (!r) return ldMk(); applyBag(r); sfx('buy'); msg('买到了 ' + n); ldMk(); };
 mkOff = async function (id) { if (!await cfm('下架后东西回到你手里，今天的上架次数不退。重新上架要再等 1 小时。确定吗？')) return; const r = await api('rpg_market_cancel', { p_id: id }, 1); if (!r) return ldMk(); applyBag(r); sfx('ok'); msg('已下架，东西回到你手里'); ldMk(); };
 ofEnd = async function (id, ok) { if (ok && !await cfm('确定成交吗？成交后不能反悔。')) return; const r = await api('rpg_offer_end', { p_id: id, p_ok: ok }, 1); if (r) { applyBag(r); sfx(ok ? 'claim' : 'ok'); msg(ok ? '交易完成！' : '已结束这个报价'); if (!ok) tbGet9(); } ldChat(); ldOf(); };
 const sd9 = (a, d) => `<div class=sd9>${a.filter(g9ok).map((g) => { const [n, c, h] = gd9(g); return `<div>${h}<small style="color:${c}">${n}</small></div>`; }).join('')}${d ? `<b>💎${f(d)}</b>` : ''}${!a.length && !d ? '<span class=m>什么都没有</span>' : ''}</div>`;
@@ -18166,7 +18169,7 @@ const sd9 = (a, d) => `<div class=sd9>${a.filter(g9ok).map((g) => { const [n, c,
 const slSet9 = (g) => { SL9.g = g; const [, hi] = rng9(g); SL9.p = Math.max(1, hi); sfx('click'); rp(); };
 let slPk9 = (k, x, fl) => { if (k == 'c') slSet9(fl ? { k: 'c', id: x, f: 1, lv: cosL(x), zn: ztN(x) } : { k: 'c', id: x }); else if (k == 'e') { const it = S.inv.find((i) => i.u == x); if (it) slSet9({ k: 'e', it }); } else { const h = x == 'coin' ? Math.floor(me.coins) : (MTL9().find((q) => q[0] == x) || [0, 0])[1]; if (h < 1) return msg('没有可以卖的'); slSet9({ k: 'm', id: x, n: Math.min(h, x == 'coin' ? 1e12 : 1e7), h }); } };
 const slN9 = (v) => { const g = SL9.g; g.n = clamp(Math.floor(+v) || 1, 1, Math.min(g.h, g.id == 'coin' ? 1e12 : 1e7)); SL9.p = Math.max(1, rng9(g)[1]); rp(); }, slP9 = (v, k) => { const [lo, hi] = rng9(SL9.g); SL9.p = clamp(Math.floor(+v) || lo, lo, Math.max(lo, hi)); const e = $('sp9'), r = $('sr9'), m = $('sg9'); if (e && k != 'i') e.value = SL9.p; if (r && k != 'r') r.value = SL9.p; if (m) m.innerHTML = icz(slG9()); };
-const slG9 = () => { const n = mkNet9(SL9.p), left = TD9 ? Math.max(0, TD9.cap - TD9.got) : tdR9(me.vip), c = SL9.g.id == 'coin'; return `卖掉到手 💎${f(n)}（手续费 10%）${c ? '' : `<br>买家用金币付：到手 💰${kf(mkNet9(SL9.p, 1))}（手续费 6%）`}${n > left ? `<br>超过今天还能收的 ${f(left)}，多的以后每天自动补发` : ''}`; };
+const slG9 = () => { const n = mkNet9(SL9.p), left = TD9 ? Math.max(0, TD9.cap - TD9.got) : tdR9(me.vip), c = SL9.g.id == 'coin'; return `卖掉到手 💎${f(n)}（手续费 10%）${c ? '' : `<br>买家用金币付：到手 💰${kf(mkNet9(SL9.p, 1, SL9.g))}（手续费 6%）`}${n > left ? `<br>超过今天还能收的 ${f(left)}，多的以后每天自动补发` : ''}`; };
 const slH9 = (y) => {
   const g = SL9.g, [lo, hi] = rng9(g), [n, c, h, s] = gd9(g), ok = hi >= lo && hi > 0, lp = g.k == 'c' && !g.f && MK && MK.last[g.id], full = TD9 && TD9.used >= TD9.lim;
   return `<div class="c sl9"><div class=li style="border:0;padding:0"><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>${s}${lp ? ' · 最近成交 💎' + f(lp) : ''}</span></div>${g.id == 'coin' ? '' : '<button class=off onclick="SL9.g=null;rp()">换一件</button>'}</div>
@@ -18183,7 +18186,7 @@ PN.trade = () => {
   if (me.guest) return needAcc('交易');
   const t = tabOf('trade', 'buy'), T = [['buy', '🛒 市场'], ['sell', '🏷️ 我要卖'], ['mine', '📋 我的挂单'], ['how', '📜 规则']], y = tradeWhy(), wn = y ? `<div class=c><b>⏳ ${y}</b><p class=m>这样可以防止有人用小号刷东西。你可以先逛逛。</p></div>` : '', own = new Set(me.cos);
   const f1 = () => { if (PN.trade.at !== t + pnl || !PN.trade.t || Date.now() - PN.trade.t > 15000) { PN.trade.at = t + pnl; PN.trade.t = Date.now(); t == 'of' ? ldOf() : ldMk(); } };
-  if (t == 'how') return { t: T, h: tdH9() + mkHow9() + `<div class=c><b>能交易什么</b><p class=m>外观、装备、金币、材料都可以。美元、公会战套装和宠物装备不能。用过的装饰、穿过的装备，要先用🔑解绑。</p></div><div class=c><b>外观价格</b>${FAIR9.map((v, r) => `<div class=kv><span style="color:${crO({ r })[1]}">${crO({ r })[0]}</span><b>💎${f(Math.ceil(v / 6))} – ${f(Math.floor(v / 3))}</b></div>`).join('')}<p class=m>抽到一件平均要花的钻石，乘 1/6 到 1/3。升级过的按用掉的件数算：Lv.1 是 2 倍，Lv.3 是 7 倍，Lv.10 是 56 倍。</p></div><div class=c><b>用金币买</b><p class=m>任何东西都可以用金币买，价格是钻石的 2,000 倍。卖家收到金币。金币自己只能用钻石买。</p></div><div class=c><b>每天收入上限</b><p class=m>每天收到的钻石和金币合在一起算上限（2,000 金币算 1 钻石），多的以后每天补发。</p></div>` };
+  if (t == 'how') return { t: T, h: tdH9() + mkHow9() + `<div class=c><b>能交易什么</b><p class=m>外观、装备、金币、材料都可以。美元、公会战套装和宠物装备不能。用过的装饰、穿过的装备，要先用🔑解绑。</p></div><div class=c><b>外观价格</b>${FAIR9.map((v, r) => `<div class=kv><span style="color:${crO({ r })[1]}">${crO({ r })[0]}</span><b>💎${f(Math.ceil(v / 6))} – ${f(Math.floor(v / 3))}</b></div>`).join('')}<p class=m>抽到一件平均要花的钻石，乘 1/6 到 1/3。升级过的按用掉的件数算：Lv.1 是 2 倍，Lv.3 是 7 倍，Lv.10 是 56 倍。</p></div><div class=c><b>用金币买</b><p class=m>任何东西都可以用金币买，价格是钻石的 2,000 倍。卖家收到金币。金币自己只能用钻石买。</p></div><div class=c><b>每天收入上限</b><p class=m>每天收到的钻石和金币合在一起算上限（10,000 金币算 1 钻石），多的以后每天补发。</p></div>` };
   if (t == 'of') { const S1 = { done: '✅ 已成交', no: '对方拒绝了', cancel: '已取消', old: '已过期' }; return { t: T, f: f1, h: wn + (OFL ? OFL.map((o) => `<div class=c><div class=li style="border:0;padding:0 0 6px"><div class=x style="cursor:pointer" onclick="who('${o.uid}')">${o.mine ? '发给' : '来自'} ${nm(o.n, ncol(o.c))} <span class=m>Lv.${+o.l} · ${ago(o.at)}</span></div>${o.status == 'open' ? '' : `<span class=m>${S1[o.status] || ''}</span>`}</div><span class=m>你给出</span>${o.mine ? sd9(o.give, o.gd) : sd9(o.want, o.wd)}<span class=m>你得到</span>${o.mine ? sd9(o.want, o.wd) : sd9(o.give, o.gd)}${o.status != 'open' ? '' : o.mine ? `<button class="off wide" onclick="ofEnd(${+o.id},false)">撤回</button>` : `<div class=r style="margin-top:9px"><button class=bu onclick="ofEnd(${+o.id},true)">同意成交</button><button class=off onclick="ofEnd(${+o.id},false)">拒绝</button></div>`}</div>`).join('') : '') + (OFL && OFL.length ? '' : '<p class=m>还没有报价。点别的玩家头像，再点「交易」，就能和他换东西。</p>') }; }
   if (t == 'sell') {
     const a = SL9.t, g = SL9.g; if (g && (g.k == 'e' ? !S.inv.includes(g.it) : g.k == 'c' && !cbL9().some((q) => q[0] == g.id && q[1] == (g.lv || 0) && q[2] == (g.zn || 0)))) SL9.g = null; if (a == 'g' && !SL9.g && me.coins >= 1) { const n = Math.min(Math.floor(me.coins), 1e12); SL9.g = { k: 'm', id: 'coin', n, h: n }; SL9.p = Math.max(1, rng9(SL9.g)[1]); }
@@ -18191,7 +18194,7 @@ PN.trade = () => {
   }
   if (!MK) return { t: T, f: f1, h: '<p class=m>加载中…</p>' };
   if (t == 'mine') return { t: T, f: f1, h: tdH9() + (MK.mine.map((x) => { const [n, c, h] = gd9(x.g); return `<div class=li><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>💎${f(x.price)} · ${mkSt9(x)}</span></div>${x.status == 'open' ? `<button class=off onclick="mkOff(${+x.id})">下架</button>` : ''}</div>`; }).join('') || '<p class=m>还没有挂过东西。</p>') };
-  return { t: T, f: f1, h: wn + `<div class=r style="margin-bottom:8px"><select onchange="MK.k=this.value;ldMk()" style="margin:0" aria-label="类型"><option value="">全部</option><option value=E ${MK.k == 'E' ? 'selected' : ''}>装备</option><option value=M ${MK.k == 'M' ? 'selected' : ''}>材料</option><option value=G ${MK.k == 'G' ? 'selected' : ''}>金币</option>${Object.entries(COS).map(([k, c]) => `<option value="${k}" ${MK.k == k ? 'selected' : ''}>${c.n}</option>`).join('')}</select><button class=off style="flex:none" onclick="ldMk()">刷新</button></div><div class=kv style="margin-bottom:4px"><span>你有</span><b>💎${kf(me.diamonds)} · 💰${kf(me.coins)}</b></div>` + (MK.open.map((x) => { const [n, c, h, s] = gd9(x.g), k = x.g.id == 'coin'; return `<div class="li mk9"><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>${s} · ${nm(x.n, ncol(x.c))}</span></div>${x.mine ? '<span class=m>我的</span>' : `<div class=by9><button class=bu ${y || me.diamonds < x.price ? 'disabled' : ''} onclick="mkBuy(${+x.id})">💎${kf(x.price)}</button>${k ? '' : `<button class=off ${y || me.coins < x.price * TDC9 ? 'disabled' : ''} onclick="mkBuy(${+x.id},1)">💰${kf(x.price * TDC9)}</button>`}</div>`}</div>`; }).join('') || '<p class=m style="text-align:center;margin-top:20px">现在没有人卖。去「我要卖」挂第一件吧。</p>') };
+  return { t: T, f: f1, h: wn + `<div class=r style="margin-bottom:8px"><select onchange="MK.k=this.value;ldMk()" style="margin:0" aria-label="类型"><option value="">全部</option><option value=E ${MK.k == 'E' ? 'selected' : ''}>装备</option><option value=M ${MK.k == 'M' ? 'selected' : ''}>材料</option><option value=G ${MK.k == 'G' ? 'selected' : ''}>金币</option>${Object.entries(COS).map(([k, c]) => `<option value="${k}" ${MK.k == k ? 'selected' : ''}>${c.n}</option>`).join('')}</select><button class=off style="flex:none" onclick="ldMk()">刷新</button></div><div class=kv style="margin-bottom:4px"><span>你有</span><b>💎${kf(me.diamonds)} · 💰${kf(me.coins)}</b></div>` + (MK.open.map((x) => { const [n, c, h, s] = gd9(x.g), k = x.g.id == 'coin'; return `<div class="li mk9"><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>${s} · ${nm(x.n, ncol(x.c))}</span></div>${x.mine ? '<span class=m>我的</span>' : `<div class=by9><button class=bu ${y || me.diamonds < x.price ? 'disabled' : ''} onclick="mkBuy(${+x.id})">💎${kf(x.price)}</button>${k ? '' : `<button class=off ${y || me.coins < x.price * TDC9 * cm9(x.g) ? 'disabled' : ''} onclick="mkBuy(${+x.id},1)">💰${kf(x.price * TDC9 * cm9(x.g))}</button>`}</div>`}</div>`; }).join('') || '<p class=m style="text-align:center;margin-top:20px">现在没有人卖。去「我要卖」挂第一件吧。</p>') };
 };
 /* ---- 当面交易 ---- */
 mkOffer = async function () { const y = tradeWhy(); if (y) return msg(y); const w = WHO, r = await api('rpg_offer_inv', { p_to: w.id }); if (!r) return; OF = { to: w.id, n: w.username, cos: w.cos, give: [], want: [], gd: '', wd: '', gc: '', wc: '', inv: r.inv, c: r.c, k: 'c' }; openP('offer', 'give'); };
@@ -18215,7 +18218,7 @@ PN.offer = () => {
   const cq = (id, l, z) => on('c' + id + (l || z ? 'f' + l + '_' + z : '')), th = () => { const L = []; (o.c || []).forEach((q) => { const e = L.find((x) => x[0] == q[0] && x[1] == q[1] && x[2] == q[2]); if (e) e[3] += q[3]; else L.push([...q]); }); return L.filter((q) => cosOk(q[0]) && !/g0$/.test(q[0])).sort((p, q) => cosI(q[0]).r - cosI(p[0]).r).map(([id, l, z, n]) => `<div class=cg9>${cosCard(id, cq(id, l, z) ? 'on' : '', `ofPk9('c','${id}|${l}|${z}')`)}<i>${[cbT9([0, l, z]), '×' + n].filter(Boolean).join(' ')}</i></div>`).join('') || '<span class=m style="grid-column:1/-1">对方背包里没有装饰。</span>'; };
   return { t: [['give', `我给出 ${ofAll9('give').length}`], ['want', `我想要 ${ofAll9('want').length}`]], h: `<div class=c><b>和 ${E(o.n)} 交易</b><div class=r style="align-items:flex-start;margin-top:6px"><div style="flex:1"><span class=m>我给出 ${a[1] ? r2(a) : ''}</span>${sd9(ofAll9('give'), Math.floor(+o.gd) || 0)}</div><div style="flex:1"><span class=m>我得到 ${b[1] ? r2(b) : ''}</span>${sd9(ofAll9('want'), Math.floor(+o.wd) || 0)}</div></div><button class="bu wide" style="margin-top:10px" ${bad ? 'disabled' : ''} onclick="ofSend()">${bad || '发出报价'}</button></div>
 ${A.map((x, i) => (x.k == 'm' ? `<div class=r style="margin-bottom:6px"><b style="flex:1">${mtI9(x.id)[1]}</b><input style="flex:1;margin:0" type=number inputmode=numeric min=1 value="${x.n}" onchange="ofNm9(${i},this.value)" aria-label="数量"></div>` : '')).join('')}
-<div class=r><input type=number inputmode=numeric min=0 placeholder="💎 钻石" value="${E(g ? o.gd : o.wd)}" oninput="OF.${g ? 'gd' : 'wd'}=this.value" onchange="rp()" aria-label="钻石"><input type=number inputmode=numeric min=0 placeholder="金币" value="${E(g ? o.gc : o.wc)}" oninput="OF.${g ? 'gc' : 'wc'}=this.value" onchange="rp()" aria-label="金币"></div><p class=m>两边的价格范围要碰得到。2,000 金币算 1 钻石。收钻石或金币的一方付手续费。</p>${seg9(k, 'ofK9', KS9.slice(0, 3))}
+<div class=r><input type=number inputmode=numeric min=0 placeholder="💎 钻石" value="${E(g ? o.gd : o.wd)}" oninput="OF.${g ? 'gd' : 'wd'}=this.value" onchange="rp()" aria-label="钻石"><input type=number inputmode=numeric min=0 placeholder="金币" value="${E(g ? o.gc : o.wc)}" oninput="OF.${g ? 'gc' : 'wc'}=this.value" onchange="rp()" aria-label="金币"></div><p class=m>两边的价格范围要碰得到。10,000 金币算 1 钻石。收钻石或金币的一方付手续费。</p>${seg9(k, 'ofK9', KS9.slice(0, 3))}
 ${k == 'c' ? `<div class=ig>${g ? cosG9('ofPk9', cq) : th()}</div>` : k == 'e' ? `<div class=ig>${(g ? S.inv.filter((i) => !i.bd) : o.inv).slice().sort((p, q) => q.r - p.r || enT(q) - enT(p)).map((i) => itB(i, `ofPk9('e',${+i.u})`, on('e' + i.u))).join('') || '<span class=m style="grid-column:1/-1">背包里没有装备。</span>'}</div>` : `<div class=mgs9>${mtG9(g ? MTL9() : MTA9(), 'ofPk9', (p) => on('m' + p))}</div>`}` };
 };
 /* ============================ 4z69. v2.78：真人动作（会弯的膝盖和手肘）、每个技能自己的动作、职业属性、小怪技能、远程必中 ============================ */
@@ -18325,7 +18328,7 @@ function mc9(m) { // 出招
 /* ---- 闪避 ---- */
 { const h0 = hurt; hurt = (v, dir, e, st, sk) => { if (!(P.inv > 0) && !P.dead && Math.random() * 100 < cls9()[5]) { P.inv = 0.55; num(P.x, P.y - 84, '闪避', 'heal'); return; } h0(v, dir, e, st, sk); }; }
 /* ============================ 4z70. v2.79：背包装饰页、解绑钥匙、电脑玩家真的打怪 ============================ */
-const KYP9 = 600, KYC9 = 600000, ky9 = () => (me && +me.ky) || 0;
+const KYP9 = 600, KYC9 = 6000000, ky9 = () => (me && +me.ky) || 0;
 /** 背包里的装饰：[编号, 等级, 真几阶, 件数]。解绑的、买来的，加上重复抽到的同款 */
 const cbL9 = () => { const L = (me.cb || []).filter((q) => cosOk(q[0]) || q[0][0] == 'k').map((q) => [...q]); me.cos.forEach((id) => { const n = cosN(id); if (n < 1 || id[0] == 'k') return; const e = L.find((q) => q[0] == id && !q[1] && !q[2]); if (e) { e[3] += n; e[4] = n; } else L.push([id, 0, 0, n, n]); }); return L; };
 { const a0 = applyBag; applyBag = (r) => { if (r.cb) me.cb = r.cb; if (r.ky != null) me.ky = r.ky; a0(r); }; const m0 = mvTd; mvTd = (L) => { (L || []).forEach((g) => { if (g && g.k == 'b') { const i = S.inv.find((q) => q.u == g.u); if (i) delete i.bd; } }); m0((L || []).filter((g) => !g || g.k != 'b')); }; }
@@ -18334,7 +18337,7 @@ const cbL9 = () => { const L = (me.cb || []).filter((q) => cosOk(q[0]) || q[0][0
 /* ---- 钥匙 ---- */
 let kyN9 = 1;
 async function kyBuy9(coin) { if (me.guest) return needAcc('解绑钥匙'); const n = kyN9, c = n * (coin ? KYC9 : KYP9); if ((coin ? me.coins : me.diamonds) < c) return msg((coin ? '金币' : '钻石') + '不足，需要 ' + f(c)); if (!await cfm(`花 ${f(c)} ${coin ? '金币' : '钻石'}买 ${f(n)} 把解绑钥匙？`)) return; const r = await apiW('rpg_key_buy', { p_n: n, p_coin: !!coin }, 1); if (!r) return; applyBag(r); sfx('buy'); msg(`🔑 解绑钥匙 +${f(n)}，现在有 ${f(ky9())} 把`); rp(); }
-const kyH9 = () => `<div class="c ky9"><div class=r style="align-items:center"><span class=kyi9>🔑</span><div style="flex:1"><b class=big>解绑钥匙</b> <span class=badge>有 ${f(ky9())} 把</span><br><span class=m>用过的装饰和穿过的装备不能卖。用 1 把钥匙解绑，就会回到背包，可以交易，也可以再用。</span></div></div><div class=exq style="margin-top:9px">${[1, 5, 10, 50].map((n) => `<button class="${kyN9 == n ? 'on' : 'off'}" onclick="kyN9=${n};rp()">${n} 把</button>`).join('')}</div><input type=number inputmode=numeric min=1 max=10000 value="${kyN9}" onchange="kyN9=clamp(Math.floor(+this.value)||1,1,10000);rp()" aria-label="数量"><div class=r style="margin-top:8px"><button class=bu ${me.diamonds < kyN9 * KYP9 ? 'disabled' : ''} onclick="kyBuy9()">💎${kf(kyN9 * KYP9)}</button><button ${me.coins < kyN9 * KYC9 ? 'disabled' : ''} onclick="kyBuy9(1)">💰${kf(kyN9 * KYC9)}</button></div><p class=m style="margin-bottom:0">一把 600 钻石或 600,000 金币，想买多少都行。</p></div>`;
+const kyH9 = () => `<div class="c ky9"><div class=r style="align-items:center"><span class=kyi9>🔑</span><div style="flex:1"><b class=big>解绑钥匙</b> <span class=badge>有 ${f(ky9())} 把</span><br><span class=m>用过的装饰和穿过的装备不能卖。用 1 把钥匙解绑，就会回到背包，可以交易，也可以再用。</span></div></div><div class=exq style="margin-top:9px">${[1, 5, 10, 50].map((n) => `<button class="${kyN9 == n ? 'on' : 'off'}" onclick="kyN9=${n};rp()">${n} 把</button>`).join('')}</div><input type=number inputmode=numeric min=1 max=10000 value="${kyN9}" onchange="kyN9=clamp(Math.floor(+this.value)||1,1,10000);rp()" aria-label="数量"><div class=r style="margin-top:8px"><button class=bu ${me.diamonds < kyN9 * KYP9 ? 'disabled' : ''} onclick="kyBuy9()">💎${kf(kyN9 * KYP9)}</button><button ${me.coins < kyN9 * KYC9 ? 'disabled' : ''} onclick="kyBuy9(1)">💰${kf(kyN9 * KYC9)}</button></div><p class=m style="margin-bottom:0">一把 600 钻石或 6,000,000 金币，想买多少都行。</p></div>`;
 { const s0 = PN.shop; PN.shop = () => { const r = tabOf('shop', 'use') == 'ky' ? { t: s0().t, h: `<div class=kv style="margin-bottom:6px"><span>你有</span><b>💰${kf(me.coins)} · 💎${kf(me.diamonds)}</b></div>` + kyH9() } : s0(); r.t.splice(1, 0, ['ky', '🔑 钥匙']); return r; }; }
 /** 解绑正在用的装饰 */
 async function kyCos9(id) {
@@ -19388,7 +19391,7 @@ const tkGs9 = (p, k) => { const x = tkIt9(p, k), e = egI(); Object.entries(x.egg
 /* ============================ 4z91. v2.95：交易市场 V1.0：等 1 小时上架、每天 6 次、金币 6% 钻石 10%、价格审核、来源记录 ============================
  * 数字和 SQL 的 rpg_mk_fee、rpg_td_list、rpg_market_sell 一样，改一边要改两边 */
 /** 卖掉到手多少：p 是钻石价，c = 1 按金币成交 */
-const mkNet9 = (p, c) => { const v = c ? p * TDC9 : p; return v - Math.ceil((v * (c ? 6 : 10)) / 100 - 1e-9); };
+const mkNet9 = (p, c, g) => { const v = c ? p * TDC9 * cm9(g) : p; return v - Math.ceil((v * (c ? 6 : 10)) / 100 - 1e-9); };
 const mkW9 = (s) => (s > 3599 ? '1 小时' : s > 60 ? Math.ceil(s / 60) + ' 分钟' : Math.max(1, Math.ceil(s)) + ' 秒');
 /** 我的挂单那一行的状态 */
 const mkSt9 = (x) => (x.status == 'sold' ? '✅ 卖出，到手 ' + (x.gc ? '💰' + kf(x.gc) : '💎' + f(x.got)) : x.status != 'open' ? '已下架' : x.hold ? `🔍 ${x.hold}，等审核` : +x.w > 0 ? `⏳ ${mkW9(+x.w)}后开始卖` : '🟢 出售中');
@@ -19399,7 +19402,7 @@ const mkHow9 = () => { const kv = (a, b) => `<div class=kv><span>${a}</span><b>$
 const admMH9 = () => (me.adm ? '<div class="c adm"><b>👑 管理员：交易审核</b><p class=m>只有你看得到。看价格异常的挂单，和最近的真人成交。</p><button class="bu wide" onclick="admMk9()">打开</button></div>' : '');
 async function admMk9(id, ok) {
   if (id && !ok && !await cfm('退回这件？东西会还给卖家。')) return; const r = await api('rpg_admin_mk', id ? { p_id: id, p_ok: !!ok } : {}); if (!r) return; if (id) { sfx('claim'); msg(ok ? '已通过' : '已退回卖家'); }
-  const row = (x, b) => { const [n, c, h] = gd9(x.g); return `<div class=li style="text-align:left"><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>${x.coin ? '💰' + kf(x.price * TDC9) : '💎' + f(x.price)} · 来源：${srN9(x.g, x.src)}<br>${b}</span></div></div>`; }, ok9 = (x) => g9ok(x.g);
+  const row = (x, b) => { const [n, c, h] = gd9(x.g); return `<div class=li style="text-align:left"><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>${x.coin ? '💰' + kf(x.price * TDC9 * cm9(x.g)) : '💎' + f(x.price)} · 来源：${srN9(x.g, x.src)}<br>${b}</span></div></div>`; }, ok9 = (x) => g9ok(x.g);
   pop(`<h3 style="margin:0 0 8px">👑 交易审核</h3><b>等审核（${r.h.length}）</b>${r.h.filter(ok9).map((x) => row(x, `卖家 ${E(x.n)} · ${E(x.hold)}`) + `<div class=r style="margin:0 0 8px"><button class=bu onclick="admMk9(${+x.id},1)">通过</button><button class=off onclick="admMk9(${+x.id},0)">退回</button></div>`).join('') || '<p class=m>没有要审核的。</p>'}<b>最近真人成交</b>${r.s.filter(ok9).map((x) => row(x, `${E(x.n)} → ${E(x.b)} · ${ago(x.at)}`)).join('') || '<p class=m>还没有。</p>'}<button class="off wide" onclick="popX()">关闭</button>`);
 }
 mkOffer = async () => msg('当面交易已经关闭，请用交易市场');
@@ -19663,6 +19666,14 @@ function sbGo() {
   });
 }
 
+
+/* v2.96：自动合成、任务页实时刷新、坐骑和宠物按阶级统一大小 */
+setInterval(() => { if (mode == 'play' && me && S.afuse && fuseN()) fuseAll(1); }, 3000);
+{ let sig = ''; setInterval(() => { if (mode != 'play' || !me || pnl != 'quest') { sig = ''; return; } const n = JSON.stringify([me.level, me.quests, me.egi, me.gq, me.ct, { ...S, inv: 0 }]); if (sig && n != sig) rp(); sig = n; }, 1000); }
+let ZT9 = 0;
+{ const z0 = mtZ, r0 = rider, d0 = rdOf; mtZ = (id, n) => (id ? z0('m00', 1) * (1 + 0.025 * (Math.max(1, n || 1) + (n > 8 ? ZT9 : 0) - 1)) : z0(id, n));
+  rider = (x, y, o) => { const p = ZT9; ZT9 = (o.cos && o.cos.zt) || 0; try { return r0(x, y, o); } finally { ZT9 = p; } };
+  rdOf = (c) => { const p = ZT9; ZT9 = (c && c.zt) || 0; try { return d0(c); } finally { ZT9 = p; } }; }
 </script>
 </body>
 </html>
