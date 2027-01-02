@@ -7474,7 +7474,7 @@ let wcBig = false; // 点一下预览就放大，再点缩小
 function wcDraw() {
   const c = $('wc'); if (!c) { cosRAF = 0; return; }
   cosRAF = requestAnimationFrame(wcDraw);
-  if (!c.onclick) c.onclick = () => { wcBig = !wcBig; sfx('click'); }; if (c.classList.contains('big') != wcBig) c.classList.toggle('big', wcBig); const w = c.clientWidth, H = c.clientHeight, d = DPR; if (c.width != Math.round(w * d) || c.height != Math.round(H * d)) { c.width = Math.round(w * d); c.height = Math.round(H * d); }
+  if (!c.onclick) c.onclick = () => { wcBig = !wcBig; sfx('click'); }; if (c.classList.contains('big') != wcBig) c.classList.toggle('big', wcBig); const w = c.clientWidth, H = c.clientHeight, d = Math.min(DPR, 1.7); if (c.width != Math.round(w * d) || c.height != Math.round(H * d)) { c.width = Math.round(w * d); c.height = Math.round(H * d); }
   const b = X; X = c.getContext('2d'); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, H);
   const tab = pnl == 'cos' ? tabOf('cos', 'k') : '', tT = tab == 't', pv = { ...me.wear, p: [...me.wear.p] }; if (selC) { if (selC[0] == 'T') (pv.t = selC.slice(1), pv.t2 = pv.t3 = null); else if (selC[0] == 'q') QTY.forEach((k) => (k == 'p' ? (pv.p = [qId('p', +selC[1])]) : (pv[k] = qId(k, +selC[1])))); else if (selC[0] == 'y') YTY.forEach((k) => (pv[k] = yId(k, +selC[1]))); else if (selC[0] == 'x') tsIds(selC == 'x10' ? 57 : 38).forEach((x) => (x[0] == 'p' ? (pv.p = [x]) : (pv[x[0]] = x))); else if (selC[0] == 'k') { pv.m = selC; pv.p = []; pv.t = null; } else if (selC[0] == 'p') { pv.p = [selC]; } else pv[selC[0]] = selC; }
   if (pv.m != me.wear.m || (selC && selC[0] == 'm')) delete pv.ms; // 选中一只坐骑时看它原来的样子
@@ -7496,6 +7496,14 @@ function wcDraw() {
 /* ---- 召唤页 ---- */
 let scI = 0, scR = 0, scT = 0;
 const poolTop = (t) => poolAll(t).sort((a, b) => cosI(b).r - cosI(a).r || b.localeCompare(a)).slice(0, 6);
+// 收藏、背包的预览画面：页面先出来再画第一帧；之后按手机快慢自动调帧数，不再每帧都重画把手机占满
+{ const wc0 = wcDraw; let wcT = 0, wcG = 48;
+  wcDraw = function (ts) {
+    if (ts === undefined) { wcT = 0; cancelAnimationFrame(cosRAF); cosRAF = requestAnimationFrame(() => { cosRAF = requestAnimationFrame(wcDraw); }); return; }
+    if (ts - wcT < wcG) { cosRAF = $('wc') ? requestAnimationFrame(wcDraw) : 0; return; }
+    wcT = ts; const t0 = performance.now(); wc0(); wcG = clamp((performance.now() - t0) * 4, 48, 140); const q = $('pb'); if (q && q.querySelector('img[data-th]')) wcG = 200; // 小图还没画完时先让给小图
+  }; }
+
 function scDraw() {
   const c = $('sc'); if (!c) { scR = 0; return; } scR = requestAnimationFrame(scDraw);
   const w = c.clientWidth, H = c.clientHeight, d = DPR, t = W.t, tb = tabOf('draw', 's'), L = tb == 'all' ? POOLS.map((k) => poolTop(k)[0]) : poolTop(tb), now = performance.now(); if (c.width != Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(H * d); }
