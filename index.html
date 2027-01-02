@@ -19676,7 +19676,7 @@ function sbGo() {
 
 /* v2.96：自动合成、任务页实时刷新、坐骑和宠物按阶级统一大小 */
 setInterval(() => { if (mode == 'play' && me && S.afuse && fuseN()) fuseAll(1); }, 3000);
-{ let sig = ''; setInterval(() => { if (mode != 'play' || !me || pnl != 'quest') { sig = ''; return; } const n = JSON.stringify([me.level, me.quests, me.egi, me.gq, me.ct, { ...S, inv: 0 }]); if (sig && n != sig) rp(); sig = n; }, 1000); }
+{ let sig = ''; setInterval(() => { if (mode != 'play' || !me || pnl != 'quest') { sig = ''; return; } const n = JSON.stringify([me.level, me.quests, me.egi, me.gq, me.ct, { ...S, inv: 0, hp: 0, mp: 0 }]); if (sig && n != sig) rp(); sig = n; }, 1000); }
 let ZT9 = 0;
 { const z0 = mtZ, r0 = rider, d0 = rdOf; mtZ = (id, n) => (id ? z0('m00', 1) * (1 + 0.025 * (Math.max(1, n || 1) + (n > 8 ? ZT9 : 0) - 1)) : z0(id, n));
   rider = (x, y, o) => { const p = ZT9; ZT9 = (o.cos && o.cos.zt) || 0; try { return r0(x, y, o); } finally { ZT9 = p; } };
@@ -19718,7 +19718,7 @@ const QMAPS = [];
     const L = QUEST.filter((q) => q.cp == c && !q.old); if (!L.length) continue;
     const hunt = L.filter((q) => MAP[q.map] && MAP[q.map].mobs && MAP[q.map].mobs.length && !MAP[q.map].town && !MAP[q.map].tower && !MAP[q.map].bossMob);
     if (!hunt.length) continue;
-    const i = c == 1 ? 0 : MAP[hunt[0].map].ch, C = CHAP[i], bq = L.find((q) => MAP[q.map] && MAP[q.map].bossMob), br = bq ? bq.map : CHL[i] + 'boss', bk = MAP[br].bossMob;
+    const ti = CHAP.findIndex((x) => x[0] == ((QCH9[c] || {}).n || '').split(' · ')[0]), i = ti >= 0 ? ti : c == 1 ? 0 : MAP[hunt[0].map].ch, C = CHAP[i], bq = L.find((q) => MAP[q.map] && MAP[q.map].bossMob), br = bq ? bq.map : CHL[i] + 'boss', bk = MAP[br].bossMob;
     const base = c == 1 ? 1 : c < 34 ? (c - 1) * 30 + 1 : 991 + (c - 34) * 60, step = c < 34 ? 6 : 12;
     const mini = 'mn' + bk; if (!MOB[mini]) { MOB[mini] = { ...MOB[bk], k: mini, n: '小' + MOB[bk].n, boss: 0, hpx: 1, mini: bk, w: MOB[bk].w * 0.42, h: MOB[bk].h * 0.42, fly: 0, fl: 0 }; }
     const names = [C[2][0], C[2][1], C[2][2], C[2][1] + '深处', MAP[br].n + '前庭'], ids = names.map((_, k) => 'q' + String.fromCharCode(97 + Math.floor(c / 26), 97 + (c % 26)) + 'abcde'[k]);
@@ -19861,6 +19861,38 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
 
 /* 原来有 9 个坐骑把人物画在坐骑身后，身体被挡住；改成和别的坐骑一样，人物坐在前面 */
 { const r0 = rdOf; rdOf = (c) => { const R = r0(c); return R.pk == 2 ? { ...R, pk: 1 } : R; }; }
+
+/* v3.02 地图页：每章 5 张地图（跟主线一样分 66 章），显示已解锁地图上的人数 */
+{ let cnt = null, at = 0, busy = 0;
+  const load = () => { if (busy || !me || me.guest || !sb || Date.now() - at < 20000) return; busy = 1; sb.rpc('rpg_map_counts').then((r) => { busy = 0; at = Date.now(); if (!r.error) { cnt = r.data || {}; if (pnl == 'map') rp(); } }, () => { busy = 0; at = Date.now(); }); };
+  setInterval(() => { if (mode == 'play' && me && pnl == 'map') load(); }, 5000);
+  PN.map = () => {
+    load(); const d = mDf(), q = QUEST[S.q.id - 1], cur = MAP[W.id].qm || (q && q.cp) || 1;
+    const open = (M) => me.level >= dMl(M, d) && zOk(M.ch);
+    const people = (id) => { if (!cnt) return ''; const n = Math.max(cnt[id] || 0, id == W.id ? 1 : 0); return ` · 👥 ${n} 人`; };
+    const row = (id, k) => { const M = MAP[id], ok = open(M), here = id == W.id && (M.ch == null || d == (S.df || 0));
+      if (!ok) return `<div class=li><div class=x><b>🔒 第 ${k + 1} 图 ？？？</b><br><span class=m>Lv.${dMl(M, d)} 解锁${zOk(M.ch) ? '' : ' · ' + zNo(M.ch)}</span></div></div>`;
+      return `<div class=li><div class=x><b>${M.n}</b> ${here ? '<span class=badge>你在这里</span>' : ''}${q && q.map == id ? ' <span class=badge style="background:#f59e0b">主线</span>' : ''}<br><span class=m>Lv.${dMl(M, d)}–${dMl(M, d) + 2}${people(id)} · ${mobsOf(id).map((x) => MOB[x].n).join('、')}</span></div>${here ? '' : `<button onclick="tp('${id}')">传送</button>`}</div>`; };
+    const boss = (br) => { const i = MAP[br].ch, b = BOSS[i], j = bI(i);
+      return `<div class=li><div style="width:64px;flex:none"><div class=it style="--q:${b.c}"><img src="${thumb(kId(j))}" alt=""></div></div><div class=x><b>👑 ${b.n}</b><br><span class=m>Lv.${bRq(i, d)} · ${b.room}${people(br)}<br>${bossLeft(j) ? '⏳ ' + mmss(bossLeft(j)) + ' 后复活' : '可以挑战'}</span></div><button class=bu ${me.level < bOp(i, d) || zBk(i, d) ? 'disabled' : ''} onclick="bsInfo(${i})">挑战</button></div>`; };
+    if (!document.querySelector('details.chp')) setTimeout(() => { const e = document.querySelector('details.chp[open]'); if (e && cur > 3) e.scrollIntoView({ block: 'center' }); }, 60);
+    const town = `<div class=li><div class=x><b>${MAP.town.n}</b> ${W.id == 'town' ? '<span class=badge>你在这里</span>' : ''}<br><span class=m>安全区${people('town')}</span></div>${W.id == 'town' ? '' : `<button onclick="tp('town')">回村</button>`}</div>`;
+    return { h: `<p class=m>到了等级就能传送。👥 是现在在这张图上的玩家数，没解锁的图看不到。</p>${town}${dfM(d, 'setMDf')}` + Object.keys(QMAPS).map(Number).sort((a, b) => a - b).map((c) => {
+      const ids = QMAPS[c], n = ids.filter((id) => open(MAP[id])).length, br = MAP[ids[4]].boss, e = emos(CHAP[MAP[ids[0]].ch][5])[0];
+      return `<details class="c chp" ${c == cur ? 'open' : ''}><summary style="display:flex;align-items:center;gap:10px;cursor:pointer"><span style="font-size:25px">${e}</span><div style="flex:1"><b>第 ${c} 章 ${(QCH9[c] || {}).n || ''}</b><br><span class=m>Lv.${dMl(MAP[ids[0]], d)}–${dMl(MAP[ids[4]], d) + 2} · ${n ? `已开 ${n}/5 图` : '🔒 未解锁'}</span></div></summary>${ids.map(row).join('')}${n ? [...new Set([...QUEST.filter((x) => x.cp == c && MAP[x.map] && MAP[x.map].bossMob).map((x) => x.map), br])].filter((x) => x && MAP[x].bossMob).map(boss).join('') : ''}</details>`; }).join('') };
+  };
+}
+/* 页面自动刷新时，保持自己展开的章节和滚动位置 */
+{ const r0 = rp1; let last = '';
+  const key = (e) => { const s = e.querySelector('summary b'); return s ? s.textContent : ''; };
+  rp1 = (keep) => {
+    const here = pnl + '|' + (tabs[pnl] || ''), same = here == last, st = new Map(), sc = $('scb') || $('pb'), y = sc ? sc.scrollTop : 0;
+    if (same) $('pb').querySelectorAll('details').forEach((e) => { if (key(e)) st.set(key(e), e.open); });
+    r0(keep); last = here;
+    if (same && st.size) { $('pb').querySelectorAll('details').forEach((e) => { const k = key(e); if (st.has(k)) e.open = st.get(k); }); if (keep) ($('scb') || $('pb')).scrollTop = y; }
+  };
+  const c0 = closeP; closeP = (f) => { c0(f); if (!pnl) last = ''; };
+}
 </script>
 </body>
 </html>
