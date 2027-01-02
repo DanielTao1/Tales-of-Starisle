@@ -5553,12 +5553,13 @@ function build(id) {
   if (m.bossMob || (m.tower && !m.wt)) W.plats.push({ x1: 150, x2: 400, y: GY - TIERH }, { x1: 900, x2: 1150, y: GY - TIERH }, { x1: 480, x2: 820, y: GY - TIERH * 2 });
   else if (m.town) { }
   else
-    for (let t = 1; t <= (m.big9 ? 2 : 3); t++)
+    for (let t = 1; t <= (m.big9 ? 4 : 3); t++)
       for (let x = 170 + r() * 160; x < m.w - 330; ) {
         const L = 270 + r() * 230;
         if (r() > 0.1 * t) W.plats.push({ x1: Math.round(x), x2: Math.round(Math.min(x + L, m.w - 120)), y: GY - TIERH * t });
-        x += L + 95 + r() * 90 + (m.big9 ? 110 : 0);
+        x += L + 95 + r() * 90;
       }
+  if (m.mobs && m.mobs.length > 1 && m.mobs[0] != m.mobs[1]) { const c = m.w / 2, G = 45; W.plats = W.plats.flatMap((p) => { if (p.g || p.x2 <= c - G || p.x1 >= c + G) return [p]; const a = { ...p, x2: c - G }, b = { ...p, x1: c + G }, L = [a, b].filter((q) => q.x2 - q.x1 >= 170); return L; }); }
   W.plats.slice(1).forEach((p, i) => {
     const x = Math.round(p.x1 + 34 + (p.x2 - p.x1 - 68) * (i % 2 ? 0.18 + r() * 0.2 : 0.62 + r() * 0.2));
     const b = W.plats.filter((q) => q.y > p.y && q.x1 <= x && q.x2 >= x).sort((a, c) => a.y - c.y)[0];
@@ -5572,7 +5573,7 @@ function build(id) {
   if (m.l) W.ports.push({ x: m.bossMob ? 90 : 70, to: m.l, d: 'l' });
   if (m.r) W.ports.push({ x: m.w - 70, to: m.r, d: 'r' });
   if (m.boss) W.ports.push({ x: m.w * 0.5, to: m.boss, d: 'b' });
-  if (m.mobs && m.mobs.length) for (let i = 0; i < (m.big9 ? 22 : 17); i++) spawn();
+  if (m.mobs && m.mobs.length) for (let i = 0; i < (m.big9 ? 30 : 17); i++) spawn();
   if (m.bossMob && !bossLeft(m.ch)) mob(m.bossMob, m.w * 0.62, W.plats[0]);
 }
 /** 首领打倒后 8 小时才复活（每个首领分开算，服务器也会检查）。返回还剩几秒 */
@@ -5590,7 +5591,7 @@ function mob(k, x, pl, mul = 1, lv = 0) {
   return o;
 }
 function spawn() {
-  const m = MAP[W.id], two = m.big9 && m.mobs.length > 1 && m.mobs[0] != m.mobs[1], half = W.w / 2;
+  const m = MAP[W.id], two = m.mobs.length > 1 && m.mobs[0] != m.mobs[1], half = W.w / 2;
   // 两种小怪分两边：第一种在前半段，第二种在后半段，哪边少就补哪边
   let z = -1; if (two) { const n = [0, 0]; W.mobs.forEach((q) => { if (!q.dead && q.k == m.mobs[0]) n[0]++; else if (!q.dead && q.k == m.mobs[1]) n[1]++; }); z = n[0] <= n[1] ? 0 : 1; }
   const lo = z == 1 ? half + 30 : 0, hi = z == 0 ? half - 30 : W.w;
@@ -5933,7 +5934,7 @@ function act() { const a = P.act; if (!a || P.dead) return false; if (a.k == 'po
 const calm = (m) => !m.d.boss && (!(m.aggro > 0) || !!(AQ && NAV && W.id != NAV.map)); // 赶路换地图时一律不打你
 function stepM(dt) {
   const m0 = MAP[W.id];
-  if (m0.mobs && m0.mobs.length && (W.spawnT += dt) > 1.6) { W.spawnT = 0; const big = m0.big9 ? 1.3 : 1; if (W.mobs.length < 17 * big) spawn(); if (W.mobs.length < 10 * big) spawn(); }
+  if (m0.mobs && m0.mobs.length && (W.spawnT += dt) > 1.6) { W.spawnT = 0; const big = m0.big9 ? 1.7 : 1; if (W.mobs.length < 17 * big) spawn(); if (W.mobs.length < 10 * big) spawn(); }
   if (m0.bossMob) { stepBoss(dt); if (MAP[W.id] != m0) return; }
   if (m0.bossMob && !W.boss && !W.bout && mode == 'play' && !bossLeft(m0.ch)) { mob(m0.bossMob, W.w * 0.62, W.plats[0]); banner(MOB[m0.bossMob].n + ' 再次出现！', '看准红圈和飞弹再闪'); sfx('bossup'); }
   for (let i = W.mobs.length; i--; ) {
@@ -19918,7 +19919,7 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
 
   /* ---- 7 地图放大 1.6 倍、加一层平台、怪更多 ---- */
   const field = (M) => M && M.mobs && M.mobs.length && !M.town && !M.tower && !M.bossMob && !M.spa && !M.vl && !M.dg && !M.wb && !M.wt && !M.gw && M.sw == null;
-  Object.values(MAP).forEach((M) => { if (field(M) && M.w >= 1200) { M.w = Math.round(M.w * 1.3); M.big9 = 1; } });
+  Object.values(MAP).forEach((M) => { if (field(M) && M.w >= 1200) { M.w = Math.round(M.w * 1.6); M.big9 = 1; } });
   /* 只有一种小怪的地图，从同一章（不行就前面几章）借第二种 */
   { const keys = Object.keys(MAP).filter((k) => MAP[k].big9);
     keys.forEach((k) => { const M = MAP[k]; if (M.mobs.length > 1 && M.mobs[0] != M.mobs[1]) return; const a = M.mobs[0];
@@ -19929,8 +19930,8 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   { const a0 = aiPick; aiPick = (A, dt, good, any) => { const k = AUTO && !AQ ? huntOf() : ''; if (!k) return a0(A, dt, good, any); const all = W.mobs, M = MAP[W.id];
     if (A.m && A.m.k != k) A.m = null; W.mobs = all.filter((q) => q.k == k);
     try { const m = a0(A, dt, good, any); if (!m && P.on && M.big9 && (k == M.mobs[0] || k == M.mobs[1])) { const tx = W.w * (k == M.mobs[0] ? 0.25 : 0.75); if (Math.abs(P.x - tx) > 240) K[tx > P.x ? 'r' : 'l'] = 1; } return m; } finally { W.mobs = all; } }; }
-  { const s0 = stepM; stepM = (dt) => { s0(dt); for (const m of W.mobs) if (m.zx && !m.dead && !m.aggro) { if (m.x < m.zx[0] + 20) { m.x = m.zx[0] + 20; m.face = 1; m.vx = Math.abs(m.vx); } else if (m.x > m.zx[1] - 20) { m.x = m.zx[1] - 20; m.face = -1; m.vx = -Math.abs(m.vx); } } }; }
-  { const h0 = drawHaz; drawHaz = (t) => { h0(t); const M = MAP[W.id]; if (!M || !M.big9 || W.tw || M.mobs[0] == M.mobs[1]) return; const x = W.w / 2, y = GY - 78;
+  { const s0 = stepM; stepM = (dt) => { s0(dt); for (const m of W.mobs) if (m.zx && !m.dead) { if (m.x < m.zx[0] + 20) { m.x = m.zx[0] + 20; m.face = 1; m.vx = Math.abs(m.vx); } else if (m.x > m.zx[1] - 20) { m.x = m.zx[1] - 20; m.face = -1; m.vx = -Math.abs(m.vx); } } }; }
+  { const h0 = drawHaz; drawHaz = (t) => { h0(t); const M = MAP[W.id]; if (!M || !M.mobs || M.mobs.length < 2 || W.tw || M.mobs[0] == M.mobs[1]) return; const x = W.w / 2, y = GY - 78;
     X.save(); X.font = '800 15px sans-serif'; X.textAlign = 'center'; const t1 = '◀ ' + MOB[M.mobs[0]].n + '　｜　' + MOB[M.mobs[1]].n + ' ▶', w = X.measureText(t1).width + 26;
     X.fillStyle = '#7c5a3a'; X.fillRect(x - 4, y + 10, 8, 68); X.fillStyle = '#fff6dd'; X.fillRect(x - w / 2, y - 16, w, 32); X.fillStyle = '#5b3b1e'; X.fillText(t1, x, y + 5); X.restore(); }; }
   const hb = document.createElement('div'); hb.id = 'hunt9'; document.body.appendChild(hb);
@@ -20014,7 +20015,7 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   }
   function place() {
     const on = mode == 'play' && me && !pnl && W.plats && W.plats.length && $('pp').style.display != 'flex' && $('pn').style.display != 'flex' && !$('eg9x');
-    const fight = on && !!(W.tw || W.boss || MAP[W.id].bossMob); cv.style.display = on ? 'block' : 'none'; bar.style.display = on && !fight ? 'flex' : 'none'; lay = null; if (!on) return;
+    const fight = on && !!(W.tw || W.boss || MAP[W.id].bossMob); cv.style.display = on && (big || !LS.g('r_mm', 0)) ? 'block' : 'none'; bar.style.display = on && !fight ? 'flex' : 'none'; lay = null; if (!on) return;
     rowBtns();
     const vw = innerWidth, vh = innerHeight, wide = vw >= 600;
     let w = big ? Math.min(vw * 0.94, 1100) : wide ? (vh <= 520 ? 122 : 170) : 108, h = big ? Math.min(vh * 0.6, Math.max(210, w * 0.42)) : wide ? (vh <= 520 ? 52 : 70) : 50;
@@ -20047,14 +20048,17 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
     const y0 = Math.min(...W.plats.map((p) => p.y)) - 130, sx = w / W.w, sy = h / (GY + 30 - y0), X1 = (x) => x * sx, Y1 = (y) => (y - y0) * sy;
     const b = backdrop(w, h, d, y0); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(b, 0, 0); g.setTransform(d, 0, 0, d, 0, 0);
     const put = (img, x, y, s, dot) => { if (img) g.drawImage(img, X1(x) - s / 2, Y1(y) - s, s, s); else { g.fillStyle = dot; g.beginPath(); g.arc(X1(x), Y1(y) - 3, 3, 0, TAU); g.fill(); } };
-    let n = 0; W.mobs.forEach((m) => { if (m.dead) return; const boss = m.d.boss, s = boss ? (big ? 70 : 30) : big ? 30 : w > 150 ? 12 : 9; n++; put(MD[m.k] ? spr('m' + m.k, () => MD[m.k](1, null)) : null, m.x, m.y - (m.fy || 0), s, '#e11d48'); if (boss) { g.font = (big ? 18 : 11) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('👑', X1(m.x), Y1(m.y) - s - 1); } });
+    let n = 0; W.mobs.forEach((m) => { if (m.dead) return; const boss = m.d.boss, s = boss ? (big ? 70 : 30) : big ? 30 : w > 150 ? 12 : 9; n++; if (!big && !boss) { g.fillStyle = M.mobs && m.k == M.mobs[1] ? '#ff3d8b' : '#ff7a00'; g.fillRect(X1(m.x) - 2, Y1(m.y - (m.fy || 0)) - 5, 4, 4); return; } put(MD[m.k] ? spr('m' + m.k, () => MD[m.k](1, null)) : null, m.x, m.y - (m.fy || 0), s, '#e11d48'); if (boss) { g.font = (big ? 18 : 11) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('👑', X1(m.x), Y1(m.y) - s - 1); } });
     W.others.forEach((o) => { g.fillStyle = '#2563eb'; g.strokeStyle = '#fff'; g.lineWidth = 1; g.beginPath(); g.arc(X1(o.x), Y1(o.y) - 4, big ? 6 : 3, 0, TAU); g.fill(); g.stroke(); });
     put(meSp(), P.x, P.y, big ? 44 : 20, '#16a34a'); g.fillStyle = '#16a34a'; g.strokeStyle = '#fff'; g.lineWidth = 1.5; const px = X1(P.x), py = Y1(P.y) - (big ? 48 : 22); g.beginPath(); g.moveTo(px - 5, py - 6); g.lineTo(px + 5, py - 6); g.lineTo(px, py); g.closePath(); g.fill(); g.stroke();
     if (big) { g.font = 'bold 14px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#000a'; g.fillRect(0, 0, w, 24); g.fillStyle = '#fff'; g.fillText(`${M.n} · 怪物 ${n} · 玩家 ${W.others.size + 1}　（点一下缩小）`, 8, 17); }
   }
   const mini = () => { place(); paint(); };
-  let errN = 0, drawT = 0;
-  const loop = (ts) => { requestAnimationFrame(loop); try { if (ts - layT > 250) { layT = ts; place(); } /* 省性能：有怪时每秒 30 帧，没怪时每秒 8 帧 */ if (ts - drawT >= (W.mobs && W.mobs.length ? 31 : 120)) { drawT = ts; paint(); } } catch (e) { if (errN++ < 3) console.warn('minimap', e); } };
+  let errN = 0, drawT = 0, stK = '';
+  /* 省性能：小地图每秒只画 8 次（点开放大时 20 次），位置只有界面变化时才重新算 */
+  const loop = (ts) => { requestAnimationFrame(loop); try {
+    const k = [mode, pnl, W.id, big, innerWidth, innerHeight, $('pp').style.display, $('pn').style.display, !!W.boss, !!W.tw, !!$('eg9x')].join(); if (k != stK || ts - layT > 1500) { stK = k; layT = ts; place(); }
+    if (cv.style.display != 'none' && ts - drawT >= (big ? 50 : FXS9 ? 250 : 125)) { drawT = ts; paint(); } } catch (e) { if (errN++ < 3) console.warn('minimap', e); } };
   requestAnimationFrame(loop);
 
   { const s0 = step; step = (dt) => { s0(dt); if (mode == 'play' && me) { grow(dt); blink(); } }; }
@@ -20171,6 +20175,8 @@ function end9(m, by, t) {
   { const g = jobFx; jobFx = (...a) => { if (!(FXS9 && inWorld())) g(...a); }; }
   { const g = upFx; upFx = (...a) => { if (!(FXS9 && inWorld())) g(...a); }; }
   window.fxSimple9 = () => { FXS9 = FXS9 ? 0 : 1; LS.s('r_fxs', FXS9); [...C.keys()].forEach(drop); rp(); msg(FXS9 ? '简化特效：开' : '简化特效：关'); };
+  window.mmOff9 = () => { LS.s('r_mm', LS.g('r_mm', 0) ? 0 : 1); rp(); msg(LS.g('r_mm', 0) ? '右上角小地图：关' : '右上角小地图：开'); };
+  { const s0 = PN.set; PN.set = (...a) => { const r = s0(...a), off = LS.g('r_mm', 0); r.h = `<div class=c><b>右上角小地图</b><div class=r style="margin:8px 0"><button class="${off ? 'off' : 'on'}" onclick="mmOff9()">小地图：${off ? '关' : '开'}</button></div><p class=m>手机卡可以关掉，传送和扭蛋按钮还在。只影响这台设备。</p></div>` + r.h; return r; }; }
   { const s0 = PN.set; PN.set = (...a) => { const r = s0(...a); r.h = `<div class=c><b>简化特效</b><div class=r style="margin:8px 0"><button class="${FXS9 ? 'on' : 'off'}" onclick="fxSimple9()">简化特效：${FXS9 ? '开' : '关'}</button></div><p class=m>手机卡的时候打开：地图里的翅膀和光环静止不动，衣服和转职的光效不显示，画面清晰度低一点。收藏页预览不变。只影响这台设备。</p></div>` + r.h; return r; }; }
 })();
 </script>
