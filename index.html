@@ -6060,6 +6060,7 @@ function shopAuto() { // 自动任务经过村子时补药
 }
 function travel(dt) {
   const A = P.ai, to = NAV.map, hop = nextHop(W.id, to);
+  A.m = null; P.tgt = null;
   if (!hop) return;
   if ((A.go = (A.go || 0) - dt) > 0) return;
   if (MAP[W.id].town) { shopAuto(); const base = MAP[to].bossMob ? MAP[to].l : to; if (to == 'tower' || canTp(base)) { goMap(to == 'tower' ? to : base); P.ai = { w: 0, go: 0.8 }; return; } }
@@ -19930,7 +19931,7 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   const BL = { war: ['冲锋', '#ff7a4a'], mag: ['闪现', '#8a7cff'], bow: ['疾风步', '#4ade80'], thf: ['影步', '#6b5b95'], pir: ['钩索', '#38bdf8'], nov: ['瞬步', '#ffd23f'] }, bl = () => BL[me && jb(me.job)] || BL.nov;
   SKILL.blink = { get n() { return '瞬移·' + bl()[0]; }, get j() { return (me && me.job) || 'nov'; }, get c() { return bl()[1]; }, ty: 'pass', b: 'blink', ic: '💨', m: [0, 0], d: '自动打怪时，目标在别的楼层或太远，直接闪到它旁边（大地图生效）。不加点冷却 6 秒，每级缩短，满级 0.3 秒。' };
   const blink = () => {
-    if (mode != 'play' || !AUTO || P.dead || P.go || !MAP[W.id].big9 || W.t < (P.bk9 || 0) && P.bk9 - W.t <= bkCd()) return;
+    if (mode != 'play' || !AUTO || P.dead || P.go || (AQ && NAV && NAV.map != W.id) || !MAP[W.id].big9 || W.t < (P.bk9 || 0) && P.bk9 - W.t <= bkCd()) return;
     const m = (P.tgt && !P.tgt.dead && P.tgt) || (P.ai && P.ai.m); if (!m || m.dead || !m.pl || !W.mobs.includes(m) || (ranged() && !inR(m))) return;
     if (m.pl == P.on && Math.abs(m.x - P.x) < 300) return; if (!P.on && !P.lad) return;
     const s = P.x < m.x ? -1 : 1, b = BASIC[jb(me.job)], gap = b[0] == 'melee' ? 50 : Math.min(150, b[1] * 0.5), [nm1, c] = bl();
@@ -20040,7 +20041,7 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   const loop = (ts) => { requestAnimationFrame(loop); try { if (ts - layT > 250) { layT = ts; place(); } /* 省性能：有怪时每秒 30 帧，没怪时每秒 8 帧 */ if (ts - drawT >= (W.mobs && W.mobs.length ? 31 : 120)) { drawT = ts; paint(); } } catch (e) { if (errN++ < 3) console.warn('minimap', e); } };
   requestAnimationFrame(loop);
 
-  { const s0 = step; step = (dt) => { if (mode == 'play' && me) { if (!AUTO || P.go || (ANC && ANC.w != W.id)) ANC = null; else if (!ANC && P.on && !AQ) ANC = { x: P.x, y: P.y, w: W.id }; } s0(dt); if (mode == 'play' && me) { grow(dt); blink(); } }; }
+  { const s0 = step; step = (dt) => { if (mode == 'play' && me) { if (!AUTO || AQ || P.go || (ANC && ANC.w != W.id)) ANC = null; else if (!ANC && P.on && !AQ) ANC = { x: P.x, y: P.y, w: W.id }; } s0(dt); if (mode == 'play' && me) { grow(dt); blink(); } }; }
 })();
 
 /* v3.04 打怪奖励按伤害分：经验、金币按比例；扭蛋和物品归伤害最高的人；没出手的队友拿 30% 经验。只算真人的伤害，电脑玩家不分走 */
