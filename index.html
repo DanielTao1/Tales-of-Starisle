@@ -6317,6 +6317,7 @@ function liteT(dt) {
   if (FPS < 40 && LITE < 2) { if ((loT += dt) > 2.5) { LTR = { t: 0, f: FPS, l: LITE }; LITE++; loT = 0; hiT = 0; } } else loT = 0;
   if (LITE && FPS > 55) { if ((hiT += dt) > 10) { LITE--; hiT = 0; } } else hiT = 0;
 }
+let BGD9 = 0;
 function frame(ts) {
   { const c = LITE > 1 || FXS9 ? Math.min(DPR, 1.5) : DPR; if (c != CDP || (++RZ9.n % 6 == 0 && (cv.clientWidth != RZ9.w || cv.clientHeight != RZ9.h))) resize(); }
   requestAnimationFrame(frame);
@@ -6330,7 +6331,7 @@ function frame(ts) {
     W.cx += (tx - W.cx) * 0.11; W.cy += (ty - W.cy) * 0.11;
     W.cx = W.w > VW ? clamp(W.cx, -LSX, W.w - VW) : (W.w - VW - LSX) / 2; W.cy = Math.min(W.cy, W.cyMax);
   }
-  { const pg = pnl && $('pn').classList.contains('pg'), pop9 = $('pp').style.display == 'flex'; if (!$('cfx') && !((pg || pop9) && ++FRN % (pg ? 10 : 5))) draw(); } // 打开页面、弹窗时后面的游戏少画，全屏动画时不画
+  { const pg = pnl && $('pn').classList.contains('pg'), pop9 = $('pp').style.display == 'flex'; if (!$('cfx') && !((pg || pop9) && ts - BGD9 < (pg ? 1500 : 500))) { BGD9 = ts; draw(); } } // 打开页面时后面的地图 1.5 秒画一次、弹窗时半秒一次，全屏动画时不画
   if (mode == 'play') { hudTick(ts); netTick(ts); }
 }
 
@@ -6947,7 +6948,7 @@ async function qDone() {
 }
 PN.quest = () => { const q = QUEST[S.q.id - 1]; return { h: (q ? `<div class=c><b class=big>${q.t}</b> <span class=badge>Lv.${q.lv}</span>${MAP[q.map].bossMob || q.fbq ? ' <span class=badge style="background:#dc2626">首领</span>' : q.mob == '@tower' ? ' <span class=badge style="background:#7c3aed">副本</span>' : ''}<p>${q.d}</p><div class=kv><span>目标</span><b>${qGoal(q)}</b></div><div class=kv><span>地点</span><b>${MAP[q.map].n}</b></div><div class=kv><span style="flex:none">奖励</span><b>${f(q.exp)} 经验 · 💰${f(cz(q.coins))} · 💎${q.dia}${qRwL(q)}</b></div>${questReady() ? '<button class="bu wide" style="margin-top:10px" onclick="qDone()">领取奖励</button>' : S.q.on ? '' : me.level < q.lv ? `<p class=m>升到 Lv.${q.lv} 后可以接。开自动任务会先带你去合适的地方练级。</p>` : '<button class=wide style="margin-top:10px" onclick="qTake()">接受任务</button>'}<button class="${AQ ? 'off' : 'bu'} wide" onclick="autoQuest()">${AQ ? '停止自动任务' : '🤖 自动前往并完成'}</button></div>` : `<div class=c><b>主线全部完成！</b><p class=m>去打首领攒碎片，或者挑战试炼塔更高层吧。</p><button class="${AQ ? 'off' : 'bu'} wide" onclick="autoQuest()">${AQ ? '停止' : '🤖 自动练级'}</button></div>`) + (() => { const k0 = q && q.cp ? q.cp : me.quests.length ? 66 : 1; return QCH9.slice(1).map((c, i0) => { const i = i0, L = QUEST.slice(c.i0, c.i1), nr = Math.abs(i + 1 - k0) < 4; if (i + 1 > k0 + 3) return ''; return `<details class=c ${q && L.includes(q) ? 'open' : ''}><summary style="cursor:pointer"><b>第 ${i + 1} 章 ${c.n}</b> <span class=m>Lv.${c.a}–${c.b} · ${L.filter((x) => me.quests.includes(x.id)).length}/${L.length}</span></summary>${(nr ? L : []).map((x) => `<div class=kv><span>${me.quests.includes(x.id) ? '✅' : x.id == S.q.id ? '▶️' : '🔒'} ${x.t}</span><span class=m>Lv.${x.lv}</span></div>`).join('') || '<p class=m>这一章都做完了</p>'}</details>`; }).join('') + (k0 < 63 ? `<p class=m style="text-align:center">后面还有 ${66 - k0 - 3} 章，一直到 Lv.2970</p>` : ''); })() }; };
 /** 等级到了，或者亲自去过，就能传送 */
-const canTp = (id, d = (S.df || 0)) => id == 'town' || ((MAP[id].ch == null ? MAP[id].L : dMl(MAP[id], d)) <= me.level || (!d && S.vis.includes(id))) && !MAP[id].bossMob && (MAP[id].ch == null || zOk(MAP[id].ch));
+const canTp = (id, d = (S.df || 0)) => id == 'town' || ((MAP[id].ch == null ? MAP[id].L : dMl(MAP[id], d)) <= me.level || (!d && MAP[id].ch == null && S.vis.includes(id))) && !MAP[id].bossMob && (MAP[id].ch == null || zOk(MAP[id].ch));
 function twGo() { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap('tower'); }
 function tp(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); const d = MAP[id].ch != null ? mDf() : S.df || 0; if (id != W.id || d != (S.df || 0)) { S.df = d; goMap(id); } }
 PN.map = () => { const tw = MAP[W.id].town, row = (k) => { const m = MAP[k], v = canTp(k, MAP[k].ch != null ? mDf() : 0); return `<div class=li><div class=x><b>${v ? m.n : m.n.split(' ')[0] + ' ？？？'}</b> ${k == W.id && (MAP[k].ch == null || mDf() == (S.df || 0)) ? '<span class=badge>你在这里</span>' : ''}<br><span class=m>${mapLv(k, mDf())}${v && m.mobs ? ' · ' + mobsOf(k).map((q) => MOB[q].n).join('、') : ''}</span></div>${(k == W.id && mDf() == (S.df || 0)) || !v ? '' : `<button onclick="tp('${k}')">${k == 'town' ? '回村' : '传送'}</button>`}</div>`; }; const cur = MAP[W.id].ch != null ? MAP[W.id].ch : MAP[bestStage()].ch; if (!document.querySelector('details.chp')) setTimeout(() => { const d = document.querySelector('details.chp[open]'); if (d && cur > 3) d.scrollIntoView({ block: 'center' }); }, 60); /* 一打开就翻到自己的章节 */ return { h: `<p class=m>${tw ? '打倒一章的首领，下一章就开。开了的关卡都能免费传送。' : '可以直接去任何开放的关卡。'}</p>${row('town')}${dfM(mDf(), 'setMDf')}${CHAP.map((c, i) => { const a = CHL[i], b = BOSS[i], j = bI(i), bl = bRq(i, mDf()), zk = zBk(i, mDf()); return `<details class="c chp" ${i == cur ? 'open' : ''}><summary style="display:flex;align-items:center;gap:10px;cursor:pointer"><span style="font-size:25px">${emos(c[5])[0]}</span><div style="flex:1"><b>第 ${i + 1} 章 ${c[0]}</b><br><span class=m>Lv.${dMl(MAP[a + 'a'], mDf())}–${mDf() ? dMl(MAP[a + 'c'], 1) + 2 : zE9(i)}${zOk(i) ? me.killed.includes(j) ? ' · ✅ 已通关' : '' : ' · 🔒 ' + zNo(i)}</span></div></summary>${['a', 'b', 'c'].map((k) => row(a + k)).join('')}<div class=li><div style="width:64px;flex:none"><div class=it style="--q:${b.c}"><img src="${thumb(kId(j))}" alt=""></div></div><div class=x><b>👑 ${b.n}</b><br><span class=m>Lv.${bl} · ${b.room} · 碎片 ${fragN(j)}/${fragNeed(j)}<br>${bossLeft(j) ? '⏳ ' + mmss(bossLeft(j)) + ' 后复活' : `可以挑战`}</span></div><button class=bu ${me.level < bOp(i, mDf()) || zk ? 'disabled' : ''} onclick="bsInfo(${i})">挑战</button></div></details>`; }).join('')}` }; };
@@ -8676,11 +8677,21 @@ let thQ = 0;
 function thRun() { if (!thQ) thQ = requestAnimationFrame(thStep); }
 function thStep() {
   thQ = 0; const q = $('pp'), b = $('pb'), sel = 'img[data-th]'; let p0 = null, L = []; if (q && q.style.display != 'none') { L = [...q.querySelectorAll(sel)]; p0 = q; } if (!L.length && b && pnl) { L = [...b.querySelectorAll(sel)]; p0 = b; } if (!L.length) return;
-  const p = p0.getBoundingClientRect(), t0 = performance.now(), see = [], far = [];
-  for (const e of L) { const r = e.getBoundingClientRect(); (r.bottom > p.top - 60 && r.top < p.bottom + 160 ? see : far).push(e); }
-  for (const e of see.concat(far)) { const id = e.dataset.th; try { e.src = id.startsWith('nine_') ? th9(id.slice(5)) : thumb(id); } catch (x) {} e.removeAttribute('data-th'); if (performance.now() - t0 > (see.length ? 9 : 5)) break; }
-  thRun();
+  const p = p0.getBoundingClientRect(), t0 = performance.now(), see = [];
+  for (const e of L) { const r = e.getBoundingClientRect(); if (r.width && r.bottom > p.top - 200 && r.top < p.bottom + 320 && r.right > -200 && r.left < innerWidth + 200) see.push(e); }
+  if (!see.length) { thQ = -1; setTimeout(() => { thQ = 0; thRun(); }, 500); return; } // 没看到的先不画，滑到了（或页面滑入完）再画
+  let slow = 0;
+  for (const e of see) { const id = e.dataset.th, a = performance.now(); try { e.src = id.startsWith('nine_') ? th9(id.slice(5)) : thumb(id); } catch (x) {} e.removeAttribute('data-th'); const d = performance.now() - a; if (d > 25) { slow = d; thSave(id); } if (performance.now() - t0 > 9) break; }
+  if (slow) { thQ = -1; setTimeout(() => { thQ = 0; thRun(); }, Math.min(250, slow)); } else thRun();
 }
+for (const ev of ['scroll', 'touchend', 'click']) document.addEventListener(ev, () => { if (pnl || $('pp')?.style.display == 'flex') thRun(); }, { capture: true, passive: true });
+/* 画得慢的小图标存在手机里，网页没更新就直接用，不用每次重画 */
+let thDB = null;
+const thSave = (id) => { try { if (!thDB || id.startsWith('nine_') || /^k0[0-2]$/.test(id)) return; const key = id + (['h', 'f', 'e', 'c'].includes(id[0]) ? me.look.hc + me.look.sk : ''), u = THUMB[key]; if (!u) return; fetch(u).then((r) => r.blob()).then((bl) => thDB.transaction('t', 'readwrite').objectStore('t').put(bl, document.lastModified + '|' + key)).catch(() => {}); } catch (e) {} };
+try {
+  const rq = indexedDB.open('r_th', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('t');
+  rq.onsuccess = () => { thDB = rq.result; const c = thDB.transaction('t', 'readwrite').objectStore('t').openCursor(); c.onsuccess = () => { const x = c.result; if (!x) return; const [v, key] = String(x.key).split('|'); if (v != document.lastModified) x.delete(); else if (!THUMB[key]) THUMB[key] = URL.createObjectURL(x.value); x.continue(); }; };
+} catch (e) {}
 
 /* ---- 电脑浏览器有时会回收显卡里的图（切换标签、睡眠、显卡重启），坐骑、背景和装饰就变空白。发现了就全部重画 ---- */
 const CVS = () => [SPC, SPG, BGS, PSP, PGL, EMO, DEC, ICT, TSP, GPS, PVC, SCS, AFS];
@@ -19771,7 +19782,7 @@ const QMAPS = [];
   /* 装甲版防御翻倍：受到的伤害减半 */
   { const h0 = hit; hit = (m, mult, ...a) => h0(m, m && m.d && m.d.arm ? mult * 0.5 : mult, ...a); }
   { const k0 = kill; kill = (m) => { k0(m); if (!m.d.fbs) return; fbAt = W.t + 90; const n = m.d.arm ? 2 : 1; gainExp(Math.round(mobx(m.d.lv) * 25 * n), m); for (let i = 0; i < 6 * n; i++) W.drops.push({ k: 'coin', n: Math.max(1, Math.round((200 + m.d.lv * 60) / 12)), x: m.x + R1(-30, 30), y: m.y - 40, vx: R1(-160, 160), vy: R1(-380, -240), t: 0, fl: m.pl }); banner('击败 ' + m.d.n + '！', '90 秒后会再出现'); }; }
-  const go0 = goMap; goMap = (id, from) => { const M = MAP[id]; if (M && M.qm && mode == 'play' && me.level < M.L) { msg(`Lv.${M.L} 才能进入 ${M.n}`); if (from) { P.x = clamp(P.x + (P.x > W.w / 2 ? -90 : 90), 40, W.w - 40); P.go = null; } return; } return go0(id, from); };
+  const go0 = goMap; goMap = (id, from) => { const M = MAP[id]; if (M && M.ch != null && !M.bossMob && mode == 'play') { const need = dMl(M, S.df || 0), lv = me.level < need; if (lv || !zOk(M.ch)) { msg(lv ? `Lv.${need} 才能进入 ${M.n}` : `${M.n} 还没解锁，先打倒上一章首领`); if (NAV) stopAQ(); if (W && W.id == id) return go0('town'); if (from) { P.x = clamp(P.x + (P.x > W.w / 2 ? -90 : 90), 40, W.w - 40); P.go = null; } return; } } return go0(id, from); };
   const nh0 = nextHop; nextHop = (a, b) => (a != b && MAP[b] && MAP[b].qm ? { to: b, h: 1 } : nh0(a, b));
   /* 任务页：本章 5 张地图 */
   const p0 = PN.quest; PN.quest = () => { const r = p0(), q = QUEST[S.q.id - 1], ids = q && QMAPS[q.cp];
