@@ -1864,7 +1864,7 @@ const zNo = (c) => '先打倒 ' + zPr(c).map((q) => BOSS[q].n).join(' 或 ');
 /** 副本、星域世界首领的等级 L 落在哪一章，那一章开了才能打 */
 const zCh = (L) => (L <= 300 ? [Math.max(0, ZST.findIndex((q) => L <= q[1]))] : ((n) => (n < 10 ? [10 + n, 20 + n] : [Math.min(32, 20 + n)]))(Math.floor((L - 301) / 100))), zL9 = (L) => zCh(L).some(zOk), zLt = (L) => zNo(zCh(L)[0]);
 /** 地图里怪物的等级：噩梦把前 10 章压到 201–300 */
-const dMl = (M, d) => (!d ? M.L || 1 : M.ch < 10 ? 201 + M.ch * 10 + (M.k || 0) * 3 : (M.L || 1) + 5);
+const dMl = (M, d) => (M.qm ? M.L + (d ? 200 : 0) : !d ? M.L || 1 : M.ch < 10 ? 201 + M.ch * 10 + (M.k || 0) * 3 : (M.L || 1) + 5);
 BOSS.forEach((b, i) => (MOB[b.k] = { ...b, i: bI(i), ch: i, boss: 1, lv: bL(i), fly: b.fl, hpx: 24 + i * 6, def: i * 3 }));
 
 /* ---- 地图：20 章 × 3 关 = 60 关，每章第 3 关有首领之门 ---- */
@@ -2132,7 +2132,7 @@ const RH4 = ['x.xx.x.x', 'x..x..x.', 'xxx.x.x.', 'x.x.xxx.', 'x...x.xx', '.xx.x.
 const mHz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 /** 按地图编号写出一首 16 小节的曲子（A A' B A''），第二遍换编配 */
 function song(id) {
-  const M = MAP[id] || MAP.town, bs = !!M.bossMob, st = M.vl ? MST[VTV.on ? TVC[VTV.c][1] : 'vl'] : M.spa ? MST.spa : M.town ? (evOn() ? MST.xm : MST.town) : M.tower ? MST.tower : MST[M.sk] || MST.town, k = bs ? 3 : M.ch != null ? 'abc'.indexOf(id.slice(-1)) : 0, r = rng(hash('song' + id) + 77), pk = (a) => a[Math.floor(r() * a.length)];
+  const M = MAP[id] || MAP.town, bs = !!M.bossMob, st = M.vl ? MST[VTV.on ? TVC[VTV.c][1] : 'vl'] : M.spa ? MST.spa : M.town ? (evOn() ? MST.xm : MST.town) : M.tower ? MST.tower : MST[M.sk] || MST.town, k = bs ? 3 : M.ch != null ? Math.max(0, 'abc'.indexOf(id.slice(-1))) : 0, r = rng(hash('song' + id) + 77), pk = (a) => a[Math.floor(r() * a.length)];
   for (let i = 0; i < 5; i++) r();
   const sc = SCL[bs && ['maj', 'mix', 'lyd'].includes(st.sc) ? 'har' : st.sc], w3 = st.w3 && !bs, n = w3 ? 6 : 8, pn = st.pn && !bs, P1 = st.pg[k % st.pg.length], P2 = st.pg[(k + 1) % st.pg.length];
   const S = { id, bs, r: st.r + [0, -3, 2, -5][k], bpm: bs ? Math.max(150, st.bpm + 34) : st.bpm + [0, 7, -6][k], sc, n, ld: bs ? 'lead' : st.ld[k % st.ld.length], ar: bs ? 'saw' : st.ar, dr: bs ? 'heavy' : st.dr, ap: pk(w3 ? ['0.1.2.', '012121', '0.2.1.'] : ['0.2.1.2.', '01210121', '0.1.2.1.', '0212.212', '0..1..2.']), sw: ['tea', 'bg'].includes(M.sk) && !bs ? 0.12 : 0, ch: [], ml: [] };
@@ -2269,7 +2269,7 @@ function drawChar(x, y, o) {
   };
   const baA = pz && pz.ba != null ? pz.ba : ep && ep.ba != null ? ep.ba : atk && o.wk == 'claw' && cb == 1 ? -1.5 : q9.a[0];
   if (full && sL) { hzLeg(d, 1, q9.h[1], o, q9.k[1]); hzLeg(d, 0, q9.h[0], o, q9.k[0]); }
-  const TW = cs.s && !climb && !ep && o.anim != 'dead' && !(o.part && !atk && twK(cs.s) == 'b') ? twK(cs.s) : ''; if (full && sT) { hzTorso(d); if (TW) ; else if (o.part == 'body' && !atk) hzArm(d, 1, -1.05 + Math.sin(t * 3) * 0.04, o); else hzArm(d, 0, baA, o, null, ep ? 0 : q9.e[0]); }
+  const SW9 = sT && o.wk == 'gun' && o.wt >= 0 && !cs.s && !atk && !ride && !o.part && !pz && !ep; const TW = cs.s && !climb && !ep && o.anim != 'dead' && !(o.part && !atk && twK(cs.s) == 'b') ? twK(cs.s) : ''; if (full && sT) { hzTorso(d); if (TW) ; else if (o.part == 'body' && !atk) hzArm(d, 1, -1.05 + Math.sin(t * 3) * 0.04, o); else if (SW9) hzArm(d, 1, -baA, o, null, -q9.e[0]); else hzArm(d, 0, baA, o, null, ep ? 0 : q9.e[0]); }
   if (full && HR && d.s7) h7Skt(d, sw); if (full && HR && d.apn) apn9(sw);
   if (full) body(() => {
     if (!sL) { leg(36.5, q9.h[1], sh(d.bc, 0.7)); leg(23.5, q9.h[0], d.bc); }
@@ -2326,7 +2326,7 @@ function drawChar(x, y, o) {
   if (TW) { if (TW == 'g' && o.part && !atk) { X.translate(60, 0); X.scale(-1, 1); GB9 = 1; } try { twDraw(TW, o, d, sT, (i, a) => (sT ? hzArm(d, i, a, o) : body(() => arm(i ? 43 : 17, a, d.sk, d.tc, false)))); } finally { GB9 = 0; } X.restore(); return; }
   const hold1 = !climb && !ep && (o.wt >= 0 || cs.s || (cs.wl != null && !cs.wh));
   if (o.part && !atk) { X.translate(60, 0); X.scale(-1, 1); } // 骑坐骑：靠近屏幕的那只手拿武器，斜着举向坐骑尾巴那边，不挡脸也不挡坐骑的头
-  const e9 = ep || ride || (cs.s && !pz && !atk) ? 0 : hold1 && !pz ? (o.wk == 'sword' && !atk ? q9.e[1] * 0.4 : 0) : q9.e[1]; if (sT) hzArm(d, 1, fa, o, hold1 && (() => weapon(o, fa + e9, atk, pz)), e9); else { if (climb) ARS = 1.2 - q9.ar * 0.9; try { body(() => { arm(43, fa, d.sk, d.tc, hold1); if (climb) { ARS = 1.2 + q9.ar * 0.9; arm(17, Math.PI - 0.62, d.sk, d.tc, false); } }); } finally { ARS = 1; } }
+  const e9 = ep || ride || (cs.s && !pz && !atk) ? 0 : hold1 && !pz ? (o.wk == 'sword' && !atk ? q9.e[1] * 0.4 : 0) : q9.e[1]; if (SW9) hzArm(d, 0, -fa, o, () => { X.scale(-1, 1); weapon(o, fa, atk, pz); }, 0); else if (sT) hzArm(d, 1, fa, o, hold1 && (() => weapon(o, fa + e9, atk, pz)), e9); else { if (climb) ARS = 1.2 - q9.ar * 0.9; try { body(() => { arm(43, fa, d.sk, d.tc, hold1); if (climb) { ARS = 1.2 + q9.ar * 0.9; arm(17, Math.PI - 0.62, d.sk, d.tc, false); } }); } finally { ARS = 1; } }
   X.restore();
 }
 const CHIMG = {};
@@ -19710,6 +19710,154 @@ function eggGot9(g) { if (!g || !me) return; if (g.egi) me.egi = g.egi; if (g.di
 .mkc button.sel{background:linear-gradient(100deg,#ff8ec4,#b79bff);border-color:#fff;color:#fff;box-shadow:0 2px 8px #ff8ec480}`; document.head.appendChild(st); }
 const MKI = { '': '🌈', E: '🛡️', M: '🎒', G: '💰', m: '🦄', w: '🪽', p: '🐾', h: '💇', f: '👀', e: '😎', c: '👒', o: '👚', b: '👖', a: '✨', s: '⚔️', k: '👑' };
 const mkChips = () => `<div class=mkc>${[['', '全部'], ['E', '装备'], ['M', '材料'], ['G', '金币'], ...Object.entries(COS).map(([k, c]) => [k, c.n])].map(([k, n]) => `<button class="${((MK && MK.k) || '') == k ? 'sel' : ''}" onclick="MK.k='${k}';ldMk();rp()">${MKI[k] || '🎁'} ${n}</button>`).join('')}</div>`;
+
+/* v3.01 每个任务章节 5 张地图：两级任务一张图，图五是首领图。编号只用小写字母（存档要求） */
+/* 每往下一张图，血量和攻击至少是上一张的 2 倍（等级本身涨得够多时不再加） */
+const QMAPS = [];
+{ for (let c = 1; c < 67; c++) {
+    const L = QUEST.filter((q) => q.cp == c && !q.old); if (!L.length) continue;
+    const hunt = L.filter((q) => MAP[q.map] && MAP[q.map].mobs && MAP[q.map].mobs.length && !MAP[q.map].town && !MAP[q.map].tower && !MAP[q.map].bossMob);
+    if (!hunt.length) continue;
+    const i = c == 1 ? 0 : MAP[hunt[0].map].ch, C = CHAP[i], bq = L.find((q) => MAP[q.map] && MAP[q.map].bossMob), br = bq ? bq.map : CHL[i] + 'boss', bk = MAP[br].bossMob;
+    const base = c == 1 ? 1 : c < 34 ? (c - 1) * 30 + 1 : 991 + (c - 34) * 60, step = c < 34 ? 6 : 12;
+    const mini = 'mn' + bk; if (!MOB[mini]) { MOB[mini] = { ...MOB[bk], k: mini, n: '小' + MOB[bk].n, boss: 0, hpx: 1, mini: bk, w: MOB[bk].w * 0.42, h: MOB[bk].h * 0.42, fly: 0, fl: 0 }; }
+    const names = [C[2][0], C[2][1], C[2][2], C[2][1] + '深处', MAP[br].n + '前庭'], ids = names.map((_, k) => 'q' + String.fromCharCode(97 + Math.floor(c / 26), 97 + (c % 26)) + 'abcde'[k]);
+    names.forEach((nm, k) => { const src = MAP[CHL[i] + 'abc'[[0, 1, 2, 1, 2][k]]], lv = base + step * k;
+      MAP[ids[k]] = { ...src, n: `${c}-${k + 1} ${nm}`, ch: i, k: Math.min(k, 2), qm: c, qk: k, L: lv, lv: `Lv.${lv}`, w: 2300 + k * 100, l: k ? ids[k - 1] : 'town', r: k < 4 ? ids[k + 1] : null, boss: k == 4 ? br : null, mobs: k == 4 ? [mini, mini] : src.mobs }; });
+    QMAPS[c] = ids;
+    L.forEach((q, j) => { if (!hunt.includes(q)) return; const k = Math.max(0, Math.min(4, Math.floor((q.lv - base) / step))), M = MAP[ids[k]], old = MAP[q.map].n.replace(/^\S+ /, '');
+      q.t = q.t.replace(old, names[k]); q.map = ids[k]; q.mob = M.mobs[j % M.mobs.length]; });
+  }
+  const md0 = mobD; mobD = (m) => { if (!m.d.mini) return md0(m); const b = m.d.mini; X.save(); X.scale(0.42, 0.42); X.filter = 'hue-rotate(45deg)'; try { MD[b](m.t, { ...m, k: b, d: { ...MOB[b] }, cast: 0, fy: 0 }); } finally { X.restore(); } };
+  const mob0 = mob; mob = (k, x, pl, mul = 1, lv = 0) => { const M = MAP[W.id]; if (!M.qm || !M.qk) return mob0(k, x, pl, mul, lv); const L0 = MAP[W.id.slice(0, -1) + 'a'].L, up = (f) => Math.max(1, (2 ** M.qk * f(L0)) / f(M.L)), m = mob0(k, x, pl, mul * up(mobHp), lv); m.mul = mul * up(mobAtk) ** 2; return m; };
+  const go0 = goMap; goMap = (id, from) => { const M = MAP[id]; if (M && M.qm && mode == 'play' && me.level < M.L) { msg(`Lv.${M.L} 才能进入 ${M.n}`); if (from) { P.x = clamp(P.x + (P.x > W.w / 2 ? -90 : 90), 40, W.w - 40); P.go = null; } return; } return go0(id, from); };
+  const nh0 = nextHop; nextHop = (a, b) => (a != b && MAP[b] && MAP[b].qm ? { to: b, h: 1 } : nh0(a, b));
+  /* 任务页：本章 5 张地图 */
+  const p0 = PN.quest; PN.quest = () => { const r = p0(), q = QUEST[S.q.id - 1], ids = q && QMAPS[q.cp];
+    if (ids) r.h += `<div class=c><b>本章地图</b><div class=mkc style="margin-top:8px">${ids.map((id) => { const M = MAP[id], ok = me.level >= M.L && zOk(M.ch); return `<button class="${q.map == id ? 'sel' : ''}" onclick="qmGo('${id}')">${ok ? '' : '🔒'} ${M.n} · Lv.${M.L}</button>`; }).join('')}</div></div>`; return r; };
+}
+function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id); }
+
+/* ---- 前 6 章首领新造型：和美杜莎女王同一套画风（深色描边、平涂、大眼睛、宝石）。造型沿用原来的设计 ---- */
+{
+  const O = '#1c1038', TAU = Math.PI * 2;
+  const P9 = (d, f, w = 3.2, o = O) => { const p = new Path2D(d); if (f) { X.fillStyle = f; X.fill(p); } if (w) { X.lineJoin = X.lineCap = 'round'; X.strokeStyle = o; X.lineWidth = w; X.stroke(p); } };
+  const L9 = (d, c = O, w = 3) => P9(d, '', w, c);
+  const C9 = (x, y, rx, ry, f, w = 3.2, rot = 0) => { X.beginPath(); X.ellipse(x, y, rx, ry, rot, 0, TAU); X.fillStyle = f; X.fill(); if (w) { X.strokeStyle = O; X.lineWidth = w; X.stroke(); } };
+  const EYE = (x, y, r, iris, blink, brow) => {
+    if (blink) L9(`M${x - r} ${y}Q${x} ${y + r * 0.7} ${x + r} ${y}`, O, 3.4);
+    else { C9(x, y, r, r * 1.15, '#fff', 2.6); C9(x + r * 0.16, y + r * 0.14, r * 0.68, r * 0.82, iris, 0); C9(x + r * 0.2, y + r * 0.2, r * 0.36, r * 0.46, O, 0); C9(x - r * 0.08, y - r * 0.28, r * 0.25, r * 0.28, '#fff', 0); C9(x + r * 0.44, y + r * 0.52, r * 0.12, r * 0.12, '#fff', 0); L9(`M${x - r * 1.08} ${y - r * 0.55}Q${x} ${y - r * 1.5} ${x + r * 1.08} ${y - r * 0.55}`, O, 3.6); }
+    if (brow) L9(`M${x - r * brow * 1.1} ${y - r * 2.05}L${x + r * brow * 1.1} ${y - r * 1.45}`, O, 4);
+  };
+  const GEM = (x, y, r, c = '#5af0c0') => { C9(x, y, r * 1.45, r * 1.45, '#ffc93a', 2.6); C9(x, y, r, r, c, 2); C9(x - r * 0.3, y - r * 0.35, r * 0.3, r * 0.24, '#fff', 0); };
+  const CROWN = (x, y, s) => { X.save(); X.translate(x, y); X.scale(s, s); P9('M-22 6L-26 -22L-12 -9L0 -30L12 -9L26 -22L22 6Z', '#ffc93a'); P9('M-23 1H23L22 9H-22Z', '#ffe27a', 2.4); C9(0, -30, 4, 4, '#ff7ae8', 2); C9(-26, -22, 3.4, 3.4, '#7affc0', 2); C9(26, -22, 3.4, 3.4, '#7affc0', 2); GEM(0, -5, 4, '#b45fff'); X.restore(); };
+  const BLUSH = (x, y, r = 9) => { X.save(); X.globalAlpha *= 0.55; C9(x, y, r, r * 0.55, '#ff6f9c', 0); X.restore(); };
+  const DIA = (x, y, r, c) => P9(`M${x} ${y - r * 1.5}L${x + r} ${y}L${x} ${y + r * 1.5}L${x - r} ${y}Z`, c, 2);
+
+  const ART = {
+    /* 夜鸦咒师：孔雀尾羽、金冠、漂浮的星牌 */
+    crow(t, s, bl) {
+      [-100, -74, -48, -22, 4].forEach((a, i) => { X.save(); X.translate(-14, -82); X.rotate(((a + Math.sin(t * 1.6 + i) * 2.5) * Math.PI) / 180); P9('M-9 0C-30 -40 -30 -104 0 -124C30 -104 30 -40 9 0Z', i % 2 ? '#3f7cff' : '#5a46d8'); P9('M-4 -8C-16 -44 -16 -88 0 -102C16 -88 16 -44 4 -8Z', i % 2 ? '#7fd8ff' : '#8f7cff', 2); C9(0, -94, 13, 16, '#ffe9a8', 2.4); C9(0, -92, 8, 10, '#2aa890', 0); C9(0, -90, 4.5, 6, '#2b1b6a', 0); C9(-2.5, -95, 2.4, 2.4, '#fff', 0); X.restore(); });
+      [[-8, 0], [26, 1]].forEach(([x]) => { L9(`M${x} -30V-6`, '#ffb13a', 8); P9(`M${x - 13} 0Q${x} -14 ${x + 14} 0Z`, '#ffb13a', 2.6); });
+      P9('M-40 -62C-46 -110 -6 -124 24 -112C52 -96 50 -44 22 -28C-8 -14 -36 -28 -40 -62Z', '#4a2fae');
+      P9('M6 -98C36 -94 44 -54 20 -34C4 -48 -2 -74 6 -98Z', '#b9a6ff', 2.4);
+      P9('M-38 -82C-12 -96 10 -78 12 -54C-6 -60 -8 -46 -20 -44C-18 -56 -32 -50 -36 -46C-46 -58 -46 -72 -38 -82Z', '#6a4ae0');
+      [[18, -74], [24, -60], [17, -47]].forEach(([x, y]) => DIA(x, y, 5, '#7affc0'));
+      P9('M12 -108Q8 -136 22 -152L58 -150Q60 -118 44 -102Z', '#5a3ec8');
+      [[14, -160, -34], [28, -172, -10], [44, -170, 16]].forEach(([x, y, a]) => { X.save(); X.translate(x + 8, -156); X.rotate((a * Math.PI) / 180); P9('M-6 0Q-12 -26 0 -40Q12 -26 6 0Z', '#7fd8ff', 2.4); X.restore(); });
+      C9(38, -143, 33, 31, '#6a4ae0'); P9('M62 -146Q88 -144 96 -130Q78 -130 66 -122Z', '#ffc93a'); P9('M66 -128Q76 -122 86 -126Q78 -112 64 -118Z', '#ff9a2a', 2.4);
+      EYE(46, -146, 11, '#b45fff', bl); BLUSH(40, -128); CROWN(34, -172, 0.82); GEM(30, -108, 6, '#ff7ae8');
+      [[84, -74, 0], [-104, -150, 2.4]].forEach(([x, y, p]) => { X.save(); X.translate(x, y + Math.sin(t * 2.2 + p) * 7); X.rotate(Math.sin(t * 1.4 + p) * 0.16); P9('M-17 -28H17Q20 -28 20 -25V25Q20 28 17 28H-17Q-20 28 -20 25V-25Q-20 -28 -17 -28Z', '#2b1b6a'); P9('M-14 -22H14V22H-14Z', '', 2, '#ffc93a'); P9('M0 -14L4 -4L14 0L4 4L0 14L-4 4L-14 0L-4 -4Z', '#ffe27a', 1.6); X.restore(); });
+    },
+    /* 碎岩霸王龙：绿色身体、橙色背刺、宝石背带和行囊 */
+    rex(t, s, bl) {
+      P9(`M-34 -66C-70 -62 -96 -82 -112 ${-118 + s * 4}C-102 -60 -84 -28 -30 -26Z`, '#79c93a');
+      [[-100, -100, -40], [-84, -76, -26], [-46, -112, -36], [-24, -132, -22], [-4, -152, -30]].forEach(([x, y, a]) => { X.save(); X.translate(x, y); X.rotate((a * Math.PI) / 180); P9('M-12 6Q-8 -18 2 -22Q10 -10 13 6Z', '#ff8a2a'); X.restore(); });
+      P9('M-44 -20C-52 -42 -36 -58 -20 -50L-14 -8Q-14 2 -26 2H-48Q-52 -10 -40 -12Z', '#5aa82c');
+      P9('M-44 -70C-46 -124 -6 -146 22 -150C52 -126 56 -60 32 -30C2 -8 -40 -26 -44 -70Z', '#8fd83f');
+      P9('M22 -122C52 -108 52 -52 28 -34C6 -26 -6 -48 0 -72C4 -96 12 -112 22 -122Z', '#fff0bc', 2.4);
+      [-96, -78, -60].forEach((y) => L9(`M8 ${y}Q24 ${y + 6} 44 ${y - 1}`, '#e0bc6a', 2.4));
+      P9('M0 -56C26 -62 36 -40 24 -24L30 -6Q34 2 22 2H-6Q-10 -6 0 -10Q-14 -28 0 -56Z', '#8fd83f');
+      [[8, 1], [17, 1], [26, 1]].forEach(([x, y]) => P9(`M${x} ${y}L${x + 4} ${y - 9}L${x + 8} ${y}Z`, '#fff', 1.6));
+      P9('M-52 -104Q-28 -118 -6 -104L-8 -66Q-30 -54 -50 -68Z', '#c8642a'); P9('M-52 -104Q-28 -118 -6 -104L-12 -88Q-30 -80 -46 -88Z', '#e0833a', 2.6); GEM(-29, -88, 5, '#7affc0');
+      L9('M-8 -112Q22 -94 42 -96', '#7a3a1a', 9); GEM(40, -96, 7, '#ff5a6a');
+      P9(`M30 -86Q54 -92 60 ${-76 + s * 3}Q52 ${-68 + s * 3} 46 ${-74 + s * 3}Q38 -68 28 -72Z`, '#79c93a');
+      P9('M-4 -160C-6 -204 30 -218 56 -206C70 -196 96 -198 104 -180Q108 -162 92 -158L50 -150Q14 -130 -4 -160Z', '#8fd83f');
+      P9('M48 -160Q76 -150 98 -160Q96 -134 70 -132Q52 -136 48 -160Z', '#b0243c');
+      P9('M54 -158l6 10l7 -8l7 9l7 -10l7 7l6 -10Z', '#fff', 1.8); P9('M46 -150Q58 -118 92 -140Q78 -120 58 -122Q40 -128 36 -150Z', '#79c93a');
+      C9(93, -185, 2.6, 3.4, O, 0); EYE(38, -184, 13, '#ff9a1a', bl, 1); BLUSH(54, -164, 10);
+      [[10, -208], [28, -214]].forEach(([x, y]) => P9(`M${x - 8} ${y + 8}Q${x - 4} ${y - 12} ${x + 4} ${y - 12}L${x + 9} ${y + 5}Z`, '#ff8a2a'));
+    },
+    /* 年兽：舞狮造型、金角、红绸、宝石项圈 */
+    nian(t, s, bl) {
+      [[-66, -132, 1.5], [-76, -104, 1.9]].forEach(([x, y, k], i) => C9(x + Math.sin(t * 3 + i) * 5, y, 17 - i * 3, 17 - i * 3, i ? '#ffd34d' : '#fff3e2'));
+      L9(`M-40 -74Q-66 -80 -70 ${-108 + s * 3}`, O, 17); L9(`M-40 -74Q-66 -80 -70 ${-108 + s * 3}`, '#ff5a2a', 11);
+      [[-38, '#c8281c'], [18, '#c8281c']].forEach(([x, c]) => P9(`M${x} -46L${x - 2} -8Q${x - 2} 0 ${x + 10} 0H${x + 22}Q${x + 22} -14 ${x + 18} -46Z`, c));
+      P9('M-52 -68C-54 -112 -8 -118 26 -104C52 -82 46 -40 14 -34C-22 -26 -50 -38 -52 -68Z', '#ff4a2a');
+      [[-36, -82], [-24, -62], [-8, -88]].forEach(([x, y]) => L9(`M${x - 11} ${y}Q${x} ${y + 13} ${x + 11} ${y}`, '#ffd34d', 4));
+      [[-22, '#ff5a2a'], [34, '#ff5a2a']].forEach(([x, c]) => { P9(`M${x} -52Q${x - 8} -26 ${x - 4} -14L${x - 2} -6Q${x + 10} 4 ${x + 26} -2L${x + 20} -52Z`, c); P9(`M${x - 6} -18q6 9 13 2q6 9 13 1q5 6 9 -1L${x + 25} -2Q${x + 10} 6 ${x - 3} -4Z`, '#fff3e2', 2.4); });
+      P9(`M-8 -128C-46 -138 -56 -110 -84 ${-116 + s * 7}Q-64 -94 -82 ${-74 + s * 5}C-48 -80 -34 -100 -4 -100Z`, '#e8232f');
+      [[-6, -168], [2, -132], [24, -108], [58, -100], [92, -112], [104, -142]].forEach(([x, y]) => C9(x, y, 17, 17, '#fff3e2'));
+      [[14, -196, -30], [76, -200, 28]].forEach(([x, y, a]) => { X.save(); X.translate(x, y); X.rotate((a * Math.PI) / 180); P9('M-11 16Q-14 -14 2 -30Q2 -10 13 14Z', '#ffc93a'); L9('M-8 4Q0 8 8 2', '#c8861a', 2.4); X.restore(); });
+      C9(46, -154, 54, 50, '#ff4a2a'); P9('M8 -182Q26 -212 46 -200Q66 -214 86 -182Q66 -188 46 -176Q26 -188 8 -182Z', '#fff3e2', 2.6); GEM(47, -190, 7, '#7affc0');
+      EYE(26, -160, 14, '#1fbf8a', bl); EYE(68, -160, 14, '#1fbf8a', bl); L9('M8 -178Q24 -190 40 -176', '#ffc93a', 7); L9('M54 -176Q70 -190 88 -178', '#ffc93a', 7);
+      P9('M16 -126Q46 -142 84 -128Q84 -106 50 -104Q20 -106 16 -126Z', '#fff3e2'); C9(50, -139, 16, 11, '#ff7a6a'); C9(44, -143, 4, 2.6, '#fff', 0);
+      P9('M30 -122Q50 -96 72 -122Q52 -114 30 -122Z', '#8a1028', 2.6); P9('M36 -119l4 8l5 -6Z', '#fff', 1.4); P9('M58 -117l5 7l4 -9Z', '#fff', 1.4); BLUSH(8, -138, 10); BLUSH(86, -140, 10);
+      L9('M4 -110Q42 -86 88 -108', '#ffc93a', 9); GEM(46, -96, 9, '#2ad89a');
+    },
+    /* 深海巨章：粉紫大章鱼、金冠、卷曲触手 */
+    kraken(t, s, bl) {
+      const arm = (x, dx, k, c) => { X.save(); X.translate(x, -62); const w = Math.sin(t * 2.4 + k) * 7; P9(`M-15 -6C${-12 + dx * 0.3} 34 ${dx * 0.7} 62 ${dx + w} 52C${dx * 1.3 + w} 44 ${dx * 1.25 + w} 26 ${dx * 1.05 + w} 30C${dx * 1.12 + w} 40 ${dx * 0.9} 46 ${dx * 0.72} 38C${dx * 0.45} 28 ${10 + dx * 0.2} 14 16 -8Z`, c); [[0.18, 20], [0.42, 38], [0.68, 46]].forEach(([q, y]) => C9(dx * q, y, 4, 3.2, '#ffd6f4', 1.6)); X.restore(); };
+      arm(-40, -44, 0, '#c41c9c'); arm(40, 46, 2, '#c41c9c'); arm(-12, -30, 4, '#c41c9c'); arm(14, 34, 5, '#c41c9c'); arm(-44, -62, 1, '#f03ac0'); arm(46, 60, 3, '#f03ac0'); arm(-4, -14, 2.5, '#f03ac0');
+      P9('M-62 -92C-74 -214 74 -214 62 -92C58 -56 30 -44 0 -44C-30 -44 -58 -56 -62 -92Z', '#f03ac0');
+      P9('M-50 -108C-56 -170 -26 -188 -6 -188C-30 -168 -38 -144 -36 -106Z', '#ff8ade', 0);
+      [[-32, -164, 8], [-46, -132, 5], [34, -170, 6], [46, -148, 4]].forEach(([x, y, r]) => C9(x, y, r, r, '#ffd6f4', 2));
+      EYE(-14, -108, 17, '#8a3aff', bl, 1); EYE(34, -108, 17, '#8a3aff', bl, -1); BLUSH(-38, -82, 11); BLUSH(54, -84, 9);
+      P9('M-2 -80Q11 -64 26 -80Q12 -74 -2 -80Z', '#7a0c50', 2.6); P9('M14 -76l4 6l3 -8Z', '#fff', 1.4);
+      CROWN(0, -194, 1.35); L9('M-42 -58Q0 -38 44 -58', '#ffc93a', 7); GEM(2, -48, 8, '#5af0ff');
+    },
+    /* 冰霜猛犸：冰蓝长毛象、冰刺、冰凌裙边、象牙 */
+    mammoth(t, s, bl) {
+      const leg = (x, c) => { P9(`M${x} -62L${x - 2} -8Q${x - 2} 0 ${x + 10} 0H${x + 24}Q${x + 34} -2 ${x + 32} -10L${x + 30} -62Z`, c); [4, 14, 24].forEach((d) => P9(`M${x + d - 2} -1Q${x + d + 2} -11 ${x + d + 7} -1Z`, '#fff', 1.6)); };
+      [[-72, -148, -30, 0.8], [-50, -166, -14, 1.15], [-24, -174, 0, 1.35], [2, -166, 16, 1]].forEach(([x, y, a, k]) => { X.save(); X.translate(x, y); X.rotate((a * Math.PI) / 180); X.scale(k, k); P9('M-11 14L-2 -34L12 14Z', '#c8f4ff'); P9('M-2 -30L-4 10H-9Z', '#fff', 0); X.restore(); });
+      L9(`M-84 -108Q-102 -100 -100 ${-80 + s * 4}`, O, 9); C9(-100, -76 + s * 4, 8, 10, '#e8fbff');
+      leg(-68, '#4fa8e8'); leg(4, '#4fa8e8');
+      P9('M-88 -96C-92 -170 -30 -182 14 -164C52 -140 50 -72 20 -54C-20 -34 -84 -46 -88 -96Z', '#9fdcff');
+      P9('M-74 -118C-70 -152 -44 -164 -22 -164C-48 -150 -58 -134 -60 -112Z', '#d6f3ff', 0);
+      P9('M-86 -76Q-34 -58 30 -72L26 -54l-7 22l-8 -18l-9 24l-9 -22l-10 20l-9 -20l-10 22l-9 -24l-10 18l-8 -24l-7 14Z', '#e8fbff', 2.6);
+      leg(-44, '#6fc0f4'); leg(30, '#6fc0f4');
+      C9(40, -126, 48, 46, '#b6e6ff');
+      P9(`M64 -126C96 -122 88 -76 100 -60C106 -50 118 -56 114 ${-70 + s * 3}Q126 ${-72 + s * 3} 128 ${-62 + s * 3}C128 -34 92 -28 78 -52C66 -74 68 -94 50 -102Z`, '#b6e6ff');
+      [[80, -110, 92, -112], [80, -92, 91, -96], [82, -74, 93, -80]].forEach(([a, b, c, d]) => L9(`M${a} ${b}Q${(a + c) / 2} ${b + 4} ${c} ${d}`, '#6fc0f4', 2.4));
+      P9('M52 -98C58 -62 98 -62 112 -92C96 -82 76 -80 68 -104Z', '#fff7e0'); L9('M88 -79l8 7', '#ffc93a', 6);
+      C9(6, -124, 27, 34, '#9fdcff', 3.2, -0.3); C9(8, -121, 16, 23, '#ffc9e6', 2.4, -0.3);
+      P9('M14 -164Q28 -190 44 -178Q62 -190 72 -164Q44 -156 14 -164Z', '#fff'); EYE(52, -134, 12, '#2a7cff', bl, 1); BLUSH(44, -112, 10); CROWN(44, -180, 0.8); GEM(34, -82, 7, '#5af0ff');
+    },
+    /* 千年树妖：树干身体、枝条手臂、橙黄树冠和蘑菇 */
+    treant(t, s, bl) {
+      const br = (d, w) => { L9(d, O, w + 6); L9(d, '#a8622a', w); };
+      br(`M-26 -102Q-64 -96 -80 ${-122 + s * 5}`, 15); br(`M-70 ${-110 + s * 3}Q-86 -96 -98 ${-100 + s * 5}`, 8); br(`M26 -102Q64 -92 84 ${-118 - s * 5}`, 15); br(`M72 ${-106 - s * 3}Q90 -92 102 ${-94 - s * 5}`, 8);
+      [[-82, -126], [86, -122]].forEach(([x, y], i) => P9(`M${x} ${y + (i ? -s : s) * 5}q-4 -24 16 -26q4 20 -16 26Z`, '#7ac93a', 2.4));
+      P9('M-34 -162C-26 -112 -30 -56 -38 -30Q-46 -10 -68 0H-30Q-22 -14 -14 -6Q-6 4 6 -6Q14 -14 22 0H68Q44 -10 38 -30C30 -56 26 -112 34 -162Z', '#b9702f');
+      [[-20, -150, -40], [18, -70, -24], [-22, -56, -22]].forEach(([x, y, d]) => L9(`M${x} ${y}q4 ${-d / 2} 0 ${-d}`, '#7a421a', 3));
+      [[-58, -178, 34], [56, -176, 36], [-28, -212, 40], [30, -214, 38], [0, -182, 46]].forEach(([x, y, r], i) => { C9(x + Math.sin(t * 1.5 + i) * 2, y, r, r * 0.92, ['#ff8a1f', '#ff9d24', '#ffc62a', '#ff7a1a', '#ffae2a'][i]); C9(x - r * 0.35, y - r * 0.4, r * 0.28, r * 0.18, '#fff2a8', 0, -0.5); });
+      [[-60, -184], [48, -200], [58, -160]].forEach(([x, y]) => { P9(`M${x - 4} ${y}h8v9h-8Z`, '#fff3e2', 2); P9(`M${x - 11} ${y + 1}Q${x} ${y - 17} ${x + 11} ${y + 1}Z`, '#ff4a5a', 2.4); C9(x - 3, y - 4, 2, 2, '#fff', 0); C9(x + 4, y - 2, 1.5, 1.5, '#fff', 0); });
+      EYE(-6, -122, 13, '#9ae02a', bl, 1); EYE(28, -122, 13, '#9ae02a', bl, -1); BLUSH(-22, -98, 9); BLUSH(38, -98, 7);
+      P9('M-6 -88Q12 -66 30 -88Q12 -82 -6 -88Z', '#5a2a10', 2.8); P9('M2 -84l4 7l4 -6Z', '#fff3e2', 1.4);
+      CROWN(0, -232, 1.15); L9('M-28 -54Q0 -40 30 -54', '#ffc93a', 7); GEM(2, -46, 8, '#7affc0');
+    },
+  };
+  const TOP = { crow: 190, rex: 220, nian: 218, kraken: 226, mammoth: 196, treant: 262 };
+  Object.keys(ART).forEach((k) => {
+    const d0 = MD[k];
+    MD[k] = (t, m) => {
+      if (m && (m.ride || m.pet) || rgOff) return d0(t, m);
+      const h = (m && m.d && m.d.h) || MOB[k].h, z = h / TOP[k], s = Math.sin(t * 2.4), hit = m && m.at > 0 ? Math.sin(Math.min(Math.PI, m.at * 7)) : 0;
+      X.save(); X.scale(z, z); X.translate(hit * 12, 0); X.rotate(hit * 0.05); X.scale(1 - s * 0.008, 1 + s * 0.016); ART[k](t, s, t % 3.4 < 0.13); X.restore();
+    };
+  });
+}
+
 </script>
 </body>
 </html>
