@@ -968,7 +968,7 @@ body.dskr{--nb:calc(46px + max(13px,env(safe-area-inset-bottom,0px)*.62))}.dskr 
 .pk9s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.pk9s button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:16px;border:3px solid #fff;color:#fff;opacity:.55}.pk9s .r{background:linear-gradient(#ff7a6a,#d11f2a)}.pk9s .g{background:linear-gradient(#52d27a,#16924a)}.pk9s .on{opacity:1;outline:3px solid #ffd34d}.pk9s b{font-size:19px}.pk9s small{font-size:12px;line-height:1.35}
 #iv9{position:fixed;left:50%;top:calc(var(--tp,110px) + 64px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;width:min(94vw,390px);box-sizing:border-box;padding:8px 10px;border-radius:16px;background:#fffaf0;border:3px solid #ffd34d;box-shadow:0 5px 16px #0006;color:#3a2a18}#iv9 .x{flex:1;min-width:0}#iv9 small{display:block;font-size:12px}#iv9 button{padding:8px 10px;font-size:13px;white-space:nowrap}
 .eglk{text-align:center}.eglk>img{width:112px;height:112px;animation:fwb 1.6s infinite}.eglk h3{margin:2px 0 4px}.egpr{display:grid;gap:5px;margin:10px 0;text-align:left}.egpr div{display:flex;align-items:center;gap:8px;padding:6px 11px;border-radius:11px;background:color-mix(in srgb,var(--k) 14%,#fff);border:1.5px solid color-mix(in srgb,var(--k) 45%,#fff)}.egpr i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--k);box-shadow:0 0 6px var(--k)}.egpr span{flex:1;font-weight:700;color:#3a2a18}.egpr b{color:color-mix(in srgb,var(--k) 80%,#000);font-size:16px}
-#mtg9{position:fixed;left:50%;top:calc(var(--tp,110px) + 128px);transform:translateX(-50%);z-index:55;pointer-events:none;display:grid;gap:6px;width:212px}.mtc{display:flex;align-items:center;gap:8px;padding:6px 11px 6px 7px;border-radius:15px;background:#fffaf0f2;border:2.5px solid #ffd34d;box-shadow:0 3px 10px #0005;color:#3a2a18}.mtc.ok{border-color:#3fbf5a;background:#f1fff0f5}.mtc.hot{animation:fwb .35s}.mti{flex:none;width:42px;height:42px;display:grid;place-items:center;font-size:30px}.mti img,.mti canvas,.mti ic-n{width:42px;height:42px}.mtc div{flex:1;min-width:0}.mtc b{display:block;font-size:13.5px;line-height:1.25}.mtc u{text-decoration:none;color:#d3122a}.mtc small{font-size:11.5px}.mtc i{display:block;height:5px;border-radius:3px;background:#0002;overflow:hidden}.mtc s{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ffc62e,#ff8a1f)}
+#mtg9{position:fixed;left:50%;top:calc(var(--tp,110px) + 128px);transform:translateX(-50%);z-index:20;pointer-events:none;display:grid;gap:6px;width:212px}.mtc{display:flex;align-items:center;gap:8px;padding:6px 11px 6px 7px;border-radius:15px;background:#fffaf0f2;border:2.5px solid #ffd34d;box-shadow:0 3px 10px #0005;color:#3a2a18}.mtc.ok{border-color:#3fbf5a;background:#f1fff0f5}.mtc.hot{animation:fwb .35s}.mti{flex:none;width:42px;height:42px;display:grid;place-items:center;font-size:30px}.mti img,.mti canvas,.mti ic-n{width:42px;height:42px}.mtc div{flex:1;min-width:0}.mtc b{display:block;font-size:13.5px;line-height:1.25}.mtc u{text-decoration:none;color:#d3122a}.mtc small{font-size:11.5px}.mtc i{display:block;height:5px;border-radius:3px;background:#0002;overflow:hidden}.mtc s{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ffc62e,#ff8a1f)}
 @media (orientation:landscape){#mtg9{top:calc(var(--tp,60px) + 8px)}}
 
 #pn.raw .sheet.cw9{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;width:min(96vw,460px);height:min(calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),720px);max-height:none;padding:12px 13px;box-sizing:border-box;overflow:hidden}
@@ -5553,11 +5553,11 @@ function build(id) {
   if (m.bossMob || (m.tower && !m.wt)) W.plats.push({ x1: 150, x2: 400, y: GY - TIERH }, { x1: 900, x2: 1150, y: GY - TIERH }, { x1: 480, x2: 820, y: GY - TIERH * 2 });
   else if (m.town) { }
   else
-    for (let t = 1; t <= (m.big9 ? 4 : 3); t++)
+    for (let t = 1; t <= (m.big9 ? 2 : 3); t++)
       for (let x = 170 + r() * 160; x < m.w - 330; ) {
         const L = 270 + r() * 230;
         if (r() > 0.1 * t) W.plats.push({ x1: Math.round(x), x2: Math.round(Math.min(x + L, m.w - 120)), y: GY - TIERH * t });
-        x += L + 95 + r() * 90;
+        x += L + 95 + r() * 90 + (m.big9 ? 110 : 0);
       }
   W.plats.slice(1).forEach((p, i) => {
     const x = Math.round(p.x1 + 34 + (p.x2 - p.x1 - 68) * (i % 2 ? 0.18 + r() * 0.2 : 0.62 + r() * 0.2));
@@ -5572,7 +5572,7 @@ function build(id) {
   if (m.l) W.ports.push({ x: m.bossMob ? 90 : 70, to: m.l, d: 'l' });
   if (m.r) W.ports.push({ x: m.w - 70, to: m.r, d: 'r' });
   if (m.boss) W.ports.push({ x: m.w * 0.5, to: m.boss, d: 'b' });
-  if (m.mobs && m.mobs.length) for (let i = 0; i < (m.big9 ? 30 : 17); i++) spawn();
+  if (m.mobs && m.mobs.length) for (let i = 0; i < (m.big9 ? 22 : 17); i++) spawn();
   if (m.bossMob && !bossLeft(m.ch)) mob(m.bossMob, m.w * 0.62, W.plats[0]);
 }
 /** 首领打倒后 8 小时才复活（每个首领分开算，服务器也会检查）。返回还剩几秒 */
@@ -5590,15 +5590,17 @@ function mob(k, x, pl, mul = 1, lv = 0) {
   return o;
 }
 function spawn() {
-  const m = MAP[W.id];
+  const m = MAP[W.id], two = m.big9 && m.mobs.length > 1 && m.mobs[0] != m.mobs[1], half = W.w / 2;
+  // 两种小怪分两边：第一种在前半段，第二种在后半段，哪边少就补哪边
+  let z = -1; if (two) { const n = [0, 0]; W.mobs.forEach((q) => { if (!q.dead && q.k == m.mobs[0]) n[0]++; else if (!q.dead && q.k == m.mobs[1]) n[1]++; }); z = n[0] <= n[1] ? 0 : 1; }
+  const lo = z == 1 ? half + 30 : 0, hi = z == 0 ? half - 30 : W.w;
   // 平台越长怪越多，但一个平台不超过 4 只
-  const c = W.plats.map((p) => ({ p, n: W.mobs.filter((q) => q.pl == p && !q.dead).length })).filter((q) => q.n < Math.min(4, (q.p.x2 - q.p.x1) / 150) || (q.p.g && q.n < 7));
+  const c = W.plats.map((p) => ({ p, a: Math.max(p.x1 + 40, lo, p.g ? 220 : 0), b: Math.min(p.x2 - 40, hi, p.g ? W.w - 220 : W.w), n: W.mobs.filter((q) => q.pl == p && !q.dead && q.x >= lo && q.x <= hi).length }))
+    .filter((q) => q.b > q.a && (q.n < Math.min(4, (q.p.x2 - q.p.x1) / 150) || (q.p.g && q.n < (two ? 8 : m.big9 ? 14 : 7))));
   if (!c.length) return;
-  const p = pick1(c).p;
-  let x = R1(p.x1 + 40, p.x2 - 40);
-  if (p.g) x = clamp(x, 220, W.w - 220);
+  const q = pick1(c), p = q.p, x = R1(q.a, q.b);
   if (mode == 'play' && Math.abs(x - P.x) < 130 && Math.abs(p.y - P.y) < 60) return;
-  mob(m.mobs[Math.random() < 0.55 ? 0 : 1], x, p);
+  const o = mob(m.mobs[z < 0 ? (Math.random() < 0.55 ? 0 : 1) : z], x, p); if (o && two) o.zx = [lo, hi];
 }
 function goMap(id, from) {
   if (!MAP[id]) id = 'town';
@@ -5931,7 +5933,7 @@ function act() { const a = P.act; if (!a || P.dead) return false; if (a.k == 'po
 const calm = (m) => !m.d.boss && (!(m.aggro > 0) || !!(AQ && NAV && W.id != NAV.map)); // 赶路换地图时一律不打你
 function stepM(dt) {
   const m0 = MAP[W.id];
-  if (m0.mobs && m0.mobs.length && (W.spawnT += dt) > 1.6) { W.spawnT = 0; const big = m0.big9 ? 1.7 : 1; if (W.mobs.length < 17 * big) spawn(); if (W.mobs.length < 10 * big) spawn(); }
+  if (m0.mobs && m0.mobs.length && (W.spawnT += dt) > 1.6) { W.spawnT = 0; const big = m0.big9 ? 1.3 : 1; if (W.mobs.length < 17 * big) spawn(); if (W.mobs.length < 10 * big) spawn(); }
   if (m0.bossMob) { stepBoss(dt); if (MAP[W.id] != m0) return; }
   if (m0.bossMob && !W.boss && !W.bout && mode == 'play' && !bossLeft(m0.ch)) { mob(m0.bossMob, W.w * 0.62, W.plats[0]); banner(MOB[m0.bossMob].n + ' 再次出现！', '看准红圈和飞弹再闪'); sfx('bossup'); }
   for (let i = W.mobs.length; i--; ) {
@@ -6226,7 +6228,7 @@ function draw() {
   W.ports.forEach((p) => { if (M.vl || !vis(p.x)) return; const c = p.d == 'b' ? '#ff4d4d' : '#7dd3fc'; for (let i = 0; i < 4; i++) { X.globalAlpha = 0.2 + i * 0.1; el(X, p.x, GY - 44, 34 - i * 7 + Math.sin(t * 4 + i) * 2, 48 - i * 9, i % 2 ? '#fff' : c); } X.globalAlpha = 1; for (let i = 0; i < 5; i++) { const k = (t * 0.6 + i / 5) % 1; X.globalAlpha = 1 - k; el(X, p.x + Math.sin(i * 2 + t * 2) * 22, GY - k * 88, 2.5, 2.5, '#fff'); } X.globalAlpha = 1; txt((p.d == 'l' ? '◀ ' : '') + MAP[p.to].n + (p.d == 'r' ? ' ▶' : ''), clamp(p.x, W.cx + 60, Math.max(W.cx + 60, W.cx + VW - 60)), GY - 104, 14, '#fff', '#0009'); });
   if (M.town && !M.spa && !M.vl && evOn()) xmasTree(1190, GY, t);
   if (M.town) npcs().forEach((n) => { if (!vis(n.x)) return; const fc = mode == 'play' && P.x < n.x ? -1 : 1; actD('n' + n.id, n.x, GY, [110, 190, 34], String(fc), 0.14, () => { drawChar(n.x, GY, { npc: 1, look: n.look, face: mode == 'play' && P.x < n.x ? -1 : 1, anim: 'idle', t: t + n.x, at: 0, wt: n.wt == null ? -1 : n.wt, wk: n.wk, hat: -1, top: -1, cape: n.id == 'tower' ? 5 : -1, shoe: -1, job: 'nov', cos: n.cos, acc: n.acc }); plate(n.x, GY, n.n, 'yellow'); }); const q = n.id == 'chief' && S && questMark(); txt(q || n.tag, n.x, GY - 88 + (q ? Math.sin(t * 5) * 3 : 0), q ? 26 : 12, q ? '#fde047' : '#e2e8f0', '#0008'); });
-  m3b = 2; vBack(t); drawPools(t); if (M.vl == 1) fm9Draw(t);
+  m3b = 2; vBack(t); drawPools(t); if (M.vl == 1) fm9Draw(t); if (M.town && window.stDraw9) stDraw9();
   W.warn.forEach((w) => warnD(w, t));
   W.mobs.forEach((m) => {
     if (!vis(m.x, 150)) return;
@@ -19916,24 +19918,38 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
 
   /* ---- 7 地图放大 1.6 倍、加一层平台、怪更多 ---- */
   const field = (M) => M && M.mobs && M.mobs.length && !M.town && !M.tower && !M.bossMob && !M.spa && !M.vl && !M.dg && !M.wb && !M.wt && !M.gw && M.sw == null;
-  Object.values(MAP).forEach((M) => { if (field(M) && M.w >= 1200) { M.w = Math.round(M.w * 1.6); M.big9 = 1; } });
-  /* ---- 自动范围：只打开启自动时周围这一块里的怪 ---- */
-  const RX = 520, RY = TIERH * 2 + 30; let ANC = null;
-  const ranged = () => AUTO && !AQ && MAP[W.id] && MAP[W.id].big9 && ANC && ANC.w == W.id;
-  const inR = (q) => Math.abs(q.x - ANC.x) <= RX && Math.abs((q.pl ? q.pl.y : q.y) - ANC.y) <= RY;
-  { const a0 = aiPick; aiPick = (A, dt, good, any) => { if (!ranged()) return a0(A, dt, good, any); const all = W.mobs; if (A.m && !inR(A.m)) A.m = null; W.mobs = all.filter(inR);
-    try { const m = a0(A, dt, good, any); if (!m && P.on && Math.abs(P.x - ANC.x) > 60) K[ANC.x > P.x ? 'r' : 'l'] = 1; return m; } finally { W.mobs = all; } }; }
-  { const t0 = tapAt; tapAt = (e) => { ANC = null; return t0(e); }; }
-  addEventListener('keydown', (e) => { if (/Arrow|^Key[AWSD]$/.test(e.code)) ANC = null; });
-  addEventListener('pointerdown', (e) => { const c = e.target.closest && e.target.closest('#ctl [data-k]'); if (c && /^(l|r|u|d|jp|auto)$/.test(c.dataset.k)) ANC = null; }, true);
-  { const h0 = drawHaz; drawHaz = (t) => { h0(t); if (!ranged()) return; X.save(); X.setLineDash([10, 10]); X.lineWidth = 2; X.strokeStyle = '#ffffff99'; X.strokeRect(ANC.x - RX, ANC.y - RY - 60, RX * 2, Math.min(GY + 8, ANC.y + RY) - (ANC.y - RY - 60)); X.restore(); }; }
+  Object.values(MAP).forEach((M) => { if (field(M) && M.w >= 1200) { M.w = Math.round(M.w * 1.3); M.big9 = 1; } });
+  /* 只有一种小怪的地图，从同一章（不行就前面几章）借第二种 */
+  { const keys = Object.keys(MAP).filter((k) => MAP[k].big9);
+    keys.forEach((k) => { const M = MAP[k]; if (M.mobs.length > 1 && M.mobs[0] != M.mobs[1]) return; const a = M.mobs[0];
+      let b = null; for (let d = 0; d < 6 && !b; d++) keys.some((j) => { const N = MAP[j]; if (N.ch != M.ch - d) return false; const x = N.mobs.find((y) => y != a && MOB[y] && !MOB[y].boss); if (x) b = x; return !!x; });
+      if (b) M.mobs = [a, b]; }); }
+  /* ---- 挂机：全图打怪，可以只打其中一种（每张图分开记） ---- */
+  const huntOf = () => (S && S.hunt && S.hunt[W.id]) || '';
+  { const a0 = aiPick; aiPick = (A, dt, good, any) => { const k = AUTO && !AQ ? huntOf() : ''; if (!k) return a0(A, dt, good, any); const all = W.mobs, M = MAP[W.id];
+    if (A.m && A.m.k != k) A.m = null; W.mobs = all.filter((q) => q.k == k);
+    try { const m = a0(A, dt, good, any); if (!m && P.on && M.big9 && (k == M.mobs[0] || k == M.mobs[1])) { const tx = W.w * (k == M.mobs[0] ? 0.25 : 0.75); if (Math.abs(P.x - tx) > 240) K[tx > P.x ? 'r' : 'l'] = 1; } return m; } finally { W.mobs = all; } }; }
+  { const s0 = stepM; stepM = (dt) => { s0(dt); for (const m of W.mobs) if (m.zx && !m.dead && !m.aggro) { if (m.x < m.zx[0] + 20) { m.x = m.zx[0] + 20; m.face = 1; m.vx = Math.abs(m.vx); } else if (m.x > m.zx[1] - 20) { m.x = m.zx[1] - 20; m.face = -1; m.vx = -Math.abs(m.vx); } } }; }
+  { const h0 = drawHaz; drawHaz = (t) => { h0(t); const M = MAP[W.id]; if (!M || !M.big9 || W.tw || M.mobs[0] == M.mobs[1]) return; const x = W.w / 2, y = GY - 78;
+    X.save(); X.font = '800 15px sans-serif'; X.textAlign = 'center'; const t1 = '◀ ' + MOB[M.mobs[0]].n + '　｜　' + MOB[M.mobs[1]].n + ' ▶', w = X.measureText(t1).width + 26;
+    X.fillStyle = '#7c5a3a'; X.fillRect(x - 4, y + 10, 8, 68); X.fillStyle = '#fff6dd'; X.fillRect(x - w / 2, y - 16, w, 32); X.fillStyle = '#5b3b1e'; X.fillText(t1, x, y + 5); X.restore(); }; }
+  const hb = document.createElement('div'); hb.id = 'hunt9'; document.body.appendChild(hb);
+  const hl = (k) => (!k ? '全部小怪' : MOB[k] ? MOB[k].n : '全部小怪');
+  const opts = () => { const M = MAP[W.id]; return [''].concat([...new Set(M.mobs)], M.fb ? [M.fb] : []); };
+  let hbS = '', hbOpen = 0;
+  const hbDraw = () => { const M = W && MAP[W.id], on = mode == 'play' && me && !pnl && M && M.big9 && !W.tw; const k = on ? huntOf() : '', s = on ? [W.id, k, hbOpen].join() : ''; if (s == hbS) return; hbS = s; hb.style.display = on ? 'flex' : 'none'; if (!on) { hbOpen = 0; return; }
+    hb.innerHTML = (hbOpen ? opts().map((o) => `<button data-h="${o}" class="${o == k ? 'sel' : ''}">${o && o == M.fb ? '👑 ' : ''}${hl(o)}</button>`).join('') : '') + `<button data-o>🎯 ${hl(k)} ${hbOpen ? '▴' : '▾'}</button>`; };
+  hb.addEventListener('pointerdown', (e) => e.stopPropagation());
+  hb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-o')) hbOpen ^= 1; else { S.hunt = S.hunt || {}; S.hunt[W.id] = b.dataset.h; hbOpen = 0; if (P.ai) P.ai.m = null; P.tgt = null; if (AQ) stopAQ(); AUTO = 1; S.ab = 1; if ($('aut')) $('aut').classList.add('autoOn'); msg('🎯 挂机目标：' + hl(b.dataset.h)); saveSoon(1); } hbDraw(); });
+  setInterval(hbDraw, 300);
+  { const st = document.createElement('style'); st.textContent = '#hunt9{position:fixed;display:none;z-index:6;flex-direction:column;gap:5px;align-items:flex-start;left:10px;bottom:calc(196px + env(safe-area-inset-bottom))}#hunt9 button{font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:14px;border:2px solid #fff;background:#1f2a44cc;color:#fff;box-shadow:0 2px 6px #0005}#hunt9 button.sel{background:#f59e0b}@media (orientation:landscape) and (max-height:560px){#hunt9{bottom:calc(150px + env(safe-area-inset-bottom))}}'; document.head.appendChild(st); }
 
   /* ---- 瞬步：被动技能，自动打怪时闪到远处或别层的怪旁边，冷却 6 秒 ---- */
   const BL = { war: ['冲锋', '#ff7a4a'], mag: ['闪现', '#8a7cff'], bow: ['疾风步', '#4ade80'], thf: ['影步', '#6b5b95'], pir: ['钩索', '#38bdf8'], nov: ['瞬步', '#ffd23f'] }, bl = () => BL[me && jb(me.job)] || BL.nov;
   SKILL.blink = { get n() { return '瞬移·' + bl()[0]; }, get j() { return (me && me.job) || 'nov'; }, get c() { return bl()[1]; }, ty: 'pass', b: 'blink', ic: '💨', m: [0, 0], d: '自动打怪时，目标在别的楼层或太远，直接闪到它旁边（大地图生效）。不加点冷却 6 秒，每级缩短，满级 0.3 秒。' };
   const blink = () => {
     if (mode != 'play' || !AUTO || P.dead || P.go || (AQ && NAV && NAV.map != W.id) || !MAP[W.id].big9 || W.t < (P.bk9 || 0) && P.bk9 - W.t <= bkCd()) return;
-    const m = (P.tgt && !P.tgt.dead && P.tgt) || (P.ai && P.ai.m); if (!m || m.dead || !m.pl || !W.mobs.includes(m) || (ranged() && !inR(m))) return;
+    const m = (P.tgt && !P.tgt.dead && P.tgt) || (P.ai && P.ai.m); if (!m || m.dead || !m.pl || !W.mobs.includes(m)) return;
     if (m.pl == P.on && Math.abs(m.x - P.x) < 300) return; if (!P.on && !P.lad) return;
     const s = P.x < m.x ? -1 : 1, b = BASIC[jb(me.job)], gap = b[0] == 'melee' ? 50 : Math.min(150, b[1] * 0.5), [nm1, c] = bl();
     burst(P.x, P.y - 30, c, 16, 260); P.x = clamp(m.x + s * gap, m.pl.x1 + 12, m.pl.x2 - 12); P.y = m.pl.y; P.on = m.pl; P.lad = null; P.vx = 0; P.vy = 0; P.face = m.x >= P.x ? 1 : -1; if (P.ai) P.ai.on = null;
@@ -20030,7 +20046,6 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
     const { w, h, d } = lay, M = MAP[W.id], g = cv.getContext('2d');
     const y0 = Math.min(...W.plats.map((p) => p.y)) - 130, sx = w / W.w, sy = h / (GY + 30 - y0), X1 = (x) => x * sx, Y1 = (y) => (y - y0) * sy;
     const b = backdrop(w, h, d, y0); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(b, 0, 0); g.setTransform(d, 0, 0, d, 0, 0);
-    if (ranged() && ANC) { g.setLineDash([4, 3]); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(X1(ANC.x - RX), Y1(ANC.y - RY - 60), RX * 2 * sx, (RY * 2 + 60) * sy); g.setLineDash([]); }
     const put = (img, x, y, s, dot) => { if (img) g.drawImage(img, X1(x) - s / 2, Y1(y) - s, s, s); else { g.fillStyle = dot; g.beginPath(); g.arc(X1(x), Y1(y) - 3, 3, 0, TAU); g.fill(); } };
     let n = 0; W.mobs.forEach((m) => { if (m.dead) return; const boss = m.d.boss, s = boss ? (big ? 70 : 30) : big ? 30 : w > 150 ? 12 : 9; n++; put(MD[m.k] ? spr('m' + m.k, () => MD[m.k](1, null)) : null, m.x, m.y - (m.fy || 0), s, '#e11d48'); if (boss) { g.font = (big ? 18 : 11) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('👑', X1(m.x), Y1(m.y) - s - 1); } });
     W.others.forEach((o) => { g.fillStyle = '#2563eb'; g.strokeStyle = '#fff'; g.lineWidth = 1; g.beginPath(); g.arc(X1(o.x), Y1(o.y) - 4, big ? 6 : 3, 0, TAU); g.fill(); g.stroke(); });
@@ -20042,7 +20057,7 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   const loop = (ts) => { requestAnimationFrame(loop); try { if (ts - layT > 250) { layT = ts; place(); } /* 省性能：有怪时每秒 30 帧，没怪时每秒 8 帧 */ if (ts - drawT >= (W.mobs && W.mobs.length ? 31 : 120)) { drawT = ts; paint(); } } catch (e) { if (errN++ < 3) console.warn('minimap', e); } };
   requestAnimationFrame(loop);
 
-  { const s0 = step; step = (dt) => { if (mode == 'play' && me) { if (!AUTO || AQ || P.go || (ANC && ANC.w != W.id)) ANC = null; else if (!ANC && P.on && !AQ) ANC = { x: P.x, y: P.y, w: W.id }; } s0(dt); if (mode == 'play' && me) { grow(dt); blink(); } }; }
+  { const s0 = step; step = (dt) => { s0(dt); if (mode == 'play' && me) { grow(dt); blink(); } }; }
 })();
 
 /* v3.04 打怪奖励按伤害分：经验、金币按比例；扭蛋和物品归伤害最高的人；没出手的队友拿 30% 经验。只算真人的伤害，电脑玩家不分走 */
@@ -20157,6 +20172,87 @@ function end9(m, by, t) {
   { const g = upFx; upFx = (...a) => { if (!(FXS9 && inWorld())) g(...a); }; }
   window.fxSimple9 = () => { FXS9 = FXS9 ? 0 : 1; LS.s('r_fxs', FXS9); [...C.keys()].forEach(drop); rp(); msg(FXS9 ? '简化特效：开' : '简化特效：关'); };
   { const s0 = PN.set; PN.set = (...a) => { const r = s0(...a); r.h = `<div class=c><b>简化特效</b><div class=r style="margin:8px 0"><button class="${FXS9 ? 'on' : 'off'}" onclick="fxSimple9()">简化特效：${FXS9 ? '开' : '关'}</button></div><p class=m>手机卡的时候打开：地图里的翅膀和光环静止不动，衣服和转职的光效不显示，画面清晰度低一点。收藏页预览不变。只影响这台设备。</p></div>` + r.h; return r; }; }
+})();
+</script>
+<script>
+/* v3.10 战斗力前 10 上线公告 + 主城公会第一雕像 */
+(() => {
+  const css = document.createElement('style'); css.textContent = `#ann9{position:fixed;left:50%;top:calc(var(--tp,90px) + 60px);transform:translateX(-50%);z-index:75;pointer-events:none;width:min(94vw,460px);text-align:center}
+.an9{position:relative;overflow:hidden;border-radius:18px;padding:11px 14px;color:#fff;font-weight:900;border:3px solid #fff;animation:an9in .45s cubic-bezier(.2,1.6,.4,1);text-shadow:0 2px 4px #0009}
+.an9 b{display:block;font-size:19px}.an9 small{display:block;font-size:13.5px;margin-top:2px}.an9 u{text-decoration:none;color:#fff6a8;padding:0 3px}
+.an9::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,#fff0,#ffffffaa,#fff0);animation:an9sw 1.4s linear infinite}
+.an9.r1{background:linear-gradient(90deg,#ff3b5c,#ff9a1f,#ffd91f,#2fd06a,#22b8ff,#8a5cff,#ff4fd8,#ff3b5c);background-size:300% 100%;animation:an9in .45s cubic-bezier(.2,1.6,.4,1),an9rb 2s linear infinite;box-shadow:0 0 18px #ffd91f,0 0 44px #ff4fd8aa;padding:16px 14px}
+.an9.r1 b{font-size:24px}
+.an9.r2{background:linear-gradient(90deg,#ff5fa8,#ffa6d2,#ff5fa8);box-shadow:0 0 22px #ff6fb5}
+.an9.r3{background:linear-gradient(90deg,#0abab5,#6fe3df,#0abab5);box-shadow:0 0 22px #2fd6d0}
+.an9.r4{background:linear-gradient(90deg,#d5121f,#ff5a4d,#d5121f);box-shadow:0 0 18px #ff3b30}
+.an9 i{position:absolute;font-style:normal;animation:an9st 1.1s ease-in-out infinite;text-shadow:none}
+@keyframes an9in{from{transform:scale(.3);opacity:0}}@keyframes an9sw{to{left:130%}}@keyframes an9rb{to{background-position:300% 0}}@keyframes an9st{50%{transform:scale(1.7) rotate(40deg);opacity:.4}}`; document.head.appendChild(css);
+  const Q = []; let busy = 0;
+  const cn = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  const next = () => {
+    if (busy || !Q.length) return; busy = 1; const a = Q.shift(), k = a.rk, ms = k == 1 ? 6000 : 3500;
+    let e = $('ann9'); if (!e) { e = document.createElement('div'); e.id = 'ann9'; document.body.appendChild(e); }
+    const stars = Array.from({ length: k == 1 ? 12 : 5 }, (_, i) => `<i style="left:${(i * 83) % 96}%;top:${i % 2 ? 4 : 66}%;animation-delay:${(i % 5) * 0.17}s">✨</i>`).join('');
+    e.innerHTML = `<div class="an9 r${Math.min(4, k)}">${stars}<b>${k == 1 ? '👑 ' : ''}战斗力第${cn[k - 1]} <u>${esc9(a.n)}</u> 上线了</b><small>大家快来膜拜吧！</small></div>`;
+    sfx(k == 1 ? 'lvl' : 'claim'); setTimeout(() => { e.innerHTML = ''; busy = 0; next(); }, ms);
+  };
+  const esc9 = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  window.ann9 = (a) => { Q.push(a); next(); };
+  let since = 0, who = null, away = 0, polling = 0;
+  const online = () => me && !me.guest && sb && mode == 'play';
+  const hello = () => sb.rpc('rpg_hello', {}).then(() => poll(), () => {});
+  const poll = () => { if (!online() || polling || document.hidden) return; polling = 1; sb.rpc('rpg_anns', { p_since: since }).then((r) => { polling = 0; (r.data || []).forEach((a) => { if (a.id > since) { since = a.id; ann9(a); } }); }, () => { polling = 0; }); };
+  setInterval(() => { if (online() && who != me.id) { who = me.id; hello(); } if (!me || mode != 'play') who = null; }, 2000);
+  setInterval(poll, 15000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 600000 && online()) hello(); });
+
+  /* ---- 公会第一雕像 ---- */
+  const SX = 1890; let info = null, at = 0, img = null, key = '';
+  const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const load = () => {
+    if (!me || mode != 'play' || Date.now() - at < 60000) return; at = Date.now();
+    if (me.guest || !sb) { info = { guild: { name: '试玩公会' }, leader: { id: 'g', n: me.name || me.username || '小旅人', look: me.look, wear: me.wear }, done: me.stat9 == today() }; return; }
+    sb.rpc('rpg_statue', {}).then((r) => { if (!r.error) info = r.data; }, () => {});
+  };
+  setInterval(() => { if (mode == 'play' && me && W && W.id == 'town') load(); }, 3000);
+  const done = () => !!(info && info.done);
+  function build(L) {
+    const c = document.createElement('canvas'); c.width = 560; c.height = 560; const g = c.getContext('2d'), cos = L ? { ...cwear(L.wear || {}) } : {};
+    ['m', 'p', 't', 't2', 't3', 'f', 'a'].forEach((k) => delete cos[k]);
+    if (L) { const B = X; X = g; try { g.save(); g.translate(280, 500); g.scale(3, 3); drawChar(0, 0, { look: clook(L.look), face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos, noShadow: 1 }); g.restore(); } finally { X = B; }
+      g.globalCompositeOperation = 'source-atop'; const G = g.createLinearGradient(140, 150, 420, 500); G.addColorStop(0, '#ffe9a0c8'); G.addColorStop(0.5, '#f5b81fb0'); G.addColorStop(1, '#a96a00c8'); g.fillStyle = G; g.fillRect(0, 0, 560, 560); g.globalCompositeOperation = 'source-over'; }
+    return c;
+  }
+  window.stDraw9 = () => {
+    const x = SX; if (x < W.cx - 200 || x > W.cx + VW + 200) return; load();
+    const gd = info && info.guild, L = info && info.leader, k = JSON.stringify([L && L.id, L && L.look, L && L.wear]); if (k != key) { key = k; img = build(L); }
+    const box = (y, w, h, a, b) => { const G = X.createLinearGradient(x - w / 2, 0, x + w / 2, 0); G.addColorStop(0, a); G.addColorStop(0.45, '#fff'); G.addColorStop(1, b); X.fillStyle = G; X.fillRect(x - w / 2, y - h, w, h); X.strokeStyle = '#6b5a3a'; X.lineWidth = 1.5; X.strokeRect(x - w / 2, y - h, w, h); };
+    X.save();
+    const T = performance.now() / 1000; X.globalAlpha = 0.28 + 0.08 * Math.sin(T * 2); const R = X.createRadialGradient(x, GY - 105, 8, x, GY - 105, 105); R.addColorStop(0, '#fff3a0'); R.addColorStop(1, '#fff3a000'); X.fillStyle = R; X.fillRect(x - 105, GY - 210, 210, 210); X.globalAlpha = 1;
+    box(GY, 112, 16, '#b9a37a', '#8d7a55'); box(GY - 16, 92, 30, '#d9c79c', '#a8925f'); box(GY - 46, 104, 9, '#ffe08a', '#c8931c');
+    if (img) X.drawImage(img, x - 130, GY - 55 - 232, 260, 260);
+    X.textAlign = 'center'; X.fillStyle = '#5b3b0c'; X.font = '900 13px sans-serif'; X.fillText('公会第一', x, GY - 26);
+    const t1 = '🏆 ' + (gd ? gd.name : '虚位以待'), t2 = L ? '会长 ' + L.n : '';
+    X.font = '900 14px sans-serif'; const w = Math.max(X.measureText(t1).width, X.measureText(t2).width) + 22, ty = GY - 200;
+    X.fillStyle = '#3a2408dd'; X.fillRect(x - w / 2, ty - 18, w, L ? 40 : 24); X.fillStyle = '#ffd94a'; X.fillText(t1, x, ty - 1); if (L) { X.font = '800 12px sans-serif'; X.fillStyle = '#fff'; X.fillText(t2, x, ty + 16); }
+    if (gd && !done()) { X.font = '900 13px sans-serif'; X.fillStyle = '#fff'; X.strokeStyle = '#a33'; X.lineWidth = 3; const yy = ty - 26 + Math.sin(T * 4) * 3; X.strokeText('可膜拜 💎100', x, yy); X.fillText('可膜拜 💎100', x, yy); }
+    X.restore();
+  };
+  async function bow() {
+    if (!info || !info.guild) return msg('还没有公会上榜'); if (info.done) return msg('今天已经膜拜过了，明天再来');
+    let r;
+    if (me.guest) { if (me.stat9 == today()) return msg('今天已经膜拜过了，明天再来'); const x2 = Math.random() < 0.3, n = x2 ? 200 : 100; me.stat9 = today(); me.diamonds += n; r = { dia: n, x2, diamonds: me.diamonds }; gSave(); }
+    else { r = await apiW('rpg_statue_bow', {}, 1); if (!r) { at = 0; return; } me.diamonds = r.diamonds; }
+    info.done = true; hud(); sfx('claim'); P.face = SX > P.x ? 1 : -1;
+    for (let i = 0; i < 26; i++) fxA({ k: 'dot', x: SX + R1(-40, 40), y: GY - 110 + R1(-40, 30), vx: R1(-150, 150), vy: R1(-260, -60), c: i % 2 ? '#ffd94a' : '#9fe8ff', d: 0.9, r: 5 });
+    banner(r.x2 ? '暴击！钻石翻倍 💎' + r.dia : '膜拜成功 💎' + r.dia, '每天可以膜拜一次');
+  }
+  const near = () => W.id == 'town' && Math.abs(P.x - SX) < 74 && P.y > GY - 40;
+  let act9 = null;
+  { const f0 = findAct; findAct = () => { if (!near()) return f0(); const n = done() ? '今天已经膜拜过' : '膜拜公会第一'; if (!act9 || act9.n != n) act9 = { o: { n: 'st' }, k: 'statue', n }; return act9; }; }
+  { const a0 = act; act = () => { const a = P.act; if (a && !P.dead && a.k == 'statue') { bow(); return true; } return a0(); }; }
+  { const t0 = tapAt; tapAt = (e) => { const x = e.clientX / SCALE + W.cx, y = e.clientY / SCALE + W.cy; if (mode == 'play' && !P.dead && W.id == 'town' && Math.abs(x - SX) < 66 && y > GY - 215 && y < GY + 20) { P.go = { t: 0, x: SX - 40, pl: W.plats[0], act: () => { P.act = findAct(); act(); } }; P.ai = null; P.tgt = null; P.hold = 0; sfx('tap'); return; } return t0(e); }; }
 })();
 </script>
 <style id="ls9">
