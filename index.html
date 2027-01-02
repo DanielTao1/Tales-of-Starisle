@@ -5550,7 +5550,7 @@ function build(id) {
   if (m.bossMob || (m.tower && !m.wt)) W.plats.push({ x1: 150, x2: 400, y: GY - TIERH }, { x1: 900, x2: 1150, y: GY - TIERH }, { x1: 480, x2: 820, y: GY - TIERH * 2 });
   else if (m.town) { }
   else
-    for (let t = 1; t <= 3; t++)
+    for (let t = 1; t <= (m.big9 ? 4 : 3); t++)
       for (let x = 170 + r() * 160; x < m.w - 330; ) {
         const L = 270 + r() * 230;
         if (r() > 0.1 * t) W.plats.push({ x1: Math.round(x), x2: Math.round(Math.min(x + L, m.w - 120)), y: GY - TIERH * t });
@@ -5569,7 +5569,7 @@ function build(id) {
   if (m.l) W.ports.push({ x: m.bossMob ? 90 : 70, to: m.l, d: 'l' });
   if (m.r) W.ports.push({ x: m.w - 70, to: m.r, d: 'r' });
   if (m.boss) W.ports.push({ x: m.w * 0.5, to: m.boss, d: 'b' });
-  if (m.mobs && m.mobs.length) for (let i = 0; i < 17; i++) spawn();
+  if (m.mobs && m.mobs.length) for (let i = 0; i < (m.big9 ? 30 : 17); i++) spawn();
   if (m.bossMob && !bossLeft(m.ch)) mob(m.bossMob, m.w * 0.62, W.plats[0]);
 }
 /** 首领打倒后 8 小时才复活（每个首领分开算，服务器也会检查）。返回还剩几秒 */
@@ -5928,7 +5928,7 @@ function act() { const a = P.act; if (!a || P.dead) return false; if (a.k == 'po
 const calm = (m) => !m.d.boss && (!(m.aggro > 0) || !!(AQ && NAV && W.id != NAV.map)); // 赶路换地图时一律不打你
 function stepM(dt) {
   const m0 = MAP[W.id];
-  if (m0.mobs && m0.mobs.length && (W.spawnT += dt) > 1.6) { W.spawnT = 0; if (W.mobs.length < 17) spawn(); if (W.mobs.length < 10) spawn(); }
+  if (m0.mobs && m0.mobs.length && (W.spawnT += dt) > 1.6) { W.spawnT = 0; const big = m0.big9 ? 1.7 : 1; if (W.mobs.length < 17 * big) spawn(); if (W.mobs.length < 10 * big) spawn(); }
   if (m0.bossMob) { stepBoss(dt); if (MAP[W.id] != m0) return; }
   if (m0.bossMob && !W.boss && !W.bout && mode == 'play' && !bossLeft(m0.ch)) { mob(m0.bossMob, W.w * 0.62, W.plats[0]); banner(MOB[m0.bossMob].n + ' 再次出现！', '看准红圈和飞弹再闪'); sfx('bossup'); }
   for (let i = W.mobs.length; i--; ) {
@@ -18138,7 +18138,7 @@ const rng9 = (g) => { const v = gdV9(g); return [Math.max(1, Math.ceil(v / 6 - 1
 /** 我有哪些金币以外的材料：[编号, 数量] */
 const MTB9 = () => { const p = payI(), jz = p.jz || [0, 0, 0], sh = p.sh || [0, 0], tp = tpI(), gb = gemD().b || {}; return [...Object.entries((me.egi && me.egi.e) || {}).map(([k, n]) => ['eg:' + k, n]), ...SZK.map((k) => ['u:' + k, S.use[k] || 0]), ['u:bpill', S.use.bpill || 0], ['jg', p.jg || 0], ['j5', jz[0]], ['j10', jz[1]], ['j20', jz[2]], ['scr', p.scr || 0], ['scu', p.scu || 0], ['scb', p.scb || 0], ['pf', (me.pet && me.pet.pf) || 0], ['tp', tp[0]], ['tpf', tp[1]], ['ball', gemD().balls || 0], ['s1', sh[0]], ['s2', sh[1]], ...Object.entries(gb).map(([k, n]) => ['g:' + k, n]), ...Object.entries(p.sf || {}).filter(([k]) => cosOk(k)).map(([k, n]) => ['sf:' + k, n]), ...Object.entries(me.frags || {}).filter(([k]) => +k < 43).map(([k, n]) => ['fr:' + k, n])]; }, MTL9 = () => MTB9().filter((x) => x[1] > 0);
 const mtI9 = (p) => {
-  if (p.startsWith('eg:')) return ['🥚', ['普通', '稀有', '史诗', '传说', '神话', '蓝粉', '彩虹', '太空'][+p[4]] + EGN9[p[3]] + '扭蛋', ['#8a94a6', '#3b82f6', '#9b5de5', '#e08a00', '#e5393f', '#ff62c4', '#12b5a0', '#7a5cff'][+p[4]]];
+  if (p.startsWith('eg:')) return ['🥚', EGT9[+p[4]][0] + EGN9[p[3]] + '扭蛋', ['#8a94a6', '#3b82f6', '#9b5de5', '#e08a00', '#e5393f', '#ff62c4', '#12b5a0', '#7a5cff'][+p[4]]];
   if (p == 'coin') return ['💰', '金币', '#e08a00']; if (p.startsWith('u:')) { const k = p.slice(2), i = SZK.indexOf(k); return i < 0 ? (k == 'bpill' ? ['bpill', '突破丹', '#e0341f'] : ['ebox', '装备盒', '#6a55e6']) : [stIc(i + 1), SZN[i], stCol(i + 1)]; }
   if (p.startsWith('g:')) { const k = p[2], l = +p.slice(3); return ['gm' + k + l, l + ' 级' + GMK[k][0], GMK[k][4]]; } if (p.startsWith('sf:')) { const c = cosI(p.slice(3)); return ['@' + p.slice(3), c.n + '碎片', crO(c)[1]]; } if (p.startsWith('fr:')) { const b = BX(+p.slice(3)); return p == 'fr:22' ? ['cfrag', '猫碎片', '#ff8fd8'] : ['@' + kId(+p.slice(3)), b.n + '碎片', b.c]; }
   return { jg: ['jg', '升阶宝石', '#e0349a'], j5: ['j5', '升阶卷轴 +5%', '#22a558'], j10: ['j10', '升阶卷轴 +10%', '#3b82f6'], j20: ['j20', '升阶卷轴 +20%', '#e0349a'], scr: ['scr', '副本卷轴', '#b0793c'], scu: ['scu', '金色卷轴', '#d99a00'], scb: ['scb', '复活卷轴', '#ff5f9e'], pf: ['pfood', '宠物粮', '#ea580c'], tp: ['tp', '宠物突破丹', '#ff7a2c'], tpf: ['tpf', '突破丹碎片', '#e08a2c'], s1: ['shq', '蓝粉碎片', '#e45fd0'], s2: ['shz', '通用太空碎片', '#7a5cff'], ball: ['pball', '时间球', '#8b4dff'] }[p] || ['ebox', '材料', '#888'];
@@ -18678,7 +18678,7 @@ const host9 = (ex) => { for (const [k, o] of W.others) if (!o.bot && !o.mate && 
 const ask9 = (ch, n = 0) => { if (ch != CHN || ch.s9 || n > 3 || !SL9M) return; snd9('q9', { i: me.id }); setTimeout(() => ask9(ch, n + 1), 900 + n * 700); };
 /** 17 个位置固定分给各个平台，和以前一样一个平台不超过 4 只 */
 function sl9Init() {
-  D9X.length = 0; SL9M = null; if (!syOn9()) return; const H = hsh9(W.id + '|' + (W.df || 0)), n = new Map(), L = []; for (let i = 0; i < SN9; i++) { const c = W.plats.filter((p) => !p.hop && !p.sl && ((n.get(p) || 0) < Math.min(4, (p.x2 - p.x1) / 150) || (p.g && (n.get(p) || 0) < 7))); if (!c.length) break; const p = c[Math.floor(h9(H, i, 1) * c.length)]; n.set(p, (n.get(p) || 0) + 1); L.push({ i, p, g: 0, at: 0, m: null }); } SL9M = { H, L, id: W.id }; L.forEach(sl9New); }
+  D9X.length = 0; SL9M = null; if (!syOn9()) return; const H = hsh9(W.id + '|' + (W.df || 0)), n = new Map(), L = []; for (let i = 0, N = MAP[W.id].big9 ? 30 : SN9; i < N; i++) { const c = W.plats.filter((p) => !p.hop && !p.sl && ((n.get(p) || 0) < Math.min(4, (p.x2 - p.x1) / 150) || (p.g && (n.get(p) || 0) < 7))); if (!c.length) break; const p = c[Math.floor(h9(H, i, 1) * c.length)]; n.set(p, (n.get(p) || 0) + 1); L.push({ i, p, g: 0, at: 0, m: null }); } SL9M = { H, L, id: W.id }; L.forEach(sl9New); }
 function sl9New(s) {
   const H = SL9M.H, M = MAP[W.id], r = (k) => h9(H + s.i * 131, s.g, k), p = s.p, a = p.x1 + 44, b = p.x2 - 44, x = a + r(2) * Math.max(0, b - a), o = mob(M.mobs[r(3) < 0.55 ? 0 : 1], p.g ? clamp(x, 220, W.w - 220) : x, p, 1, dMl(M, W.df || 0) + (r(4) < 0.5 ? 0 : 2));
   o.sl = s.i; o.x0 = o.x; o.t = r(5) * 9; o.h0 = o.hp; o.born = s.g ? s.at : W.t - 1; s.m = o; const q = mb9At(o, W.t); o.x = q[0]; o.face = q[1]; return o; }
@@ -18702,15 +18702,15 @@ const gone9 = (m) => { if (m.dead) return; m.dead = 0.001; m.hp = 0; if (Math.ab
 /** 打包要发的小怪消息：M 我引着的怪、D 我打掉的血（千分比）、X 死掉的 */
 function mb9Out(q) {
   if (!SL9M || SL9M.id != W.id) return 0; const M = [], D = []; SL9M.L.forEach((s) => { const m = s.m; if (!m || m.dead) return; if (m.ow == me.id) M.push([s.i, Math.round(m.x), m.face, s.g]); const v = Math.round(((m.h0 - m.hp) / m.hm) * 1000); if (v > 0) { D.push([s.i, v, s.g]); m.h0 -= (m.hm * v) / 1000; } });
-  if (M.length) q.M = M; if (D.length) q.D = D; if (D9X.length) q.X = D9X.splice(0, 12); return D.length || q.X ? 1 : 0; }
+  if (M.length) q.M = M; if (D.length) q.D = D; if (D9X.length) q.X = D9X.splice(0, 20); return D.length || q.X ? 1 : 0; }
 function mb9In(q) {
   if (!SL9M || SL9M.id != W.id || !W.others.has(q.i)) return; const S = (i) => (Number.isInteger(i) && SL9M.L[i]) || null;
-  if (Array.isArray(q.X)) q.X.slice(0, 17).forEach(([i, g, at]) => { const s = S(i); if (!s || !Number.isInteger(g) || !(g > s.g) || !Number.isFinite(+at)) return; { const m = s.m, r = shr9(m, q.i); s.m = null; s.g = g; s.at = Math.min(+at, W.t + 20); if (r) kill(m); else if (m) gone9(m); } });
-  if (Array.isArray(q.M)) q.M.slice(0, 17).forEach(([i, x, f, g]) => { const s = S(i), m = s && s.m; if (!m || m.dead || g !== s.g || !Number.isFinite(+x)) return; if (m.ow == me.id && W.t < m.owT && me.id < q.i) return; m.ow = q.i; m.owT = W.t + 1.1; m.tx9 = clamp(+x, m.pl.x1, m.pl.x2); m.f9 = f < 0 ? -1 : 1; });
-  if (Array.isArray(q.D)) q.D.slice(0, 17).forEach(([i, v, g]) => { const s = S(i), m = s && s.m; if (!m || m.dead || g !== s.g || !(v > 0)) return; const w = Math.min(m.hp - 1, (m.hm * Math.min(1000, +v)) / 1000); if (w > 0) { m.hp -= w; m.h0 -= w; m.hurt = 0.12; } }); }
+  if (Array.isArray(q.X)) q.X.slice(0, 30).forEach(([i, g, at]) => { const s = S(i); if (!s || !Number.isInteger(g) || !(g > s.g) || !Number.isFinite(+at)) return; { const m = s.m, r = shr9(m, q.i); s.m = null; s.g = g; s.at = Math.min(+at, W.t + 20); if (r) kill(m); else if (m) gone9(m); } });
+  if (Array.isArray(q.M)) q.M.slice(0, 30).forEach(([i, x, f, g]) => { const s = S(i), m = s && s.m; if (!m || m.dead || g !== s.g || !Number.isFinite(+x)) return; if (m.ow == me.id && W.t < m.owT && me.id < q.i) return; m.ow = q.i; m.owT = W.t + 1.1; m.tx9 = clamp(+x, m.pl.x1, m.pl.x2); m.f9 = f < 0 ? -1 : 1; });
+  if (Array.isArray(q.D)) q.D.slice(0, 30).forEach(([i, v, g]) => { const s = S(i), m = s && s.m; if (!m || m.dead || g !== s.g || !(v > 0)) return; const w = Math.min(m.hp - 1, (m.hm * Math.min(1000, +v)) / 1000); if (w > 0) { m.hp -= w; m.h0 -= w; m.hurt = 0.12; } }); }
 /** 刚进地图：问一下现在每只怪死了没、还剩多少血 */
 const snap9s = () => ({ i: me.id, s: SL9M.L.map((s) => [s.g, s.m && !s.m.dead ? 0 : +s.at.toFixed(2), s.m && !s.m.dead ? Math.round((s.m.hp / s.m.hm) * 1000) : 0]) });
-function st9In(q) { if (!SL9M || SL9M.id != W.id || !Array.isArray(q.s) || !W.others.has(q.i)) return; if (CHN) CHN.s9 = 1; q.s.slice(0, SN9).forEach(([g, at, hp], i) => { const s = SL9M.L[i]; if (s && Number.isInteger(g) && g < s.g && !D9X.some((z) => z[0] == s.i)) D9X.push([s.i, s.g, +s.at.toFixed(2)]); if (!s || !Number.isInteger(g) || g < s.g || !Number.isFinite(+at)) return; if (g > s.g) { if (s.m) { const m = s.m; s.m = null; W.mobs.splice(W.mobs.indexOf(m), 1); } s.g = g; s.at = at ? Math.min(+at, W.t + 20) : 0; if (!at) sl9New(s); } const m = s.m; if (m && !m.dead && !at && hp > 0) { const v = (m.hm * Math.min(1000, +hp)) / 1000; if (v < m.hp) { m.hp = m.h0 = Math.max(1, v); } } }); }
+function st9In(q) { if (!SL9M || SL9M.id != W.id || !Array.isArray(q.s) || !W.others.has(q.i)) return; if (CHN) CHN.s9 = 1; q.s.slice(0, 30).forEach(([g, at, hp], i) => { const s = SL9M.L[i]; if (s && Number.isInteger(g) && g < s.g && !D9X.some((z) => z[0] == s.i)) D9X.push([s.i, s.g, +s.at.toFixed(2)]); if (!s || !Number.isInteger(g) || g < s.g || !Number.isFinite(+at)) return; if (g > s.g) { if (s.m) { const m = s.m; s.m = null; W.mobs.splice(W.mobs.indexOf(m), 1); } s.g = g; s.at = at ? Math.min(+at, W.t + 20) : 0; if (!at) sl9New(s); } const m = s.m; if (m && !m.dead && !at && hp > 0) { const v = (m.hm * Math.min(1000, +hp)) / 1000; if (v < m.hp) { m.hp = m.h0 = Math.max(1, v); } } }); }
 let st9T = 0; const snd9 = (ev, payload) => { if (CHN && netOk && realN()) CHN.send({ type: 'broadcast', event: ev, payload }); };
 setInterval(() => { if (mode != 'play' || !syOn9() || !SL9M || !realN()) return; if (host9() && ++st9T % 5 == 0) snd9('s9', snap9s()); }, 3000);
 setInterval(() => { if (mode == 'play' && me && !me.guest) ck9Go(); }, 600000);
@@ -19685,7 +19685,7 @@ let ZT9 = 0;
 { const a9 = eSell, b9 = twC; eSell = (...x) => a9(...x) * 10; twC = (...x) => b9(...x) * 10; }
 
 /* v2.99 扭蛋掉落 */
-function eggGot9(g) { if (!g || !me) return; if (g.egi) me.egi = g.egi; if (g.dia) me.diamonds = g.diamonds; if (g.box) { S.use.ebox = (S.use.ebox || 0) + g.box; msg('🎁 装备盒 +' + g.box); saveSoon(1); } const n = Object.values(g.e || {}).reduce((a, b) => a + b, 0), top = Math.max(0, ...Object.keys(g.e || {}).map((k) => +k.slice(-1))); if (n || g.dia) { msg((n ? '🥚 扭蛋 +' + n + (top ? '（最高：' + ['普通', '稀有', '史诗', '传说', '神话', '蓝粉', '彩虹', '太空'][top] + '）' : '') : '') + (g.dia ? ' 💎 钻石礼盒 +' + g.dia : '')); hud(); } }
+function eggGot9(g) { if (!g || !me) return; if (g.egi) me.egi = g.egi; if (g.dia) me.diamonds = g.diamonds; if (g.box) { S.use.ebox = (S.use.ebox || 0) + g.box; msg('🎁 装备盒 +' + g.box); saveSoon(1); } const n = Object.values(g.e || {}).reduce((a, b) => a + b, 0), top = Math.max(0, ...Object.keys(g.e || {}).map((k) => +k.slice(-1))); if (n || g.dia) { msg((n ? '🥚 扭蛋 +' + n + (top ? '（最高：' + EGT9[top][0] + '）' : '') : '') + (g.dia ? ' 💎 钻石礼盒 +' + g.dia : '')); hud(); } }
 { const a0 = api; api = async (...x) => { const r = await a0(...x); const g = r && (r.eggs || (r.rw && r.rw.eggs)); if (g) eggGot9(g); if (r && r.egi && me) me.egi = r.egi; return r; }; }
 
 /* v3.00 充值礼包给彩色碎片 */
@@ -19901,7 +19901,7 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   mkChips = () => chips0().replace('</button>', `</button><button class="${MK && MK.k == 'N' ? 'sel' : ''}" onclick="MK.k='N';ldMk();rp()">🥚 扭蛋</button>`);
   const t0 = PN.trade;
   const body = () => {
-    const own = (me.egi && me.egi.e) || {}, Q = ['普通', '稀有', '史诗', '传说', '神话', '蓝粉', '彩虹', '太空'];
+    const own = (me.egi && me.egi.e) || {}, Q = EGT9.map((x) => x[0]);
     const rows = Object.entries(EGN9).map(([k, n]) => {
       const L = EGV9.map((v, t) => ['eg:' + k + t, own[k + t] || 0]).filter((x) => x[1] > 0);
       return `<div style="margin-top:8px"><b>${n}扭蛋</b> ${L.length ? `<div class=mgs9>${mtG9(L, 'slPk9', () => 0)}</div>` : '<span class=m>还没有</span>'}</div>`;
@@ -19914,6 +19914,148 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
     return r;
   };
   for (const k of ['at', 't']) Object.defineProperty(PN.trade, k, { get: () => t0[k], set: (v) => { t0[k] = v; } });
+})();
+
+/* v3.03 扭蛋工坊、战力提示置顶、世界首领、大地图、瞬步、小地图 */
+(() => {
+  const egs = () => Object.entries(egE9()).filter(([, n]) => n > 0).sort((a, b) => b[0][1] - a[0][1] || a[0].localeCompare(b[0]));
+  const I = () => { const e = egI(); return { gem: e.gem || 0, sh: e.sh || 0, lk: e.lk || {} }; };
+  const st = document.createElement('style');
+  st.textContent = '#pwf{z-index:2147483000!important}.eg3{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #9cc}.eg3 img{width:42px;height:42px}.eg3 .x{flex:1;min-width:0}.eg3 input{width:62px;margin:0}.eg3 button{margin:0;width:auto;flex:none}' +
+    '#mm9{position:fixed;z-index:6;border:2px solid #fff;border-radius:10px;box-shadow:0 2px 8px #0006;display:none;touch-action:manipulation}#mm9b{position:fixed;z-index:6;display:none;gap:6px}#mm9b button{margin:0;width:auto;padding:3px 12px;border-radius:999px;border:2px solid #fff;background:linear-gradient(#4fd0d8,#22929f);color:#fff;font-weight:800;font-size:13px}@media(max-width:819px){#mm9b{gap:3px!important}#mm9b button{padding:2px 6px;font-size:12px}}';
+  document.head.appendChild(st);
+
+  /* ---- 1/4/5 扭蛋工坊 ---- */
+  let LK = 0, busy = 0;
+  const take = (x) => { if (x.frag) sfSet(x.id, x.n); else if (x.new) { me.cos.push(x.id); newC(x.id); } else cosDup(x.id); if (x.dust) me.dust = (me.dust || 0) + x.dust; };
+  const after = () => { calc(); hud(true); rp(0); };
+  async function openMany(list) {
+    if (busy) return; busy = 1; const got = []; let used = 0;
+    try {
+      for (const [q, total] of list) {
+        for (let left = total; left > 0; ) {
+          const n = Math.min(100, left), r = await apiW('rpg_eg_open_n', { p_k: q[0], p_t: +q[1], p_n: n, p_lk: LK }, 1); if (!r) return;
+          me.egi = r.egi; r.list.forEach((x) => { take(x); got.push(x); }); used += r.used || 0; left -= n;
+        }
+      }
+    } finally {
+      busy = 0; if (got.length) { calc(); popX(); if (got.length == 1) await eg9Fx(list[0][0][0], +list[0][0][1], got[0]); else show(got, used); after(); }
+    }
+  }
+  const show = (got, used) => {
+    const R = (x) => (x.frag ? 6 : cosI(x.id).r), L = [...got].sort((a, b) => R(b) - R(a)); sfx('gift');
+    pop(`<div class=eglk><h3>开了 ${got.length} 颗蛋</h3><p class=m>新外观 ${got.filter((x) => x.new).length} 件 · 传说以上 ${got.filter((x) => R(x) >= 3).length} 件${used ? ` · 用了 ${used} 张卷轴` : ''}</p><div class=ig style="max-height:46vh;overflow:auto">${L.slice(0, 120).map((x) => `<div class=cg9>${cosCard(x.id, '', '')}<i>${x.frag ? '碎片×' + x.frag : x.new ? '新' : ''}</i></div>`).join('')}</div><button class="bu wide" onclick="popX()">好的</button></div>`);
+  };
+  window.eg3Lk = (v) => { LK = +v; rp(); };
+  const qn = (q, max) => clamp(Math.floor(+($('e3' + q) || {}).value) || max, 1, max);
+  window.eg3Open = (q) => openMany([[q, qn(q, egE9()[q] || 0)]]);
+  window.eg3All = async () => { const L = egs(), n = L.reduce((a, x) => a + x[1], 0); if (!n) return; if (!await cfm(`开启全部 ${n} 颗蛋？${LK ? `每颗用 1 张 +${LK}% 卷轴，卷轴用完后照常开。` : ''}开了以后不能拿去合成或交易。`)) return; openMany(L); };
+  const cost = (t) => Math.max(0, t - 3);
+  window.eg3Merge = async (q) => {
+    const t = +q[1], max = Math.min(Math.floor((egE9()[q] || 0) / 3), cost(t) ? Math.floor(I().gem / cost(t)) : 1e4); if (max < 1) return msg(cost(t) && I().gem < cost(t) ? '合成宝石不够' : '要 3 颗一样的蛋');
+    const n = qn(q, max); if (cost(t) && !await cfm(`合成 ${n} 次，要用 ${cost(t) * n} 颗合成宝石。确定吗？`)) return;
+    const r = await apiW('rpg_eg_merge', { p_k: q[0], p_t: t, p_n: n }, 1); if (!r) return; me.egi = r.egi; sfx('claim'); msg(`✨ 得到 ${n} 颗${egNm9(q[0] + (t + 1))}`); rp();
+  };
+  window.eg3MergeAll = async () => {
+    const free = () => egs().filter(([q, n]) => +q[1] < 4 && n >= 3); if (!free().length) return msg('没有可以免宝石合成的蛋');
+    if (!await cfm('把普通、绿色、蓝色、紫色蛋能合的全部合高（最高合到黄金，不花宝石）？')) return; let sum = 0;
+    for (let k = 0; k < 60 && free().length; k++) { const [q, n] = free()[0], m = Math.min(1e4, Math.floor(n / 3)), r = await apiW('rpg_eg_merge', { p_k: q[0], p_t: +q[1], p_n: m }, 1); if (!r) break; me.egi = r.egi; sum += m; }
+    if (sum) { sfx('claim'); msg(`✨ 合成了 ${sum} 次`); } rp();
+  };
+  window.eg3Gem = async () => { const max = Math.floor(I().sh / 30); if (max < 1) return msg('要 30 个碎片换 1 颗'); const n = qn('gem', max), r = await apiW('rpg_eg_gem', { p_n: n }, 1); if (!r) return; me.egi = r.egi; sfx('claim'); msg(`💠 合成宝石 +${n}`); rp(); };
+  const PR = { sh: ['合成宝石碎片', 100, '30 个换 1 颗合成宝石'], lk1: ['幸运卷轴 +1%', 50, '开 1 颗蛋时，传说以上几率 +1%'], lk3: ['幸运卷轴 +3%', 140, '传说以上几率 +3%'], lk6: ['幸运卷轴 +6%', 270, '传说以上几率 +6%'] };
+  window.eg3Buy = async (it) => { const n = clamp(Math.floor(+$('e3' + it).value) || 1, 1, 1e4), c = PR[it][1] * n; if (me.diamonds < c) return msg('钻石不足，需要 ' + f(c)); if (!await cfm(`花 ${f(c)} 钻石买 ${PR[it][0]} ×${n}？`)) return; const r = await apiW('rpg_eg_buy', { p_item: it, p_n: n }, 1); if (!r) return; me.egi = r.egi; me.diamonds = r.diamonds; sfx('buy'); hud(); rp(); };
+  PNN.eggs = '🥚 扭蛋工坊';
+  PN.eggs = () => {
+    if (me.guest) return needAcc('扭蛋工坊');
+    const tab = tabOf('eggs', 'open'), o = I(), L = egs(), n = L.reduce((a, x) => a + x[1], 0);
+    const head = `<div class=kv><span>💎${kf(me.diamonds)}</span><b>💠 合成宝石 ${o.gem} · 碎片 ${o.sh}/30</b></div><div class=kv><span>幸运卷轴</span><b>+1%: ${o.lk[1] || 0} · +3%: ${o.lk[3] || 0} · +6%: ${o.lk[6] || 0}</b></div>`;
+    const row = (q, sub, max, fn, label, dis) => `<div class=eg3><img src="${eg9Eg(q[0], +q[1])}" alt=""><div class=x><b>${egNm9(q)}</b> ×${egE9()[q]}<br><span class=m>${sub}</span></div><input id=e3${q} type=number inputmode=numeric min=1 max=${max} value=${Math.max(1, max)} aria-label="数量"><button class=bu ${dis ? 'disabled' : ''} onclick="${fn}('${q}')">${label}</button></div>`;
+    let h = head;
+    if (tab == 'open') h += `<p class=m>开蛋时用卷轴：</p>${seg9(String(LK), 'eg3Lk', [['0', '不用'], ['1', '+1%'], ['3', '+3%'], ['6', '+6%']])}<button class="bu wide" ${n ? '' : 'disabled'} onclick="eg3All()">🎉 一键开启全部（${n} 颗）</button>` + (L.map(([q, c]) => row(q, '填数量再开，一次最多 100', Math.min(100, c), 'eg3Open', '开启')).join('') || '<p class=m>背包里没有蛋。</p>');
+    else if (tab == 'merge') {
+      const M = L.filter(([q, c]) => +q[1] < 7 && c >= 3);
+      h += `<p class=m>3 颗同种同色的蛋合成 1 颗高一级的。黄金→赤红要 1 颗合成宝石，赤红→蓝粉 2 颗，蓝粉→彩虹 3 颗，彩虹→太空 4 颗。</p><button class="bu wide" onclick="eg3MergeAll()">一键合成（不花宝石的）</button>` + (M.map(([q, c]) => { const t = +q[1], w = cost(t), max = Math.min(Math.floor(c / 3), w ? Math.floor(o.gem / w) : 1e4); return row(q, `→ ${egNm9(q[0] + (t + 1))}${w ? ` · 每次 ${w} 宝石` : ''}`, max, 'eg3Merge', '合成', max < 1); }).join('') || '<p class=m>还没有够 3 颗一样的蛋。</p>');
+    } else h += `<div class=eg3><div class=x><b>合成宝石</b><br><span class=m>30 个碎片换 1 颗。打小怪 1% 掉碎片，首领必掉 1 个。</span></div><input id=e3gem type=number inputmode=numeric min=1 value=${Math.max(1, Math.floor(o.sh / 30))} aria-label="数量"><button class=bu ${o.sh < 30 ? 'disabled' : ''} onclick="eg3Gem()">合成</button></div>` + Object.entries(PR).map(([k, [nm1, p, d]]) => `<div class=eg3><div class=x><b>${nm1}</b> 💎${p}<br><span class=m>${d}</span></div><input id=e3${k} type=number inputmode=numeric min=1 value=1 aria-label="数量"><button class=bu onclick="eg3Buy('${k}')">购买</button></div>`).join('');
+    return { t: [['open', '开启'], ['merge', '合成'], ['shop', '宝石和卷轴']], h };
+  };
+  { const b0 = PN.bag; PN.bag = () => { const r = b0(); if (tabOf('bag', 'eq') == 'egg') r.h = `<button class="bu wide" onclick="openP('eggs','open')">🥚 扭蛋工坊（批量开启 · 合成）</button>` + r.h; return r; }; }
+  { const e0 = eggGot9; eggGot9 = (g) => { const a = (me && me.egi && me.egi.sh) || 0; e0(g); const d = ((g && g.egi && g.egi.sh) || 0) - a; if (d > 0 && me.egi && me.egi.gem != null) msg('💠 合成宝石碎片 +' + d); }; }
+
+  /* ---- 2 战力提示：开蛋动画放完结果再弹，永远在最上面 ---- */
+  { const s0 = pwShow; let tm = 0; pwShow = (a, b) => { clearTimeout(tm); const go = () => { const e = $('eg9x'); if (e && !e.lastChild.innerHTML) { tm = setTimeout(go, 200); return; } s0(a, b); }; go(); }; }
+
+  /* ---- 3 两个世界首领：平时和普通首领一样大；“巨大化”9 秒变回原来大小，攻击、防御、血量 +30% ---- */
+  const WBZ = { dog: 215 / 315, zcat: 215 / 292 }, isW = (m) => m && WBZ[m.k] && MAP[W.id] && MAP[W.id].wb;
+  Object.keys(WBZ).forEach((k) => { const d0 = MD[k]; if (d0) MD[k] = (t, m) => { if (!isW(m)) return d0(t, m); const z = m.gz || WBZ[k]; X.save(); X.scale(z, z); try { d0(t, m); } finally { X.restore(); } }; });
+  const size = (m, z) => { m.gz = z; m.d.h = m.bh9[0] * z; m.d.w = m.bh9[1] * z; };
+  const grow = (dt) => {
+    const m = W.boss; if (!isW(m) || m.dead) return;
+    if (!m.bh9) { m.d = { ...m.d }; m.bh9 = [m.d.h, m.d.w]; size(m, WBZ[m.k]); m.gcd = W.t + 7; }
+    const on = m.grow > W.t, z = on ? 1 : WBZ[m.k]; if (Math.abs(m.gz - z) > 0.001) size(m, clamp(z, m.gz - dt, m.gz + dt));
+    if (m.grow && !on) { m.grow = 0; if (m.hm == m.hmG) { m.hm /= 1.3; m.hp /= 1.3; } }
+    if (!m.grow && W.t > m.gcd) { m.grow = W.t + 9; m.gcd = W.t + 22; m.hm *= 1.3; m.hp *= 1.3; m.hmG = m.hm; W.shake = 12; sfx('bossup'); banner('巨大化！', '9 秒内攻击、防御、血量 +30%'); }
+  };
+  { const h0 = hurt; hurt = (...a) => { const h = S.hp; h0(...a); const m = W.boss; if (m && m.grow > W.t && S.hp < h) S.hp -= (h - S.hp) * 0.3; }; }
+  { const d0 = dealM; dealM = (m, v, k) => d0(m, m.grow > W.t ? v / 1.3 : v, k); }
+
+  /* ---- 7 地图放大 1.6 倍、加一层平台、怪更多 ---- */
+  const field = (M) => M && M.mobs && M.mobs.length && !M.town && !M.tower && !M.bossMob && !M.spa && !M.vl && !M.dg && !M.wb && !M.wt && !M.gw && M.sw == null;
+  Object.values(MAP).forEach((M) => { if (field(M) && M.w >= 1200) { M.w = Math.round(M.w * 1.6); M.big9 = 1; } });
+  /* ---- 自动范围：只打开启自动时周围这一块里的怪 ---- */
+  const RX = 520, RY = TIERH * 2 + 30; let ANC = null;
+  const ranged = () => AUTO && !AQ && MAP[W.id] && MAP[W.id].big9 && ANC && ANC.w == W.id;
+  const inR = (q) => Math.abs(q.x - ANC.x) <= RX && Math.abs((q.pl ? q.pl.y : q.y) - ANC.y) <= RY;
+  { const a0 = aiPick; aiPick = (A, dt, good, any) => { if (!ranged()) return a0(A, dt, good, any); const all = W.mobs; if (A.m && !inR(A.m)) A.m = null; W.mobs = all.filter(inR);
+    try { const m = a0(A, dt, good, any); if (!m && P.on && Math.abs(P.x - ANC.x) > 60) K[ANC.x > P.x ? 'r' : 'l'] = 1; return m; } finally { W.mobs = all; } }; }
+  { const t0 = tapAt; tapAt = (e) => { ANC = null; return t0(e); }; }
+  addEventListener('keydown', (e) => { if (/Arrow|^Key[AWSD]$/.test(e.code)) ANC = null; });
+  addEventListener('pointerdown', (e) => { const c = e.target.closest && e.target.closest('#ctl [data-k]'); if (c && /^(l|r|u|d|jp|auto)$/.test(c.dataset.k)) ANC = null; }, true);
+  { const h0 = drawHaz; drawHaz = (t) => { h0(t); if (!ranged()) return; X.save(); X.setLineDash([10, 10]); X.lineWidth = 2; X.strokeStyle = '#ffffff99'; X.strokeRect(ANC.x - RX, ANC.y - RY - 60, RX * 2, Math.min(GY + 8, ANC.y + RY) - (ANC.y - RY - 60)); X.restore(); }; }
+
+  /* ---- 瞬步：被动技能，自动打怪时闪到远处或别层的怪旁边，冷却 6 秒 ---- */
+  const BL = { war: ['冲锋', '#ff7a4a'], mag: ['闪现', '#8a7cff'], bow: ['疾风步', '#4ade80'], thf: ['影步', '#6b5b95'], pir: ['钩索', '#38bdf8'], nov: ['瞬步', '#ffd23f'] }, BCD = 6, bl = () => BL[jb(me.job)] || BL.nov;
+  const blink = () => {
+    if (mode != 'play' || !AUTO || P.dead || P.go || !MAP[W.id].big9 || W.t < (P.bk9 || 0) && P.bk9 - W.t <= BCD) return;
+    const m = (P.tgt && !P.tgt.dead && P.tgt) || (P.ai && P.ai.m); if (!m || m.dead || !m.pl || !W.mobs.includes(m) || (ranged() && !inR(m))) return;
+    if (m.pl == P.on && Math.abs(m.x - P.x) < 300) return; if (!P.on && !P.lad) return;
+    const s = P.x < m.x ? -1 : 1, b = BASIC[jb(me.job)], gap = b[0] == 'melee' ? 50 : Math.min(150, b[1] * 0.5), [nm1, c] = bl();
+    burst(P.x, P.y - 30, c, 16, 260); P.x = clamp(m.x + s * gap, m.pl.x1 + 12, m.pl.x2 - 12); P.y = m.pl.y; P.on = m.pl; P.lad = null; P.vx = 0; P.vy = 0; P.face = m.x >= P.x ? 1 : -1; if (P.ai) P.ai.on = null;
+    burst(P.x, P.y - 30, c, 16, 260); num(P.x, P.y - 96, nm1 + '！', 'item'); sfx('cast'); P.bk9 = W.t + BCD;
+  };
+  { const j0 = PN.job; PN.job = () => { const r = j0(), [nm1] = bl(); r.h = `<div class=c><b>被动技能 · ${nm1}</b><p class=m>自动打怪时，目标在别的楼层或太远，直接闪到它旁边，不用爬梯子。冷却 ${BCD} 秒，大地图里生效。五个职业都有（战士冲锋、法师闪现、弓手疾风步、刺客影步、海盗钩索）。</p></div>` + r.h; return r; }; }
+
+  /* ---- 6 小地图 + 传送 ---- */
+  GRP.battle = GRP.battle.filter((x) => x[0] != 'map');
+  const cv = document.createElement('canvas'); cv.id = 'mm9'; cv.setAttribute('aria-label', '小地图，点一下放大');
+  const bar = document.createElement('div'); bar.id = 'mm9b'; bar.innerHTML = '<button>🌀 传送</button><button>🥚 扭蛋</button>';
+  document.body.append(cv, bar); bar.children[0].onclick = () => openP('map'); bar.children[1].onclick = () => openP('eggs', 'open');
+  let big = 0; cv.onclick = (e) => { e.stopPropagation(); big ^= 1; mini(); };
+  const SP = {};
+  const spr = (key, D) => { if (SP[key] !== undefined) return SP[key]; const c = mkC(96, 96), B = X; try { const b = measure('mm' + key, D).slice(), z = Math.min(92 / (b[2] - b[0]), 92 / (b[3] - b[1])); X = c.getContext('2d'); X.translate(48, 95); X.scale(z, z); X.translate(-(b[0] + b[2]) / 2, -b[3]); D(); SP[key] = c; } catch (e) { SP[key] = null; } finally { X = B; } return SP[key]; };
+  const meSp = () => spr('me' + jb(me.job) + JSON.stringify(me.wear), () => hero(0, 0, { look: me.look, face: 1, anim: 'idle', t: 0, at: 0, wt: -1, wk: 'sword', hat: -1, top: -1, cape: -1, shoe: -1, job: me.job, noShadow: 1, cos: { ...me.wear, m: null, mt: 0 } }));
+  function mini() {
+    const on = mode == 'play' && me && !pnl && W.plats && W.plats.length && $('pp').style.display != 'flex' && $('pn').style.display != 'flex' && !$('eg9x');
+    const fight = !!(W.tw || W.boss || MAP[W.id].bossMob); cv.style.display = on ? 'block' : 'none'; bar.style.display = on && !fight ? 'flex' : 'none'; if (!on) return;
+    const vw = innerWidth, vh = innerHeight, wide = vw >= 820, w = big ? Math.min(vw * 0.94, 1100) : fight ? 130 : wide ? Math.min(240, vw - 560) : 118, h = big ? Math.min(vh * 0.5, Math.max(200, w * 0.4)) : fight ? 56 : wide ? 92 : 58;
+    const left = big ? (vw - w) / 2 : fight ? vw - w - 8 : wide ? vw - w - 190 : vw - w - 66,  top = big ? (vh - h) / 2 - 20 : fight ? (wide ? 100 : 170) : wide ? 8 : 176;
+    const d = Math.min(2, devicePixelRatio || 1); if (cv.width != Math.round(w * d) || cv.height != Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
+    cv.style.left = left + 'px'; cv.style.top = top + 'px'; cv.style.zIndex = big ? 40 : 6; bar.style.left = left - (big || wide ? 0 : 8) + 'px'; bar.style.top = top + h + 5 + 'px'; bar.style.zIndex = big ? 40 : 6;
+    const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); const M = MAP[W.id], C = M.c || ['#8fd3ff', '#5a7a5a', '#fff'], gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, C[2]); gr.addColorStop(1, C[0]); g.fillStyle = gr; g.globalAlpha = big ? 1 : 0.92; g.fillRect(0, 0, w, h); g.globalAlpha = 1;
+    const y0 = Math.min(...W.plats.map((p) => p.y)) - 100, sx = w / W.w, sy = h / (GY + 30 - y0), X1 = (x) => x * sx, Y1 = (y) => (y - y0) * sy;
+    W.plats.forEach((p) => { g.fillStyle = C[1]; g.fillRect(X1(p.x1), Y1(p.y), (p.x2 - p.x1) * sx, p.g ? h - Y1(p.y) : Math.max(3, 16 * sy)); g.fillStyle = '#ffffffaa'; g.fillRect(X1(p.x1), Y1(p.y), (p.x2 - p.x1) * sx, 1); });
+    g.strokeStyle = '#6a4020'; g.lineWidth = Math.max(1, 14 * sx); W.lads.forEach((l) => { g.beginPath(); g.moveTo(X1(l.x), Y1(l.y1)); g.lineTo(X1(l.x), Y1(l.y2)); g.stroke(); });
+    W.ports.forEach((p) => { g.fillStyle = p.d == 'b' ? '#ff4d6d' : '#7c5cff'; g.beginPath(); g.ellipse(X1(p.x), Y1(GY) - (big ? 12 : 5), big ? 8 : 3, big ? 14 : 5, 0, 0, TAU); g.fill(); });
+    if (ranged()) { g.setLineDash([4, 3]); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(X1(ANC.x - RX), Y1(ANC.y - RY - 60), RX * 2 * sx, (RY * 2 + 60) * sy); g.setLineDash([]); }
+    const put = (img, x, y, s, dot) => { if (img) g.drawImage(img, X1(x) - s / 2, Y1(y) - s, s, s); else { g.fillStyle = dot; g.beginPath(); g.arc(X1(x), Y1(y) - 3, 3, 0, TAU); g.fill(); } };
+    let n = 0; W.mobs.forEach((m) => { if (m.dead) return; const boss = m.d.boss, s = boss ? (big ? 70 : 30) : big ? 30 : w > 150 ? 11 : 7; n++; put(MD[m.k] ? spr('m' + m.k, () => MD[m.k](1, null)) : null, m.x, m.y - (m.fy || 0), s, '#e11d48'); if (boss) { g.font = (big ? 18 : 11) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('👑', X1(m.x), Y1(m.y) - s - 1); } });
+    W.others.forEach((o) => { g.fillStyle = '#2563eb'; g.strokeStyle = '#fff'; g.lineWidth = 1; g.beginPath(); g.arc(X1(o.x), Y1(o.y) - 4, big ? 6 : 3, 0, TAU); g.fill(); g.stroke(); });
+    put(meSp(), P.x, P.y, big ? 44 : 20, '#16a34a'); g.fillStyle = '#16a34a'; g.strokeStyle = '#fff'; g.lineWidth = 1.5; const px = X1(P.x), py = Y1(P.y) - (big ? 48 : 22); g.beginPath(); g.moveTo(px - 5, py - 6); g.lineTo(px + 5, py - 6); g.lineTo(px, py); g.closePath(); g.fill(); g.stroke();
+    if (big) { g.font = 'bold 14px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#000a'; g.fillRect(0, 0, w, 24); g.fillStyle = '#fff'; g.fillText(`${M.n} · 怪物 ${n} · 玩家 ${W.others.size + 1}　（点一下缩小）`, 8, 17); }
+  }
+  setInterval(() => { try { mini(); } catch (e) { void e; } }, 200);
+
+  { const s0 = step; step = (dt) => { if (mode == 'play' && me) { if (!AUTO || P.go || (ANC && ANC.w != W.id)) ANC = null; else if (!ANC && P.on && !AQ) ANC = { x: P.x, y: P.y, w: W.id }; } s0(dt); if (mode == 'play' && me) { grow(dt); blink(); } }; }
 })();
 </script>
 </body>
