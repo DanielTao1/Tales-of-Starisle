@@ -6298,13 +6298,14 @@ const RZ9 = { w: 0, h: 0, n: 0 };
 function resize() {
   const w = RZ9.w = cv.clientWidth || innerWidth, h = RZ9.h = cv.clientHeight || innerHeight, port = h > w * 0.9;
   DPR = Math.min(devicePixelRatio || 1, window.PCV9 && PCV9() ? 3 : 2);
-  CDP = LITE > 1 ? Math.min(DPR, 1.5) : DPR; cv.width = w * CDP; cv.height = h * CDP;
+  CDP = LITE > 1 || FXS9 ? Math.min(DPR, 1.5) : DPR; cv.width = w * CDP; cv.height = h * CDP;
   PADB = mode == 'play' ? (port ? 156 : lsP() ? 92 : 120) : 0;
   SCALE = clamp(lsP() ? h / (window.PCV9 && PCV9() ? 600 : 470) : Math.min((h - PADB) / 640, w / 470), 0.62, 1.5); // 横屏用短边算，和竖着玩一样大
   VW = w / SCALE; VH = h / SCALE; LSX = mode == 'play' && lsP() ? Math.max(0, $('hud').getBoundingClientRect().left) / SCALE : 0;
   W.cyMax = GY + (lsP() ? 24 : 70) + PADB / SCALE - VH;
 }
 let lastT = 0, camT = 0, FPS = 60, LITE = 0, loT = 0, hiT = 0; // LITE：手机跟不上时，先减少别的玩家的特效
+let FXS9 = 0; try { FXS9 = +LS.g('r_fxs', 0) || 0; } catch (e) { FXS9 = 0; } // 简化特效
 let FRN = 0, LTR = null, LOFF = 0, CDP = 1; // CDP：主画面的清晰度，很卡时降到 1.5 倍
 /** 太卡时先减特效。减了 4 秒还是一样慢（省电模式、30 帧屏幕），说明不是特效的问题，就恢复原样 */
 function liteT(dt) {
@@ -6314,7 +6315,7 @@ function liteT(dt) {
   if (LITE && FPS > 55) { if ((hiT += dt) > 10) { LITE--; hiT = 0; } } else hiT = 0;
 }
 function frame(ts) {
-  { const c = LITE > 1 ? Math.min(DPR, 1.5) : DPR; if (c != CDP || (++RZ9.n % 6 == 0 && (cv.clientWidth != RZ9.w || cv.clientHeight != RZ9.h))) resize(); }
+  { const c = LITE > 1 || FXS9 ? Math.min(DPR, 1.5) : DPR; if (c != CDP || (++RZ9.n % 6 == 0 && (cv.clientWidth != RZ9.w || cv.clientHeight != RZ9.h))) resize(); }
   requestAnimationFrame(frame);
   if (document.hidden) { lastT = ts; return; }
   let dt = Math.min(0.1, (ts - lastT) / 1000 || 0); lastT = ts;
@@ -20114,6 +20115,48 @@ function end9(m, by, t) {
   { const o = closeP; closeP = (f) => { o(f); if (!pnl) drop(); }; }
   document.addEventListener('scroll', () => put(), true); addEventListener('resize', () => put());
   document.addEventListener('click', (e) => { if (!$('eqpop') || !e.target.isConnected || e.target.closest('#eqpop,button,input,canvas') || !e.target.closest('#pb')) return; selU = null; rp(); });
+})();
+</script>
+<script>
+/* ---- 翅膀、光环缓存：地图里不再每帧重画，先画到一张图上，每秒更新 12 次；「简化特效」打开时只画一次 ---- */
+(() => {
+  const C = new Map(), MAX = 10; let F = 0; // F：主画面画到第几帧
+  { const d0 = draw; draw = (...a) => { F++; return d0(...a); }; }
+  const drop = (k) => { const e = C.get(k); if (e) { e.c.width = e.c.height = 0; C.delete(k); } };
+  const get = (key) => { let e = C.get(key); if (e) { C.delete(key); C.set(key, e); return e; } if (C.size >= MAX) drop(C.keys().next().value); e = { c: document.createElement('canvas'), at: -1 }; C.set(key, e); return e; };
+  /* box = [左, 上, 右, 下]（以画的原点为准）。只缓存主画面；预览、缩略图照原样画 */
+  function blit(key, box, draw) {
+    const m = X.getTransform(), sc = Math.hypot(m.a, m.b), w = box[2] - box[0], h = box[3] - box[1];
+    if (!(sc > 0.05)) return;
+    const res = Math.min(sc, FXS9 ? 1 : 1.5, 900 / Math.max(w, h)), W9 = Math.ceil(w * res), H9 = Math.ceil(h * res);
+    const e = get(key + '|' + Math.round(res * 20) + '|' + FXS9), now = performance.now();
+    if (e.at < 0 || (!FXS9 && now >= e.at && F - e.f >= 3)) { // 手机慢的时候也至少隔 3 帧才重画一次
+      if (e.c.width != W9 || e.c.height != H9) { e.c.width = W9; e.c.height = H9; }
+      const g = e.c.getContext('2d'), bk = X; X = g;
+      try { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W9, H9); g.setTransform(res, 0, 0, res, -box[0] * res, -box[1] * res); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; draw(); } finally { X = bk; }
+      e.at = now + 80; e.f = F;
+    }
+    X.drawImage(e.c, box[0], box[1], W9 / res, H9 / res);
+  }
+  const inWorld = () => X.canvas === cv;
+  { const w0 = wings; wings = (id, wd, t, fast) => {
+    if (!inWorld() || !id) return w0(id, wd, t, fast);
+    const i = z9N(id, 'w'), z = Math.max(1, wngZ(id) * ((i >= 0 && Z9W[i]) || 1));
+    blit('w|' + id + '|' + (wd || 0) + '|' + (fast ? 1 : 0), [30 - 240 * z, 48 - 230 * z, 30 + 240 * z, 48 + 180 * z], () => w0(id, wd, FXS9 ? 0.4 : t, FXS9 ? 0 : fast));
+  }; }
+  { const a0 = aura; aura = (id, x, y, t, n = 1) => {
+    if (!inWorld() || !id) return a0(id, x, y, t, n);
+    const z = Math.max(1, evoZ(id, n));
+    X.save(); X.translate(x, y);
+    try { blit('a|' + id + '|' + n + '|' + (LITE ? 1 : 0), [-220 * z, -320 * z, 220 * z, 100 * z], () => a0(id, 0, 0, FXS9 ? 2 : t, n)); } finally { X.restore(); }
+  }; }
+  /* 简化时地图里不画衣服、帽子、转职和升级的额外光效 */
+  { const g = gearFx; gearFx = (...a) => { if (!(FXS9 && inWorld())) g(...a); }; }
+  { const g = festFx; festFx = (...a) => { if (!(FXS9 && inWorld())) g(...a); }; }
+  { const g = jobFx; jobFx = (...a) => { if (!(FXS9 && inWorld())) g(...a); }; }
+  { const g = upFx; upFx = (...a) => { if (!(FXS9 && inWorld())) g(...a); }; }
+  window.fxSimple9 = () => { FXS9 = FXS9 ? 0 : 1; LS.s('r_fxs', FXS9); [...C.keys()].forEach(drop); rp(); msg(FXS9 ? '简化特效：开' : '简化特效：关'); };
+  { const s0 = PN.set; PN.set = (...a) => { const r = s0(...a); r.h = `<div class=c><b>简化特效</b><div class=r style="margin:8px 0"><button class="${FXS9 ? 'on' : 'off'}" onclick="fxSimple9()">简化特效：${FXS9 ? '开' : '关'}</button></div><p class=m>手机卡的时候打开：地图里的翅膀和光环静止不动，衣服和转职的光效不显示，画面清晰度低一点。收藏页预览不变。只影响这台设备。</p></div>` + r.h; return r; }; }
 })();
 </script>
 <style id="ls9">
