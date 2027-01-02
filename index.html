@@ -2321,6 +2321,7 @@ function drawChar(x, y, o) {
     else fa = (o.wk == 'claw' && cb == 1 ? -0.4 : -1.45) - e * (cb == 2 ? 0.55 : 0.25);
   } else fa -= 0.3;
   if (cs.s && !climb && !pz && !atk && !ride && !(ep && ep.fa != null)) fa = -0.95 - sw * 0.2; // 拿武器的手往外伸，握得到手柄也不挡脸
+  if (!cs.s && (o.wk == 'bow' || o.wk == 'claw') && o.wt >= 0 && !climb && !pz && !atk && !ride && !(ep && ep.fa != null)) fa = (o.wk == 'bow' ? -1.25 : -1.15) - sw * 0.2; // 弓和飞镖：手往身体外侧抬起
   if (o.part == 'body') { X.restore(); return; }
   if (TW) { if (TW == 'g' && o.part && !atk) { X.translate(60, 0); X.scale(-1, 1); GB9 = 1; } try { twDraw(TW, o, d, sT, (i, a) => (sT ? hzArm(d, i, a, o) : body(() => arm(i ? 43 : 17, a, d.sk, d.tc, false)))); } finally { GB9 = 0; } X.restore(); return; }
   const hold1 = !climb && !ep && (o.wt >= 0 || cs.s || (cs.wl != null && !cs.wh));
@@ -7858,7 +7859,7 @@ const CRD = { m: { n: '月卡', c: 499, d: 300, dd: 60, col: '#35b6e8', b: ['打
 const PKS = () => { const L = me.level, b = mbB(); return [
   ['scr', '卷轴礼包', 300, 3, '本周', [['scr', 6, '副本卷轴']], '#a9713a', 'ma0', '省钱'],
   ['gold', '黄金卷轴礼包', 2680, 1, '本周', [['scu', 1, '金色卷轴'], ['scr', 5, '副本卷轴']], '#c98a00', 'mr0', '稀有'],
-  ['blue', '彩色宝箱', 980, 5, '本周', [['shr', 5, '彩色碎片'], ['🪨', 100, '强化石'], ['💰', L * 1000, '金币']], '#ff62c4', 'wq0', '推荐'],
+  ['blue', '彩色宝箱', 980, 5, '本周', [['shr', 5, '彩色碎片'], ['🪨', 100, '强化石'], ['💰', L * 10000, '金币']], '#ff62c4', 'wq0', '推荐'],
   ['space', '星空宝箱', 2280, 3, '本周', [['shr', 11, '彩色碎片'], ['🪨', 200, '强化石']], '#7b5cff', 'wz2', '稀有'],
   ['myth', '神话之选', 3880, 3, '永久', [['🎁', 1, '随机神话外观'], ['shr', 4, '彩色碎片']], '#e5393f', 's68', '必得神话'],
   ['grow', '飞速成长包', 680, 3, '本周', [['🌟', Math.round(mobx(L)) * Math.floor(900 * expF(L) + 0.5), '经验'], ['💰', L * 3000, '金币']], '#19a974', 'mb7', '升级快'],
@@ -7869,8 +7870,8 @@ const PKS = () => { const L = me.level, b = mbB(); return [
   ['rev', '首领复活包', 480, 3, '本周', [['scb', 10, '复活卷轴']], '#db2777', 'mb8', '省 120'],
   ['pf', '宠物口粮包', 240, 3, '今天', [['pfood', 150, '宠物粮'], ['🪨', 20, '强化石']], '#ea7a1c', 'mb4', '每日'],
   ['bank', '金币宝库', 260, 3, '今天', [['💰', L * 6000, '金币']], '#b7791f', 'mz0', '每日'],
-  ['stone', '强化大礼包', 300, 3, '今天', [['🪨', 260, '强化石'], ['💰', L * 1000, '金币']], '#5b7f95', 's69', '每日'],
-  ['day', '每日补给', 60, 2, '今天', [['🪨', 40, '强化石'], ['💰', 3000 + L * 400, '金币'], ['shr', 1, '彩色碎片']], '#2f9fd0', 'ma6', '每日'],
+  ['stone', '强化大礼包', 300, 3, '今天', [['🪨', 260, '强化石'], ['💰', L * 10000, '金币']], '#5b7f95', 's69', '每日'],
+  ['day', '每日补给', 60, 2, '今天', [['🪨', 40, '强化石'], ['💰', 30000 + L * 4000, '金币'], ['shr', 1, '彩色碎片']], '#2f9fd0', 'ma6', '每日'],
 ]; };
 const pkN = (k) => +((payI().pk || {})[k] || 0);
 const cardOn = () => payL('cm') > 0 || payL('cs') > 0 || payI().cf, cdLf = () => { const p = payI(), g = p.cg || (p.cd ? ['m', 's', 'f'] : []); return (payL('cm') > 0 && !g.includes('m') ? CRD.m.dd : 0) + (payL('cs') > 0 && !g.includes('s') ? CRD.s.dd : 0) + (p.cf && !g.includes('f') ? CRD.f.dd : 0); }, cardCan = () => cdLf() > 0, fcCan = () => !payI().first && payI().usd_in >= 99;
@@ -7938,8 +7939,8 @@ function GPAY(fn, a, no) {
   if (fn == 'day') return; p.cm = payL('cm'); p.cs = payL('cs'); p.at = Date.now(); const q = JSON.parse(JSON.stringify(p)), out = (o, d = 0, v = 0) => ({ ...o, pay: { ...q, vip_exp: me.vip_exp + v, diamonds: me.diamonds + d } }), pay = (c) => { const t = utax(c); if (q.usd < t) return 0; q.usd -= t; q.usd_in += c; q.di = (q.di || 0) + c; return 1; }, poor = () => no('美元不够');
   if (fn == 'rpg_topup') { const z = t3X9(a.p_i - 1), [c, d0, g0] = TUP[a.p_i - 1], d = d0 * z, g = g0 * z; if (z > 1) q.t3 = [...(q.t3 || []), a.p_i]; return pay(c) ? out({ dia: d, gift: g, vip: c + 1 }, d + g, c + 1) : poor(); }
   if (fn == 'rpg_first_claim') { q.first = true; return out({ dia: 600, coins: 100000, frag: 60, boss: 0, total: fragN(0) + 60 }, 600); }
-  if (fn == 'rpg_fund_buy') { const c = FND[(a.p_i % 100) - 1][0]; if (!pay(c)) return poor(); q.fund.push(a.p_i); if (a.p_i > 100) return out({ coins: (c + 1) * 5000, vip: c + 1 }, 0, c + 1); return out({ dia: (c + 1) * 5, vip: c + 1 }, (c + 1) * 5, c + 1); }
-  if (fn == 'rpg_fund_claim') { const d = FND[(a.p_i % 100) - 1][3].find((x) => x[0] == a.p_lv)[1]; q.got.push(a.p_i + '_' + a.p_lv); if (a.p_i > 100) return out({ coins: d * 5000 }); return out({ dia: d * 5 }, d * 5); }
+  if (fn == 'rpg_fund_buy') { const c = FND[(a.p_i % 100) - 1][0]; if (!pay(c)) return poor(); q.fund.push(a.p_i); if (a.p_i > 100) return out({ coins: (c + 1) * 50000, vip: c + 1 }, 0, c + 1); return out({ dia: (c + 1) * 5, vip: c + 1 }, (c + 1) * 5, c + 1); }
+  if (fn == 'rpg_fund_claim') { const d = FND[(a.p_i % 100) - 1][3].find((x) => x[0] == a.p_lv)[1]; q.got.push(a.p_i + '_' + a.p_lv); if (a.p_i > 100) return out({ coins: d * 50000 }); return out({ dia: d * 5 }, d * 5); }
   if (fn == 'rpg_card_buy') { const c = CRD[a.p_k]; if (!pay(c.c)) return poor(); if (a.p_k == 'f') q.cf = true; else q['c' + a.p_k] += 2592000; return out({ dia: c.d, vip: c.c + 1 }, c.d, c.c + 1); }
   if (fn == 'rpg_card_daily') { const d = cdLf(), g = q.cg || []; if (!d) return no('今天已经领过了'); q.cg = [...new Set([...g, ...(q.cm > 0 ? ['m'] : []), ...(q.cs > 0 ? ['s'] : []), ...(q.cf ? ['f'] : [])])]; q.cd = true; return out({ dia: d }, d); }
   if (fn == 'rpg_shard_make') { const s = cosI(a.p_id).r > 5 ? 1 : 0; if (q.sh[s] < 60) return no('碎片不够'); q.sh[s] -= 60; return out({ id: a.p_id, new: !me.cos.includes(a.p_id) }); }
@@ -8193,7 +8194,7 @@ const chB1 = (l) => bI(chOf(l));
 const mbCnt = () => poolAll('k').length, mbOf = (k = 0) => { const [y, m] = tday().split('-').map(Number); return (y * 12 + m - 24324 + 8 + k) % mbCnt(); }, mbB = () => { const p = me && me.pay && me.pay.mb; return p != null ? +p : mbOf(); };
 const mbCard = () => { const b = mbB(), n = (b + 1) % mbCnt(); return `<div class="c mbc"><img src="${thumb(kId(b))}" alt=""><div class=x><span class=m>本月礼包首领碎片</span><br><b class=big>${BX(b).n}</b><br><span class=m>每月 1 号换一个首领，轮着来</span></div><div class=mbn><img src="${thumb(kId(n))}" alt=""><span class=m>下个月<br>${BX(n).n}</span></div></div>`; };
 /** 第 d 天的奖励，和 SQL 的 rpg_mp_prize 一样 */
-const mpP = (d, paid, l = me.level) => { const k = d % 10, B = { boss: mbB() }; if (paid == 2) return { dia: 6 * (d == 30 ? 1888 : d == 20 ? 888 : d == 10 ? 588 : 200), ...[{ s1: d == 10 ? 15 : d == 20 ? 25 : 45, scu: d == 10 ? 1 : d == 20 ? 2 : 4 }, { stone: 200 }, { coin: l * 4000 }, { s1: 8 }, { frag: 30, ...B }, { scr: 5 }, { stone: 400 }, { s1: 12 }, { frag: 40, ...B }, { coin: l * 8000 }][k] }; if (paid) return { dia: 6 * (d == 30 ? 888 : d == 20 ? 388 : d == 10 ? 288 : 100), ...[{ s1: d == 10 ? 6 : d == 20 ? 10 : 20, scu: 1 }, { stone: 100 }, { coin: l * 2000 }, { s1: 4 }, { frag: 15, ...B }, { scr: 2 }, { stone: 200 }, { s1: 6 }, { frag: 20, ...B }, { coin: l * 4000 }][k] }; return [{ s1: d == 10 ? 1 : d == 20 ? 2 : 5, dia: d == 30 ? 2000 : 600 }, { dia: 200 }, { coin: l * 1000 }, { stone: 20 }, { frag: 3, ...B }, { s1: 1 }, { coin: l * 2000 }, { dia: 400 }, { stone: 30 }, { scr: 1 }][k]; };
+const mpP = (d, paid, l = me.level) => { const k = d % 10, B = { boss: mbB() }; if (paid == 2) return { dia: 6 * (d == 30 ? 1888 : d == 20 ? 888 : d == 10 ? 588 : 200), ...[{ s1: d == 10 ? 15 : d == 20 ? 25 : 45, scu: d == 10 ? 1 : d == 20 ? 2 : 4 }, { stone: 200 }, { coin: l * 40000 }, { s1: 8 }, { frag: 30, ...B }, { scr: 5 }, { stone: 400 }, { s1: 12 }, { frag: 40, ...B }, { coin: l * 80000 }][k] }; if (paid) return { dia: 6 * (d == 30 ? 888 : d == 20 ? 388 : d == 10 ? 288 : 100), ...[{ s1: d == 10 ? 6 : d == 20 ? 10 : 20, scu: 1 }, { stone: 100 }, { coin: l * 20000 }, { s1: 4 }, { frag: 15, ...B }, { scr: 2 }, { stone: 200 }, { s1: 6 }, { frag: 20, ...B }, { coin: l * 40000 }][k] }; return [{ s1: d == 10 ? 1 : d == 20 ? 2 : 5, dia: d == 30 ? 2000 : 600 }, { dia: 200 }, { coin: l * 10000 }, { stone: 20 }, { frag: 3, ...B }, { s1: 1 }, { coin: l * 20000 }, { dia: 400 }, { stone: 30 }, { scr: 1 }][k]; };
 const mpI = () => { const M = payI().mp || []; return [false, 0, false, 0, false, false, 0, false, null].map((v, i) => (M[i] == null ? v : M[i])); }, MPN = ['免费', '豪华', '至尊'], MPC1 = [0, 1999, 2999];
 /** 某一档现在的状态：开了没、领到第几天、今天领了没 */
 /** 今天是这一期的第几天（数据库还没更新到 v2.23 时是 0，按以前的规则一天领一份） */
@@ -8361,7 +8362,7 @@ async function cbGet(i) { if (!i) return fcGet(); const r = await apiW('rpg_cb_c
 /** 一键领取：都领完再一起展示 */
 async function cbAll() { const L = CB.map((_, i) => i + 1).filter(cbCan), T = {}, FR1 = []; let last = null; for (const i of L) { const r = await apiW('rpg_cb_claim', { p_i: i }, 1); if (!r) break; last = r; paySet(r.pay); if (r.frag) { me.frags[r.boss] = r.total; FR1.push([kId(r.boss), r.frag, BX(r.boss).n + '碎片', BX(r.boss).c]); } ['usd', 'dia', 's1', 's2', 'scr', 'scu', 'scb', 'tp', 'jg'].forEach((k) => (T[k] = Math.round(((T[k] || 0) + +(r[k] || 0)) * 100) / 100)); } if (last) rewGo('充值返现', [...rwL(T), ...FR1].slice(0, 12), () => { hud(true); rp(); if (fcCan()) fcGet(); }); else if (fcCan()) fcGet(); }
 const cbH = () => {
-  const inn = payI().usd_in, rows = [{ i: 0, c: 99, L: [['💎', 600, '钻石'], ['💰', 100000, '金币'], [kId(0), 60, BOSS[0].n + '碎片']], g: payI().first, ok: fcCan() }, ...CB.map((x, j) => ({ i: j + 1, c: x[0], L: rwL(cbR(x)).map(([a, b, n]) => [a, b, n]), g: cbHas(j + 1), ok: cbCan(j + 1) }))], nx = rows.find((r) => inn < r.c), n = rows.filter((r) => r.ok).length;
+  const inn = payI().usd_in, rows = [{ i: 0, c: 99, L: [['💎', 600, '钻石'], ['💰', 1000000, '金币'], [kId(0), 60, BOSS[0].n + '碎片']], g: payI().first, ok: fcCan() }, ...CB.map((x, j) => ({ i: j + 1, c: x[0], L: rwL(cbR(x)).map(([a, b, n]) => [a, b, n]), g: cbHas(j + 1), ok: cbCan(j + 1) }))], nx = rows.find((r) => inn < r.c), n = rows.filter((r) => r.ok).length;
   return `<img class=pyb src="${banner1('pcb', '充值返现', '累计充值到了，免费领', 'cny', ['#fde047', '#b91c1c'], artI([['🎁', -6, -46, 92], ['usd', 58, -30, 42], ['💎', -62, -24, 36]]))}" alt="充值返现"><div class=c><div class=kv><span>累计充值</span><b>${$m(inn)}</b></div><div class=pb1 style="margin:8px 0"><i style="width:${nx ? Math.min(100, (inn / nx.c) * 100) : 100}%"></i><span>${nx ? '下一档 ' + $m(nx.c) + '，还差 ' + $m(nx.c - inn) : '全部达到'}</span></div>${n ? `<button class="bu wide" style="position:relative" onclick="cbAll()">一键领取 ${n} 档${dotH(1)}</button>` : ''}<p class=m style="margin:8px 0 0">充钻石、礼包、基金、月卡用掉的美元都算，不含税。领取不用再花钱。累计 $99.99 送第 1 只首领的碎片，再往后每一档换下一只，一共 20 只。</p></div>` + [...rows.filter((r) => !r.g), ...rows.filter((r) => r.g)].map((r) => `<div class="cbr ${r.ok ? 'ok' : ''} ${r.g ? 'cgt' : ''}"><div class=cbt><b>${r.i ? '累计 ' + $m(r.c) : '首充 ' + $m(r.c)}</b>${r.g ? '<span>已领取</span>' : r.ok ? `<button class=bu style="position:relative" onclick="cbGet(${r.i})">免费领取${dotH(1)}</button>` : `<span>还差 ${$m(r.c - inn)}</span>`}</div><div class=pyi style="justify-content:flex-start">${r.L.map((x) => tile(x)).join('')}</div></div>`).join('');
 };
 
@@ -11413,7 +11414,7 @@ function gdUI() { pop(`<h3 style="margin:0 0 8px;text-align:center">改性别</h
 async function gdGo(g) { if (g == me.look.g) return popX(); const r = await apiW('rpg_set_look', { p_look: { ...me.look, g, hs: g == 'f' ? 1 : 0, ts: 0 } }); if (!r) return; me.look = clook(r); Object.keys(THUMB).forEach((k) => delete THUMB[k]); hzRe(); popX(); netMeta(); hud(true); rp(); sfx('title'); banner('性别改好了', '想换发型，去「捏脸」里挑'); }
 const rnH = () => `<div class=r style="margin-top:8px"><button onclick="rnUI()">✏️ 改玩家名字</button><button onclick="gdUI()">🚻 改性别</button></div>`;
 /* ---- 成长基金：钻石和金币两种，同一档价格一样，金币 = 钻石 ×1000。金币基金的编号是 101–108 ---- */
-const fdG = () => (payI.fg ? 1 : 0), fdI = (i, g) => i + 1 + (g ? 100 : 0), fdX = (d, g) => (g ? ['💰', d * 5000, '金币'] : ['💎', d * 5, '钻石']);
+const fdG = () => (payI.fg ? 1 : 0), fdI = (i, g) => i + 1 + (g ? 100 : 0), fdX = (d, g) => (g ? ['💰', d * 50000, '金币'] : ['💎', d * 5, '钻石']);
 const fdCan = (i, g = 0) => payI().fund.includes(fdI(i, g)) && FND[i][3].some(([l]) => me.level >= l && !payI().got.includes(fdI(i, g) + '_' + l)), fdAny = (g) => FND.some((_, i) => fdCan(i, g));
 const fdAsk = (i, g = 0) => payAsk((g ? '金币' : '') + '成长基金 ' + FNR[i], FND[i][0], [[...fdX(FND[i][1], g).slice(0, 2), '马上得到'], [...fdX(FND[i][3].reduce((a, x) => a + x[1], 0), g).slice(0, 2), '升级后领'], ['👑', FND[i][0] + 1, 'VIP 经验']], () => payDo('rpg_fund_buy', { p_i: fdI(i, g) }, '基金已开启', (r) => { fdIn(r); return [...rwL({ dia: r.dia, coin: r.coins }), ['👑', r.vip, 'VIP 经验', '#fbbf24']]; }));
 const fdIn = (r) => { if (r.coins) { me.coins += +r.coins; if (r.rev != null) me.rev = r.rev; saveSoon(1); } };
@@ -17313,9 +17314,9 @@ function wn9(o, a, atk, pz) {
   const z9 = 1 + r * 0.045, Zq = (x, y) => { X.translate(x, y); X.scale(z9, z9); };
   if (k == 'sword') { if (pz) X.rotate(-a + pz.wr); else if (atk) X.rotate(0.15 + Math.PI); else X.rotate(-a + (o.part ? 0.85 : 0.8)); Zq(r * 0.8, 0); hd9('wq9s' + r, WNB9[k], dw); wTip(0, -66); fs9W(o, 0, 0, 0, 1 / z9); }
   else if (k == 'staff') { X.rotate(pz ? -a + pz.wr : -a + (atk ? -0.12 : 0.42)); Zq(r * 0.5, 0); hd9('wq9t' + r, WNB9[k], dw); wTip(0, -72); fs9W(o, 0, 0, 0, 1 / z9); }
-  else if (k == 'bow') { X.rotate(-a); Zq(r * 0.9, 0); const y = r > 3 ? 40 : 37, x = atk ? -12 : -4.4; X.lineJoin = 'round'; [[2.6, '#0006'], [1.3, r == 7 ? '#ffe27a' : '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(-4.4, -y); X.lineTo(x, 0); X.lineTo(-4.4, y); X.stroke(); }); if (atk) { wL([[x, 0], [26, 0]], 1.8, '#fff2dc'); X.save(); X.translate(28, 0); X.rotate(-Math.PI / 2); wnHt(0, 0, 1.1, WQP9[r][1], WQP9[r][3]); X.restore(); } hd9('wq9b' + r, WNB9[k], dw); wTip(-4, -y); fs9W(o, 8, 13, 0, 1 / z9); }
-  else if (k == 'gun') { X.rotate(-a); Zq(r * 0.5, 7 + r); hd9('wq9g' + r, WNB9[k], dw); wTip(20, -22); fs9W(o, -2, 7, 0.12, 1 / z9); if (atk && o.at > 0.35 && o.at < 0.6) { star(X, 44, -9, 15, 6, '#ffffff', 6); star(X, 44, -9, 11, 4, WQP9[r][6] == '#ffffff' ? '#ffd23c' : WQP9[r][6], 6); } }
-  else { wTip(0, -16); X.save(); X.translate(0, 3); X.rotate(t * (atk ? 20 : 0)); hd9('wq9c' + r, WNB9.claw, dw); X.restore(); fs9W(o, -11, 14, 0.75, 0.95); }
+  else if (k == 'bow') { X.rotate(-a + (atk ? 0 : 0.14)); if (!atk) X.scale(0.82, 0.82); Zq(atk ? r * 0.9 : -9.5, atk ? 0 : -12); /* 手握在弓身上，爱心在手上方 */ const y = r > 3 ? 40 : 37, x = atk ? -12 : -4.4; X.lineJoin = 'round'; [[2.6, '#0006'], [1.3, r == 7 ? '#ffe27a' : '#ffffff']].forEach(([w, c]) => { X.strokeStyle = c; X.lineWidth = w; X.beginPath(); X.moveTo(-4.4, -y); X.lineTo(x, 0); X.lineTo(-4.4, y); X.stroke(); }); if (atk) { wL([[x, 0], [26, 0]], 1.8, '#fff2dc'); X.save(); X.translate(28, 0); X.rotate(-Math.PI / 2); wnHt(0, 0, 1.1, WQP9[r][1], WQP9[r][3]); X.restore(); } hd9('wq9b' + r, WNB9[k], dw); wTip(-4, -y); fs9W(o, 8, 13, 0, 1 / z9); }
+  else if (k == 'gun') { X.rotate(-a - (atk ? 0 : 0.12)); X.scale(0.76, 0.76); Zq(5, -6); /* 手握在炮柄上，炮身放在身前侧面，不挡脸 */ hd9('wq9g' + r, WNB9[k], dw); wTip(20, -22); fs9W(o, -2, 7, 0.12, 1 / z9); if (atk && o.at > 0.35 && o.at < 0.6) { star(X, 44, -9, 15, 6, '#ffffff', 6); star(X, 44, -9, 11, 4, WQP9[r][6] == '#ffffff' ? '#ffd23c' : WQP9[r][6], 6); } }
+  else { wTip(0, -16); X.save(); if (!atk) { X.rotate(-a + 0.25); X.scale(0.82, 0.82); X.translate(1, -15); } else X.translate(0, 3); /* 手指捏住下面那一瓣 */ X.rotate(t * (atk ? 20 : 0)); hd9('wq9c' + r, WNB9.claw, dw); X.restore(); if (atk) fs9W(o, -11, 14, 0.75, 0.95); else { X.rotate(-a); fs9W(o, 0, 0, 0, 1); } }
   if (r > 4 && pts) pts.forEach(([x, y], i) => { const q = Math.sin(t * 3.4 + i * 2.1); if (q > 0) star(X, x, y, 2 + q * 5, 0.7 + q * 0.7, i % 2 ? WQP9[r][6] : '#ffffff', 4); });
 }
 /* 背包、商店、掉在地上的图标用同一套造型 */
@@ -18200,7 +18201,7 @@ PN.trade = () => {
   }
   if (!MK) return { t: T, f: f1, h: '<p class=m>加载中…</p>' };
   if (t == 'mine') return { t: T, f: f1, h: tdH9() + (MK.mine.map((x) => { const [n, c, h] = gd9(x.g); return `<div class=li><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>💎${f(x.price)} · ${mkSt9(x)}</span></div>${x.status == 'open' ? `<button class=off onclick="mkOff(${+x.id})">下架</button>` : ''}</div>`; }).join('') || '<p class=m>还没有挂过东西。</p>') };
-  return { t: T, f: f1, h: wn + `<div class=r style="margin-bottom:8px"><select onchange="MK.k=this.value;ldMk()" style="margin:0" aria-label="类型"><option value="">全部</option><option value=E ${MK.k == 'E' ? 'selected' : ''}>装备</option><option value=M ${MK.k == 'M' ? 'selected' : ''}>材料</option><option value=G ${MK.k == 'G' ? 'selected' : ''}>金币</option>${Object.entries(COS).map(([k, c]) => `<option value="${k}" ${MK.k == k ? 'selected' : ''}>${c.n}</option>`).join('')}</select><button class=off style="flex:none" onclick="ldMk()">刷新</button></div><div class=kv style="margin-bottom:4px"><span>你有</span><b>💎${kf(me.diamonds)} · 💰${kf(me.coins)}</b></div>` + (MK.open.map((x) => { const [n, c, h, s] = gd9(x.g), k = x.g.id == 'coin'; return `<div class="li mk9"><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>${s} · ${nm(x.n, ncol(x.c))}</span></div>${x.mine ? '<span class=m>我的</span>' : `<div class=by9><button class=bu ${y || me.diamonds < x.price ? 'disabled' : ''} onclick="mkBuy(${+x.id})">💎${kf(x.price)}</button>${k ? '' : `<button class=off ${y || me.coins < x.price * TDC9 * cm9(x.g) ? 'disabled' : ''} onclick="mkBuy(${+x.id},1)">💰${kf(x.price * TDC9 * cm9(x.g))}</button>`}</div>`}</div>`; }).join('') || '<p class=m style="text-align:center;margin-top:20px">现在没有人卖。去「我要卖」挂第一件吧。</p>') };
+  return { t: T, f: f1, h: wn + `<div class=r style="margin-bottom:8px">${mkChips()}<button class=off style="flex:none" onclick="ldMk()">刷新</button></div><div class=kv style="margin-bottom:4px"><span>你有</span><b>💎${kf(me.diamonds)} · 💰${kf(me.coins)}</b></div>` + (MK.open.map((x) => { const [n, c, h, s] = gd9(x.g), k = x.g.id == 'coin'; return `<div class="li mk9"><div class=g9>${h}</div><div class=x><b style="color:${c}">${n}</b><br><span class=m>${s} · ${nm(x.n, ncol(x.c))}</span></div>${x.mine ? '<span class=m>我的</span>' : `<div class=by9><button class=bu ${y || me.diamonds < x.price ? 'disabled' : ''} onclick="mkBuy(${+x.id})">💎${kf(x.price)}</button>${k ? '' : `<button class=off ${y || me.coins < x.price * TDC9 * cm9(x.g) ? 'disabled' : ''} onclick="mkBuy(${+x.id},1)">💰${kf(x.price * TDC9 * cm9(x.g))}</button>`}</div>`}</div>`; }).join('') || '<p class=m style="text-align:center;margin-top:20px">现在没有人卖。去「我要卖」挂第一件吧。</p>') };
 };
 /* ---- 当面交易 ---- */
 mkOffer = async function () { const y = tradeWhy(); if (y) return msg(y); const w = WHO, r = await api('rpg_offer_inv', { p_to: w.id }); if (!r) return; OF = { to: w.id, n: w.username, cos: w.cos, give: [], want: [], gd: '', wd: '', gc: '', wc: '', inv: r.inv, c: r.c, k: 'c' }; openP('offer', 'give'); };
@@ -19689,6 +19690,26 @@ function eggGot9(g) { if (!g || !me) return; if (g.egi) me.egi = g.egi; if (g.di
 
 /* v3.00 充值礼包给彩色碎片 */
 [...USP, ...BDP].forEach((p) => { const j = p[4]; if (j && (j.s1 || j.s2)) { j.rb = (j.s1 || 0) + 2 * (j.s2 || 0); delete j.s1; delete j.s2; } });
+
+/* v3.01 金币预览和服务器实际发放对齐（×10） */
+{ const t10 = (j) => { if (j && typeof j.coin == 'number') j.coin *= 10; };
+  [...USP, ...BDP].forEach((p) => t10(p[4]));
+  Object.values(XFP).forEach((a) => a.forEach((x) => t10(x[2])));
+  Object.values(KRW).forEach((a) => a.forEach((x) => t10(x[1]))); }
+
+/* v3.01 掉落提示、战斗力提示、升级弹窗：同一套粉紫马卡龙配色；交易所分类改成可爱按钮 */
+{ const st = document.createElement('style'); st.textContent = `
+#lvu .lvc{background:linear-gradient(160deg,#fff7fb,#ffe3f1 55%,#eee6ff);box-shadow:0 0 0 3px #ff8ec4,0 10px 26px #a0407070;color:#7a3566}
+#lvu .lvh{background:linear-gradient(100deg,#ff8ec4,#ffb84d);box-shadow:0 4px 0 #e0609a;text-shadow:0 2px 0 #c2417a}
+#lvu .lvh::before{content:'🌸 '}#lvu .lvh::after{content:' 🌸'}
+#lvu .lvn b{color:#ff5f9e}#lvu .lvn i{background:#ff8ec4}#lvu .lvn s{color:#b58aa8}
+#lvu .lvg span{border:2px solid #ffd0e6;border-radius:14px}#lvu p{color:#d4488a;border-radius:14px;border:2px dashed #ffb3d6}
+#lvu .lvr{background:radial-gradient(#ffe3f1e0,#ff8ec460 48%,#ff8ec400 70%)}
+#ltw span{background:linear-gradient(100deg,#ff8ec4e6,#b79bffe6);border:2px solid #fff;color:#fff;text-shadow:0 1px 2px #6a2a6a}
+.mkc{display:flex;flex-wrap:wrap;gap:6px;flex:1}.mkc button{flex:none;width:auto;margin:0;padding:5px 10px;border-radius:999px;border:2px solid #ffc4df;background:#fff;color:#b0487e;font-size:13px;font-weight:800;box-shadow:0 2px 0 #ffd9ea}
+.mkc button.sel{background:linear-gradient(100deg,#ff8ec4,#b79bff);border-color:#fff;color:#fff;box-shadow:0 2px 8px #ff8ec480}`; document.head.appendChild(st); }
+const MKI = { '': '🌈', E: '🛡️', M: '🎒', G: '💰', m: '🦄', w: '🪽', p: '🐾', h: '💇', f: '👀', e: '😎', c: '👒', o: '👚', b: '👖', a: '✨', s: '⚔️', k: '👑' };
+const mkChips = () => `<div class=mkc>${[['', '全部'], ['E', '装备'], ['M', '材料'], ['G', '金币'], ...Object.entries(COS).map(([k, c]) => [k, c.n])].map(([k, n]) => `<button class="${((MK && MK.k) || '') == k ? 'sel' : ''}" onclick="MK.k='${k}';ldMk();rp()">${MKI[k] || '🎁'} ${n}</button>`).join('')}</div>`;
 </script>
 </body>
 </html>
