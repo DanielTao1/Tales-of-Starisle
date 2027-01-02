@@ -19709,7 +19709,7 @@ function eggGot9(g) { if (!g || !me) return; if (g.egi) me.egi = g.egi; if (g.di
 .mkc{display:flex;flex-wrap:wrap;gap:6px;flex:1}.mkc button{flex:none;width:auto;margin:0;padding:5px 10px;border-radius:999px;border:2px solid #ffc4df;background:#fff;color:#b0487e;font-size:13px;font-weight:800;box-shadow:0 2px 0 #ffd9ea}
 .mkc button.sel{background:linear-gradient(100deg,#ff8ec4,#b79bff);border-color:#fff;color:#fff;box-shadow:0 2px 8px #ff8ec480}`; document.head.appendChild(st); }
 const MKI = { '': '🌈', E: '🛡️', M: '🎒', G: '💰', m: '🦄', w: '🪽', p: '🐾', h: '💇', f: '👀', e: '😎', c: '👒', o: '👚', b: '👖', a: '✨', s: '⚔️', k: '👑' };
-const mkChips = () => `<div class=mkc>${[['', '全部'], ['E', '装备'], ['M', '材料'], ['G', '金币'], ...Object.entries(COS).map(([k, c]) => [k, c.n])].map(([k, n]) => `<button class="${((MK && MK.k) || '') == k ? 'sel' : ''}" onclick="MK.k='${k}';ldMk();rp()">${MKI[k] || '🎁'} ${n}</button>`).join('')}</div>`;
+let mkChips = () => `<div class=mkc>${[['', '全部'], ['E', '装备'], ['M', '材料'], ['G', '金币'], ...Object.entries(COS).map(([k, c]) => [k, c.n])].map(([k, n]) => `<button class="${((MK && MK.k) || '') == k ? 'sel' : ''}" onclick="MK.k='${k}';ldMk();rp()">${MKI[k] || '🎁'} ${n}</button>`).join('')}</div>`;
 
 /* v3.01 每个任务章节 5 张地图：两级任务一张图，图五是首领图。编号只用小写字母（存档要求） */
 /* 每往下一张图，血量和攻击至少是上一张的 2 倍（等级本身涨得够多时不再加） */
@@ -19893,6 +19893,28 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   };
   const c0 = closeP; closeP = (f) => { c0(f); if (!pnl) last = ''; };
 }
+
+/* v3.02 交易所的扭蛋分类 */
+(() => {
+  KS9.splice(3, 0, ['n', '扭蛋']); MKI.N = '🥚';
+  const chips0 = mkChips;
+  mkChips = () => chips0().replace('</button>', `</button><button class="${MK && MK.k == 'N' ? 'sel' : ''}" onclick="MK.k='N';ldMk();rp()">🥚 扭蛋</button>`);
+  const t0 = PN.trade;
+  const body = () => {
+    const own = (me.egi && me.egi.e) || {}, Q = ['普通', '稀有', '史诗', '传说', '神话', '蓝粉', '彩虹', '太空'];
+    const rows = Object.entries(EGN9).map(([k, n]) => {
+      const L = EGV9.map((v, t) => ['eg:' + k + t, own[k + t] || 0]).filter((x) => x[1] > 0);
+      return `<div style="margin-top:8px"><b>${n}扭蛋</b> ${L.length ? `<div class=mgs9>${mtG9(L, 'slPk9', () => 0)}</div>` : '<span class=m>还没有</span>'}</div>`;
+    }).join('');
+    return `${rows}<div class=c style="margin-top:10px"><b>扭蛋价格（每颗）</b>${EGV9.map((v, t) => `<div class=kv><span style="color:${mtI9('eg:p' + t)[2]}">${Q[t]}扭蛋</span><b>💎${f(Math.ceil(v / 6))} – ${f(Math.floor(v / 3))}</b></div>`).join('')}</div>`;
+  };
+  PN.trade = () => {
+    const r = t0();
+    if (!me.guest && tabOf('trade', 'buy') == 'sell' && SL9.t == 'n' && !SL9.g) r.h = r.h.replace('<p class=m>你没有金币。</p>', () => body());
+    return r;
+  };
+  for (const k of ['at', 't']) Object.defineProperty(PN.trade, k, { get: () => t0[k], set: (v) => { t0[k] = v; } });
+})();
 </script>
 </body>
 </html>
