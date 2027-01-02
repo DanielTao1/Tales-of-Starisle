@@ -10154,7 +10154,7 @@ PN.villa = () => {
   return { h: `<div class=dgh><img src="${vlB1()}" alt="星屿豪宅"><span>随时开放</span></div>${here ? `<p class=m style="margin:10px 0 6px">点房间，会自动走过去、坐电梯。</p>${[3, 2, 1, 0].map((f) => `<div class=vlf><b>${f + 1} 楼</b>${VLR.map((r, i) => (r[0] == f ? `<button class="${vlF(P.y) == f && (P.x < VLE) == (r[2] < VLE) ? 'bu' : 'off'}" onclick="vlTo(${i})">${r[1]}</button>` : '')).join('')}</div>`).join('')}<button class="off wide" style="margin-top:10px" onclick="closeP();goMap('town','villa')">离开豪宅，回星屿村</button>` : '<button class="b1 wide" onclick="vlGo()">进入豪宅</button>'}
 <div class=c style="margin-top:10px"><div class=li><div class=bi>${icH('🎁')}</div><div class=x><b>小桃宝箱</b><br><span class=m>30 级开启，每天开一次，每天换一个房间。今天在 ${b[0] + 1} 楼${b[1]}。</span></div><span class=m>${o == null ? '' : o ? '已打开' : '没打开'}</span></div><p class=m style="margin:6px 0 0">奖励：💎${VLBX.dia} · 💰${f(cz(VLBX.coin))} · 宠物粮 ×${VLBX.pf}</p></div>` };
 };
-const vlB1 = () => banner1('villa', '星屿豪宅', '四层楼，顶楼看全景，每天一个小桃宝箱', 'isle', ['#ffd9a0', '#7a3b2e'], () => { X.translate(12, 56); X.scale(0.44, 0.44); mansion(0, 0, 1); });
+const vlB1 = () => banner1('villa', '星屿豪宅', '四层楼，顶楼看全景，每天一个小桃宝箱', 'isle', ['#ffd9a0', '#7a3b2e'], () => { X.translate(40, 6); X.scale(0.185, 0.185); mansion(0, 0, 1); });
 /* ---- 试玩 ---- */
 function GVIL(fn, a, no) { const g = (me.gvil = me.gvil && me.gvil.d == tday() ? me.gvil : { d: tday(), box: false }); if (fn == 'rpg_villa_box') { if (g.box) return no('今天已经打开过了'); g.box = true; return { box: true, rw: GPLUS('boss_x', { ...VLBX }) }; } return { box: g.box }; }
 /* ============================ 画画 ============================ */
@@ -10163,25 +10163,27 @@ const vg = (y, h, a, b) => lg(y, y + h, a, b);
 /** 外观：石头地基、三层木筋白墙、阳台、蓝瓦大屋顶 */
 function mansion(x, y, t) {
   X.save(); X.translate(x, y); el(X, 0, 0, 215, 11, '#00000026');
-  hrS('mansion', [-230, -470, 460, 480], () => {
+  hrS('mansion', [-230, -576, 460, 586], () => {
     const w1 = '#a8683f', rf = '#4f86c6', win = (a, b, w = 34, h = 44) => { vb(a - w / 2 - 4, b - 4, w + 8, h + 8, 4, w1); X.fillStyle = lg(b, b + h, '#fff6c4', '#ffc861'); X.fillRect(a - w / 2, b, w, h); poly(X, [[a - w / 2, b + h * 0.45], [a, b], [a + w * 0.25, b], [a - w / 2, b + h * 0.75]], '#ffffff77'); X.strokeStyle = '#7a4527'; X.lineWidth = 2.6; X.beginPath(); X.moveTo(a, b); X.lineTo(a, b + h); X.moveTo(a - w / 2, b + h * 0.45); X.lineTo(a + w / 2, b + h * 0.45); X.stroke(); };
     const wing = (a, b, w) => { for (let i = 0; i < 6; i++) el(X, a - w / 2 + (i * w) / 5, b - (i % 2) * 3, 5.4, 4.8, i % 2 ? '#79bf4e' : '#5aa344'); for (let i = 0; i < 5; i++) el(X, a - w / 2 + 4 + (i * w) / 5, b - 4 - (i % 2) * 2, 3.4, 3.4, ['#ff7a9c', '#ffe36e', '#fff', '#ff9ec0', '#ffb347'][i]); };
-    [112, -128].forEach((a) => { vb(a, -420, 26, 60, 3, lg(-420, -360, '#c9a59b', '#94726e')); vb(a - 4, -426, 34, 10, 3, '#d9bab0'); });
-    vb(-170, -330, 340, 330, 4, lg(-330, 0, '#fffaf0', '#f3dfc2'), INK, 3); X.fillStyle = '#e8c9a033'; for (let i = 0; i < 26; i++) { rr(X, -160 + ((i * 71) % 310), -318 + ((i * 47) % 300), 18, 5, 2); X.fill(); }
+    [112, -128].forEach((a) => { vb(a, -524, 26, 60, 3, lg(-524, -464, '#c9a59b', '#94726e')); vb(a - 4, -530, 34, 10, 3, '#d9bab0'); });
+    vb(-170, -434, 340, 434, 4, lg(-434, 0, '#fffaf0', '#f3dfc2'), INK, 3); X.fillStyle = '#e8c9a033'; for (let i = 0; i < 36; i++) { rr(X, -160 + ((i * 71) % 310), -422 + ((i * 47) % 404), 18, 5, 2); X.fill(); }
     // 屋顶
+    X.save(); X.translate(0, -104);
     [-1, 1].forEach((s) => { const p = new Path2D(`M0 -436L${s * 196} -336L${s * 200} -318L0 -318Z`); X.fillStyle = s < 0 ? lg(-436, -318, lit(rf, 0.34), rf) : lg(-436, -318, rf, sh(rf, 0.7)); X.fill(p); X.save(); X.clip(p); X.strokeStyle = sh(rf, 0.55); X.lineWidth = 2; for (let j = 0; j < 9; j++) for (let i = 0; i < 16; i++) { X.beginPath(); X.arc(s * (i * 15 + (j % 2) * 7.5), -430 + j * 14, 8.4, 0, Math.PI); X.stroke(); } X.restore(); X.strokeStyle = INK; X.lineWidth = 3.4; X.lineJoin = 'round'; X.stroke(p); });
     vb(-204, -326, 408, 12, 5, lg(-326, -314, '#c98a58', w1)); poly(X, [[-62, -330], [0, -398], [62, -330]], INK); poly(X, [[-54, -332], [0, -391], [54, -332]], '#fff7e6'); win(0, -364, 24, 26);
+    X.restore();
     // 楼层木梁和立柱
-    [-222, -112].forEach((b) => vb(-176, b, 352, 11, 3, lg(b, b + 11, '#c98a58', w1))); [-170, -64, 53, 159].forEach((a) => { X.fillStyle = w1; X.fillRect(a, -314, 11, 300); X.strokeStyle = INK; X.lineWidth = 1.8; X.strokeRect(a, -314, 11, 300); });
+    [-326, -222, -112].forEach((b) => vb(-176, b, 352, 11, 3, lg(b, b + 11, '#c98a58', w1))); [-170, -64, 53, 159].forEach((a) => { X.fillStyle = w1; X.fillRect(a, -418, 11, 404); X.strokeStyle = INK; X.lineWidth = 1.8; X.strokeRect(a, -418, 11, 404); });
     // 窗、阳台
-    [-306, -202].forEach((b) => { [-112, 0, 112].forEach((a) => (a ? win(a, b, 52, 56) : win(a, b, 62, 62))); vb(-74, b + 60, 148, 8, 3, '#d9bab0'); for (let i = 0; i < 12; i++) { X.strokeStyle = INK; X.lineWidth = 5.4; X.beginPath(); X.moveTo(-68 + i * 12.4, b + 36); X.lineTo(-68 + i * 12.4, b + 60); X.stroke(); X.strokeStyle = '#fff7e6'; X.lineWidth = 2.8; X.stroke(); } vb(-74, b + 32, 148, 6, 3, '#fff7e6', INK, 1.8); wing(0, b + 32, 120); [-112, 112].forEach((a) => { vb(a - 34, b + 58, 68, 9, 3, w1, INK, 1.8); wing(a, b + 57, 54); }); });
+    [-410, -306, -202].forEach((b) => { [-112, 0, 112].forEach((a) => (a ? win(a, b, 52, 56) : win(a, b, 62, 62))); vb(-74, b + 60, 148, 8, 3, '#d9bab0'); for (let i = 0; i < 12; i++) { X.strokeStyle = INK; X.lineWidth = 5.4; X.beginPath(); X.moveTo(-68 + i * 12.4, b + 36); X.lineTo(-68 + i * 12.4, b + 60); X.stroke(); X.strokeStyle = '#fff7e6'; X.lineWidth = 2.8; X.stroke(); } vb(-74, b + 32, 148, 6, 3, '#fff7e6', INK, 1.8); wing(0, b + 32, 120); [-112, 112].forEach((a) => { vb(a - 34, b + 58, 68, 9, 3, w1, INK, 1.8); wing(a, b + 57, 54); }); });
     [-112, 112].forEach((a) => { win(a, -88, 58, 48); vb(a - 38, -38, 76, 9, 3, w1, INK, 1.8); wing(a, -39, 62); });
     for (let a = -176, i = 0; a < 176; i++) { const w = Math.min(24 + ((i * 13) % 16), 177 - a), c = ['#c7aaa2', '#b79890', '#d2b8ae'][i % 3]; vb(a, -17, w, 17, 5, lg(-17, 0, mixc(c, '#ffffff', 0.35), mixc(c, '#5a3f44', 0.3)), INK, 1.7); a += w; }
     // 大门和台阶
     vb(-44, -92, 88, 92, 8, '#7a4527', INK, 3); [-1, 1].forEach((s) => { vb(s < 0 ? -38 : 1, -86, 37, 84, 5, lg(-86, 0, '#e0554f', '#9c2b34'), INK, 2); vb(s < 0 ? -31 : 8, -78, 23, 30, 4, '#ffe9a8', INK, 1.6); vb(s < 0 ? -31 : 8, -40, 23, 28, 4, '#b53a40', '#7a1f28', 1.6); el(X, s * 6, -40, 3.4, 3.4, '#ffd35c'); }); vb(-60, -104, 120, 13, 5, lg(-104, -91, '#ffd98a', '#d99a3c')); vb(-56, -7, 112, 8, 3, '#cdb1a8', INK, 1.8);
     [-1, 1].forEach((s) => { X.save(); X.translate(s * 62, 0); vb(-13, -24, 26, 25, 5, lg(-24, 0, '#e0905a', '#a85a30'), INK, 2); [[0, -40, 17], [0, -62, 14], [0, -80, 10]].forEach(([a, b, r]) => { el(X, a, b, r + 1.8, r + 1.8, INK); el(X, a, b, r, r, '#5aa344'); el(X, a - r * 0.3, b - r * 0.3, r * 0.5, r * 0.4, '#a6dc74'); }); X.restore(); }); const r = rng(91); bushy(X, -190, 2, 62, '#6cb648', r, '#f59ab5'); bushy(X, 192, 2, 58, '#5aa651', r, '#fff3b0');
   });
-  for (let i = 0; i < 3; i++) { const q = (t * 0.26 + i / 3) % 1; X.globalAlpha = (1 - q) * 0.5; el(X, 126 + Math.sin(q * 5) * 6 + q * 10, -430 - q * 42, 6 + q * 10, 5 + q * 9, '#fff'); } X.globalAlpha = 1; [-52, 52].forEach((a) => { X.globalAlpha = 0.5 + Math.sin(t * 3 + a) * 0.1; X.drawImage(vt('glow', '#ffc861'), a - 26, -112, 52, 52); X.globalAlpha = 1; }); vb(-46, -128, 92, 24, 8, '#7a3b2e', INK, 2.2); txt('星屿豪宅', 0, -111, 15, '#ffe9b0', 0, 900); X.restore();
+  for (let i = 0; i < 3; i++) { const q = (t * 0.26 + i / 3) % 1; X.globalAlpha = (1 - q) * 0.5; el(X, 126 + Math.sin(q * 5) * 6 + q * 10, -534 - q * 42, 6 + q * 10, 5 + q * 9, '#fff'); } X.globalAlpha = 1; [-52, 52].forEach((a) => { X.globalAlpha = 0.5 + Math.sin(t * 3 + a) * 0.1; X.drawImage(vt('glow', '#ffc861'), a - 26, -112, 52, 52); X.globalAlpha = 1; }); vb(-46, -128, 92, 24, 8, '#7a3b2e', INK, 2.2); txt('星屿豪宅', 0, -111, 15, '#ffe9b0', 0, 900); X.restore();
 }
 /* ---- 房间里的家具（只画一次） ---- */
 let VLC = null, VLIM = null, VLDG = null;
@@ -12550,8 +12552,8 @@ ICO.tpf = () => { const g = icG, G = g.createLinearGradient(8, 6, 54, 58); G.add
 let ztB = 0;
 const ztH = (id) => {
   if (id[0] != 'm' && id[0] != 'k') return ''; if (!ztCan(id)) return mtCan(id) ? '<p class=m style="margin:9px 0 0">传说以上的坐骑和首领坐骑，9 阶以后还能突破到真·九阶。</p>' : '';
-  const own = me.cos.includes(id), n = own ? ztN(id) : 0, l = own ? mtLv(id) : 0, [a, b] = tpI(), p = mtP > 9 ? mtP - 9 : 0, full = l >= MTX, go = full && n < ZTX && a >= ZTC;
-  return `<div class=ztb><div class=mth><b>${p ? '预览 真·' + ZTH[p] + '阶 · ' + ZTN[p] : n ? '现在 真·' + ZTH[n] + '阶 · ' + ZTN[n] : '真·阶突破'}</b><span>攻击 +${(p || n) * ZTA}%</span></div><div class="mtr ztr">${ZTN.slice(1).map((s, i) => `<button class="${i < n ? 'has' : ''} ${p == i + 1 ? 'on' : ''}" style="--k:${ZTQ[i + 1][1]}" onclick="mtTap(${i + 10})">真${ZTH[i + 1]}<small>${s}</small></button>`).join('')}</div>
+  const own = me.cos.includes(id), n = own ? ztN(id) : 0, l = own ? mtLv(id) : 0, [a, b] = tpI(), p = mtP > 9 && mtP < 19 ? mtP - 9 : 0, full = l >= MTX, go = full && n < ZTX && a >= ZTC;
+  return `<div class=ztb><div class=mth><b>${p ? '预览 真·' + ZTH[p] + '阶 · ' + ZTN[p] : n ? '现在 真·' + ZTH[n] + '阶 · ' + ZTN[n] : '真·阶突破'}</b><span>攻击 +${(p || n) * ZTA}%</span></div><div class="mtr ztr">${ZTN.slice(1, 10).map((s, i) => `<button class="${i < n ? 'has' : ''} ${p == i + 1 ? 'on' : ''}" style="--k:${ZTQ[i + 1][1]}" onclick="mtTap(${i + 10})">真${ZTH[i + 1]}<small>${s}</small></button>`).join('')}</div>
 ${n >= ZTX ? '<p class=m style="text-align:center">已经是最高的真·九阶。</p>' : !full ? `<p class=m style="text-align:center">${own ? '先升到 9 阶，再来突破。' : '拥有并升到 9 阶后才能突破。'}</p>` : `<button class="${go ? 'bu' : 'off'} wide" ${go && !ztB ? '' : 'disabled'} onclick="ztGo('${id}')">突破到真·${ZTH[n + 1]}阶（成功 ${ZTR}%）</button>`}
 <div class=ztm><div>${icH('tp')}<b>宠物突破丹</b><em class="${a >= ZTC ? 'ok' : ''}">${f(a)} / ${ZTC}</em></div><div>${icH('tpf')}<b>突破丹碎片</b><em class="${b >= ZTF ? 'ok' : ''}">${f(b)} / ${ZTF}</em></div><button class="${b >= ZTF ? 'b1' : 'off'}" ${b >= ZTF ? '' : 'disabled'} onclick="tpMk()">合成${b >= ZTF * 2 ? ' ' + Math.floor(b / ZTF) + ' 枚' : ''}</button></div>
 <p class=m>失败只用掉突破丹，不会掉阶。打赢首领有 9% 机会掉 1 个碎片；转盘和贵的礼包会送突破丹。</p></div>`;
@@ -17129,7 +17131,7 @@ const nt9Dim = (x, y, w, h) => { X.save(); X.globalCompositeOperation = 'source-
 const nt9Lit = (L) => { X.save(); X.globalCompositeOperation = 'lighter'; L.forEach(([x, y, w, h]) => { X.globalAlpha = 0.62 * NT9; X.fillStyle = '#d98a2e'; X.fillRect(x, y, w, h); const r = Math.max(w, h) * 1.5; X.globalAlpha = 0.55 * NT9; X.drawImage(vt('glow', '#ffb84a'), x + w / 2 - r, y + h / 2 - r, r * 2, r * 2); }); X.restore(); };
 const NT9H = [[-65.5, -68.5, 25, 25], [40.5, -68.5, 25, 25], [-15.6, -139.6, 31.2, 31.2]], NT9M = [[-12, -364, 24, 26], ...[-306, -202].flatMap((b) => [[-138, b, 52, 48], [86, b, 52, 48], [-31, b, 62, 34]]), [-141, -88, 58, 42], [83, -88, 58, 42], [-31, -78, 23, 30], [8, -78, 23, 30]];
 function nt9House(x, z) { if (!nt9Town() || X.canvas == cv) return; nt9Dim(x - 260, GY - 420, 520, 480); X.save(); X.translate(x, GY); X.scale(z, z); nt9Lit(NT9H); X.restore(); }
-{ const m0 = mansion; mansion = (x, y, t) => { if (!nt9Town() || X.canvas != cv) return m0(x, y, t); actD('hnman', x, y, [236, 492, 26], NT9.toFixed(1), 0.25, () => { m0(x, y, t); if (X.canvas == cv) return; nt9Dim(x - 260, y - 520, 520, 580); X.save(); X.translate(x, y); nt9Lit(NT9M); X.restore(); txt('星屿豪宅', x, y - 111, 15, '#ffe9b0', 0, 900); }); }; }
+{ const m0 = mansion; mansion = (x, y, t) => { if (!nt9Town() || X.canvas != cv) return m0(x, y, t); actD('hnman', x, y, [236, 596, 26], NT9.toFixed(1), 0.25, () => { m0(x, y, t); if (X.canvas == cv) return; nt9Dim(x - 260, y - 520, 520, 580); X.save(); X.translate(x, y); nt9Lit(NT9M); X.restore(); txt('星屿豪宅', x, y - 111, 15, '#ffe9b0', 0, 900); }); }; }
 { const p0 = twPl; twPl = (p) => { if (!nt9Town() || X.canvas != cv) return p0(p); const w = p.x2 - p.x1; actD('hnp' + p.x1 + '_' + Math.round(p.y), (p.x1 + p.x2) / 2, p.y, [w / 2 + 34, 90, 70], NT9.toFixed(1), 0.5, () => { p0(p); if (X.canvas != cv) nt9Dim(p.x1 - 60, p.y - 120, w + 120, 240); }); }; }
 { const p0 = plat; plat = (p, C) => { p0(p, C); if (!p.g || !nt9Town() || (X.canvas != cv && !X.canvas.mm9)) return; X.save(); X.globalAlpha = 0.5 * NT9; X.fillStyle = lg(GY - 13, GY - 3, '#141d5800', '#141d58'); X.fillRect(W.cx - 20, GY - 13, VW + 40, 10); X.fillStyle = '#141d58'; X.fillRect(W.cx - 20, GY - 3, VW + 40, Math.max(0, W.cy + VH - GY + 3)); X.restore(); }; }
 /** 夜里村子里的萤火虫 */
@@ -18631,8 +18633,8 @@ function wzFx(id, w, n, t, fr) {
 { const c0 = ztCan; void c0; const h0 = mtH; mtH = (id) => {
   if (!id || id[0] != 's') return h0(id); const h = h0(id); if (cosI(id).r < 3) return h + (cosI(id).r == 2 ? '<p class=m style="margin:9px 0 0">传说（黄色）以上的武器，9 阶以后还能突破到真·九阶。</p>' : '');
   return h + zt9W(id); }; }
-const zt9W = (id) => { const own = me.cos.includes(id), l = own ? evoLv(id) : 0, n = own ? ztN(id) : 0, [a, b] = tpI(), p = mtP > 9 ? mtP - 9 : 0, full = l >= MTX, go = full && n < ZTX && a >= ZTC;
-  return `<div class=ztb><div class=mth><b>${p ? '预览 真·' + ZTH[p] + '阶 · ' + ZTN[p] : n ? '现在 真·' + ZTH[n] + '阶 · ' + ZTN[n] : '真·阶突破'}</b><span>攻击 +${(p || n) * ZTA}%</span></div><div class="mtr ztr">${ZTN.slice(1).map((s, i) => `<button class="${i < n ? 'has' : ''} ${p == i + 1 ? 'on' : ''}" style="--k:${ZTQ[i + 1][1]}" onclick="mtTap(${i + 10})">真${ZTH[i + 1]}<small>${s}</small></button>`).join('')}</div>
+const zt9W = (id) => { const own = me.cos.includes(id), l = own ? evoLv(id) : 0, n = own ? ztN(id) : 0, [a, b] = tpI(), p = mtP > 9 && mtP < 19 ? mtP - 9 : 0, full = l >= MTX, go = full && n < ZTX && a >= ZTC;
+  return `<div class=ztb><div class=mth><b>${p ? '预览 真·' + ZTH[p] + '阶 · ' + ZTN[p] : n ? '现在 真·' + ZTH[n] + '阶 · ' + ZTN[n] : '真·阶突破'}</b><span>攻击 +${(p || n) * ZTA}%</span></div><div class="mtr ztr">${ZTN.slice(1, 10).map((s, i) => `<button class="${i < n ? 'has' : ''} ${p == i + 1 ? 'on' : ''}" style="--k:${ZTQ[i + 1][1]}" onclick="mtTap(${i + 10})">真${ZTH[i + 1]}<small>${s}</small></button>`).join('')}</div>
 ${n >= ZTX ? '<p class=m style="text-align:center">已经是最高的真·九阶。</p>' : !full ? `<p class=m style="text-align:center">${own ? '先升到 9 阶，再来突破。' : '拥有并升到 9 阶后才能突破。'}</p>` : `<button class="${go ? 'bu' : 'off'} wide" ${go && !ztB ? '' : 'disabled'} onclick="ztGo('${id}')">突破到真·${ZTH[n + 1]}阶（成功 ${ZTR}%）</button>`}
 <div class=ztm><div>${icH('tp')}<b>突破丹</b><em class="${a >= ZTC ? 'ok' : ''}">${f(a)} / ${ZTC}</em></div><div>${icH('tpf')}<b>突破丹碎片</b><em class="${b >= ZTF ? 'ok' : ''}">${f(b)} / ${ZTF}</em></div><button class="${b >= ZTF ? 'b1' : 'off'}" ${b >= ZTF ? '' : 'disabled'} onclick="tpMk()">合成</button></div>
 <p class=m>和坐骑用同一种突破丹。真·阶：身后换大法相、盘旋光带和环绕灵物，一阶比一阶多。失败只用掉突破丹。</p></div>`; };
@@ -20214,33 +20216,29 @@ function end9(m, by, t) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 600000 && online()) hello(); });
 
   /* ---- 公会第一雕像 ---- */
-  const SX = 1890; let info = null, at = 0, img = null, key = '';
+  const SX = 1375; let info = null, at = 0;
   const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   const load = () => {
     if (!me || mode != 'play' || Date.now() - at < 60000) return; at = Date.now();
-    if (me.guest || !sb) { info = { guild: { name: '试玩公会' }, leader: { id: 'g', n: me.name || me.username || '小旅人', look: me.look, wear: me.wear }, done: me.stat9 == today() }; return; }
+    if (me.guest || !sb) { info = { guild: { name: '试玩公会' }, leader: { id: 'g', n: me.name || me.username || '小旅人', look: me.look, wear: me.wear, eq: S.eq, job: me.job }, done: me.stat9 == today() }; return; }
     sb.rpc('rpg_statue', {}).then((r) => { if (!r.error) info = r.data; }, () => {});
   };
   setInterval(() => { if (mode == 'play' && me && W && W.id == 'town') load(); }, 3000);
   const done = () => !!(info && info.done);
-  function build(L) {
-    const c = document.createElement('canvas'); c.width = 560; c.height = 560; const g = c.getContext('2d'), cos = L ? { ...cwear(L.wear || {}) } : {};
-    ['m', 'p', 't', 't2', 't3', 'f', 'a'].forEach((k) => delete cos[k]);
-    if (L) { const B = X; X = g; try { g.save(); g.translate(280, 500); g.scale(3, 3); drawChar(0, 0, { look: clook(L.look), face: 1, anim: 'idle', t: 1, at: 0, wt: -1, hat: -1, top: -1, cape: -1, shoe: -1, job: 'nov', cos, noShadow: 1 }); g.restore(); } finally { X = B; }
-      g.globalCompositeOperation = 'source-atop'; const G = g.createLinearGradient(140, 150, 420, 500); G.addColorStop(0, '#ffe9a0c8'); G.addColorStop(0.5, '#f5b81fb0'); G.addColorStop(1, '#a96a00c8'); g.fillStyle = G; g.fillRect(0, 0, 560, 560); g.globalCompositeOperation = 'source-over'; }
-    return c;
-  }
+  /* 会长本人现在的造型：衣服、翅膀、光环、武器、装备都一样（不带坐骑和宠物） */
+  const figure = (L) => { const cos = { ...cwear(L.wear || {}), p: [] }; delete cos.m; delete cos.t; delete cos.t2; delete cos.t3; const e = eqD(L.eq || {});
+    return { look: clook(L.look), face: 1, anim: 'idle', t: W.t, at: 0, wt: e.wt, wr: e.wr, wk: e.wk, hat: e.hat, hr: e.hr, top: e.top, tpr: e.tpr, cape: e.cape, shoe: e.shoe, job: L.job || 'nov', cos, noShadow: 1 }; };
   window.stDraw9 = () => {
     const x = SX; if (x < W.cx - 200 || x > W.cx + VW + 200) return; load();
-    const gd = info && info.guild, L = info && info.leader, k = JSON.stringify([L && L.id, L && L.look, L && L.wear]); if (k != key) { key = k; img = build(L); }
+    const gd = info && info.guild, L = info && info.leader;
     const box = (y, w, h, a, b) => { const G = X.createLinearGradient(x - w / 2, 0, x + w / 2, 0); G.addColorStop(0, a); G.addColorStop(0.45, '#fff'); G.addColorStop(1, b); X.fillStyle = G; X.fillRect(x - w / 2, y - h, w, h); X.strokeStyle = '#6b5a3a'; X.lineWidth = 1.5; X.strokeRect(x - w / 2, y - h, w, h); };
     X.save();
-    const T = performance.now() / 1000; X.globalAlpha = 0.28 + 0.08 * Math.sin(T * 2); const R = X.createRadialGradient(x, GY - 105, 8, x, GY - 105, 105); R.addColorStop(0, '#fff3a0'); R.addColorStop(1, '#fff3a000'); X.fillStyle = R; X.fillRect(x - 105, GY - 210, 210, 210); X.globalAlpha = 1;
+    const T = performance.now() / 1000; X.globalAlpha = 0.28 + 0.08 * Math.sin(T * 2); const R = X.createRadialGradient(x, GY - 125, 8, x, GY - 125, 125); R.addColorStop(0, '#fff3a0'); R.addColorStop(1, '#fff3a000'); X.fillStyle = R; X.fillRect(x - 125, GY - 250, 250, 250); X.globalAlpha = 1;
     box(GY, 112, 16, '#b9a37a', '#8d7a55'); box(GY - 16, 92, 30, '#d9c79c', '#a8925f'); box(GY - 46, 104, 9, '#ffe08a', '#c8931c');
-    if (img) X.drawImage(img, x - 130, GY - 55 - 232, 260, 260);
+    if (L) actD('n9stat', x, GY - 56, [170, 270, 30], [L.id, JSON.stringify(L.wear)].join(), 0.12, () => { X.save(); X.translate(x, GY - 56); X.scale(1.5, 1.5); try { const o = figure(L), d = () => hero(0, 0, o); if (o.cos.a) footAura(o.cos, 0, 0, W.t, d); else d(); } finally { X.restore(); } });
     X.textAlign = 'center'; X.fillStyle = '#5b3b0c'; X.font = '900 13px sans-serif'; X.fillText('公会第一', x, GY - 26);
     const t1 = '🏆 ' + (gd ? gd.name : '虚位以待'), t2 = L ? '会长 ' + L.n : '';
-    X.font = '900 14px sans-serif'; const w = Math.max(X.measureText(t1).width, X.measureText(t2).width) + 22, ty = GY - 200;
+    X.font = '900 14px sans-serif'; const w = Math.max(X.measureText(t1).width, X.measureText(t2).width) + 22, ty = GY - 238;
     X.fillStyle = '#3a2408dd'; X.fillRect(x - w / 2, ty - 18, w, L ? 40 : 24); X.fillStyle = '#ffd94a'; X.fillText(t1, x, ty - 1); if (L) { X.font = '800 12px sans-serif'; X.fillStyle = '#fff'; X.fillText(t2, x, ty + 16); }
     if (gd && !done()) { X.font = '900 13px sans-serif'; X.fillStyle = '#fff'; X.strokeStyle = '#a33'; X.lineWidth = 3; const yy = ty - 26 + Math.sin(T * 4) * 3; X.strokeText('可膜拜 💎100', x, yy); X.fillText('可膜拜 💎100', x, yy); }
     X.restore();
@@ -20254,14 +20252,15 @@ function end9(m, by, t) {
     for (let i = 0; i < 26; i++) fxA({ k: 'dot', x: SX + R1(-40, 40), y: GY - 110 + R1(-40, 30), vx: R1(-150, 150), vy: R1(-260, -60), c: i % 2 ? '#ffd94a' : '#9fe8ff', d: 0.9, r: 5 });
     banner(r.x2 ? '暴击！钻石翻倍 💎' + r.dia : '膜拜成功 💎' + r.dia, '每天可以膜拜一次');
   }
-  const near = () => W.id == 'town' && Math.abs(P.x - SX) < 74 && P.y > GY - 40;
+  const near = () => W.id == 'town' && Math.abs(P.x - SX) < 62 && P.y > GY - 40;
   let act9 = null;
   { const f0 = findAct; findAct = () => { if (!near()) return f0(); const n = done() ? '今天已经膜拜过' : '膜拜公会第一'; if (!act9 || act9.n != n) act9 = { o: { n: 'st' }, k: 'statue', n }; return act9; }; }
   { const a0 = act; act = () => { const a = P.act; if (a && !P.dead && a.k == 'statue') { bow(); return true; } return a0(); }; }
-  { const t0 = tapAt; tapAt = (e) => { const x = e.clientX / SCALE + W.cx, y = e.clientY / SCALE + W.cy; if (mode == 'play' && !P.dead && W.id == 'town' && Math.abs(x - SX) < 66 && y > GY - 215 && y < GY + 20) { P.go = { t: 0, x: SX - 40, pl: W.plats[0], act: () => { P.act = findAct(); act(); } }; P.ai = null; P.tgt = null; P.hold = 0; sfx('tap'); return; } return t0(e); }; }
+  { const t0 = tapAt; tapAt = (e) => { const x = e.clientX / SCALE + W.cx, y = e.clientY / SCALE + W.cy; if (mode == 'play' && !P.dead && W.id == 'town' && Math.abs(x - SX) < 66 && y > GY - 235 && y < GY + 20) { P.go = { t: 0, x: SX - 40, pl: W.plats[0], act: () => { P.act = findAct(); act(); } }; P.ai = null; P.tgt = null; P.hold = 0; sfx('tap'); return; } return t0(e); }; }
 })();
 </script>
 <style id="ls9">
+#pp{z-index:70}#cf{z-index:80}#toast{z-index:85}#lvu{z-index:72}@media (orientation:landscape) and (max-height:560px){#pp .sheet:has(.eglk){width:min(660px,100%)!important;max-width:100%!important}#pp .eglk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3px 14px;align-content:start}#pp .eglk>*{grid-column:1;margin:0!important;justify-self:center;text-align:center}#pp .eglk>img{width:84px;height:84px;object-fit:contain}#pp .eglk>button{width:100%}#pp .eglk>.egpr{grid-column:2;grid-row:1/span 8;width:100%;align-self:center}}
 /* ---- v3.09 手机横屏：整屏页面、左边分类栏、上面标题和货币 ---- */
 @media (orientation:landscape) and (max-height:520px){
 #pn.pg{left:0;top:0;right:0;bottom:0;z-index:60}
