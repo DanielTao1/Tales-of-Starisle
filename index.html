@@ -19858,6 +19858,9 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   });
 }
 
+
+/* 原来有 9 个坐骑把人物画在坐骑身后，身体被挡住；改成和别的坐骑一样，人物坐在前面 */
+{ const r0 = rdOf; rdOf = (c) => { const R = r0(c); return R.pk == 2 ? { ...R, pk: 1 } : R; }; }
 </script>
 </body>
 </html>
