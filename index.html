@@ -5539,7 +5539,8 @@ function calc() {
 const gmCd = (c) => (Math.min(100, c) + Math.max(0, c - 100) * 0.1) / 100;
 const atkAll = () => Math.round(ST.dmg * 10), atS9 = (v) => Math.round((+v || 0) / 10); // 传给别人和排行用的是十倍值，显示时用 atS9 换成普通攻击一下的数值
 /** 战斗力（v2.78）：看自己真正的攻击、暴击、生命、防御，每个职业、每次转职都不一样。和 SQL 的 rpg_pow 一样 */
-const power = () => Math.round(atP9() * (0.7 + 0.3 * sur9()) + ST.hpM * 0.4 + ST.def * 4);
+/* 登录时「任务修复」可能在能力值算好之前就要看战斗力：没算过就先算一次 */
+const power = () => { if (!ST.g) calc(); return Math.round(atP9() * (0.7 + 0.3 * sur9()) + ST.hpM * 0.4 + ST.def * 4); };
 /** 只看攻击和暴击：决定野外怪物有多少血 */
 const powR = () => Math.max(1, Math.round(atP9()));
 
@@ -20047,18 +20048,30 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
   const meSp = () => spr('me' + jb(me.job) + JSON.stringify(me.wear), () => hero(0, 0, { look: me.look, face: 1, anim: 'idle', t: 0, at: 0, wt: -1, wk: 'sword', hat: -1, top: -1, cape: -1, shoe: -1, job: me.job, noShadow: 1, cos: { ...me.wear, m: null, mt: 0 } }));
   const rc = (id) => { const e = $(id); if (!e) return null; const r = e.getBoundingClientRect(); return r.width && r.height ? r : null; };
   /* 转盘和活动按钮：接在 VIP 图标后面同一排 */
+  const tall = () => innerWidth < 600 && innerHeight > innerWidth;
   function rowBtns() {
     const q = $('ql'), w = $('whb'), ev = $('evb'), qx = q && q.querySelector('.qx'); if (!qx || !w || !ev || !q.offsetWidth) return;
-    const L = q.querySelectorAll('button:not(.qx)'), v = L[L.length - 1]; let x = q.offsetLeft + (v ? v.offsetLeft + v.offsetWidth + 2 : 0), sum = 0;
-    [w, ev].forEach((b) => { if (!b.offsetWidth) return; b.style.right = 'auto'; b.style.left = x + 'px'; b.style.top = q.offsetTop + 'px'; x += b.offsetWidth + 1; sum += b.offsetWidth + 1; });
-    const m = sum + 'px'; if (qx.style.marginLeft != m) qx.style.marginLeft = m;
+    const L = q.querySelectorAll('button:not(.qx)'), v = L[L.length - 1], two = tall(), vis = [w, ev].filter((b) => b.offsetWidth);
+    const sum = vis.reduce((a, b) => a + b.offsetWidth + 1, 0), end = v ? v.offsetLeft + v.offsetWidth : 0;
+    /* 竖屏：第一排右边留给小地图，转盘、活动、收起键放第二排 */
+    let x = two ? Math.max(0, end - sum - qx.offsetWidth) : end + (v ? 2 : 0), y = two ? q.offsetHeight + 2 : 0;
+    vis.forEach((b) => { b.style.right = 'auto'; b.style.left = q.offsetLeft + x + 'px'; b.style.top = q.offsetTop + y + 'px'; x += b.offsetWidth + 1; });
+    const st = qx.style;
+    if (two) { st.position = 'absolute'; st.left = x + 'px'; st.top = y + 4 + 'px'; st.marginLeft = '0px'; }
+    else { st.position = st.left = st.top = ''; const m = sum + 'px'; if (st.marginLeft != m) st.marginLeft = m; }
   }
+  /* 左边活动提示、右边菜单如果被第二排或小地图压到，就往下让 */
+  function dodge(e, bottom, hit) {
+    if (!e) return; const old = parseFloat(e.style.marginTop) || 0, r = e.getBoundingClientRect();
+    const m = r.height && hit(r) ? Math.max(0, Math.round(bottom + 4 - (r.top - old))) : 0; if (m != old) e.style.marginTop = m ? m + 'px' : '';
+  }
+  { const h0 = hud; hud = (...a) => { const r = h0(...a); try { rowBtns(); } catch (e) { void e; } return r; }; }
   /* 背景层：用游戏自己的画法画一次（天空远景、房子、树、平台、梯子、传送门、村民），之后每帧只贴图 */
   const BG = document.createElement('canvas'); BG.mm9 = 1; let bgKey = '', bgN = 0, bgT = 0, lay = null, layT = 0;
   function backdrop(w, h, d, y0) {
     const M = MAP[W.id], key = [W.id, w, h, d, W.plats.length, y0, evOn() ? 1 : 0].join('|'), now = performance.now();
     if (key != bgKey) { bgKey = key; bgN = 0; bgT = 0; }
-    if (bgN >= 3 || now < bgT) return BG;
+    if (bgN >= 2 || now < bgT) return BG;
     bgN++; bgT = now + (bgN == 1 ? 900 : 4000);
     BG.width = Math.round(w * d); BG.height = Math.round(h * d);
     const back = X, o = [W.cx, W.cy, VW, VH], sx = w / W.w, sy = h / (GY + 30 - y0), t = W.t;
@@ -20084,17 +20097,25 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
     const fight = on && !!(W.tw || W.boss || MAP[W.id].bossMob); cv.style.display = on ? 'block' : 'none'; bar.style.display = on && !fight ? 'flex' : 'none'; lay = null; if (!on) return;
     rowBtns();
     const vw = innerWidth, vh = innerHeight, wide = vw >= 600;
-    const w = big ? Math.min(vw * 0.94, 1100) : wide ? (vh <= 520 ? 122 : 170) : 108, h = big ? Math.min(vh * 0.6, Math.max(210, w * 0.42)) : wide ? (vh <= 520 ? 52 : 70) : 50;
+    let w = big ? Math.min(vw * 0.94, 1100) : wide ? (vh <= 520 ? 122 : 170) : 108, h = big ? Math.min(vh * 0.6, Math.max(210, w * 0.42)) : wide ? (vh <= 520 ? 52 : 70) : 50;
     let left = (vw - w) / 2, top = (vh - h) / 2 - 20;
-    if (!big) {
-      if (fight) { left = vw - w - 8; top = vh <= 520 ? 100 : wide ? 100 : 170; }
-      else {
-        const q = $('ql'), end = rc('evb') || rc('whb'), qx = q && q.querySelector('.qx'), rr9 = qx && qx.getBoundingClientRect(), hds = rc('hds'), sg = rc('sg');
+    if (!big && fight) { left = vw - w - 8; top = vh <= 520 ? 100 : wide ? 100 : 170; }
+    else if (!big) {
+      const q = $('ql'), qr = rc('ql'), L = q ? q.querySelectorAll('button:not(.qx)') : [], v = L.length ? L[L.length - 1].getBoundingClientRect() : null;
+      const qx = q && q.querySelector('.qx'), x9 = qx && qx.getBoundingClientRect(), end = rc('evb') || rc('whb'), hds = rc('hds'), sg = rc('sg');
+      if (tall() && qr) {
+        const R = vw - 4, from = v ? v.right + 3 : qr.left + 30; w = clamp(R - from, 84, 118); left = R - w; top = qr.top;
+      } else {
         let R = vw - 6; if (hds && hds.top < 60) R = Math.min(R, hds.left - 5); if (sg && sg.top < 60 + h) R = Math.min(R, sg.left - 5);
-        top = 5; left = R - w;
-        const rowR = Math.max(rr9 ? rr9.right : 0, end ? end.right : 0), rowB = Math.max(end ? end.bottom : 0, rr9 ? rr9.bottom : 0);
-        if (rowR > left - 4 && rowB) { top = rowB + 4; R = vw - 6; if (sg && sg.top < top + h + 30 && sg.bottom > top) R = Math.min(R, sg.left - 5); left = R - w; }
+        const rowR = Math.max(x9 ? x9.right : 0, end ? end.right : 0), gap = R - rowR - 4; top = 4;
+        if (!rowR || gap >= 84) { w = Math.min(w, rowR ? gap : w); left = R - w; }
+        else { top = Math.max(end ? end.bottom : 0, x9 ? x9.bottom : 0) + 4; left = R - w; }
       }
+    }
+    if (!big) {
+      const bot = top + h + 30, q2 = $('ql'), qx = q2 && q2.querySelector('.qx'), a = qx && qx.getBoundingClientRect(), b = rc('whb') || rc('evb');
+      if (tall() && a) { const row2 = Math.max(a.bottom, b ? b.bottom : 0), x0 = b ? b.left : a.left; dodge($('tmb'), row2, (r) => r.right > x0 && r.top - (parseFloat($('tmb').style.marginTop) || 0) < row2); }
+      dodge($('sg'), bot, (r) => r.right > left && r.left < left + w && r.top - (parseFloat($('sg').style.marginTop) || 0) < bot);
     }
     const d = Math.min(2, devicePixelRatio || 1); if (cv.width != Math.round(w * d) || cv.height != Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
     cv.style.left = left + 'px'; cv.style.top = top + 'px'; cv.style.zIndex = big ? 40 : 6; bar.style.left = left + 'px'; bar.style.top = top + h + 4 + 'px'; bar.style.width = (big ? w : w) + 'px'; bar.style.zIndex = big ? 40 : 6;
@@ -20113,8 +20134,8 @@ function qmGo(id) { if (lockRoom()) return; if (AQ) stopAQ(); closeP(); goMap(id
     if (big) { g.font = 'bold 14px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#000a'; g.fillRect(0, 0, w, 24); g.fillStyle = '#fff'; g.fillText(`${M.n} · 怪物 ${n} · 玩家 ${W.others.size + 1}　（点一下缩小）`, 8, 17); }
   }
   const mini = () => { place(); paint(); };
-  let errN = 0;
-  const loop = (ts) => { requestAnimationFrame(loop); try { if (ts - layT > 250) { layT = ts; place(); } paint(); } catch (e) { if (errN++ < 3) console.warn('minimap', e); } };
+  let errN = 0, drawT = 0;
+  const loop = (ts) => { requestAnimationFrame(loop); try { if (ts - layT > 250) { layT = ts; place(); } /* 省性能：有怪时每秒 30 帧，没怪时每秒 8 帧 */ if (ts - drawT >= (W.mobs && W.mobs.length ? 31 : 120)) { drawT = ts; paint(); } } catch (e) { if (errN++ < 3) console.warn('minimap', e); } };
   requestAnimationFrame(loop);
 
   { const s0 = step; step = (dt) => { if (mode == 'play' && me) { if (!AUTO || P.go || (ANC && ANC.w != W.id)) ANC = null; else if (!ANC && P.on && !AQ) ANC = { x: P.x, y: P.y, w: W.id }; } s0(dt); if (mode == 'play' && me) { grow(dt); blink(); } }; }
@@ -20168,7 +20189,7 @@ function end9(m, by, t) {
 /* v3.06 装备属性弹窗：贴在点到的装备旁边 */
 (() => {
   const st = document.createElement('style');
-  st.textContent = '#mm9b button{display:flex!important;flex:1;min-width:0;white-space:nowrap;align-items:center;justify-content:center;gap:2px;height:26px!important;min-height:0!important;padding:0 4px!important;border-radius:999px!important;font-size:12px;line-height:1}#mm9b button ic-n{width:16px;height:16px}#pb.p-bag .eqi{display:none!important}#eqpop{position:fixed;z-index:60;box-sizing:border-box;width:232px;margin:0;padding:9px 11px;overflow:auto;border:2px solid;box-shadow:0 6px 22px #0006;font-size:13px}#eqpop .kv{padding:3px 0}#eqpop .r{gap:5px;margin-top:7px!important}#eqpop .r{flex-wrap:wrap}#eqpop .r button{flex:1 1 30%;width:auto;margin:0;padding:7px 4px;font-size:13px;min-width:0;white-space:nowrap}';
+  st.textContent = '#mm9b button{display:flex!important;flex:1;min-width:0;white-space:nowrap;align-items:center;justify-content:center;gap:2px;height:24px!important;min-height:0!important;padding:0 1px!important;border-radius:999px!important;font-size:11px!important;line-height:1;overflow:hidden}#mm9b button ic-n{width:13px;height:13px;flex:none}#mm9b{gap:2px!important}#pb.p-bag .eqi{display:none!important}#eqpop{position:fixed;z-index:60;box-sizing:border-box;width:232px;margin:0;padding:9px 11px;overflow:auto;border:2px solid;box-shadow:0 6px 22px #0006;font-size:13px}#eqpop .kv{padding:3px 0}#eqpop .r{gap:5px;margin-top:7px!important}#eqpop .r{flex-wrap:wrap}#eqpop .r button{flex:1 1 30%;width:auto;margin:0;padding:7px 4px;font-size:13px;min-width:0;white-space:nowrap}';
   document.head.append(st);
   const drop = () => { const e = $('eqpop'); if (e) e.remove(); };
   function put() {
